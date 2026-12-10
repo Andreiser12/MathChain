@@ -1,0 +1,180 @@
+<style>
+    .test-dialog.mud-dialog {
+        background-color: #01579b !important;
+        color: #ffffff !important;
+        width: min(1267px, 94vw) !important;
+        max-width: none !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .test-dialog .mud-dialog-content {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .test-dialog-title {
+        color: #ffffff;
+        font-size: clamp(1.8rem, 3.4vw, 3.3rem);
+        font-weight: 400;
+        line-height: 1.2;
+        text-align: center;
+        padding: 31px 48px 0;
+    }
+
+    .test-dialog-panel {
+        background-color: #12345d;
+        color: #ffffff;
+    }
+
+    .test-dialog-text {
+        font-size: clamp(1.15rem, 2.4vw, 2.3rem);
+        font-weight: 400;
+        line-height: 1.2;
+    }
+
+    .test-dialog-input {
+        background-color: #ffffff;
+        color: #000000;
+        border: none;
+        border-radius: 0;
+        font: inherit;
+        font-size: clamp(1.15rem, 2.4vw, 2.3rem);
+        line-height: 1.2;
+        padding: 0 14px;
+        min-width: 0;
+    }
+
+    .test-dialog-input::-webkit-outer-spin-button,
+    .test-dialog-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .test-dialog-input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    .test-dialog-plain-input {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        font: inherit;
+        min-width: 0;
+    }
+
+    .test-dialog-plain-input::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+        opacity: 1;
+    }
+
+    .test-dialog input:focus-visible,
+    .test-dialog textarea:focus-visible,
+    .test-dialog button:focus-visible,
+    .test-dialog-radio input:focus-visible + .test-dialog-radio-dot {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .test-dialog-arrow {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font: inherit;
+        font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+        line-height: 1;
+        padding: 4px 8px;
+        cursor: pointer;
+    }
+
+    .test-dialog-arrow:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+
+    .test-dialog-radio {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .test-dialog-radio input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+
+    .test-dialog-radio-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 27px;
+        height: 27px;
+        border-radius: 50% !important;
+        background-color: #545454;
+    }
+
+    .test-dialog-radio input:checked + .test-dialog-radio-dot::after {
+        content: "";
+        width: 13px;
+        height: 13px;
+        border-radius: 50% !important;
+        background-color: #ffffff;
+    }
+
+    .test-dialog-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 24px;
+    }
+
+    .test-dialog-error {
+        flex: 1;
+        color: #ffd54f;
+        font-size: 1.2rem;
+        line-height: 1.3;
+        text-align: right;
+    }
+
+    .test-dialog-confirm {
+        flex-shrink: 0;
+        width: 305px;
+        height: 89px;
+        background-color: #7ed957;
+        color: #ffffff;
+        border: none;
+        font: inherit;
+        font-size: clamp(1.6rem, 3vw, 3rem);
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .test-dialog-confirm:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    @@media (max-width: 760px) {
+        .test-dialog-title {
+            padding: 24px 20px 0;
+        }
+
+        .test-dialog-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .test-dialog-error {
+            text-align: left;
+        }
+
+        .test-dialog-confirm {
+            width: 100%;
+            height: 64px;
+        }
+    }
+</style>

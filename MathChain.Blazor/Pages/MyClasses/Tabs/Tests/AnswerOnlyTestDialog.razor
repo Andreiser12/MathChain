@@ -1,0 +1,232 @@
+@using System.Globalization
+
+<TestDialogStyles />
+
+<style>
+    .ao-body {
+        display: grid;
+        grid-template-columns: 339px 85px minmax(0, 1fr) 65px;
+        grid-template-rows: 304px 136px auto;
+        row-gap: 25px;
+        padding: 26px 39px 24px 26px;
+    }
+
+    .ao-settings {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 5px 4px 0;
+    }
+
+    .ao-settings label {
+        align-self: flex-start;
+    }
+
+    .ao-item-count {
+        width: 236px;
+        height: 74px;
+        margin-top: 18px;
+    }
+
+    .ao-position {
+        margin-top: 24px;
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .ao-arrow {
+        grid-row: 1;
+        align-self: start;
+        justify-self: center;
+        margin-top: 20px;
+    }
+
+    .ao-previous {
+        grid-column: 2;
+    }
+
+    .ao-next {
+        grid-column: 4;
+    }
+
+    .ao-statement {
+        grid-column: 3;
+        grid-row: 1;
+        width: 100%;
+        height: 100%;
+        padding: 24px 20px;
+        resize: none;
+        border: none;
+        font-size: clamp(1.15rem, 2.4vw, 2.3rem);
+        line-height: 1.2;
+    }
+
+    .ao-statement.test-dialog-plain-input {
+        background-color: #12345d;
+    }
+
+    .ao-answer {
+        grid-column: 3;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 13px 0 23px;
+    }
+
+    .ao-answer label {
+        max-width: 270px;
+    }
+
+    .ao-correct-answer {
+        width: 399px;
+        height: 108px;
+        margin-left: auto;
+    }
+
+    .ao-actions {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 4px;
+        padding-right: 17px;
+    }
+
+    @@media (max-width: 1100px) {
+        .ao-body {
+            grid-template-columns: 48px minmax(0, 1fr) 48px;
+            grid-template-rows: auto 260px auto auto;
+            row-gap: 16px;
+            padding: 16px 20px 20px;
+        }
+
+        .ao-settings {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            padding-bottom: 16px;
+        }
+
+        .ao-arrow {
+            grid-row: 2;
+        }
+
+        .ao-previous {
+            grid-column: 1;
+        }
+
+        .ao-next {
+            grid-column: 3;
+        }
+
+        .ao-statement {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .ao-answer {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            flex-wrap: wrap;
+            padding: 16px;
+        }
+
+        .ao-correct-answer {
+            width: 100%;
+            height: 64px;
+        }
+
+        .ao-actions {
+            grid-row: 4;
+            padding-right: 0;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog" Gutters="false">
+    <DialogContent>
+        <div class="test-dialog-title">Answer-only</div>
+
+        <div class="ao-body">
+            <div class="ao-settings test-dialog-panel test-dialog-text">
+                <label for="ao-item-count">Number of items:</label>
+                <input id="ao-item-count"
+                       @key="KeyFor(ItemCountField)"
+                       class="test-dialog-input ao-item-count"
+                       type="number"
+                       min="@AnswerOnlyTestEditor.MinimumItems"
+                       max="@AnswerOnlyTestEditor.MaximumItems"
+                       value="@_editor.ItemCount"
+                       @onchange="OnItemCountChanged" />
+                <div class="ao-position" aria-live="polite">Item @(_editor.CurrentIndex + 1) of @_editor.ItemCount</div>
+            </div>
+
+            <button type="button" class="test-dialog-arrow ao-arrow ao-previous" aria-label="Previous item" disabled="@(!_editor.CanGoBack)" @onclick="_editor.GoBack">&lt;</button>
+
+            <textarea class="test-dialog-plain-input test-dialog-text ao-statement"
+                      placeholder="Enter your statement..."
+                      aria-label="@($"Statement of item {_editor.CurrentIndex + 1}")"
+                      @bind="_editor.CurrentStatement"></textarea>
+
+            <button type="button" class="test-dialog-arrow ao-arrow ao-next" aria-label="Next item" disabled="@(!_editor.CanGoForward)" @onclick="_editor.GoForward">&gt;</button>
+
+            <div class="ao-answer test-dialog-panel test-dialog-text">
+                <label for="ao-correct-answer">Enter the correct answer</label>
+                <input id="ao-correct-answer"
+                       class="test-dialog-input ao-correct-answer"
+                       @bind="_editor.CurrentCorrectAnswer" />
+            </div>
+
+            <div class="test-dialog-actions ao-actions">
+                @if (_error is not null)
+                {
+                    <div class="test-dialog-error" role="alert">@_error</div>
+                }
+                <button type="button" class="test-dialog-confirm" @onclick="Confirm">Confirm</button>
+            </div>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private const string ItemCountField = "ao-item-count";
+
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    private readonly AnswerOnlyTestEditor _editor = new();
+    private readonly Dictionary<string, int> _fieldVersions = new();
+    private string? _error;
+
+    private string KeyFor(string field)
+    {
+        return $"{field}-{_fieldVersions.GetValueOrDefault(field)}";
+    }
+
+    private void OnItemCountChanged(ChangeEventArgs e)
+    {
+        var typed = e.Value?.ToString();
+
+        if (int.TryParse(typed, NumberStyles.Integer, CultureInfo.InvariantCulture, out var count))
+        {
+            _editor.SetItemCount(count);
+        }
+
+        if (typed != _editor.ItemCount.ToString(CultureInfo.InvariantCulture))
+        {
+            _fieldVersions[ItemCountField] = _fieldVersions.GetValueOrDefault(ItemCountField) + 1;
+        }
+    }
+
+    private void Confirm()
+    {
+        if (_editor.Validate() is { } error)
+        {
+            _editor.GoTo(error.ItemIndex);
+            _error = error.Message;
+            return;
+        }
+
+        Dialog.Close(DialogResult.Ok<TestDraft>(_editor.Build()));
+    }
+}

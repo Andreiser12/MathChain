@@ -1,0 +1,421 @@
+@using System.Globalization
+
+<TestDialogStyles />
+
+<style>
+    .mc-body {
+        display: grid;
+        grid-template-columns: 376px minmax(0, 1fr);
+        grid-template-rows: 470px auto;
+        column-gap: 38px;
+        row-gap: 36px;
+        padding: 10px 30px 24px 27px;
+    }
+
+    .mc-settings {
+        grid-row: 1 / span 2;
+        align-self: start;
+        min-height: 579px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 14px 0 11px;
+    }
+
+    .mc-label {
+        margin-left: 3px;
+    }
+
+    .mc-item-count {
+        margin-top: 27px;
+        width: 236px;
+        height: 73px;
+    }
+
+    .mc-modes {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-top: 25px;
+    }
+
+    .mc-radio {
+        height: 50px;
+        gap: 30px;
+    }
+
+    .mc-answers-label {
+        margin-top: 31px;
+    }
+
+    .mc-answer-count-row {
+        display: flex;
+        gap: 31px;
+        margin-top: 20px;
+    }
+
+    .mc-answer-count {
+        width: 73px;
+        height: 74px;
+        text-align: center;
+    }
+
+    .mc-save-all {
+        width: 225px;
+        height: 74px;
+        background-color: #01579b;
+        color: #ffffff;
+        border: none;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .mc-subtract-label {
+        margin-top: 20px;
+        margin-left: 19px;
+    }
+
+    .mc-subtract {
+        display: flex;
+        margin-top: 7px;
+        margin-left: 13px;
+    }
+
+    .mc-subtract .test-dialog-radio {
+        height: 50px;
+        gap: 28px;
+    }
+
+    .mc-subtract .test-dialog-radio + .test-dialog-radio {
+        margin-left: 71px;
+    }
+
+    .mc-item {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .mc-item-header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 117px;
+        padding: 0 17px 0 7px;
+        border-bottom: 3px solid #ffffff;
+    }
+
+    .mc-item-number {
+        white-space: nowrap;
+    }
+
+    .mc-statement {
+        flex: 1;
+        height: 60px;
+    }
+
+    .mc-answers {
+        flex: 1;
+        overflow-y: auto;
+        padding: 13px 0 8px;
+    }
+
+    .mc-answer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 68px;
+        padding: 0 22px 0 32px;
+        border: 3px solid transparent;
+        cursor: pointer;
+    }
+
+    .mc-answer:hover {
+        background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .mc-answer.correct {
+        border-color: #7ed957;
+    }
+
+    .mc-answer-letter {
+        min-width: 1.6em;
+        background: none;
+        border: none;
+        color: #ffffff;
+        font: inherit;
+        padding: 0;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .mc-answer-text {
+        flex: 1;
+        height: 50px;
+    }
+
+    .mc-score-label {
+        margin-left: 12px;
+        white-space: nowrap;
+        cursor: default;
+    }
+
+    .mc-score {
+        flex-shrink: 0;
+        width: 93px;
+        height: 51px;
+        padding: 0 2px;
+        font-size: clamp(1rem, 2vw, 1.9rem);
+        text-align: center;
+    }
+
+    .mc-actions {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    @@media (max-width: 1100px) {
+        .mc-body {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto;
+            padding: 16px 20px 20px;
+        }
+
+        .mc-settings {
+            grid-row: auto;
+            min-height: 0;
+            padding-bottom: 16px;
+        }
+
+        .mc-item {
+            height: 470px;
+        }
+
+        .mc-actions {
+            grid-column: auto;
+            grid-row: auto;
+        }
+    }
+
+    @@media (max-width: 760px) {
+        .mc-item-count,
+        .mc-save-all {
+            width: auto;
+            max-width: 100%;
+        }
+
+        .mc-answer {
+            padding: 0 10px;
+        }
+
+        .mc-score-label {
+            display: none;
+        }
+
+        .mc-score {
+            width: 72px;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog" Gutters="false">
+    <DialogContent>
+        <div class="test-dialog-title">Multiple-choice</div>
+
+        <div class="mc-body">
+            <div class="mc-settings test-dialog-panel test-dialog-text">
+                <label class="mc-label" for="mc-item-count">Number of items:</label>
+                <input id="mc-item-count"
+                       @key="KeyFor(ItemCountField)"
+                       class="test-dialog-input mc-item-count"
+                       type="number"
+                       min="@MultipleChoiceTestEditor.MinimumItems"
+                       max="@MultipleChoiceTestEditor.MaximumItems"
+                       value="@_editor.ItemCount"
+                       @onchange="OnItemCountChanged" />
+
+                <div class="mc-modes" role="radiogroup" aria-label="Correct answers per item">
+                    <label class="test-dialog-radio mc-radio">
+                        <input type="radio" name="mc-mode" checked="@_editor.AllowsSeveralCorrectAnswers" @onchange="() => _editor.SetAllowsSeveralCorrectAnswers(true)" />
+                        <span class="test-dialog-radio-dot"></span>
+                        <span>multiple-choice</span>
+                    </label>
+                    <label class="test-dialog-radio mc-radio">
+                        <input type="radio" name="mc-mode" checked="@(!_editor.AllowsSeveralCorrectAnswers)" @onchange="() => _editor.SetAllowsSeveralCorrectAnswers(false)" />
+                        <span class="test-dialog-radio-dot"></span>
+                        <span>single-choice</span>
+                    </label>
+                </div>
+
+                <label class="mc-label mc-answers-label" for="mc-answer-count">Answers per item:</label>
+                <div class="mc-answer-count-row">
+                    <input id="mc-answer-count"
+                           @key="KeyFor(AnswerCountField)"
+                           class="test-dialog-input mc-answer-count"
+                           type="number"
+                           min="@MultipleChoiceTestEditor.MinimumAnswers"
+                           max="@MultipleChoiceTestEditor.MaximumAnswers"
+                           value="@_editor.CurrentAnswerCount"
+                           @onchange="OnAnswerCountChanged" />
+                    <button type="button" class="mc-save-all" @onclick="_editor.ApplyCurrentAnswerCountToAllItems">Save for all</button>
+                </div>
+
+                <div class="mc-subtract-label" id="mc-subtract-label">Subtract score?</div>
+                <div class="mc-subtract" role="radiogroup" aria-labelledby="mc-subtract-label">
+                    <label class="test-dialog-radio">
+                        <input type="radio" name="mc-subtract" checked="@_editor.SubtractsScore" @onchange="() => _editor.SetSubtractsScore(true)" />
+                        <span class="test-dialog-radio-dot"></span>
+                        <span>yes</span>
+                    </label>
+                    <label class="test-dialog-radio">
+                        <input type="radio" name="mc-subtract" checked="@(!_editor.SubtractsScore)" @onchange="() => _editor.SetSubtractsScore(false)" />
+                        <span class="test-dialog-radio-dot"></span>
+                        <span>no</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mc-item test-dialog-panel">
+                <div class="mc-item-header test-dialog-text">
+                    <button type="button" class="test-dialog-arrow" aria-label="Previous item" disabled="@(!_editor.CanGoBack)" @onclick="_editor.GoBack">&lt;</button>
+                    <span class="mc-item-number">@(_editor.CurrentIndex + 1).</span>
+                    <input class="test-dialog-plain-input mc-statement"
+                           placeholder="Enter your statement..."
+                           aria-label="@($"Statement of item {_editor.CurrentIndex + 1}")"
+                           @bind="_editor.CurrentStatement" />
+                    <button type="button" class="test-dialog-arrow" aria-label="Next item" disabled="@(!_editor.CanGoForward)" @onclick="_editor.GoForward">&gt;</button>
+                </div>
+
+                <div class="mc-answers">
+                    @{
+                        var answers = _editor.CurrentAnswers;
+                    }
+                    @for (var i = 0; i < answers.Count; i++)
+                    {
+                        var index = i;
+                        var answer = answers[index];
+                        var letter = MultipleChoiceTestEditor.Letter(index);
+                        var scoreField = ScoreField(index);
+
+                        <div class="mc-answer test-dialog-text @(answer.IsCorrect ? "correct" : null)"
+                             title="Click to mark it as a correct answer"
+                             @onclick="() => _editor.ToggleCorrect(index)">
+                            <button type="button"
+                                    class="mc-answer-letter"
+                                    aria-pressed="@(answer.IsCorrect ? "true" : "false")"
+                                    aria-label="@($"Mark answer {letter}) as correct")"
+                                    @onclick="() => _editor.ToggleCorrect(index)"
+                                    @onclick:stopPropagation="true">@(letter))</button>
+                            <input class="test-dialog-plain-input mc-answer-text"
+                                   placeholder="enter your answer..."
+                                   aria-label="@($"Answer {letter})")"
+                                   @bind="answer.Text"
+                                   @onclick:stopPropagation="true" />
+                            <label class="mc-score-label" for="@scoreField" @onclick:stopPropagation="true">Score:</label>
+                            <input id="@scoreField"
+                                   @key="KeyFor(scoreField)"
+                                   class="test-dialog-input mc-score"
+                                   type="number"
+                                   step="0.01"
+                                   value="@FormatScore(answer.Score)"
+                                   @onchange="e => OnScoreChanged(index, e)"
+                                   @onclick:stopPropagation="true" />
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="test-dialog-actions mc-actions">
+                @if (_error is not null)
+                {
+                    <div class="test-dialog-error" role="alert">@_error</div>
+                }
+                <button type="button" class="test-dialog-confirm" @onclick="Confirm">Confirm</button>
+            </div>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private const string ItemCountField = "mc-item-count";
+    private const string AnswerCountField = "mc-answer-count";
+
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    private readonly MultipleChoiceTestEditor _editor = new();
+    private readonly Dictionary<string, int> _fieldVersions = new();
+    private string? _error;
+
+    private static string ScoreField(int index)
+    {
+        return $"mc-score-{index}";
+    }
+
+    private static string FormatScore(decimal score)
+    {
+        return score.ToString("0.##", CultureInfo.InvariantCulture);
+    }
+
+    private string KeyFor(string field)
+    {
+        return $"{field}-{_fieldVersions.GetValueOrDefault(field)}";
+    }
+
+    private void Refresh(string field, string? typed, string shown)
+    {
+        if (typed != shown)
+        {
+            _fieldVersions[field] = _fieldVersions.GetValueOrDefault(field) + 1;
+        }
+    }
+
+    private void OnItemCountChanged(ChangeEventArgs e)
+    {
+        var typed = e.Value?.ToString();
+
+        if (int.TryParse(typed, NumberStyles.Integer, CultureInfo.InvariantCulture, out var count))
+        {
+            _editor.SetItemCount(count);
+        }
+
+        Refresh(ItemCountField, typed, _editor.ItemCount.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private void OnAnswerCountChanged(ChangeEventArgs e)
+    {
+        var typed = e.Value?.ToString();
+
+        if (int.TryParse(typed, NumberStyles.Integer, CultureInfo.InvariantCulture, out var count))
+        {
+            _editor.SetCurrentAnswerCount(count);
+        }
+
+        Refresh(AnswerCountField, typed, _editor.CurrentAnswerCount.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private void OnScoreChanged(int index, ChangeEventArgs e)
+    {
+        var typed = e.Value?.ToString();
+
+        if (decimal.TryParse(typed, NumberStyles.Number, CultureInfo.InvariantCulture, out var score))
+        {
+            _editor.SetScore(index, score);
+        }
+
+        Refresh(ScoreField(index), typed, FormatScore(_editor.CurrentAnswers[index].Score));
+    }
+
+    private void Confirm()
+    {
+        if (_editor.Validate() is { } error)
+        {
+            _editor.GoTo(error.ItemIndex);
+            _error = error.Message;
+            return;
+        }
+
+        Dialog.Close(DialogResult.Ok<TestDraft>(_editor.Build()));
+    }
+}

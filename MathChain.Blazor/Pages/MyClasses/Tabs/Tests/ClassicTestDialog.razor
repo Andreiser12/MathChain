@@ -1,0 +1,216 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<TestDialogStyles />
+
+<style>
+    .classic-body {
+        padding: 48px 32px 24px 43px;
+    }
+
+    .classic-file-row {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .classic-choose {
+        flex-shrink: 0;
+        width: 305px;
+        height: 90px;
+        background-color: #ffbd59;
+        color: #ffffff;
+        border: none;
+        font: inherit;
+        font-size: clamp(1.6rem, 3vw, 3rem);
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .classic-file-name {
+        font-size: 1.3rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .classic-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 271px;
+        margin-top: 72px;
+        overflow: hidden;
+    }
+
+    .classic-preview img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .classic-preview iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background-color: #ffffff;
+    }
+
+    .classic-preview-name {
+        padding: 0 24px;
+        font-size: 1.4rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .classic-actions {
+        margin-top: 39px;
+    }
+
+    @@media (max-width: 760px) {
+        .classic-body {
+            padding: 24px 20px 20px;
+        }
+
+        .classic-file-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .classic-choose {
+            width: 100%;
+            height: 64px;
+        }
+
+        .classic-preview {
+            margin-top: 24px;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog" Gutters="false">
+    <DialogContent>
+        <div class="test-dialog-title">Classic</div>
+
+        <div class="classic-body">
+            <div class="classic-file-row">
+                <MudFileUpload T="IBrowserFile" FilesChanged="OnFileChosen" Accept="@AcceptedFiles">
+                    <CustomContent>
+                        <button type="button" class="classic-choose" @onclick="context.OpenFilePickerAsync">Choose file</button>
+                    </CustomContent>
+                </MudFileUpload>
+
+                @if (_file is not null)
+                {
+                    <div class="classic-file-name">@_file.Name (@FormatSize(_file.Size))</div>
+                }
+            </div>
+
+            <div class="classic-preview test-dialog-panel" aria-live="polite">
+                @if (_file is not null && _previewUrl is not null)
+                {
+                    if (_file.ContentType == PdfContentType)
+                    {
+                        <iframe src="@_previewUrl" title="@($"Preview of {_file.Name}")"></iframe>
+                    }
+                    else
+                    {
+                        <img src="@_previewUrl" alt="@($"Preview of {_file.Name}")" />
+                    }
+                }
+                else if (_file is not null)
+                {
+                    <div class="classic-preview-name">@_file.Name</div>
+                }
+            </div>
+
+            <div class="test-dialog-actions classic-actions">
+                @if (_error is not null)
+                {
+                    <div class="test-dialog-error" role="alert">@_error</div>
+                }
+                <button type="button" class="test-dialog-confirm" disabled="@(_file is null)" @onclick="Confirm">Confirm</button>
+            </div>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private const string AcceptedFiles = ".pdf,.png,.jpg,.jpeg,.doc,.docx";
+    private const string PdfContentType = "application/pdf";
+    private static readonly HashSet<string> PreviewableContentTypes = new() { PdfContentType, "image/png", "image/jpeg" };
+
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    private IBrowserFile? _file;
+    private string? _previewUrl;
+    private string? _error;
+
+    private static string FormatSize(long bytes)
+    {
+        return bytes >= 1024 * 1024 ? $"{bytes / (1024.0 * 1024.0):0.0} MB" : $"{Math.Max(1, bytes / 1024)} KB";
+    }
+
+    private async Task OnFileChosen(IBrowserFile? file)
+    {
+        if (file is null)
+        {
+            return;
+        }
+
+        if (file.Size > IpfsService.MaximumFileSize)
+        {
+            _error = "The file is larger than 10 MB.";
+            return;
+        }
+
+        _error = null;
+        await ReleasePreviewAsync();
+        _file = file;
+
+        if (!PreviewableContentTypes.Contains(file.ContentType))
+        {
+            return;
+        }
+
+        try
+        {
+            await using var stream = file.OpenReadStream(IpfsService.MaximumFileSize);
+            using var reference = new DotNetStreamReference(stream);
+            _previewUrl = await JS.InvokeAsync<string>("mathChainFilePreview.create", reference, file.ContentType);
+        }
+        catch (Exception exception) when (exception is JSException or IOException)
+        {
+            _previewUrl = null;
+        }
+    }
+
+    private void Confirm()
+    {
+        if (_file is null)
+        {
+            return;
+        }
+
+        Dialog.Close(DialogResult.Ok<TestDraft>(new ClassicTestDraft(_file)));
+    }
+
+    private async Task ReleasePreviewAsync()
+    {
+        if (_previewUrl is null)
+        {
+            return;
+        }
+
+        var url = _previewUrl;
+        _previewUrl = null;
+        await JS.InvokeVoidAsync("mathChainFilePreview.revoke", url);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await ReleasePreviewAsync();
+    }
+}

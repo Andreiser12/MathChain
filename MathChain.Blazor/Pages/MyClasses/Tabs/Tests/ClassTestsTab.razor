@@ -1,16 +1,21 @@
-<MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="pa-6">
-    <MudStack Row="true" Justify="Justify.FlexStart" Class="my-4">
-        <MudButton Variant="Variant.Filled"
-                   Style="background-color: #005ea6; color: #ffffff; font-size: 1.25rem; font-weight: 500; text-transform: none; padding: 10px 24px; border-radius: 0px;"
-                   OnClick="OpenAddTestDialog">
-            + Adaugă test
-        </MudButton>
-    </MudStack>
+@inject AppSession Session
+@inject IDialogService DialogService
 
+<MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="pa-8">
     <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.1rem;">
-        Niciun test programat pentru această clasă.
+        Secțiunea Teste.
     </MudText>
 </MudPaper>
+
+@if (Session.Role == UserRole.Teacher)
+{
+    <MudButton Variant="Variant.Filled"
+               Class="mt-5 ml-2 mb-6"
+               Style="background-color: #01579b; color: #ffffff; font-size: 1.45rem; font-weight: 400; text-transform: none; padding: 8px 10px; border-radius: 0px; line-height: 1.5;"
+               OnClick="OpenNewTestDialog">
+        + New Test
+    </MudButton>
+}
 
 @code {
     [Parameter]
@@ -19,7 +24,40 @@
     [Parameter]
     public string? ClassId { get; set; }
 
-    private void OpenAddTestDialog()
+    private TestDraft? Draft { get; set; }
+
+    private static DialogOptions Options(bool closeOnBackdropClick)
     {
+        return new DialogOptions
+        {
+            NoHeader = true,
+            MaxWidth = MaxWidth.ExtraLarge,
+            FullWidth = true,
+            CloseButton = false,
+            CloseOnEscapeKey = true,
+            BackdropClick = closeOnBackdropClick
+        };
+    }
+
+    private async Task OpenNewTestDialog()
+    {
+        var typeDialog = await DialogService.ShowAsync<SelectTestTypeDialog>(string.Empty, Options(true));
+
+        if (await typeDialog.Result is not { Canceled: false, Data: TestType type })
+        {
+            return;
+        }
+
+        var editorDialog = type switch
+        {
+            TestType.MultipleChoice => await DialogService.ShowAsync<MultipleChoiceTestDialog>(string.Empty, Options(false)),
+            TestType.Classic => await DialogService.ShowAsync<ClassicTestDialog>(string.Empty, Options(false)),
+            _ => await DialogService.ShowAsync<AnswerOnlyTestDialog>(string.Empty, Options(false))
+        };
+
+        if (await editorDialog.Result is { Canceled: false, Data: TestDraft draft })
+        {
+            Draft = draft;
+        }
     }
 }

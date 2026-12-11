@@ -13,5 +13,6 @@ namespace MathChain.Domain.Entities
         public double Score { get; set; }
         public string Feedback { get; set; } = string.Empty;
         public DateTime GradedAt { get; set; }
+        public string? ItemScoresJson { get; set; }
     }
 }

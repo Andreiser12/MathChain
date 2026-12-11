@@ -91,6 +91,9 @@
 
 <MudDialog Class="test-dialog" Gutters="false">
     <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="GoBack">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
         <div class="test-dialog-title">Classic</div>
 
         <div class="classic-body">
@@ -101,27 +104,27 @@
                     </CustomContent>
                 </MudFileUpload>
 
-                @if (_file is not null)
+                @if (State.HasFile)
                 {
-                    <div class="classic-file-name">@_file.Name (@FormatSize(_file.Size))</div>
+                    <div class="classic-file-name">@State.FileName (@FormatSize(State.Content!.LongLength))</div>
                 }
             </div>
 
             <div class="classic-preview test-dialog-panel" aria-live="polite">
-                @if (_file is not null && _previewUrl is not null)
+                @if (State.HasFile && _previewUrl is not null)
                 {
-                    if (_file.ContentType == PdfContentType)
+                    if (State.ContentType == PdfContentType)
                     {
-                        <iframe src="@_previewUrl" title="@($"Preview of {_file.Name}")"></iframe>
+                        <iframe src="@_previewUrl" title="@($"Preview of {State.FileName}")"></iframe>
                     }
                     else
                     {
-                        <img src="@_previewUrl" alt="@($"Preview of {_file.Name}")" />
+                        <img src="@_previewUrl" alt="@($"Preview of {State.FileName}")" />
                     }
                 }
-                else if (_file is not null)
+                else if (State.HasFile)
                 {
-                    <div class="classic-preview-name">@_file.Name</div>
+                    <div class="classic-preview-name">@State.FileName</div>
                 }
             </div>
 
@@ -130,7 +133,7 @@
                 {
                     <div class="test-dialog-error" role="alert">@_error</div>
                 }
-                <button type="button" class="test-dialog-confirm" disabled="@(_file is null)" @onclick="Confirm">Confirm</button>
+                <button type="button" class="test-dialog-confirm" disabled="@(!State.HasFile)" @onclick="Confirm">Confirm</button>
             </div>
         </div>
     </DialogContent>
@@ -144,13 +147,20 @@
     [CascadingParameter]
     public IMudDialogInstance Dialog { get; set; } = default!;
 
-    private IBrowserFile? _file;
+    [Parameter]
+    public ClassicTestState State { get; set; } = new();
+
     private string? _previewUrl;
     private string? _error;
 
     private static string FormatSize(long bytes)
     {
         return bytes >= 1024 * 1024 ? $"{bytes / (1024.0 * 1024.0):0.0} MB" : $"{Math.Max(1, bytes / 1024)} KB";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CreatePreviewAsync();
     }
 
     private async Task OnFileChosen(IBrowserFile? file)
@@ -166,22 +176,42 @@
             return;
         }
 
+        byte[] content;
+
+        try
+        {
+            await using var stream = file.OpenReadStream(IpfsService.MaximumFileSize);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            content = buffer.ToArray();
+        }
+        catch (IOException)
+        {
+            _error = "The file could not be read. Choose it again.";
+            return;
+        }
+
         _error = null;
         await ReleasePreviewAsync();
-        _file = file;
+        State.FileName = file.Name;
+        State.ContentType = file.ContentType;
+        State.Content = content;
+        await CreatePreviewAsync();
+    }
 
-        if (!PreviewableContentTypes.Contains(file.ContentType))
+    private async Task CreatePreviewAsync()
+    {
+        if (!State.HasFile || !PreviewableContentTypes.Contains(State.ContentType ?? string.Empty))
         {
             return;
         }
 
         try
         {
-            await using var stream = file.OpenReadStream(IpfsService.MaximumFileSize);
-            using var reference = new DotNetStreamReference(stream);
-            _previewUrl = await JS.InvokeAsync<string>("mathChainFilePreview.create", reference, file.ContentType);
+            using var reference = new DotNetStreamReference(new MemoryStream(State.Content!));
+            _previewUrl = await JS.InvokeAsync<string>("mathChainFilePreview.create", reference, State.ContentType);
         }
-        catch (Exception exception) when (exception is JSException or IOException)
+        catch (JSException)
         {
             _previewUrl = null;
         }
@@ -189,12 +219,17 @@
 
     private void Confirm()
     {
-        if (_file is null)
+        if (!State.HasFile)
         {
             return;
         }
 
-        Dialog.Close(DialogResult.Ok<TestDraft>(new ClassicTestDraft(_file)));
+        Dialog.Close(DialogResult.Ok<TestDraft>(new ClassicTestDraft(State.FileName!, State.ContentType ?? string.Empty, State.Content!)));
+    }
+
+    private void GoBack()
+    {
+        Dialog.Close(DialogResult.Ok(TestDialogBack.Instance));
     }
 
     private async Task ReleasePreviewAsync()

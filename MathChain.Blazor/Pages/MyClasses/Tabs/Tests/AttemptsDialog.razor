@@ -1,0 +1,61 @@
+<TestDialogStyles />
+
+<style>
+    .test-dialog.attempts-dialog.mud-dialog {
+        width: min(560px, calc(100vw - 32px)) !important;
+        background-color: #12345d !important;
+    }
+
+    .attempts-list {
+        height: min(560px, 70vh);
+        margin: 0;
+        padding: 84px 48px 40px 110px;
+        overflow-y: auto;
+        font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .attempts-list li {
+        padding: 6px 0 6px 8px;
+    }
+
+    @@media (max-width: 760px) {
+        .attempts-list {
+            height: auto;
+            max-height: 70vh;
+            padding: 76px 20px 24px 56px;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog attempts-dialog" Gutters="false">
+    <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="Close">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
+
+        <h2 class="test-dialog-sr-only">Attempts for item @ItemNumber</h2>
+        <ol class="attempts-list test-dialog-text">
+            @foreach (var attempt in Attempts)
+            {
+                <li>@attempt</li>
+            }
+        </ol>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    [Parameter]
+    public int ItemNumber { get; set; }
+
+    [Parameter]
+    public List<string> Attempts { get; set; } = new();
+
+    private void Close()
+    {
+        Dialog.Cancel();
+    }
+}

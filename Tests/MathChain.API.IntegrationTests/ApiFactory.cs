@@ -29,6 +29,10 @@ namespace MathChain.API.IntegrationTests
         public InMemoryContentBlockGateway ContentBlocks { get; } = new();
         public FakeCurriculumRegistry CurriculumRegistry { get; } = new();
         public FakeChainIndexGateway ChainIndex { get; } = new();
+        public InMemoryTestGateway Tests { get; } = new();
+        public InMemorySubmissionGateway Submissions { get; } = new();
+        public InMemoryGradeGateway Grades { get; } = new();
+        public InMemorySubmissionFileGateway SubmissionFiles { get; } = new();
 
         public ApiFactory()
         {
@@ -66,6 +70,10 @@ namespace MathChain.API.IntegrationTests
                 services.AddSingleton<IContentBlockGateway>(ContentBlocks);
                 services.AddSingleton<ICurriculumRegistry>(CurriculumRegistry);
                 services.AddSingleton<IChainIndexGateway>(ChainIndex);
+                services.AddSingleton<ITestGateway>(Tests);
+                services.AddSingleton<ISubmissionGateway>(Submissions);
+                services.AddSingleton<IGradeGateway>(Grades);
+                services.AddSingleton<ISubmissionFileGateway>(SubmissionFiles);
                 services.AddSingleton<IConfigurationManager<OpenIdConnectConfiguration>>(
                     new StaticConfigurationManager<OpenIdConnectConfiguration>(Google.CreateConfiguration()));
             });

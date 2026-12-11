@@ -1,0 +1,78 @@
+<style>
+    .test-dialog.review-dialog.mud-dialog {
+        background-color: #12345d !important;
+    }
+
+    .review-header {
+        padding: 24px 80px 14px;
+        border-bottom: 3px solid #ffffff;
+        font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+        line-height: 1.2;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .review-footer {
+        display: flex;
+        align-items: center;
+        gap: 72px;
+        padding: 18px 40px 24px 60px;
+    }
+
+    .review-score {
+        padding: 12px 22px;
+        background-color: #01579b;
+        white-space: nowrap;
+    }
+
+    .review-score-input {
+        width: 3.4em;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+        color: #ffffff;
+        font: inherit;
+        text-align: center;
+        -moz-appearance: textfield;
+    }
+
+    .review-score-input::-webkit-outer-spin-button,
+    .review-score-input::-webkit-inner-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
+    }
+
+    .review-score-input:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .review-footer .test-dialog-confirm {
+        width: 220px;
+        height: 64px;
+        margin-left: auto;
+        font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+    }
+
+    .review-message {
+        padding: 48px;
+        text-align: center;
+    }
+
+    @@media (max-width: 760px) {
+        .review-header {
+            padding: 20px 64px 12px;
+        }
+
+        .review-footer {
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px 20px;
+        }
+
+        .review-footer .test-dialog-confirm {
+            width: 100%;
+        }
+    }
+</style>

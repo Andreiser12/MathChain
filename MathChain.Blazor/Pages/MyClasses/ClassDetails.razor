@@ -98,7 +98,8 @@
              ApplyEffectsToContainer="true" 
              Color="Color.Transparent" 
              SliderColor="Color.Secondary"
-             MinimumTabWidth="0px">
+             MinimumTabWidth="0px"
+             @bind-ActivePanelIndex="_activeTab">
 
         <!-- TAB 1: RESOURCES -->
         <MudTabPanel Text="RESOURCES">
@@ -140,13 +141,24 @@
 </MudContainer>
 
 @code {
+    private const int TestsTabIndex = 2;
+
     [Parameter]
     public string Id { get; set; } = string.Empty;
 
+    [SupplyParameterFromQuery(Name = "tab")]
+    public string? Tab { get; set; }
+
     private ClassRoomDto? _classRoom;
+    private int _activeTab;
 
     protected override async Task OnInitializedAsync()
     {
+        if (string.Equals(Tab, "tests", StringComparison.OrdinalIgnoreCase))
+        {
+            _activeTab = TestsTabIndex;
+        }
+
         if (!Session.IsConnected)
         {
             await Session.RestoreSessionAsync();

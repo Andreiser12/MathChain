@@ -1,0 +1,275 @@
+@using System.Globalization
+@inject ApiService Api
+@inject IDialogService DialogService
+
+<TestDialogStyles />
+<TestReviewStyles />
+
+<style>
+    .answer-review-body {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 56px;
+        align-items: center;
+        padding: 24px 0 6px;
+    }
+
+    .answer-review-item {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    .answer-review-box {
+        padding: 12px 24px;
+        background-color: #01579b;
+        overflow-wrap: anywhere;
+    }
+
+    .answer-review-statement {
+        min-height: 124px;
+    }
+
+    .answer-review-result {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .answer-review-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+    }
+
+    .answer-review-attempts {
+        margin-left: auto;
+    }
+
+    .answer-review-open {
+        padding: 4px 28px;
+        background-color: #12345d;
+        border: none;
+        color: #ffffff;
+        font: inherit;
+        font-size: 0.85em;
+        cursor: pointer;
+    }
+
+    .answer-review-open:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    .answer-review-open:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .answer-review-missing {
+        opacity: 0.7;
+        font-style: italic;
+    }
+
+    @@media (max-width: 760px) {
+        .answer-review-body {
+            grid-template-columns: 36px minmax(0, 1fr) 36px;
+        }
+
+        .answer-review-box {
+            padding: 10px 14px;
+        }
+
+        .answer-review-statement {
+            min-height: 0;
+        }
+
+        .answer-review-attempts {
+            margin-left: 0;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog review-dialog" Gutters="false">
+    <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="Close">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
+
+        @if (_review is null)
+        {
+            <div class="review-header">&nbsp;</div>
+            <div class="review-message test-dialog-text" role="status">@(_error ?? "Loading...")</div>
+        }
+        else
+        {
+            var item = _review.Items[_index];
+
+            <div class="review-header">@_review.StudentName</div>
+
+            <div class="answer-review-body test-dialog-text">
+                <button type="button" class="test-dialog-arrow" aria-label="Previous item" disabled="@(_index == 0)" @onclick="() => _index--">&lt;</button>
+
+                <div class="answer-review-item">
+                    <div class="answer-review-box answer-review-statement">@(_index + 1). @item.Statement</div>
+                    <div class="answer-review-box answer-review-result">
+                        <div>
+                            Student answer:
+                            @if (item.StudentAnswer is null)
+                            {
+                                <span class="answer-review-student answer-review-missing">no answer</span>
+                            }
+                            else
+                            {
+                                <span class="answer-review-student">@item.StudentAnswer</span>
+                            }
+                        </div>
+                        <div class="answer-review-line">
+                            <span>Verdict: <span class="answer-review-verdict">@(item.IsCorrect ? "correct" : "wrong")</span></span>
+                            <span class="answer-review-attempts">Attempts: @item.Attempts.Count</span>
+                            <button type="button" class="answer-review-open" disabled="@(item.Attempts.Count == 0)" @onclick="OpenAttemptsAsync">Open</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="test-dialog-arrow" aria-label="Next item" disabled="@(_index == _review.Items.Count - 1)" @onclick="() => _index++">&gt;</button>
+            </div>
+
+            <div class="review-footer test-dialog-text">
+                <div class="review-score">
+                    <label for="answer-review-item-score">Item score:</label>&nbsp;
+                    <input id="answer-review-item-score"
+                           class="review-score-input review-item-score"
+                           type="number"
+                           min="0"
+                           max="@Format(MaximumItemScore)"
+                           step="0.25"
+                           inputmode="decimal"
+                           value="@_scores[_index]"
+                           @onchange="OnItemScoreChanged" />
+                </div>
+                <div class="review-score">Total score:&nbsp; <span class="review-total-score">@Format(TotalScore)</span></div>
+                @if (_error is not null)
+                {
+                    <div class="test-dialog-error" role="alert">@_error</div>
+                }
+                <button type="button" class="test-dialog-confirm" disabled="@_saving" @onclick="Confirm">Confirm</button>
+            </div>
+        }
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private const decimal MaximumItemScore = 1m;
+
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    [Parameter]
+    public Guid SubmissionId { get; set; }
+
+    private AnswerOnlyReviewDto? _review;
+    private List<string> _scores = new();
+    private int _index;
+    private string? _error;
+    private bool _saving;
+
+    private decimal TotalScore => _scores.Sum(text => TryParseScore(text, out var score) ? score : 0m);
+
+    private static string Format(decimal score)
+    {
+        return score.ToString("0.##", CultureInfo.InvariantCulture);
+    }
+
+    private static bool TryParseScore(string? text, out decimal score)
+    {
+        return decimal.TryParse((text ?? string.Empty).Trim().Replace(',', '.'),
+                   NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                   CultureInfo.InvariantCulture,
+                   out score)
+               && score >= 0m
+               && score <= MaximumItemScore;
+    }
+
+    private static string ScoreError(int index)
+    {
+        return $"Item {index + 1}: the score must be between 0 and {Format(MaximumItemScore)}.";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Api.GetAnswerOnlyReviewAsync(SubmissionId);
+
+        if (result.Data is { Items.Count: > 0 } review)
+        {
+            _review = review;
+            _scores = review.Items.Select(i => Format(i.ItemScore)).ToList();
+        }
+        else
+        {
+            _error = result.Error ?? "This test has no items.";
+        }
+    }
+
+    private void OnItemScoreChanged(ChangeEventArgs e)
+    {
+        _scores[_index] = e.Value?.ToString() ?? string.Empty;
+        _error = TryParseScore(_scores[_index], out _) ? null : ScoreError(_index);
+    }
+
+    private async Task OpenAttemptsAsync()
+    {
+        var item = _review!.Items[_index];
+        var parameters = new DialogParameters<AttemptsDialog>
+        {
+            { x => x.ItemNumber, _index + 1 },
+            { x => x.Attempts, item.Attempts }
+        };
+        var options = new DialogOptions
+        {
+            NoHeader = true,
+            MaxWidth = MaxWidth.Small,
+            CloseButton = false,
+            CloseOnEscapeKey = true,
+            BackdropClick = true
+        };
+
+        await DialogService.ShowAsync<AttemptsDialog>(string.Empty, parameters, options);
+    }
+
+    private async Task Confirm()
+    {
+        var scores = new List<decimal>();
+
+        for (var i = 0; i < _scores.Count; i++)
+        {
+            if (!TryParseScore(_scores[i], out var score))
+            {
+                _index = i;
+                _error = ScoreError(i);
+                return;
+            }
+
+            scores.Add(score);
+        }
+
+        _saving = true;
+        _error = null;
+        var result = await Api.GradeAnswerOnlySubmissionAsync(SubmissionId, new GradeAnswerOnlyRequestDto { ItemScores = scores });
+        _saving = false;
+
+        if (result.Data is { } graded)
+        {
+            Dialog.Close(DialogResult.Ok(graded.Grade));
+        }
+        else
+        {
+            _error = result.Error;
+        }
+    }
+
+    private void Close()
+    {
+        Dialog.Cancel();
+    }
+}

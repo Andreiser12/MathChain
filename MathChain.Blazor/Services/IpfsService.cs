@@ -32,13 +32,44 @@ namespace MathChain.Blazor.Services
             try
             {
                 using var stream = file.OpenReadStream(maxAllowedSize: MaximumFileSize);
-                using var streamContent = new StreamContent(stream);
 
-                streamContent.Headers.ContentType = new MediaTypeHeaderValue(
-                    string.IsNullOrWhiteSpace(file.ContentType) ? "application/octet-stream" : file.ContentType);
+                return await SendUploadAsync(new StreamContent(stream), file.Name, file.ContentType);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error uploading file to IPFS via Backend: {ex.Message}");
+                return null;
+            }
+        }
+
+        public async Task<string?> UploadBytesToIpfsAsync(byte[] content, string fileName, string? contentType)
+        {
+            if (content.LongLength > MaximumFileSize)
+            {
+                Console.WriteLine($"Upload rejected: {fileName} is larger than 10 MB.");
+                return null;
+            }
+
+            try
+            {
+                return await SendUploadAsync(new ByteArrayContent(content), fileName, contentType);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error uploading file to IPFS via Backend: {ex.Message}");
+                return null;
+            }
+        }
+
+        private async Task<string?> SendUploadAsync(HttpContent fileContent, string fileName, string? contentType)
+        {
+            using (fileContent)
+            {
+                fileContent.Headers.ContentType = new MediaTypeHeaderValue(
+                    string.IsNullOrWhiteSpace(contentType) ? "application/octet-stream" : contentType);
 
                 using var formData = new MultipartFormDataContent();
-                formData.Add(streamContent, "file", file.Name);
+                formData.Add(fileContent, "file", fileName);
 
                 var response = await _httpClient.PostAsync(_primaryUrl, formData);
 
@@ -61,11 +92,6 @@ namespace MathChain.Blazor.Services
                 {
                     return hashElement.GetString();
                 }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error uploading file to IPFS via Backend: {ex.Message}");
                 return null;
             }
         }

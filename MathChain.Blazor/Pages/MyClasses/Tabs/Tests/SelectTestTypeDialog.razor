@@ -121,7 +121,15 @@
     [CascadingParameter]
     public IMudDialogInstance Dialog { get; set; } = default!;
 
+    [Parameter]
+    public TestType? InitialType { get; set; }
+
     private TestType? _selectedType;
+
+    protected override void OnInitialized()
+    {
+        _selectedType = InitialType;
+    }
 
     private void Confirm()
     {

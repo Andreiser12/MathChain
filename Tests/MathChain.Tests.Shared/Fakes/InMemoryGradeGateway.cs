@@ -25,6 +25,7 @@ namespace MathChain.Tests.Shared.Fakes
             {
                 existing.Score = grade.Score;
                 existing.Feedback = grade.Feedback;
+                existing.ItemScoresJson = grade.ItemScoresJson;
                 existing.GradedAt = DateTime.UtcNow;
                 return Task.FromResult(existing);
             }

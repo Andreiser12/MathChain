@@ -46,5 +46,25 @@ namespace MathChain.Gateway.IntegrationTests
                 Assert.Equal("QmChapter", reference.Cid);
             }
         }
+
+        [Fact]
+        public async Task GetReferencesAsync_ShouldListTheSubmittedFiles_WhenAStudentUploadedFilesForATest()
+        {
+            var fileId = Guid.NewGuid();
+            await using (var dbContext = CreateDbContext())
+            {
+                dbContext.SubmissionFiles.Add(new SubmissionFile { Id = fileId, SubmissionId = Guid.NewGuid(), FileName = "page1.pdf", IpfsHash = "bafy-page1" });
+                await dbContext.SaveChangesAsync();
+            }
+
+            await using (var dbContext = CreateDbContext())
+            {
+                var reference = Assert.Single(await new ContentBlockRepository(dbContext).GetReferencesAsync());
+
+                Assert.Equal("SubmissionFiles", reference.Source);
+                Assert.Equal(fileId, reference.OwnerId);
+                Assert.Equal("bafy-page1", reference.Cid);
+            }
+        }
     }
 }

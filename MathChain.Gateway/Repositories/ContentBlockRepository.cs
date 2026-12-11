@@ -96,9 +96,17 @@ namespace MathChain.Gateway.Repositories
                 .Where(a => a.IpfsHash != null && a.IpfsHash != "")
                 .Select(a => new ContentReference("Assignments", a.Id, a.IpfsHash!))
                 .ToListAsync());
+            references.AddRange(await _context.Assignments.OfType<Test>().AsNoTracking()
+                .Where(t => t.SubjectIpfsHash != null && t.SubjectIpfsHash != "")
+                .Select(t => new ContentReference("Tests", t.Id, t.SubjectIpfsHash!))
+                .ToListAsync());
             references.AddRange(await _context.Submissions.AsNoTracking()
                 .Where(s => s.IpfsHash != null && s.IpfsHash != "")
                 .Select(s => new ContentReference("Submissions", s.Id, s.IpfsHash!))
+                .ToListAsync());
+            references.AddRange(await _context.SubmissionFiles.AsNoTracking()
+                .Where(f => f.IpfsHash != "")
+                .Select(f => new ContentReference("SubmissionFiles", f.Id, f.IpfsHash))
                 .ToListAsync());
 
             return references;

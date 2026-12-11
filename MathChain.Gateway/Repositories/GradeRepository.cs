@@ -48,6 +48,7 @@ namespace MathChain.Gateway.Repositories
             {
                 existing.Score = grade.Score;
                 existing.Feedback = grade.Feedback;
+                existing.ItemScoresJson = grade.ItemScoresJson;
                 existing.GradedAt = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();

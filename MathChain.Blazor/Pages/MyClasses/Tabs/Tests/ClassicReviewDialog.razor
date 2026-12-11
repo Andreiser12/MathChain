@@ -1,0 +1,197 @@
+@using System.Globalization
+@inject ApiService Api
+
+<TestDialogStyles />
+<TestReviewStyles />
+
+<style>
+    .classic-review-files {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 28px;
+        min-height: 360px;
+        margin: 0;
+        padding: 28px 28px 12px;
+        list-style: none;
+    }
+
+    .classic-review-file {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 128px;
+        height: 148px;
+        padding: 6px;
+        font-size: 1.15em;
+        background-color: #ffbe5c;
+        color: #ffffff;
+        text-align: center;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .classic-review-file:hover {
+        background-color: #ffc978;
+    }
+
+    .classic-review-file:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+    }
+
+    .classic-review-empty {
+        min-height: 360px;
+        padding: 28px;
+    }
+
+    @@media (max-width: 760px) {
+        .classic-review-files,
+        .classic-review-empty {
+            min-height: 0;
+            padding: 20px;
+        }
+
+        .classic-review-file {
+            width: 96px;
+            height: 112px;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog review-dialog" Gutters="false">
+    <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="Close">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
+
+        @if (_review is null)
+        {
+            <div class="review-header">&nbsp;</div>
+            <div class="review-message test-dialog-text" role="status">@(_error ?? "Loading...")</div>
+        }
+        else
+        {
+            <div class="review-header">@_review.StudentName</div>
+
+            @if (_review.Files.Count == 0)
+            {
+                <div class="classic-review-empty test-dialog-text">The student did not upload any file.</div>
+            }
+            else
+            {
+                <ul class="classic-review-files test-dialog-text" aria-label="Files uploaded by the student">
+                    @foreach (var file in _review.Files)
+                    {
+                        <li>
+                            <a class="classic-review-file"
+                               href="@Api.GetIpfsDownloadUrl(file.IpfsHash, file.FileName)"
+                               target="_blank"
+                               rel="noopener"
+                               title="@file.FileName"
+                               aria-label="@($"Download {file.FileName}")">@Extension(file.FileName)</a>
+                        </li>
+                    }
+                </ul>
+            }
+
+            <div class="review-footer test-dialog-text">
+                <div class="review-score">
+                    <label for="classic-review-grade">Student score:</label>&nbsp;
+                    <input id="classic-review-grade"
+                           class="review-score-input classic-review-grade"
+                           type="number"
+                           min="0"
+                           max="@MaximumGrade"
+                           step="1"
+                           inputmode="numeric"
+                           value="@_grade"
+                           @onchange="OnGradeChanged" />
+                </div>
+                @if (_error is not null)
+                {
+                    <div class="test-dialog-error" role="alert">@_error</div>
+                }
+                <button type="button" class="test-dialog-confirm" disabled="@_saving" @onclick="Confirm">Confirm</button>
+            </div>
+        }
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private const int MaximumGrade = 100;
+    private const string GradeError = "Enter a whole number between 0 and 100.";
+
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    [Parameter]
+    public Guid SubmissionId { get; set; }
+
+    private ClassicReviewDto? _review;
+    private string _grade = string.Empty;
+    private string? _error;
+    private bool _saving;
+
+    private static string Extension(string fileName)
+    {
+        var extension = Path.GetExtension(fileName);
+
+        return string.IsNullOrEmpty(extension) ? "file" : extension.ToLowerInvariant();
+    }
+
+    private static bool TryParseGrade(string? text, out int grade)
+    {
+        return int.TryParse((text ?? string.Empty).Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out grade)
+               && grade <= MaximumGrade;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Api.GetClassicReviewAsync(SubmissionId);
+
+        if (result.Data is { } review)
+        {
+            _review = review;
+            _grade = review.Grade?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
+        }
+        else
+        {
+            _error = result.Error ?? "The submission could not be loaded.";
+        }
+    }
+
+    private void OnGradeChanged(ChangeEventArgs e)
+    {
+        _grade = e.Value?.ToString() ?? string.Empty;
+        _error = _grade.Length == 0 || TryParseGrade(_grade, out _) ? null : GradeError;
+    }
+
+    private async Task Confirm()
+    {
+        if (!TryParseGrade(_grade, out var grade))
+        {
+            _error = GradeError;
+            return;
+        }
+
+        _saving = true;
+        _error = null;
+        var result = await Api.GradeClassicSubmissionAsync(SubmissionId, new GradeClassicRequestDto { Grade = grade });
+        _saving = false;
+
+        if (result.Data is { } graded)
+        {
+            Dialog.Close(DialogResult.Ok(graded.Grade ?? grade));
+        }
+        else
+        {
+            _error = result.Error;
+        }
+    }
+
+    private void Close()
+    {
+        Dialog.Cancel();
+    }
+}

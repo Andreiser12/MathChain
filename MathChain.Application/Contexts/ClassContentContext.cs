@@ -31,14 +31,14 @@ namespace MathChain.Application.Contexts
                 Title = a.Title,
                 Content = a.Content,
                 AuthorWallet = a.AuthorWallet,
-                AuthorName = FormatWallet(a.AuthorWallet),
+                AuthorName = WalletDisplay.Short(a.AuthorWallet),
                 CreatedAt = a.CreatedAt,
                 Comments = commentsByMessage[a.Id].Select(c => new CommentResponseDto
                 {
                     Id = c.Id,
                     MessageId = c.MessageId,
                     AuthorWallet = c.AuthorWallet,
-                    AuthorName = FormatWallet(c.AuthorWallet),
+                    AuthorName = WalletDisplay.Short(c.AuthorWallet),
                     Content = c.Content,
                     CreatedAt = c.CreatedAt
                 }).ToList()
@@ -203,16 +203,6 @@ namespace MathChain.Application.Contexts
             await _access.RequireOwnerAsync(resource.ClassRoomId);
 
             await _contentGateway.DeleteResourceAsync(resourceId);
-        }
-
-        private static string FormatWallet(string wallet)
-        {
-            if (string.IsNullOrWhiteSpace(wallet))
-            {
-                return string.Empty;
-            }
-
-            return wallet.Length > 10 ? $"{wallet[..6]}...{wallet[^4..]}" : wallet;
         }
     }
 }

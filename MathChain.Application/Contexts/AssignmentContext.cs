@@ -133,7 +133,7 @@ namespace MathChain.Application.Contexts
                     Id = s.Id,
                     AssignmentId = s.AssignmentId,
                     StudentWallet = s.StudentWallet,
-                    StudentName = FormatWallet(s.StudentWallet),
+                    StudentName = WalletDisplay.Short(s.StudentWallet),
                     FileName = s.FileName,
                     IpfsHash = s.IpfsHash,
                     SubmittedAt = s.SubmittedAt,
@@ -236,16 +236,6 @@ namespace MathChain.Application.Contexts
             var saved = await _gradeGateway.SaveAsync(gradeToSave);
 
             return saved;
-        }
-
-        private static string FormatWallet(string wallet)
-        {
-            if (string.IsNullOrWhiteSpace(wallet))
-            {
-                return string.Empty;
-            }
-
-            return wallet.Length > 10 ? $"{wallet[..6]}...{wallet[^4..]}" : wallet;
         }
     }
 }

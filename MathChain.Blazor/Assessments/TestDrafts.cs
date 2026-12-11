@@ -1,5 +1,4 @@
 using MathChain.Domain.Enums;
-using Microsoft.AspNetCore.Components.Forms;
 
 namespace MathChain.Blazor.Assessments
 {
@@ -22,13 +21,17 @@ namespace MathChain.Blazor.Assessments
 
     public sealed class ClassicTestDraft : TestDraft
     {
-        public ClassicTestDraft(IBrowserFile file)
+        public ClassicTestDraft(string fileName, string contentType, byte[] content)
         {
-            File = file;
+            FileName = fileName;
+            ContentType = contentType;
+            Content = content;
         }
 
         public override TestType Type => TestType.Classic;
-        public IBrowserFile File { get; }
+        public string FileName { get; }
+        public string ContentType { get; }
+        public byte[] Content { get; }
     }
 
     public sealed class AnswerOnlyTestDraft : TestDraft

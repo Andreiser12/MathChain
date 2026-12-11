@@ -1,5 +1,137 @@
+@using System.Globalization
 @inject AppSession Session
 @inject IDialogService DialogService
+@inject ApiService Api
+@inject IpfsService IpfsService
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+
+<style>
+    .tests-table {
+        margin: 10px 16px 24px 16px;
+        color: #ffffff;
+    }
+
+    .tests-head,
+    .tests-row {
+        display: grid;
+        grid-template-columns: 25% 17% 30.5% 19.2% 8.3%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .tests-head {
+        padding: 0 0 12px;
+        font-size: clamp(1.2rem, 2.4vw, 2.35rem);
+        line-height: 1.2;
+    }
+
+    .tests-row {
+        min-height: 64px;
+        margin-bottom: 12px;
+        background-color: #01579b;
+        font-size: clamp(1rem, 1.6vw, 1.45rem);
+    }
+
+    .tests-row.openable {
+        cursor: pointer;
+    }
+
+    .tests-row.openable:hover {
+        background-color: #0a63ab;
+    }
+
+    .tests-open {
+        padding: 8px;
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    .tests-title {
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .tests-when {
+        white-space: pre;
+    }
+
+    .tests-type {
+        white-space: nowrap;
+    }
+
+    .tests-delete-cell {
+        justify-self: center;
+    }
+
+    .tests-delete {
+        display: inline-flex;
+        padding: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .tests-delete .mud-icon-root {
+        display: block;
+        width: 36px;
+        height: 36px;
+        color: #e53935;
+    }
+
+    .tests-delete:hover .mud-icon-root {
+        color: #ff5a52;
+    }
+
+    .tests-open:focus-visible,
+    .tests-delete:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .tests-error {
+        margin: 12px 16px;
+        color: #ffd54f;
+    }
+
+    @@media (max-width: 900px) {
+        .tests-head {
+            display: none;
+        }
+
+        .tests-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 4px 12px;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .tests-row > :not(.tests-delete-cell) {
+            grid-column: 1;
+        }
+
+        .tests-delete-cell {
+            grid-column: 2;
+            grid-row: 1 / span 4;
+        }
+
+        .tests-cell::before {
+            content: attr(data-label) ": ";
+            opacity: 0.7;
+        }
+
+        .tests-open,
+        .tests-title {
+            justify-self: start;
+            padding: 0 0 4px;
+            text-align: left;
+        }
+    }
+</style>
 
 <MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="pa-8">
     <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.1rem;">
@@ -7,24 +139,156 @@
     </MudText>
 </MudPaper>
 
-@if (Session.Role == UserRole.Teacher)
+@if (IsTeacher)
 {
     <MudButton Variant="Variant.Filled"
-               Class="mt-5 ml-2 mb-6"
+               Class="mt-5 ml-2 mb-3"
                Style="background-color: #01579b; color: #ffffff; font-size: 1.45rem; font-weight: 400; text-transform: none; padding: 8px 10px; border-radius: 0px; line-height: 1.5;"
                OnClick="OpenNewTestDialog">
         + New Test
     </MudButton>
 }
 
+@if (_error is not null)
+{
+    <div class="tests-error" role="alert">@_error</div>
+}
+
+@if (_tests.Count > 0)
+{
+    <div class="tests-table" role="table" aria-label="Tests">
+        <div class="tests-head" role="row">
+            <span role="columnheader">Title</span>
+            <span role="columnheader">Type</span>
+            <span role="columnheader">Opens at</span>
+            <span role="columnheader">Closes at</span>
+            <span role="columnheader"><span class="test-dialog-sr-only">Delete</span></span>
+        </div>
+
+        @foreach (var test in _tests)
+        {
+            <div class="tests-row @(IsTeacher ? "openable" : null)" role="row" @onclick="() => OpenSubmissions(test)">
+                @if (IsTeacher)
+                {
+                    <span role="cell">
+                        <button type="button" class="tests-open" aria-label="@($"Open the submissions of {test.Title}")"
+                                @onclick="() => OpenSubmissions(test)" @onclick:stopPropagation="true">@test.Title</button>
+                    </span>
+                }
+                else
+                {
+                    <span class="tests-title" role="cell">@test.Title</span>
+                }
+                <span class="tests-cell tests-type" role="cell" data-label="Type">@TypeLabel(test.Type)</span>
+                <span class="tests-cell tests-when" role="cell" data-label="Opens at">@FormatWhen(test.OpensAt)</span>
+                <span class="tests-cell tests-when" role="cell" data-label="Closes at">@FormatWhen(test.ClosesAt)</span>
+                @if (IsTeacher)
+                {
+                    <span role="cell" class="tests-delete-cell">
+                        <button type="button" class="tests-delete" aria-label="@($"Delete the test {test.Title}")" title="Delete test"
+                                @onclick="() => DeleteTest(test)" @onclick:stopPropagation="true">
+                            <MudIcon Icon="@Icons.Material.Filled.Delete" aria-hidden="true" />
+                        </button>
+                    </span>
+                }
+                else
+                {
+                    <span role="cell"></span>
+                }
+            </div>
+        }
+    </div>
+}
+
+<TestDialogStyles />
+
 @code {
+    private enum Step
+    {
+        Type,
+        Editor,
+        Details
+    }
+
     [Parameter]
     public ClassRoomDto? ClassRoom { get; set; }
 
     [Parameter]
     public string? ClassId { get; set; }
 
-    private TestDraft? Draft { get; set; }
+    private List<TestSummaryDto> _tests = new();
+    private string? _error;
+    private Guid _loadedFor;
+
+    private bool IsTeacher => Session.Role == UserRole.Teacher;
+
+    private Guid? ClassRoomId => ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var id) ? id : null);
+
+    private static string FormatWhen(DateTime value)
+    {
+        return value.ToLocalTime().ToString("HH:mm   dd.MM.yyyy", CultureInfo.InvariantCulture);
+    }
+
+    public static string TypeLabel(TestType type)
+    {
+        return type switch
+        {
+            TestType.MultipleChoice => "Multiple-choice",
+            TestType.Classic => "Classic",
+            _ => "Answer-only"
+        };
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (ClassRoomId is { } id && id != _loadedFor)
+        {
+            _loadedFor = id;
+            await LoadTestsAsync();
+        }
+    }
+
+    private async Task LoadTestsAsync()
+    {
+        if (ClassRoomId is not { } id)
+        {
+            return;
+        }
+
+        var result = await Api.GetTestsAsync(id);
+        _tests = result.Data ?? new List<TestSummaryDto>();
+        _error = result.Error;
+    }
+
+    private void OpenSubmissions(TestSummaryDto test)
+    {
+        if (IsTeacher)
+        {
+            Nav.NavigateTo($"/class/{test.ClassRoomId}/tests/{test.Id}");
+        }
+    }
+
+    private async Task DeleteTest(TestSummaryDto test)
+    {
+        var parameters = new DialogParameters<DeleteTestDialog> { { x => x.Title, test.Title } };
+        var dialog = await DialogService.ShowAsync<DeleteTestDialog>(string.Empty, parameters, new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
+
+        if (await dialog.Result is not { Canceled: false })
+        {
+            return;
+        }
+
+        var result = await Api.DeleteTestAsync(test.Id);
+
+        if (result.Error is not null)
+        {
+            Snackbar.Add(result.Error, Severity.Error);
+            return;
+        }
+
+        Snackbar.Add($"\"{test.Title}\" was deleted.", Severity.Success);
+        await LoadTestsAsync();
+    }
 
     private static DialogOptions Options(bool closeOnBackdropClick)
     {
@@ -41,23 +305,134 @@
 
     private async Task OpenNewTestDialog()
     {
-        var typeDialog = await DialogService.ShowAsync<SelectTestTypeDialog>(string.Empty, Options(true));
-
-        if (await typeDialog.Result is not { Canceled: false, Data: TestType type })
+        if (ClassRoomId is not { } classRoomId)
         {
             return;
         }
 
-        var editorDialog = type switch
+        var step = Step.Type;
+        TestType? type = null;
+        TestDraft? draft = null;
+        MultipleChoiceTestEditor? multipleChoice = null;
+        AnswerOnlyTestEditor? answerOnly = null;
+        ClassicTestState? classic = null;
+        TestDetailsState? details = null;
+
+        while (true)
         {
-            TestType.MultipleChoice => await DialogService.ShowAsync<MultipleChoiceTestDialog>(string.Empty, Options(false)),
-            TestType.Classic => await DialogService.ShowAsync<ClassicTestDialog>(string.Empty, Options(false)),
-            _ => await DialogService.ShowAsync<AnswerOnlyTestDialog>(string.Empty, Options(false))
+            if (step == Step.Type)
+            {
+                var parameters = new DialogParameters<SelectTestTypeDialog> { { x => x.InitialType, type } };
+                var typeDialog = await DialogService.ShowAsync<SelectTestTypeDialog>(string.Empty, parameters, Options(true));
+
+                if (await typeDialog.Result is not { Canceled: false, Data: TestType chosen })
+                {
+                    return;
+                }
+
+                type = chosen;
+                step = Step.Editor;
+                continue;
+            }
+
+            if (step == Step.Editor)
+            {
+                var editorDialog = type switch
+                {
+                    TestType.MultipleChoice => await DialogService.ShowAsync<MultipleChoiceTestDialog>(string.Empty,
+                        new DialogParameters<MultipleChoiceTestDialog> { { x => x.Editor, multipleChoice ??= new MultipleChoiceTestEditor() } }, Options(false)),
+                    TestType.Classic => await DialogService.ShowAsync<ClassicTestDialog>(string.Empty,
+                        new DialogParameters<ClassicTestDialog> { { x => x.State, classic ??= new ClassicTestState() } }, Options(false)),
+                    _ => await DialogService.ShowAsync<AnswerOnlyTestDialog>(string.Empty,
+                        new DialogParameters<AnswerOnlyTestDialog> { { x => x.Editor, answerOnly ??= new AnswerOnlyTestEditor() } }, Options(false))
+                };
+                var editorResult = await editorDialog.Result;
+
+                if (editorResult is null || editorResult.Canceled)
+                {
+                    return;
+                }
+
+                if (editorResult.Data is TestDialogBack)
+                {
+                    step = Step.Type;
+                    continue;
+                }
+
+                draft = (TestDraft)editorResult.Data!;
+                step = Step.Details;
+                continue;
+            }
+
+            details ??= TestDetailsState.StartingSoon(DateTime.Now);
+            var savedDraft = draft!;
+            var detailsDialog = await DialogService.ShowAsync<TestDetailsDialog>(string.Empty,
+                new DialogParameters<TestDetailsDialog>
+                {
+                    { x => x.State, details },
+                    { x => x.Save, state => SaveTestAsync(classRoomId, savedDraft, state) }
+                },
+                Options(false));
+            var detailsResult = await detailsDialog.Result;
+
+            if (detailsResult is null || detailsResult.Canceled)
+            {
+                return;
+            }
+
+            if (detailsResult.Data is TestDialogBack)
+            {
+                step = Step.Editor;
+                continue;
+            }
+
+            Snackbar.Add($"\"{details.Title.Trim()}\" was saved.", Severity.Success);
+            await LoadTestsAsync();
+            return;
+        }
+    }
+
+    private async Task<string?> SaveTestAsync(Guid classRoomId, TestDraft draft, TestDetailsState details)
+    {
+        var request = new CreateTestRequestDto
+        {
+            Title = details.Title.Trim(),
+            Type = draft.Type,
+            OpensAt = DateTime.SpecifyKind(details.OpensAt, DateTimeKind.Local).ToUniversalTime(),
+            ClosesAt = DateTime.SpecifyKind(details.ClosesAt, DateTimeKind.Local).ToUniversalTime()
         };
 
-        if (await editorDialog.Result is { Canceled: false, Data: TestDraft draft })
+        switch (draft)
         {
-            Draft = draft;
+            case MultipleChoiceTestDraft multipleChoice:
+                request.AllowsSeveralCorrectAnswers = multipleChoice.AllowsSeveralCorrectAnswers;
+                request.SubtractsScore = multipleChoice.SubtractsScore;
+                request.MultipleChoiceItems = multipleChoice.Items.Select(item => new MultipleChoiceTestItem
+                {
+                    Statement = item.Statement,
+                    Answers = item.Answers.Select(a => new MultipleChoiceTestAnswer { Text = a.Text, IsCorrect = a.IsCorrect, Score = a.Score }).ToList()
+                }).ToList();
+                break;
+            case AnswerOnlyTestDraft answerOnly:
+                request.AnswerOnlyItems = answerOnly.Items
+                    .Select(item => new AnswerOnlyTestItem { Statement = item.Statement, CorrectAnswer = item.CorrectAnswer })
+                    .ToList();
+                break;
+            case ClassicTestDraft classic:
+                var hash = await IpfsService.UploadBytesToIpfsAsync(classic.Content, classic.FileName, classic.ContentType);
+
+                if (string.IsNullOrEmpty(hash))
+                {
+                    return "The file could not be uploaded. Try again.";
+                }
+
+                request.SubjectFileName = classic.FileName;
+                request.SubjectIpfsHash = hash;
+                break;
         }
+
+        var result = await Api.CreateTestAsync(classRoomId, request);
+
+        return result.Error;
     }
 }

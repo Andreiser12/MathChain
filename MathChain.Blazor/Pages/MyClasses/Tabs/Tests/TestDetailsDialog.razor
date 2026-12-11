@@ -1,0 +1,167 @@
+@using System.Globalization
+
+<TestDialogStyles />
+
+<style>
+    .details-body {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: 28px 32px;
+        padding: 48px 56px 0;
+    }
+
+    .details-label {
+        font-size: clamp(1.15rem, 2vw, 1.9rem);
+    }
+
+    .details-input {
+        height: 64px;
+        font-size: clamp(1rem, 1.6vw, 1.5rem);
+    }
+
+    .details-actions {
+        padding: 40px 56px 24px;
+    }
+
+    @@media (max-width: 760px) {
+        .details-body {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+            padding: 24px 20px 0;
+        }
+
+        .details-actions {
+            padding: 24px 20px 20px;
+        }
+    }
+</style>
+
+<MudDialog Class="test-dialog" Gutters="false">
+    <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="GoBack">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
+        <div class="test-dialog-title">Test details</div>
+
+        <div class="details-body">
+            <label class="details-label" for="test-title">Title:</label>
+            <input id="test-title" class="test-dialog-input details-input" maxlength="200" @bind="State.Title" />
+
+            <label class="details-label" for="test-opens-at">Opens at:</label>
+            <input id="test-opens-at" class="test-dialog-input details-input" type="datetime-local" value="@_opensAt" @onchange="OnOpensAtChanged" />
+
+            <label class="details-label" for="test-closes-at">Closes at:</label>
+            <input id="test-closes-at" class="test-dialog-input details-input" type="datetime-local" value="@_closesAt" @onchange="OnClosesAtChanged" />
+        </div>
+
+        <div class="test-dialog-actions details-actions">
+            @if (_error is not null)
+            {
+                <div class="test-dialog-error" role="alert">@_error</div>
+            }
+            <button type="button" class="test-dialog-confirm" disabled="@_saving" @onclick="Confirm">@(_saving ? "Saving..." : "Confirm")</button>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    [Parameter]
+    public TestDetailsState State { get; set; } = new();
+
+    [Parameter]
+    public Func<TestDetailsState, Task<string?>> Save { get; set; } = _ => Task.FromResult<string?>(null);
+
+    private static readonly string[] InputFormats = { "yyyy-MM-ddTHH:mm", "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-ddTHH:mm:ss.fff" };
+
+    private string? _error;
+    private bool _saving;
+    private string _opensAt = string.Empty;
+    private string _closesAt = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        _opensAt = State.OpensAt.ToString(InputFormats[0], CultureInfo.InvariantCulture);
+        _closesAt = State.ClosesAt.ToString(InputFormats[0], CultureInfo.InvariantCulture);
+    }
+
+    private static bool TryParse(string text, out DateTime value)
+    {
+        return DateTime.TryParseExact(text, InputFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out value);
+    }
+
+    private void OnOpensAtChanged(ChangeEventArgs e)
+    {
+        _opensAt = e.Value?.ToString() ?? string.Empty;
+
+        if (TryParse(_opensAt, out var opensAt))
+        {
+            State.OpensAt = opensAt;
+        }
+    }
+
+    private void OnClosesAtChanged(ChangeEventArgs e)
+    {
+        _closesAt = e.Value?.ToString() ?? string.Empty;
+
+        if (TryParse(_closesAt, out var closesAt))
+        {
+            State.ClosesAt = closesAt;
+        }
+    }
+
+    private async Task Confirm()
+    {
+        if (string.IsNullOrWhiteSpace(State.Title))
+        {
+            _error = "Enter the title of the test.";
+            return;
+        }
+
+        if (!TryParse(_opensAt, out var opensAt))
+        {
+            _error = "Enter when the test opens.";
+            return;
+        }
+
+        if (!TryParse(_closesAt, out var closesAt))
+        {
+            _error = "Enter when the test closes.";
+            return;
+        }
+
+        State.OpensAt = opensAt;
+        State.ClosesAt = closesAt;
+
+        if (State.ClosesAt <= State.OpensAt)
+        {
+            _error = "The test must close after it opens.";
+            return;
+        }
+
+        _error = null;
+        _saving = true;
+
+        try
+        {
+            _error = await Save(State);
+        }
+        finally
+        {
+            _saving = false;
+        }
+
+        if (_error is null)
+        {
+            Dialog.Close(DialogResult.Ok(true));
+        }
+    }
+
+    private void GoBack()
+    {
+        Dialog.Close(DialogResult.Ok(TestDialogBack.Instance));
+    }
+}

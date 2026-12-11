@@ -690,6 +690,9 @@ namespace MathChain.Persistence.Migrations
                     b.Property<DateTime>("GradedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("ItemScoresJson")
+                        .HasColumnType("text");
+
                     b.Property<double>("Score")
                         .HasColumnType("double precision");
 
@@ -923,6 +926,36 @@ namespace MathChain.Persistence.Migrations
                     b.ToTable("Submissions", (string)null);
                 });
 
+            modelBuilder.Entity("MathChain.Domain.Entities.SubmissionFile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("IpfsHash")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SubmissionId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubmissionId", "Position")
+                        .IsUnique();
+
+                    b.ToTable("SubmissionFiles", (string)null);
+                });
+
             modelBuilder.Entity("MathChain.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -971,14 +1004,35 @@ namespace MathChain.Persistence.Migrations
                 {
                     b.HasBaseType("MathChain.Domain.Entities.AssignmentBase");
 
+                    b.Property<bool>("AllowsSeveralCorrectAnswers")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("ClosesAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ItemsJson")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("OpensAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("SubjectFileName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("SubjectIpfsHash")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("SubtractsScore")
+                        .HasColumnType("boolean");
+
                     b.Property<TimeSpan>("TimeLimit")
                         .HasColumnType("interval");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue("Test");
                 });
@@ -1024,6 +1078,15 @@ namespace MathChain.Persistence.Migrations
                     b.HasOne("MathChain.Domain.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathChain.Domain.Entities.SubmissionFile", b =>
+                {
+                    b.HasOne("MathChain.Domain.Entities.Submission", null)
+                        .WithMany()
+                        .HasForeignKey("SubmissionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

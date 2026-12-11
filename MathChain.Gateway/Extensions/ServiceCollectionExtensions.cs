@@ -11,6 +11,8 @@ namespace MathChain.Gateway.Extensions
             services.AddScoped<ICurriculumGateway, CurriculumRepository>();
             services.AddScoped<IClassRoomGateway, ClassRoomRepository>();
             services.AddScoped<IAssignmentGateway, AssignmentRepository>();
+            services.AddScoped<ITestGateway, TestRepository>();
+            services.AddScoped<ISubmissionFileGateway, SubmissionFileRepository>();
             services.AddScoped<ISubmissionGateway, SubmissionRepository>();
             services.AddScoped<IGradeGateway, GradeRepository>();
             services.AddScoped<IClassContentGateway, ClassContentRepository>();

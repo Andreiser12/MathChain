@@ -55,7 +55,7 @@ namespace MathChain.Application.Contexts
                 return new StudentGradebookDto
                 {
                     StudentWallet = e.StudentWallet,
-                    StudentName = FormatWallet(e.StudentWallet),
+                    StudentName = WalletDisplay.Short(e.StudentWallet),
                     FinalGrade = e.FinalGrade,
                     Grades = studentGrades
                 };
@@ -89,13 +89,6 @@ namespace MathChain.Application.Contexts
             }
 
             return enrollment;
-        }
-
-        private static string FormatWallet(string wallet)
-        {
-            return wallet.Length > 10
-                ? $"{wallet.Substring(0, 6)}...{wallet.Substring(wallet.Length - 4)}"
-                : wallet;
         }
     }
 }

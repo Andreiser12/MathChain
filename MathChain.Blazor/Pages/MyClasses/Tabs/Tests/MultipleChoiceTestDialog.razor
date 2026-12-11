@@ -221,6 +221,9 @@
 
 <MudDialog Class="test-dialog" Gutters="false">
     <DialogContent>
+        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="GoBack">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
+        </button>
         <div class="test-dialog-title">Multiple-choice</div>
 
         <div class="mc-body">
@@ -344,7 +347,10 @@
     [CascadingParameter]
     public IMudDialogInstance Dialog { get; set; } = default!;
 
-    private readonly MultipleChoiceTestEditor _editor = new();
+    [Parameter]
+    public MultipleChoiceTestEditor Editor { get; set; } = new();
+
+    private MultipleChoiceTestEditor _editor => Editor;
     private readonly Dictionary<string, int> _fieldVersions = new();
     private string? _error;
 
@@ -417,5 +423,10 @@
         }
 
         Dialog.Close(DialogResult.Ok<TestDraft>(_editor.Build()));
+    }
+
+    private void GoBack()
+    {
+        Dialog.Close(DialogResult.Ok(TestDialogBack.Instance));
     }
 }

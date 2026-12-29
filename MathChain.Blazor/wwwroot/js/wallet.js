@@ -15,7 +15,7 @@ window.connectMetaMask = async function() {
         console.log("[MetaMask] Inițiere conectare MetaMask...");
         const provider = window.getMetaMaskProvider();
         if (!provider) {
-            alert("Extensia MetaMask nu a fost găsită în browser! Asigură-te că este instalată și activată.");
+            alert("MetaMask was not found in this browser. Install the extension and make sure it is enabled.");
             return null;
         }
 
@@ -161,4 +161,14 @@ window.signPaymentAuthorization = async function(network, address, typedData) {
         method: 'eth_signTypedData_v4',
         params: [address, typedData]
     });
+};
+
+// Which wallet extensions the browser has, so the login page can say "Detected" or offer the install link.
+window.detectWallets = function () {
+    const eth = window.ethereum;
+    const providers = eth && eth.providers && eth.providers.length ? eth.providers : (eth ? [eth] : []);
+    return {
+        metaMask: providers.some(p => p && p.isMetaMask && !p.isPhantom),
+        phantom: !!(window.phantom && window.phantom.ethereum) || providers.some(p => p && p.isPhantom)
+    };
 };

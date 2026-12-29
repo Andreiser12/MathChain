@@ -11,290 +11,431 @@
 <PageTitle>Dashboard - MathChain</PageTitle>
 
 <style>
-	.dashboard-container {
-		padding-top: 16px !important;
-		padding-bottom: 20px !important;
-		min-height: calc(100vh - var(--mud-appbar-height, 64px));
-		box-sizing: border-box;
-		width: 100% !important;
+	.mc-dash {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: 20px;
 	}
 
-	.dashboard-grid {
-		min-height: calc(100vh - var(--mud-appbar-height, 64px) - 36px);
-		width: 100% !important;
-		margin: 0 !important;
+	.mc-me {
+		padding: 24px 28px;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 8px 48px;
+		align-content: space-between;
 	}
 
-	.dashboard-card {
-		background-color: #005ea6 !important;
-		border-radius: 0px !important;
-		border: none !important;
-		box-shadow: none !important;
-		color: #ffffff !important;
-		width: 100% !important;
+	.mc-big {
+		font: 500 4.5rem/0.95 var(--mc-serif);
+		letter-spacing: -0.03em;
+		color: var(--mc-chalk);
 	}
 
-	.leaderboard-table table {
+	.mc-facts {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 18px 24px;
+		align-content: center;
+	}
+
+	.mc-fact b {
+		display: block;
+		font: 500 1.65rem/1.1 var(--mc-serif);
+		color: var(--mc-chalk);
+	}
+
+	.mc-fact span,
+	.mc-small {
+		color: var(--mc-muted);
+		font-size: 0.85rem;
+	}
+
+	.mc-split {
+		grid-column: 1 / -1;
+		margin-top: 20px;
+	}
+
+	.mc-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 22px;
+		margin-top: 10px;
+		color: var(--mc-muted);
+		font-size: 0.85rem;
+	}
+
+	.mc-legend b {
+		color: var(--mc-chalk);
+		font-weight: 600;
+		margin-left: 4px;
+	}
+
+	.mc-resume {
+		padding: 24px 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.mc-resume-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		margin-top: auto;
+		padding-top: 14px;
+	}
+
+	.mc-steps {
+		display: flex;
+		gap: 5px;
+	}
+
+	.mc-steps i {
+		width: 18px;
+		height: 6px;
+		border-radius: 3px;
+		background: var(--mc-rule);
+	}
+
+	.mc-steps i.done {
+		background: var(--mc-easy);
+	}
+
+	.mc-resume-tex {
+		margin-top: 12px;
+		padding: 18px 12px;
+		border-top: 1px solid var(--mc-rule-soft);
+		border-bottom: 1px solid var(--mc-rule-soft);
+		font-size: 1.5rem;
+		text-align: center;
+		overflow-x: auto;
+		color: var(--mc-chalk);
+	}
+
+	.mc-board {
+		display: flex;
+		flex-direction: column;
+		padding-bottom: 6px;
+	}
+
+	.mc-board-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 12px;
+		padding: 20px 28px 12px;
+	}
+
+	.mc-board table {
 		width: 100%;
 		border-collapse: collapse;
 	}
 
-	.leaderboard-table th {
-		background-color: transparent !important;
-		border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
-		padding: 10px 14px !important;
+	.mc-board td {
+		padding: 9px 28px;
+		border-top: 1px solid var(--mc-rule-soft);
+		font-size: 0.9rem;
+		color: var(--mc-chalk);
 	}
 
-	.leaderboard-table td {
-		border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-		padding: 8px 14px !important;
+	.mc-board td.pos {
+		width: 64px;
+		color: var(--mc-muted);
 	}
 
-	.leaderboard-table tr:hover {
-		background-color: rgba(255, 255, 255, 0.06) !important;
+	.mc-board td.solved {
+		text-align: right;
+		font-weight: 600;
 	}
 
-	.current-user-row {
-		background-color: rgba(0, 229, 255, 0.15) !important;
+	.mc-board tr.you td {
+		background: var(--mc-primary-tint);
 	}
 
-	.current-user-row:hover {
-		background-color: rgba(0, 229, 255, 0.22) !important;
+	.mc-board tr.you td.pos {
+		color: var(--mc-primary-text);
 	}
 
-	.pinned-user-row {
-		border-top: 2px solid rgba(0, 229, 255, 0.6) !important;
+	.mc-board tr.gap td {
+		color: var(--mc-faint);
+		text-align: center;
+		padding: 4px;
 	}
 
-	@@media (max-width: 959px) {
-		.dashboard-container {
-			min-height: auto;
-			padding-bottom: 32px !important;
+	.mc-you-tag {
+		color: var(--mc-primary-text);
+		font-size: 0.78rem;
+		font-weight: 600;
+		margin-left: 8px;
+	}
+
+	.mc-community {
+		padding: 24px 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		justify-content: space-between;
+	}
+
+	.mc-community .num-xl {
+		font: 500 2.2rem/1 var(--mc-serif);
+		color: var(--mc-chalk);
+	}
+
+	@@media (max-width: 1100px) {
+		.mc-dash {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@@media (max-width: 600px) {
+		.mc-me {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.dashboard-grid {
-			min-height: auto;
+		.mc-big {
+			font-size: 3.5rem;
+		}
+
+		.mc-board td,
+		.mc-board-head {
+			padding-left: 16px;
+			padding-right: 16px;
 		}
 	}
 </style>
 
-<MudContainer MaxWidth="MaxWidth.False" Class="dashboard-container px-6">
-	<MudGrid Spacing="4" Class="dashboard-grid">
-		<!-- LEFT COLUMN: Global Leaderboard (50% Width) -->
-		<MudItem xs="12" md="6" lg="6" Class="d-flex pa-2">
-			<MudPaper Elevation="0"
-					  Square="true"
-					  Class="dashboard-card pa-6 w-100 d-flex flex-column">
-
-				<!-- Card Header -->
-				<div class="card-header pb-3 mb-3 text-center" style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
-					<MudText Typo="Typo.h4" Style="font-weight: 500; color: #ffffff; letter-spacing: 0.5px;">
-						Global Leaderboard
-					</MudText>
+<div class="mc-page">
+	<div class="mc-head">
+		<div>
+			<h1 class="mc-title">Your progress</h1>
+			@if (!_isLoading)
+			{
+				<div class="mc-lede">
+					@if (_stats.UserTotalSolved > 0)
+					{
+						<span>@_stats.UserTotalSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) problems solved so far.</span>
+					}
+					else
+					{
+						<span>Solve your first exercise to get on the leaderboard.</span>
+					}
 				</div>
+			}
+		</div>
+	</div>
 
-				<!-- Leaderboard Table -->
-				@if (_isLoading)
-				{
-					<div class="d-flex justify-center align-center py-12 flex-grow-1">
-						<MudProgressCircular Indeterminate="true" Color="Color.Info" Size="Size.Large" />
-					</div>
-				}
-				else
-				{
-					<div class="flex-grow-1">
-						<MudSimpleTable Dense="true" Elevation="0" Class="leaderboard-table" Style="background: transparent;">
-							<thead>
-								<tr>
-									<th style="color: #ffffff; font-size: 1.05rem; font-weight: 600; width: 18%;">Position</th>
-									<th style="color: #ffffff; font-size: 1.05rem; font-weight: 600; width: 52%;">Wallet Address</th>
-									<th style="color: #ffffff; font-size: 1.05rem; font-weight: 600; text-align: right; width: 30%;">Problems Solved</th>
-								</tr>
-							</thead>
-							<tbody>
-								@foreach (var entry in _stats.Leaderboard.Where(e => !(_leaderboardVisibility == "Hidden" && IsMatchingWallet(e.WalletAddress))))
-								{
-									var isCurrentUser = entry.IsCurrentUser || IsMatchingWallet(entry.WalletAddress);
-									<tr class="@(isCurrentUser ? "current-user-row" : "")">
-										<td style="color: #ffffff; font-weight: 600; font-size: 1rem;">
-											@if (entry.Position == 1)
-											{
-												<span style="color: #ffd700;">1.</span>
-											}
-											else if (entry.Position == 2)
-											{
-												<span style="color: #e0e0e0;">2.</span>
-											}
-											else if (entry.Position == 3)
-											{
-												<span style="color: #cd7f32;">3.</span>
-											}
-											else
-											{
-												<span>@entry.Position.</span>
-											}
-										</td>
-										<td style="color: rgba(255, 255, 255, 0.95); font-family: monospace; font-size: 0.95rem;">
-											@FormatWallet(entry.WalletAddress)
-											@if (isCurrentUser)
-											{
-												<MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Style="background-color: #00e5ff; color: #002b4d; margin-left: 8px; font-weight: 700; height: 20px; font-size: 0.75rem;">
-													You
-												</MudChip>
-											}
-										</td>
-										<td style="color: #ffffff; font-weight: 700; font-size: 1.05rem; text-align: right;">
-											@entry.ProblemsSolved
-										</td>
-									</tr>
-								}
-
-								@if (!IsUserInTop10 && !string.IsNullOrWhiteSpace(Session.WalletAddress) && _leaderboardVisibility != "Hidden")
-								{
-									<tr style="border: none; background: transparent !important;">
-										<td colspan="3" style="text-align: center; color: rgba(255, 255, 255, 0.5); padding: 4px; font-size: 1.2rem; border-bottom: none !important;">
-											• • •
-										</td>
-									</tr>
-									<tr class="current-user-row pinned-user-row">
-										<td style="color: #00e5ff; font-weight: 700; font-size: 1.05rem;">
-											#@_stats.UserRank
-										</td>
-										<td style="color: #ffffff; font-family: monospace; font-size: 0.95rem; font-weight: 600;">
-											@FormatWallet(Session.WalletAddress)
-											<MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Style="background-color: #00e5ff; color: #002b4d; margin-left: 8px; font-weight: 700; height: 20px; font-size: 0.75rem;">
-												You
-											</MudChip>
-										</td>
-										<td style="color: #00e5ff; font-weight: 700; font-size: 1.05rem; text-align: right;">
-											@_stats.UserTotalSolved
-										</td>
-									</tr>
-								}
-							</tbody>
-						</MudSimpleTable>
-					</div>
-				}
-			</MudPaper>
-		</MudItem>
-
-		<!-- RIGHT COLUMN: Total Problems Solved + Your Contribution (50% Width) -->
-		<MudItem xs="12" md="6" lg="6" Class="d-flex flex-column justify-space-between pa-2" Style="gap: 20px;">
-			<!-- CARD 1: Total Problems Solved -->
-			<MudPaper Elevation="0"
-					  Square="true"
-					  Class="dashboard-card pa-6 flex-grow-1 d-flex flex-column justify-space-between">
-				<!-- Card Header -->
-				<div class="card-header pb-3 mb-4" style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
-					<MudText Typo="Typo.h4" Style="font-weight: 500; color: #ffffff;">
-						Total Problems Solved: @_stats.GlobalTotalSolved
-					</MudText>
+	@if (_isLoading)
+	{
+		<div class="mc-dash">
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="240px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="240px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="320px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="160px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+		</div>
+	}
+	else
+	{
+		<div class="mc-dash">
+			<section class="mc-panel mc-me" aria-label="Your contribution">
+				<div>
+					<div class="mc-big mc-num" id="user-total-solved">@_stats.UserTotalSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</div>
+					<div class="mc-small mt-2">problems solved</div>
 				</div>
-
-				<!-- Difficulty Breakdown -->
-				<MudStack Spacing="4" Class="px-2 my-auto">
-					<div class="d-flex align-center justify-space-between">
-						<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 500;">
-							Hard Problems:
-						</MudText>
-						<MudText Typo="Typo.h4" Style="color: #ff5252; font-weight: 700;">
-							@_stats.GlobalHardSolved
-						</MudText>
-					</div>
-
-					<div class="d-flex align-center justify-space-between">
-						<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 500;">
-							Medium Problems:
-						</MudText>
-						<MudText Typo="Typo.h4" Style="color: #ffb74d; font-weight: 700;">
-							@_stats.GlobalMediumSolved
-						</MudText>
-					</div>
-
-					<div class="d-flex align-center justify-space-between">
-						<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 500;">
-							Easy Problems:
-						</MudText>
-						<MudText Typo="Typo.h4" Style="color: #69f0ae; font-weight: 700;">
-							@_stats.GlobalEasySolved
-						</MudText>
-					</div>
-				</MudStack>
-			</MudPaper>
-
-			<!-- CARD 2: Your Contribution -->
-			<MudPaper Elevation="0"
-					  Square="true"
-					  Class="dashboard-card pa-6 flex-grow-1 d-flex flex-column justify-space-between">
-				<!-- Card Header -->
-				<div class="card-header pb-3 mb-4 text-center" style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
-					<MudText Typo="Typo.h4" Style="font-weight: 500; color: #ffffff;">
-						Your Contribution
-					</MudText>
+				<div class="mc-facts">
+					<div class="mc-fact"><b class="mc-num">@_stats.UserAccuracy%</b><span>accuracy</span></div>
+					<div class="mc-fact"><b class="mc-num">#@_stats.UserRank</b><span>on the main leaderboard</span></div>
 				</div>
+				<div class="mc-split">
+					<div class="mc-bar" style="height: 8px;" role="img" aria-label="@($"Easy {_stats.UserEasySolved}, medium {_stats.UserMediumSolved}, hard {_stats.UserHardSolved}")">
+						@if (_stats.UserTotalSolved > 0)
+						{
+							<i style="@BarWidth(_stats.UserEasySolved, UserSplitTotal, "--mc-easy")"></i>
+							<i style="@BarWidth(_stats.UserMediumSolved, UserSplitTotal, "--mc-medium")"></i>
+							<i style="@BarWidth(_stats.UserHardSolved, UserSplitTotal, "--mc-hard")"></i>
+						}
+					</div>
+					<div class="mc-legend mc-num">
+						<span><span class="mc-dot" style="background: var(--mc-easy);"></span> Easy<b>@_stats.UserEasySolved</b></span>
+						<span><span class="mc-dot" style="background: var(--mc-medium);"></span> Medium<b>@_stats.UserMediumSolved</b></span>
+						<span><span class="mc-dot" style="background: var(--mc-hard);"></span> Hard<b>@_stats.UserHardSolved</b></span>
+					</div>
+				</div>
+			</section>
 
-				<!-- Two-Column Grid: Left (Difficulties) | Right (Total & Accuracy) -->
-				<MudGrid Spacing="3" Class="px-2 my-auto">
-					<!-- Left Side: Dificultăți -->
-					<MudItem xs="6" Class="d-flex flex-column justify-space-around" Style="gap: 16px;">
-						<div class="d-flex align-center justify-space-between pr-2">
-							<MudText Typo="Typo.body1" Style="color: #ffffff; font-weight: 500; font-size: 1.1rem;">
-								Hard Problems:
-							</MudText>
-							<MudText Typo="Typo.h5" Style="color: #ff5252; font-weight: 700;">
-								@_stats.UserHardSolved
-							</MudText>
+			@if (_resumeFormula != null)
+			{
+				<section class="mc-panel mc-resume" aria-label="Continue where you left off">
+					<h2 class="mc-h2">Continue where you left off</h2>
+					<div class="mc-small">@(string.IsNullOrWhiteSpace(_resumeFormula.Title) ? "Your last formula" : _resumeFormula.Title)</div>
+					@if (FormulaModels.OwnModel(_resumeFormula) is { } ownModel)
+					{
+						<FormulaStage ModelPath="@ownModel" Height="190px" Class="mt-3" Tag="3D" />
+					}
+					else if (!string.IsNullOrWhiteSpace(_resumeFormula.Latex))
+					{
+						<div class="mc-resume-tex" id="resume-formula-tex"></div>
+					}
+					<div class="mc-resume-row">
+						<div>
+							@if (_resumeProgress != null && _resumeProgress.Exercises.Count > 0)
+							{
+								<div class="mc-steps" aria-hidden="true">
+									@foreach (var exercise in _resumeProgress.Exercises)
+									{
+										<i class="@(_resumeProgress.SolvedIndices.Contains(exercise.Index) ? "done" : "")"></i>
+									}
+								</div>
+								<div class="mc-small mt-2 mc-num">@_resumeProgress.SolvedIndices.Count of @_resumeProgress.Exercises.Count exercises solved</div>
+							}
 						</div>
+						<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ContinuePractice">Continue practice</MudButton>
+					</div>
+				</section>
+			}
+			else
+			{
+				<section class="mc-panel mc-resume" aria-label="Start practising">
+					<h2 class="mc-h2">Pick a formula to practise</h2>
+					<div class="mc-small">Every formula has nine exercises, from easy to hard. Open a chapter, choose a formula and start.</div>
+					<div class="mc-resume-row">
+						<span></span>
+						<MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/chapters">Browse chapters</MudButton>
+					</div>
+				</section>
+			}
 
-						<div class="d-flex align-center justify-space-between pr-2">
-							<MudText Typo="Typo.body1" Style="color: #ffffff; font-weight: 500; font-size: 1.1rem;">
-								Medium Problems:
-							</MudText>
-							<MudText Typo="Typo.h5" Style="color: #ffb74d; font-weight: 700;">
-								@_stats.UserMediumSolved
-							</MudText>
-						</div>
+			<section class="mc-panel mc-board" aria-label="Main leaderboard">
+				<div class="mc-board-head">
+					<h2 class="mc-h2">Main leaderboard</h2>
+					<span class="mc-small">Problems solved, all time</span>
+				</div>
+				<table class="mc-num">
+					<tbody>
+						@foreach (var entry in _stats.Leaderboard.Where(e => !(_leaderboardVisibility == "Hidden" && IsMatchingWallet(e.WalletAddress))))
+						{
+							var isCurrentUser = entry.IsCurrentUser || IsMatchingWallet(entry.WalletAddress);
+							<tr class="@(isCurrentUser ? "you current-user-row" : "")">
+								<td class="pos">@entry.Position</td>
+								<td title="@entry.WalletAddress">
+									@FormatWallet(entry.WalletAddress)
+									@if (isCurrentUser)
+									{
+										<span class="mc-you-tag">You</span>
+									}
+								</td>
+								<td class="solved">@entry.ProblemsSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</td>
+							</tr>
+						}
 
-						<div class="d-flex align-center justify-space-between pr-2">
-							<MudText Typo="Typo.body1" Style="color: #ffffff; font-weight: 500; font-size: 1.1rem;">
-								Easy Problems:
-							</MudText>
-							<MudText Typo="Typo.h5" Style="color: #69f0ae; font-weight: 700;">
-								@_stats.UserEasySolved
-							</MudText>
-						</div>
-					</MudItem>
+						@if (!IsUserInTop10 && !string.IsNullOrWhiteSpace(Session.WalletAddress) && _leaderboardVisibility != "Hidden")
+						{
+							<tr class="gap"><td colspan="3">…</td></tr>
+							<tr class="you current-user-row pinned-user-row">
+								<td class="pos">@_stats.UserRank</td>
+								<td>
+									@FormatWallet(Session.WalletAddress)
+									<span class="mc-you-tag">You</span>
+								</td>
+								<td class="solved">@_stats.UserTotalSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</section>
 
-					<!-- Right Side: Total & Accuracy -->
-					<MudItem xs="6" Class="d-flex flex-column justify-space-around" Style="border-left: 2px solid rgba(255, 255, 255, 0.15); padding-left: 24px; gap: 16px;">
-						<div class="d-flex align-center justify-space-between">
-							<MudText Typo="Typo.h6" Style="color: rgba(255, 255, 255, 0.9); font-weight: 500;">
-								Total:
-							</MudText>
-							<MudText Typo="Typo.h4" Style="color: #ffffff; font-weight: 700;">
-								@_stats.UserTotalSolved
-							</MudText>
-						</div>
-
-						<div class="d-flex align-center justify-space-between">
-							<MudText Typo="Typo.h6" Style="color: rgba(255, 255, 255, 0.9); font-weight: 500;">
-								Accuracy:
-							</MudText>
-							<MudText Typo="Typo.h4" Style="color: #00e5ff; font-weight: 700;">
-								@_stats.UserAccuracy%
-							</MudText>
-						</div>
-					</MudItem>
-				</MudGrid>
-			</MudPaper>
-		</MudItem>
-	</MudGrid>
-</MudContainer>
+			<section class="mc-panel mc-community" aria-label="Everyone on MathChain">
+				<div>
+					<div class="num-xl mc-num">@_stats.GlobalTotalSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</div>
+					<div class="mc-small mt-1">problems solved by everyone on MathChain</div>
+				</div>
+				<div>
+					<div class="mc-bar" role="img" aria-label="@($"Easy {_stats.GlobalEasySolved}, medium {_stats.GlobalMediumSolved}, hard {_stats.GlobalHardSolved}")">
+						@if (GlobalSplitTotal > 0)
+						{
+							<i style="@BarWidth(_stats.GlobalEasySolved, GlobalSplitTotal, "--mc-easy")"></i>
+							<i style="@BarWidth(_stats.GlobalMediumSolved, GlobalSplitTotal, "--mc-medium")"></i>
+							<i style="@BarWidth(_stats.GlobalHardSolved, GlobalSplitTotal, "--mc-hard")"></i>
+						}
+					</div>
+					<div class="mc-legend mc-num">
+						<span>Easy<b>@_stats.GlobalEasySolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</b></span>
+						<span>Medium<b>@_stats.GlobalMediumSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</b></span>
+						<span>Hard<b>@_stats.GlobalHardSolved.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</b></span>
+					</div>
+				</div>
+			</section>
+		</div>
+	}
+</div>
 
 @code {
 	private DashboardStatsDto _stats = new();
 	private bool _isLoading = true;
 	private string _leaderboardVisibility = "Public";
+
+	private Formula? _resumeFormula;
+	private PracticeFormulaDto? _resumeProgress;
+
+	private int UserSplitTotal => _stats.UserEasySolved + _stats.UserMediumSolved + _stats.UserHardSolved;
+	private int GlobalSplitTotal => _stats.GlobalEasySolved + _stats.GlobalMediumSolved + _stats.GlobalHardSolved;
+
+	private static string BarWidth(int value, int total, string colorVar)
+	{
+		var pct = total <= 0 ? 0 : value * 100.0 / total;
+		return $"width: {pct.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}%; background: var({colorVar});";
+	}
+
+	private bool _resumeTexRendered;
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		var latex = _resumeFormula?.Latex?.Trim().Trim('$').Trim();
+		if (_resumeTexRendered || string.IsNullOrEmpty(latex) || FormulaModels.OwnModel(_resumeFormula) != null)
+		{
+			return;
+		}
+
+		_resumeTexRendered = true;
+		try
+		{
+			await JS.InvokeVoidAsync("renderFormula", "resume-formula-tex", latex);
+		}
+		catch (JSException)
+		{
+		}
+	}
+
+	private void ContinuePractice()
+	{
+		Nav.NavigateTo("/practice");
+	}
+
+	private async Task LoadResumeAsync()
+	{
+		try
+		{
+			var formula = await Session.RestoreCurrentFormulaAsync();
+			if (formula == null || formula.Id == Guid.Empty || Session.Role != UserRole.Student)
+			{
+				return;
+			}
+
+			// Show the card only when the API still knows the formula: older pages stored ids that do not exist.
+			var progress = await Api.GetPracticeFormulaAsync(formula.Id);
+			if (progress.Success && progress.Data != null)
+			{
+				_resumeFormula = formula;
+				_resumeProgress = progress.Data;
+			}
+		}
+		catch
+		{
+			_resumeFormula = null;
+			_resumeProgress = null;
+		}
+	}
 
 	private bool IsUserInTop10 => _stats.Leaderboard.Any(e => e.IsCurrentUser || IsMatchingWallet(e.WalletAddress));
 
@@ -306,6 +447,8 @@
 		}
 
 		await LoadDashboardDataAsync();
+		await LoadResumeAsync();
+		StateHasChanged();
 	}
 
 	private async Task LoadDashboardDataAsync()

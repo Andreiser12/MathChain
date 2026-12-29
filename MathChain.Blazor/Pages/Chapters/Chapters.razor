@@ -17,229 +17,309 @@
 <Component />
 
 <style>
-	.hover-effect {
-		transition: all 0.3s ease-in-out;
-		border: 2px solid transparent;
+	/* ---------- mode selection (students) ---------- */
+	/* ---------- chapter cards ---------- */
+	.mc-chapter-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+		gap: 20px;
+	}
+
+	.mc-chapter {
 		position: relative;
-	}
-
-	.hover-effect:hover {
-		transform: translateY(-5px);
-		border: 2px solid #536DFE;
-		box-shadow: 0 0 15px rgba(83, 109, 254, 0.4);
-	}
-
-	.mode-selection-container {
-		padding-top: 16px !important;
-		padding-bottom: 20px !important;
-		min-height: calc(100vh - var(--mud-appbar-height, 64px));
 		display: flex;
 		flex-direction: column;
-		box-sizing: border-box;
-	}
-
-	.mode-selection-grid {
-		flex: 1 1 auto;
-		width: 100%;
-	}
-
-	.mode-selection-card {
-		background-color: #005ea6 !important;
-		border-radius: 0px !important;
-		height: calc(100vh - var(--mud-appbar-height, 64px) - 36px) !important;
-		min-height: 480px;
-		width: 100%;
-		transition: background-color 0.2s ease-in-out;
 		cursor: pointer;
-		user-select: none;
-		border: none !important;
-		box-shadow: none !important;
+		background: var(--mc-surface);
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md);
+		overflow: hidden;
+		transition: border-color 0.15s ease;
 	}
 
-	.mode-selection-card:hover {
-		background-color: #006ec4 !important;
-		box-shadow: none !important;
-		border: none !important;
+	.mc-chapter:hover {
+		border-color: var(--mc-rule);
 	}
 
-	@@media (max-width: 959px) {
-		.mode-selection-container {
-			min-height: auto;
-			padding-bottom: 32px !important;
-		}
+	.mc-chapter:focus-visible {
+		outline: 2px solid var(--mc-primary-text);
+		outline-offset: 2px;
+	}
 
-		.mode-selection-card {
-			height: 260px !important;
-			min-height: 260px !important;
-		}
+	/* the chapter's formula on squared maths-notebook paper */
+	.mc-chapter-emblem {
+		height: 150px;
+		display: grid;
+		place-items: center;
+		padding: 0 20px;
+		border-bottom: 1px solid var(--mc-rule-soft);
+		overflow: hidden;
+	}
+
+	.mc-chapter-emblem .tex {
+		font-size: 2rem;
+		color: var(--mc-chalk);
+		white-space: nowrap;
+		max-width: 100%;
+	}
+
+	.mc-chapter-emblem .katex-display {
+		margin: 0;
+	}
+
+	.mc-chapter-body {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 18px 24px 20px;
+		flex: 1 1 auto;
+	}
+
+	.mc-chapter-title {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.mc-chapter-body h3 {
+		font: 500 1.55rem/1.2 var(--mc-serif);
+		color: var(--mc-chalk);
+		margin: 0;
+	}
+
+	.mc-chapter-body p {
+		color: var(--mc-muted);
+		font-size: 0.9rem;
+		line-height: 1.45;
+		margin: 4px 0 0;
+	}
+
+	.mc-chapter-done {
+		color: var(--mc-easy);
+		font-size: 0.82rem;
+		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		white-space: nowrap;
+	}
+
+	.mc-chapter-foot {
+		margin-top: auto;
+		padding-top: 16px;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.mc-chapter-stats {
+		display: flex;
+		justify-content: center;
+		gap: 32px;
+	}
+
+	.mc-chapter-stats b {
+		display: block;
+		font: 500 1.4rem/1 var(--mc-serif);
+		color: var(--mc-chalk);
+	}
+
+	.mc-chapter-stats span {
+		color: var(--mc-muted);
+		font-size: 0.8rem;
+	}
+
+	.mc-chapter-progress {
+		width: 100%;
+		max-width: 360px;
+		text-align: left;
+	}
+
+	.mc-chapter-progress-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+		font-size: 0.82rem;
+		color: var(--mc-muted);
+		margin-bottom: 8px;
+	}
+
+	.mc-chapter-progress-row b {
+		color: var(--mc-chalk);
+		font-weight: 600;
+	}
+
+	.mc-chapter-note {
+		font-size: 0.82rem;
+		color: var(--mc-faint);
+	}
+
+	.mc-chapter-note.locked {
+		color: var(--mc-medium);
 	}
 
 	.chapter-locked {
 		cursor: not-allowed !important;
 	}
 
-	.chapter-locked .mud-card-media {
-		filter: grayscale(1);
-		opacity: 0.35;
+	.chapter-locked .mc-chapter-emblem .tex {
+		color: var(--mc-faint);
+	}
+
+	.chapter-locked h3,
+	.chapter-locked .mc-chapter-stats b {
+		color: var(--mc-muted);
 	}
 
 	.chapter-locked:hover {
-		transform: none;
-		border: 2px solid transparent;
-		box-shadow: none;
+		border-color: var(--mc-rule-soft);
+	}
+
+	@@media (max-width: 600px) {
+		.mc-chapter-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 	}
 
 	.chapter-lock-badge {
 		position: absolute;
-		top: 8px;
-		left: 8px;
+		top: 10px;
+		left: 10px;
 		z-index: 20;
-		background: rgba(0, 0, 0, 0.7);
-		padding: 4px 8px;
+		background: var(--mc-ink);
+		border: 1px solid var(--mc-rule);
+		border-radius: 99px;
+		padding: 3px 10px;
 		display: flex;
 		align-items: center;
 		gap: 4px;
+		color: var(--mc-medium);
+		font-size: 0.78rem;
+		font-weight: 600;
 	}
 
 	.card-admin-actions {
 		position: absolute;
 		top: 8px;
 		right: 8px;
-		background: rgba(22, 33, 62, 0.95);
-		backdrop-filter: blur(4px);
-		border-radius: 0px !important;
+		background: var(--mc-ink);
+		border: 1px solid var(--mc-rule);
+		border-radius: var(--mc-r-sm);
 		padding: 2px 4px;
 		z-index: 30;
 		display: flex;
 		align-items: center;
 		gap: 2px;
-		box-shadow: 0 2px 8px rgba(0,0,0,0.5);
 	}
 
-	.chapter-page-header {
+	/* ---------- formula tiles ---------- */
+	.mc-formula-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 16px;
+	}
+
+	.mc-formula-tile {
 		position: relative;
 		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 48px;
-		width: 100%;
-		margin-bottom: 24px;
+		flex-direction: column;
+		background: var(--mc-surface);
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md);
+		overflow: hidden;
+		transition: border-color 0.15s ease;
 	}
 
-	.header-title-box {
+	.mc-formula-tile:hover {
+		border-color: var(--mc-rule);
+	}
+
+	.mc-formula-open {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		flex: 1 1 auto;
+	}
+
+	.mc-formula-open:focus-visible {
+		outline: 2px solid var(--mc-primary-text);
+		outline-offset: -2px;
+	}
+
+	.mc-formula-tile .formula-card {
+		height: 150px;
+		margin: 0;
+		border-radius: 0;
+		border-bottom: 1px solid var(--mc-rule-soft);
+	}
+
+	.mc-formula-tile .formula-2d .katex-display {
+		font-size: 1.6rem;
+	}
+
+	.mc-formula-name {
+		padding: 14px 16px;
+		color: var(--mc-muted);
+		font-size: 0.85rem;
 		text-align: center;
-		width: 100%;
-		padding: 0 240px;
-	}
-
-	.header-actions-box {
-		position: absolute;
-		right: 0;
-		top: 50%;
-		transform: translateY(-50%);
-		z-index: 5;
-	}
-
-	@@media (max-width: 960px) {
-		.chapter-page-header {
-			flex-direction: column;
-			gap: 16px;
-		}
-		.header-title-box {
-			padding: 0;
-		}
-		.header-actions-box {
-			position: static;
-			transform: none;
-		}
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 </style>
 
-@if (ShowSourceSelection)
-{
-	<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mode-selection-container">
-		<MudGrid Spacing="6" Justify="Justify.Center" Class="mode-selection-grid">
-			<!-- CARD 1: For Main Leaderboard -->
-			<MudItem xs="12" md="6" Class="d-flex">
-				<MudPaper Elevation="0"
-						  Square="true"
-						  Class="mode-selection-card d-flex align-center justify-center pa-6"
-						  @onclick="SelectMainLeaderboard">
-					<MudText Align="Align.Center" Style="font-size: 2.2rem; font-weight: 500; color: #ffffff;">
-						For Main Leaderboard
-					</MudText>
-				</MudPaper>
-			</MudItem>
-
-			<!-- CARD 2: From Your Classes -->
-			<MudItem xs="12" md="6" Class="d-flex">
-				<MudPaper Elevation="0"
-						  Square="true"
-						  Class="mode-selection-card d-flex align-center justify-center pa-6"
-						  @onclick="SelectFromClasses">
-					<MudText Align="Align.Center" Style="font-size: 2.2rem; font-weight: 500; color: #ffffff;">
-						From Your Classes
-					</MudText>
-				</MudPaper>
-			</MudItem>
-		</MudGrid>
-	</MudContainer>
-}
-else
-{
-	<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4 mb-12">
-		@if (Session.Role == UserRole.Student && IsRootLevel)
-		{
-			<div class="d-flex align-center justify-space-between mb-4">
-				<MudButton Variant="Variant.Text"
-						   StartIcon="@Icons.Material.Filled.ArrowBack"
-						   Style="color: #90caf9; text-transform: none; font-size: 1.05rem;"
-						   OnClick="ReturnToModeSelection">
-					← Back to Mode Selection
-				</MudButton>
-				<MudChip T="string" Color="Color.Primary" Variant="Variant.Filled" Size="Size.Small" Style="font-weight: 500;">
-					Main Leaderboard
-				</MudChip>
-			</div>
-		}
-
+@{
+	<div class="mc-page">
 		@if (!string.IsNullOrEmpty(ChapterIdOrSlug))
 		{
-			<MudBreadcrumbs Items="_breadcrumbItems" Class="pa-0 mb-4" Separator=">">
-				<ItemTemplate Context="item">
-					<MudLink Href="@item.Href" Typo="Typo.body2" Style="color: #90caf9; font-weight: 500;">
-						@item.Text
-					</MudLink>
-				</ItemTemplate>
-			</MudBreadcrumbs>
+			<nav class="mc-crumbs" aria-label="Breadcrumb">
+				@for (int i = 0; i < _breadcrumbItems.Count; i++)
+				{
+					var item = _breadcrumbItems[i];
+					if (i > 0)
+					{
+						<span class="sep">/</span>
+					}
+					<a href="@item.Href">@item.Text</a>
+				}
+			</nav>
 		}
 
-		<div class="chapter-page-header mb-6">
-		<div class="header-title-box">
-			@if (_isLoading && !IsRootLevel)
+		<div class="mc-head">
+			<div>
+				@if (_isLoading && !IsRootLevel)
+				{
+					<MudSkeleton SkeletonType="SkeletonType.Text" Width="260px" Height="46px" Animation="Animation.Wave" />
+					<MudSkeleton SkeletonType="SkeletonType.Text" Width="420px" Height="20px" Animation="Animation.Wave" />
+				}
+				else
+				{
+					<h1 class="mc-title">@PageTitle</h1>
+					@if (!string.IsNullOrEmpty(PageDescription))
+					{
+						<div class="mc-lede">@PageDescription</div>
+					}
+				}
+			</div>
+
+			@if (IsRootLevel && Session.Role == UserRole.Student)
 			{
-				<div class="d-flex flex-column align-center">
-					<MudSkeleton SkeletonType="SkeletonType.Text" Width="260px" Height="42px" Animation="Animation.Wave" Style="background-color: rgba(255, 255, 255, 0.08);" />
-					<MudSkeleton SkeletonType="SkeletonType.Text" Width="420px" Height="20px" Animation="Animation.Wave" Class="mt-1" Style="background-color: rgba(255, 255, 255, 0.05);" />
+				<div class="mc-seg" role="group" aria-label="Where to practise" id="practice-source">
+					<button type="button" class="on" aria-pressed="true">Main leaderboard</button>
+					<button type="button" aria-pressed="false" @onclick="SelectFromClasses">My classes</button>
 				</div>
 			}
-			else
-			{
-				<MudText Typo="Typo.h4" Align="Align.Center" Style="font-weight: 600; color: #ffffff;">
-					@PageTitle
-				</MudText>
-				@if (!string.IsNullOrEmpty(PageDescription))
-				{
-					<MudText Typo="Typo.body1" Align="Align.Center" Class="mt-1" Style="color: rgba(255, 255, 255, 0.7); max-width: 800px; margin: 0 auto;">
-						@PageDescription
-					</MudText>
-				}
-			}
-		</div>
 
-		@if (Session.Role == UserRole.Admin)
-		{
-			<div class="header-actions-box">
+			@if (Session.Role == UserRole.Admin)
+			{
 				<MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
 					@if (IsRootLevel)
 					{
@@ -252,21 +332,21 @@ else
 					}
 					else
 					{
-						<MudButton Variant="Variant.Filled"
+						<MudButton Variant="Variant.Outlined"
 								   Color="Color.Primary"
 								   StartIcon="@Icons.Material.Filled.Add"
 								   OnClick="OpenCreateSubChapterDialog">
 							New Subchapter
 						</MudButton>
 
-						<MudButton Variant="Variant.Outlined"
-								   Color="Color.Success"
+						<MudButton Variant="Variant.Filled"
+								   Color="Color.Primary"
 								   StartIcon="@Icons.Material.Filled.Add"
 								   OnClick="OpenCreateFormulaDialog">
 							New Formula
 						</MudButton>
 
-						<MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Dense="true">
+						<MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Dense="true" aria-label="Chapter actions">
 							<MudMenuItem Icon="@Icons.Material.Filled.Edit" OnClick="OpenEditCurrentChapterDialog">
 								Edit Chapter
 							</MudMenuItem>
@@ -276,76 +356,67 @@ else
 						</MudMenu>
 					}
 				</MudStack>
+			}
+		</div>
+
+		@if (_isLoading)
+		{
+			<div class="mc-chapter-grid">
+				@for (int i = 0; i < 4; i++)
+				{
+					<div class="mc-chapter">
+						<div class="mc-chapter-emblem mc-notebook"></div>
+						<div class="mc-chapter-body">
+							<MudSkeleton SkeletonType="SkeletonType.Text" Width="50%" Height="34px" Animation="Animation.Wave" />
+							<MudSkeleton SkeletonType="SkeletonType.Text" Width="85%" Height="18px" Animation="Animation.Wave" />
+							<MudSkeleton SkeletonType="SkeletonType.Text" Width="40%" Height="40px" Animation="Animation.Wave" />
+						</div>
+					</div>
+				}
 			</div>
 		}
-	</div>
-
-	@if (_isLoading)
-	{
-		<MudGrid>
-			@for (int i = 0; i < 6; i++)
-			{
-				<MudItem xs="12" sm="6" md="4">
-					<MudCard Elevation="4" Style="background-color: #16213E; border-radius: 8px; overflow: hidden;" Class="h-100">
-						<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="200px" Animation="Animation.Wave" Style="background-color: rgba(255, 255, 255, 0.05);" />
-						<MudCardContent Class="pa-4 d-flex flex-column align-center text-center">
-							<MudSkeleton SkeletonType="SkeletonType.Text" Width="60%" Height="32px" Animation="Animation.Wave" Class="mb-2" Style="background-color: rgba(255, 255, 255, 0.08);" />
-							<MudSkeleton SkeletonType="SkeletonType.Text" Width="85%" Height="18px" Animation="Animation.Wave" Class="mb-1" Style="background-color: rgba(255, 255, 255, 0.04);" />
-							<MudSkeleton SkeletonType="SkeletonType.Text" Width="50%" Height="18px" Animation="Animation.Wave" Class="mb-3" Style="background-color: rgba(255, 255, 255, 0.04);" />
-							<div class="d-flex justify-center gap-2">
-								<MudSkeleton SkeletonType="SkeletonType.Rectangle" Width="85px" Height="24px" Style="border-radius: 12px; background-color: rgba(255, 255, 255, 0.06);" Animation="Animation.Wave" />
-								<MudSkeleton SkeletonType="SkeletonType.Rectangle" Width="75px" Height="24px" Style="border-radius: 12px; background-color: rgba(255, 255, 255, 0.06);" Animation="Animation.Wave" />
-							</div>
-						</MudCardContent>
-					</MudCard>
-				</MudItem>
-			}
-		</MudGrid>
-	}
-	else if (IsCurrentLocked)
-	{
-		<MudPaper Class="pa-12 mt-6 d-flex flex-column align-center" Style="background-color: #16213E; border-radius: 0px;" id="chapter-locked-panel">
-			<MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Large" Style="font-size: 4rem; color: #ffb74d;" />
-			<MudText Typo="Typo.h5" Align="Align.Center" Class="mt-4" Style="color: #ffffff; font-weight: 600;">This chapter is locked</MudText>
-			<MudText Typo="Typo.body1" Align="Align.Center" Class="mt-2 mb-6" Style="color: rgba(255, 255, 255, 0.7);">
-				@LockReason(_currentDetail!.Chapter)
-			</MudText>
-			<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ArrowBack" OnClick="GoToParent">
-				Back
-			</MudButton>
-		</MudPaper>
-	}
-	else if (HasSubChapters || HasFormulas)
-	{
-		@if (HasSubChapters)
+		else if (IsCurrentLocked)
 		{
-			@if (HasFormulas)
+			<div class="mc-panel mc-empty" id="chapter-locked-panel">
+				<MudIcon Icon="@Icons.Material.Outlined.Lock" Style="font-size: 3rem; color: var(--mc-medium);" />
+				<h2 class="mc-h2">This chapter is locked</h2>
+				<div class="mc-muted">@LockReason(_currentDetail!.Chapter)</div>
+				<MudButton Class="mt-2" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ArrowBack" OnClick="GoToParent">
+					Back
+				</MudButton>
+			</div>
+		}
+		else if (HasSubChapters || HasFormulas)
+		{
+			@if (HasSubChapters)
 			{
-				<MudText Typo="Typo.h5" Style="font-weight: 600; color: #ffffff;" Class="mb-3">
-					Subchapters
-				</MudText>
-			}
-
-			<MudGrid Class="@(HasFormulas ? "mb-8" : "")">
-				@foreach (var chapter in DisplayedChapters)
+				@if (HasFormulas)
 				{
-					<MudItem @key="chapter.Id" xs="12" sm="6" md="4">
-						<MudCard Elevation="4"
-								 Class="@($"cursor-pointer hover-effect h-100 d-flex flex-column justify-space-between chapter-card{(chapter.Locked ? " chapter-locked" : "")}")"
-								 Style="position: relative !important; background-color: #16213E; color: #ffffff; border-radius: 0px !important;"
-								 @onclick="() => OpenChapterCard(chapter)">
+					<h2 class="mc-h2 mb-3">Subchapters</h2>
+				}
+
+				<div class="@($"mc-chapter-grid{(HasFormulas ? " mb-8" : "")}")" id="chapter-cards">
+					@foreach (var chapter in DisplayedChapters)
+					{
+						<div @key="chapter.Id"
+							 class="@($"mc-chapter chapter-card{(chapter.Locked ? " chapter-locked" : "")}")"
+							 role="link"
+							 tabindex="0"
+							 aria-label="@chapter.Title"
+							 @onclick="() => OpenChapterCard(chapter)"
+							 @onkeydown="e => OnChapterKey(e, chapter)">
 
 							@if (chapter.Locked)
 							{
 								<div class="chapter-lock-badge">
-									<MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" Style="color: #ffb74d;" />
-									<MudText Typo="Typo.caption" Style="color: #ffb74d; font-weight: 600;">Locked</MudText>
+									<MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
+									Locked
 								</div>
 							}
 
 							@if (Session.Role == UserRole.Admin)
 							{
-								<div class="card-admin-actions" @onclick:stopPropagation="true">
+								<div class="card-admin-actions" @onclick:stopPropagation="true" @onkeydown:stopPropagation="true">
 									@if (!IsRootLevel)
 									{
 										<MudTooltip Text="Prerequisites" Arrow="true" Placement="Placement.Top">
@@ -360,7 +431,7 @@ else
 									<MudTooltip Text="Edit Chapter" Arrow="true" Placement="Placement.Top">
 										<MudIconButton Icon="@Icons.Material.Filled.Edit"
 													   Size="Size.Small"
-													   Color="Color.Warning"
+													   Color="Color.Default"
 													   aria-label="Edit"
 													   OnClick="() => OpenEditCard(chapter)" />
 									</MudTooltip>
@@ -374,93 +445,89 @@ else
 								</div>
 							}
 
-							<div>
-								<MudCardMedia Image="@GetValidImageUrl(chapter.ImageUrl)"
-											  Height="200" />
-								<MudCardContent Class="pa-4 d-flex flex-column align-center text-center">
-									<MudText Typo="Typo.h6" Align="Align.Center" Style="font-weight: 600; color: #ffffff; width: 100%;" Class="mb-1">
-										@chapter.Title
-									</MudText>
-
-									@if (!string.IsNullOrEmpty(chapter.Description))
+							<div class="mc-chapter-emblem mc-notebook" aria-hidden="true"><div class="tex" data-tex="@ChapterEmblems.For(chapter)"></div></div>
+							<div class="mc-chapter-body">
+								<div class="mc-chapter-title">
+									<h3>@chapter.Title</h3>
+									@if (chapter.Completed)
 									{
-										<MudText Typo="Typo.body2" Align="Align.Center" Style="color: rgba(255, 255, 255, 0.6); line-height: 1.4;" Class="mb-2">
-											@chapter.Description
-										</MudText>
+										<span class="mc-chapter-done chapter-completed"><MudIcon Icon="@Icons.Material.Rounded.Check" Size="Size.Small" />Completed</span>
 									}
+								</div>
 
-									<div class="d-flex justify-center align-center flex-wrap gap-2 mt-2">
+								@if (!string.IsNullOrEmpty(chapter.Description))
+								{
+									<p>@chapter.Description</p>
+								}
+
+								<div class="mc-chapter-foot">
+									<div class="mc-chapter-stats">
 										@if (chapter.TotalSubChaptersCount > 0)
 										{
-											<MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined">
-												@(chapter.TotalSubChaptersCount == 1 ? "1 Subchapter" : $"{chapter.TotalSubChaptersCount} Subchapters")
-											</MudChip>
+											<div><b class="mc-num">@chapter.TotalSubChaptersCount</b><span>@(chapter.TotalSubChaptersCount == 1 ? "subchapter" : "subchapters")</span></div>
 										}
 										@if (chapter.TotalFormulasCount > 0)
 										{
-											<MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Outlined">
-												@(chapter.TotalFormulasCount == 1 ? "1 Formula" : $"{chapter.TotalFormulasCount} Formulas")
-											</MudChip>
-										}
-										else if (chapter.TotalSubChaptersCount == 0 && !string.IsNullOrEmpty(chapter.IpfsHash))
-										{
-											<MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Outlined">
-												Formulas
-											</MudChip>
-										}
-										@if (chapter.Completed)
-										{
-											<MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled" Icon="@Icons.Material.Filled.CheckCircle" Class="chapter-completed">
-												Completed
-											</MudChip>
+											<div><b class="mc-num">@chapter.TotalFormulasCount</b><span>@(chapter.TotalFormulasCount == 1 ? "formula" : "formulas")</span></div>
 										}
 									</div>
 
 									@if (chapter.Locked)
 									{
-										<MudText Typo="Typo.caption" Class="mt-2 chapter-lock-reason" Style="color: #ffb74d;">
-											@LockReason(chapter)
-										</MudText>
+										<span class="mc-chapter-note locked chapter-lock-reason">@LockReason(chapter)</span>
+									}
+									else if (_progress.TryGetValue(chapter.Id, out var progress) && progress.TotalExercises > 0)
+									{
+										var percent = (int)Math.Round(100.0 * progress.SolvedExercises / progress.TotalExercises);
+										var tokenId = progress.Certificate?.TokenId;
+										<div class="mc-chapter-progress chapter-progress">
+											<div class="mc-chapter-progress-row">
+												@if (tokenId != null)
+												{
+													<span>Certificate on-chain, <span class="mc-chain-link">token #@tokenId</span></span>
+												}
+												else
+												{
+													<span>Progress</span>
+												}
+												<b class="mc-num">@percent%</b>
+											</div>
+											<div class="mc-bar"><i style="@($"width: {percent}%; background: {(percent >= 100 ? "var(--mc-easy)" : "var(--mc-primary)")};")"></i></div>
+										</div>
 									}
 									else if (chapter.PrerequisiteIds.Any())
 									{
-										<MudText Typo="Typo.caption" Class="mt-2 chapter-prerequisites" Style="color: rgba(255, 255, 255, 0.6);">
-											After: @PrerequisiteTitles(chapter)
-										</MudText>
+										<span class="mc-chapter-note chapter-prerequisites">After: @PrerequisiteTitles(chapter)</span>
 									}
-								</MudCardContent>
+								</div>
 							</div>
-						</MudCard>
-					</MudItem>
-				}
-			</MudGrid>
-		}
-
-		@if (HasFormulas)
-		{
-			@if (Session.Role == UserRole.Student && _currentDetail != null && Features.Certificates)
-			{
-				<ChapterCertificatePanel ChapterId="_currentDetail.Chapter.Id" />
+						</div>
+					}
+				</div>
 			}
 
-			@if (HasSubChapters)
+			@if (HasFormulas)
 			{
-				<MudText Typo="Typo.h5" Style="font-weight: 600; color: #ffffff;" Class="mb-3">
-					Formulas
-				</MudText>
-			}
-
-			<MudGrid>
-				@foreach (var formula in _formulas)
+				@if (Session.Role == UserRole.Student && _currentDetail != null && Features.Certificates)
 				{
-					<MudItem @key="@($"{formula.Id}|{formula.Latex}")" xs="12" sm="6" md="4">
-						<MudCard Elevation="4" Class="pa-4 h-100" Style="position: relative !important; background-color: #222222; border-radius: 0px !important;">
+					<ChapterCertificatePanel ChapterId="_currentDetail.Chapter.Id" />
+				}
+
+				@if (HasSubChapters)
+				{
+					<h2 class="mc-h2 mb-3">Formulas</h2>
+				}
+
+				<div class="mc-formula-grid" id="chapter-formulas">
+					@foreach (var formula in _formulas)
+					{
+						<div @key="@($"{formula.Id}|{formula.Latex}")" class="mc-formula-tile">
 							@if (Session.Role == UserRole.Admin)
 							{
 								<div class="card-admin-actions" @onclick:stopPropagation="true">
 									<MudIconButton Icon="@Icons.Material.Filled.Edit"
 												   Size="Size.Small"
-												   Color="Color.Warning"
+												   Color="Color.Default"
 												   aria-label="Edit Formula"
 												   OnClick="() => OpenEditFormula(formula)" />
 									<MudIconButton Icon="@Icons.Material.Filled.Delete"
@@ -471,74 +538,75 @@ else
 								</div>
 							}
 
-							<div class="formula-card"
-								 @onclick="(() => OpenFormulaDialog(formula))">
-								<div class="formula-2d">
-									<span>
-										@formula.Latex
-									</span>
+							<button type="button" class="mc-formula-open" aria-label="@($"Open {(string.IsNullOrWhiteSpace(formula.Title) ? "formula" : formula.Title)}")" @onclick="(() => OpenFormulaDialog(formula))">
+								<div class="formula-card mc-notebook">
+									<div class="formula-2d">
+										<span>
+											@formula.Latex
+										</span>
+									</div>
 								</div>
-							</div>
-						</MudCard>
-					</MudItem>
-				}
-			</MudGrid>
+								@if (!string.IsNullOrWhiteSpace(formula.Title))
+								{
+									<div class="mc-formula-name">@formula.Title</div>
+								}
+							</button>
+						</div>
+					}
+				</div>
+			}
 		}
-	}
-	else
-	{
-		<MudPaper Class="pa-12 text-center mt-6" Style="background-color: #16213E; border-radius: 8px;">
-			<MudIcon Icon="@Icons.Material.Filled.FolderOpen" Color="Color.Primary" Size="Size.Large" Style="font-size: 4rem;" />
-			<MudText Typo="Typo.h5" Class="mt-4" Style="color: #ffffff; font-weight: 600;">
-				@(IsRootLevel ? "No chapters available yet." : "This chapter does not contain any subchapters or formulas yet.")
-			</MudText>
-			<MudText Typo="Typo.body1" Class="mt-2 mb-6" Style="color: rgba(255, 255, 255, 0.6); max-width: 600px; margin: 0 auto;">
-				@if (Session.Role == UserRole.Admin)
-				{
-					<span>@(IsRootLevel ? "Click the button below to create the first chapter." : "You can use the buttons below to create a subchapter or add the first formula.")</span>
-				}
-				else
-				{
-					<span>Content will be available soon.</span>
-				}
-			</MudText>
-
-			@if (Session.Role == UserRole.Admin)
-			{
-				<MudStack Row="true" Spacing="2" Justify="Justify.Center">
-					@if (IsRootLevel)
+		else
+		{
+			<div class="mc-panel mc-empty">
+				<MudIcon Icon="@Icons.Material.Outlined.FolderOpen" Style="font-size: 3rem; color: var(--mc-faint);" />
+				<h2 class="mc-h2">
+					@(IsRootLevel ? "No chapters available yet." : "This chapter does not contain any subchapters or formulas yet.")
+				</h2>
+				<div class="mc-muted">
+					@if (Session.Role == UserRole.Admin)
 					{
-						<MudButton Variant="Variant.Filled"
-								   Color="Color.Primary"
-								   Size="Size.Large"
-								   StartIcon="@Icons.Material.Filled.Add"
-								   OnClick="OpenCreateRootChapterDialog">
-							New Chapter
-						</MudButton>
+						<span>@(IsRootLevel ? "Create the first chapter to start the curriculum." : "Add a subchapter or the first formula.")</span>
 					}
 					else
 					{
-						<MudButton Variant="Variant.Filled"
-								   Color="Color.Primary"
-								   Size="Size.Large"
-								   StartIcon="@Icons.Material.Filled.Add"
-								   OnClick="OpenCreateSubChapterDialog">
-							New Subchapter
-						</MudButton>
-
-						<MudButton Variant="Variant.Outlined"
-								   Color="Color.Success"
-								   Size="Size.Large"
-								   StartIcon="@Icons.Material.Filled.Add"
-								   OnClick="OpenCreateFormulaDialog">
-							New Formula
-						</MudButton>
+						<span>Content will be available soon.</span>
 					}
-				</MudStack>
-			}
-		</MudPaper>
-	}
-	</MudContainer>
+				</div>
+
+				@if (Session.Role == UserRole.Admin)
+				{
+					<MudStack Row="true" Spacing="2" Justify="Justify.Center" Class="mt-2">
+						@if (IsRootLevel)
+						{
+							<MudButton Variant="Variant.Filled"
+									   Color="Color.Primary"
+									   StartIcon="@Icons.Material.Filled.Add"
+									   OnClick="OpenCreateRootChapterDialog">
+								New Chapter
+							</MudButton>
+						}
+						else
+						{
+							<MudButton Variant="Variant.Outlined"
+									   Color="Color.Primary"
+									   StartIcon="@Icons.Material.Filled.Add"
+									   OnClick="OpenCreateSubChapterDialog">
+								New Subchapter
+							</MudButton>
+
+							<MudButton Variant="Variant.Filled"
+									   Color="Color.Primary"
+									   StartIcon="@Icons.Material.Filled.Add"
+									   OnClick="OpenCreateFormulaDialog">
+								New Formula
+							</MudButton>
+						}
+					</MudStack>
+				}
+			</div>
+		}
+	</div>
 }
 
 @code
@@ -546,31 +614,9 @@ else
 	[Parameter]
 	public string? ChapterIdOrSlug { get; set; }
 
-	[SupplyParameterFromQuery(Name = "source")]
-	public string? Source { get; set; }
-
-	private bool IsLeaderboardSource =>
-		string.Equals(Source, "leaderboard", StringComparison.OrdinalIgnoreCase) ||
-		Nav.Uri.Contains("source=leaderboard", StringComparison.OrdinalIgnoreCase);
-
-	private bool ShowSourceSelection =>
-		IsRootLevel &&
-		Session.Role == UserRole.Student &&
-		!IsLeaderboardSource;
-
-	private void SelectMainLeaderboard()
-	{
-		Nav.NavigateTo("/chapters?source=leaderboard");
-	}
-
 	private void SelectFromClasses()
 	{
 		Nav.NavigateTo("/my-classes");
-	}
-
-	private void ReturnToModeSelection()
-	{
-		Nav.NavigateTo("/chapters");
 	}
 
 	private bool _isLoading = true;
@@ -582,6 +628,8 @@ else
 	private ChapterDetailDto? _currentDetail;
 	private List<Formula> _formulas = new();
 	private List<BreadcrumbItem> _breadcrumbItems = new();
+	private Dictionary<Guid, ChapterCertificateProgressDto> _progress = new();
+	private bool _emblemsDirty;
 
 	private readonly DialogOptions _dialogOptions = new DialogOptions
 	{
@@ -591,11 +639,11 @@ else
 	};
 
 	private string PageTitle => IsRootLevel
-		? "Select a Chapter"
+		? "Chapters"
 		: (_currentDetail?.Chapter.Title ?? "Chapter Details");
 
 	private string? PageDescription => IsRootLevel
-		? null
+		? (Session.Role == UserRole.Student ? "Pick a chapter. Exercises you solve here count toward the main leaderboard." : null)
 		: _currentDetail?.Chapter.Description;
 
 	private bool HasSubChapters => DisplayedChapters.Any();
@@ -624,13 +672,6 @@ else
 
 	protected override async Task OnParametersSetAsync()
 	{
-		if (ShowSourceSelection)
-		{
-			_isLoading = false;
-			StateHasChanged();
-			return;
-		}
-
 		bool needsLoad = IsRootLevel
 			? (!_hasLoadedRoot || !string.IsNullOrEmpty(_lastLoadedSlug) || !DisplayedChapters.Any())
 			: (ChapterIdOrSlug != _lastLoadedSlug || _currentDetail == null);
@@ -668,21 +709,14 @@ else
 				{
 					DisplayedChapters = _currentDetail.SubChapters;
 
-					// Build breadcrumbs
-					if (Session.Role == UserRole.Student)
-					{
-						_breadcrumbItems.Add(new BreadcrumbItem("Mode Selection", "/chapters"));
-						_breadcrumbItems.Add(new BreadcrumbItem("Chapters", "/chapters?source=leaderboard"));
-					}
-					else
-					{
-						_breadcrumbItems.Add(new BreadcrumbItem("Chapters", "/chapters"));
-					}
+					// Build breadcrumbs into a new list: two overlapping loads must not append to the same one.
+					var crumbs = new List<BreadcrumbItem> { new BreadcrumbItem("Chapters", "/chapters") };
 
 					foreach (var b in _currentDetail.Breadcrumbs)
 					{
-						_breadcrumbItems.Add(new BreadcrumbItem(b.Title, $"/chapters/{b.Slug}"));
+						crumbs.Add(new BreadcrumbItem(b.Title, $"/chapters/{b.Slug}"));
 					}
+					_breadcrumbItems = crumbs;
 
 					// Only load formulas if this chapter has formulas or is a leaf category
 					bool shouldLoadFormulas = !_currentDetail.Chapter.Locked && ((_currentDetail.Chapter.FormulasCount > 0) || !DisplayedChapters.Any());
@@ -723,8 +757,45 @@ else
 		finally
 		{
 			_isLoading = false;
+			_emblemsDirty = true;
 			StateHasChanged();
 		}
+
+		await LoadProgressAsync();
+	}
+
+	// A student's progress for the chapters that hold formulas themselves: the API counts exercises per chapter
+	// of formulas, so a subject card (Algebra, Calculus) has no total of its own and shows no bar.
+	private async Task LoadProgressAsync()
+	{
+		_progress = new();
+		if (Session.Role != UserRole.Student)
+		{
+			return;
+		}
+
+		var chapters = DisplayedChapters.Where(c => c.FormulasCount > 0 && !c.Locked).ToList();
+		if (!chapters.Any())
+		{
+			return;
+		}
+
+		var results = await Task.WhenAll(chapters.Select(async c =>
+		{
+			try
+			{
+				var result = await Api.GetChapterCertificateProgressAsync(c.Id);
+				return result.Success && result.Data != null ? result.Data : null;
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine($"[Chapters] Progress for {c.ChapterSlug} failed: {ex.Message}");
+				return null;
+			}
+		}));
+
+		_progress = results.Where(r => r != null).ToDictionary(r => r!.ChapterId, r => r!);
+		StateHasChanged();
 	}
 
 	private async Task LoadCurriculumFormulasAsync(string slug, string ipfsHash)
@@ -754,6 +825,16 @@ else
 
 	protected override async Task OnAfterRenderAsync(bool firstRender)
 	{
+		if (_emblemsDirty && !_isLoading)
+		{
+			_emblemsDirty = false;
+			try
+			{
+				await JS.InvokeVoidAsync("renderTexIn", "#chapter-cards");
+			}
+			catch (JSException) { }
+		}
+
 		if (_formulas.Any() && !_mathFormatted)
 		{
 			_mathFormatted = true;
@@ -765,6 +846,14 @@ else
 				await JS.InvokeVoidAsync("autoScaleFormulas");
 			}
 			catch { }
+		}
+	}
+
+	private void OnChapterKey(KeyboardEventArgs e, CurriculumChapterDto chapter)
+	{
+		if (e.Key == "Enter" || e.Key == " ")
+		{
+			OpenChapterCard(chapter);
 		}
 	}
 
@@ -822,14 +911,6 @@ else
 		}
 	}
 
-	private string GetValidImageUrl(string? url)
-	{
-		if (string.IsNullOrWhiteSpace(url))
-		{
-			return "Assets/Images/Calculus_Image.png";
-		}
-		return url;
-	}
 
 	#region Admin Chapter Actions
 
@@ -1113,6 +1194,14 @@ else
 
 	private async Task OpenFormulaDialog(Formula formula)
 	{
+		// Formulas from the database have a stable code: open their own page. Formulas from the IPFS fallback
+		// only get a temporary id, so they keep the dialog.
+		if (!string.IsNullOrWhiteSpace(formula.FormulaCode) && _currentDetail != null)
+		{
+			Nav.NavigateTo(FormulaPage.FormulaHref(_currentDetail.Chapter.ChapterSlug, formula));
+			return;
+		}
+
 		var parameters = new DialogParameters<FormulaDialog>
 		{
 			{ x => x.Formula, formula },

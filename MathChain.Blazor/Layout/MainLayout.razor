@@ -5,66 +5,68 @@
 @inject NavigationManager Nav
 @inject IJSRuntime JS
 
-<MudThemeProvider Theme="@_mudTheme" IsDarkMode=true />
+<MudThemeProvider Theme="@AppTheme.Theme" IsDarkMode=true />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<MudLayout>
+<MudLayout Class="@(Session.IsConnected ? "mc-shell" : "mc-shell-public")">
 
 	@if (Session.IsConnected)
 	{
-		@if (!IsPracticePage())
-
-		{
-			<MudAppBar>
-
-				<MudIconButton Icon="@Icons.Material.Filled.ArrowBack"
-							   Color="Color.Inherit" OnClick="GoBack" />
-			</MudAppBar>
-		}
+		@* On small screens the sidebar collapses; this bar is the only way to open it. *@
+		<MudAppBar Elevation="0" Class="mc-mobile-bar" Dense="true">
+			<MudIconButton Icon="@Icons.Material.Rounded.Menu" Color="Color.Inherit" aria-label="Open navigation" OnClick="DrawerToggle" />
+			<span class="mc-brand mc-brand-small">Math<span>chain</span></span>
+		</MudAppBar>
 
 		<MudDrawer @bind-Open="_drawerOpen"
-				   Elevation="2">
-			<MudNavMenu>
-				<MudText Typo="Typo.h5"
-						 Color="Color.Primary"
-						 Align="Align.Center"
-						 Class="my-4">
-					Mathchain
-				</MudText>
-				<MudDivider />
-				<MudNavLink Href="/dashboard" Icon="@Icons.Material.Filled.Dashboard">Dashboard</MudNavLink>
-				<MudDivider />
-				<MudNavLink Href="/chapters" Icon="@Icons.Material.Filled.MenuBook">Chapters</MudNavLink>
-				@if (Session.Role != UserRole.Admin)
-				{
-					<MudDivider />
-					<MudNavLink Href="/my-classes" Icon="@Icons.Material.Filled.Class">My Classes</MudNavLink>
-				}
-				@if (Session.Role == UserRole.Student && Features.Certificates)
-				{
-					<MudDivider />
-					<MudNavLink Href="/certificates" Icon="@Icons.Material.Filled.WorkspacePremium">Certificates</MudNavLink>
-				}
-				@if (Session.Role == UserRole.Admin)
-				{
-					<MudDivider />
-					<MudNavLink Href="/blockchain" Icon="@Icons.Material.Filled.Link">Blockchain</MudNavLink>
-				}
-				<MudDivider />
-				<MudNavLink Href="/settings" Icon="@Icons.Material.Filled.Settings">Settings</MudNavLink>
-				<MudDivider />
-				<MudNavLink Href="/account" Icon="@Icons.Material.Filled.AccountCircle">Account</MudNavLink>
-				<MudDivider />
-				<MudNavLink OnClick="HandleLogout" Icon="@Icons.Material.Filled.Logout" Style="color: #ff5252; cursor: pointer;">Disconnect</MudNavLink>
-				<MudDivider />
-			</MudNavMenu>
-		</MudDrawer>
+				   Variant="DrawerVariant.Responsive"
+				   Breakpoint="Breakpoint.Md"
+				   Elevation="0"
+				   Class="mc-side">
+			<div class="mc-side-inner">
+				<a class="mc-brand" href="/dashboard">Math<span>chain</span></a>
 
+				<nav class="mc-nav" aria-label="Main">
+					<MudNavLink Href="/dashboard" Icon="@Icons.Material.Outlined.Home">Dashboard</MudNavLink>
+					<MudNavLink Href="/chapters" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Outlined.MenuBook">Chapters</MudNavLink>
+					@if (Session.Role != UserRole.Admin)
+					{
+						<MudNavLink Href="/my-classes" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Outlined.Groups">My classes</MudNavLink>
+					}
+					@if (Session.Role == UserRole.Student && Features.Certificates)
+					{
+						<MudNavLink Href="/certificates" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Outlined.WorkspacePremium">Certificates</MudNavLink>
+					}
+					@if (Session.Role == UserRole.Admin)
+					{
+						<MudNavLink Href="/blockchain" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Outlined.Link">Blockchain</MudNavLink>
+					}
+				</nav>
+
+				<nav class="mc-nav" aria-label="Account">
+					<div class="mc-nav-group">Account</div>
+					<MudNavLink Href="/settings" Icon="@Icons.Material.Outlined.Settings">Settings</MudNavLink>
+					<MudNavLink Href="/account" Icon="@Icons.Material.Outlined.AccountCircle">Account</MudNavLink>
+					<MudNavLink OnClick="HandleLogout" Icon="@Icons.Material.Outlined.Logout" Class="mc-nav-disconnect">Disconnect</MudNavLink>
+				</nav>
+
+				<div class="mc-side-foot">
+					<WalletChip />
+				</div>
+			</div>
+		</MudDrawer>
 	}
 
-	<MudMainContent Style="@(IsPracticePage() ? "padding-top: 0 !important;" : "")">
+	<MudMainContent Class="mc-main">
+		@if (Session.IsConnected && ShowBack)
+		{
+			@* Pages under a section (a class, a test, a legacy chapter page) have no breadcrumb: keep a way back. *@
+			<div class="mc-back">
+				<MudButton Variant="Variant.Text" Color="Color.Default" StartIcon="@Icons.Material.Rounded.ArrowBack" OnClick="GoBack" id="shell-back">Back</MudButton>
+			</div>
+		}
 		@Body
 	</MudMainContent>
 
@@ -72,21 +74,37 @@
 
 @code
 {
-	private MudTheme _mudTheme = new MudTheme()
+	private bool _drawerOpen = true;
+
+	// Top-level destinations and pages that bring their own way back (breadcrumbs, Exit practice).
+	private static readonly HashSet<string> OwnNavigation = new(StringComparer.OrdinalIgnoreCase)
 	{
-		PaletteDark = new PaletteDark()
-		{
-			Primary = Colors.Indigo.Accent4,
-			Background = "#1A1A2E",
-			Surface = "#16213E",
-			AppbarBackground = "#0F3460"
-		}
+		"", "login", "dashboard", "chapters", "my-classes", "certificates", "blockchain", "settings", "account", "practice"
 	};
 
-	private bool _drawerOpen = true;
+	private bool ShowBack
+	{
+		get
+		{
+			var path = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Trim('/');
+			var first = path.Split('/')[0];
+			return !OwnNavigation.Contains(first);
+		}
+	}
+
+	private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+	{
+		InvokeAsync(StateHasChanged);
+	}
+
+	private async Task GoBack()
+	{
+		await JS.InvokeVoidAsync("history.back");
+	}
 
 	protected override async Task OnInitializedAsync()
 	{
+		Nav.LocationChanged += OnLocationChanged;
 		Session.OnChange += StateHasChanged;
 		if (!Session.IsConnected)
 		{
@@ -97,21 +115,12 @@
 	public void Dispose()
 	{
 		Session.OnChange -= StateHasChanged;
+		Nav.LocationChanged -= OnLocationChanged;
 	}
 
 	private void DrawerToggle()
 	{
 		_drawerOpen = !_drawerOpen;
-	}
-
-	private bool IsPracticePage()
-	{
-		return Nav.Uri.Contains("/practice");
-	}
-
-	async Task GoBack()
-	{
-		await JS.InvokeVoidAsync("history.back");
 	}
 
 	async Task HandleLogout()

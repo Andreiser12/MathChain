@@ -27,7 +27,9 @@ window.renderGoogleSignInButton = async function (elementId, clientId, dotNetRef
         size: "large",
         text: "signin_with",
         shape: "rectangular",
-        width: 320
+        width: 320,
+        // The app is in English: without this Google labels the button in the browser's language.
+        locale: "en"
     });
 
     return true;

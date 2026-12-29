@@ -1,0 +1,69 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* Interactive 3D model of a formula on the flat light stage. Renders nothing inside the stage when there is no model. *@
+<div class="mc-stage @Class" style="height: @Height;">
+	@if (!string.IsNullOrWhiteSpace(ModelPath))
+	{
+		@if (!string.IsNullOrEmpty(Tag))
+		{
+			<span class="mc-stage-tag">@Tag</span>
+		}
+		<canvas id="@_canvasId" style="width: 100%; height: 100%;"></canvas>
+	}
+	else
+	{
+		<div class="mc-stage-msg">@EmptyText</div>
+	}
+</div>
+
+@code {
+	[Parameter] public string? ModelPath { get; set; }
+	[Parameter] public string Height { get; set; } = "220px";
+	[Parameter] public string? Tag { get; set; } = "3D model · drag to rotate";
+	[Parameter] public string EmptyText { get; set; } = "This formula has no 3D model yet.";
+	[Parameter] public string? Class { get; set; }
+
+	private readonly string _canvasId = $"stage-{Guid.NewGuid():N}";
+	private string? _loadedPath;
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (string.Equals(_loadedPath, ModelPath, StringComparison.Ordinal))
+		{
+			return;
+		}
+
+		try
+		{
+			if (_loadedPath != null)
+			{
+				await JS.InvokeVoidAsync("math3D.stopModel", _canvasId);
+			}
+
+			_loadedPath = ModelPath;
+
+			if (!string.IsNullOrWhiteSpace(ModelPath))
+			{
+				await JS.InvokeVoidAsync("math3D.loadModel", _canvasId, ModelPath);
+			}
+		}
+		catch (JSException)
+		{
+		}
+	}
+
+	public async ValueTask DisposeAsync()
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("math3D.stopModel", _canvasId);
+		}
+		catch (JSDisconnectedException)
+		{
+		}
+		catch (JSException)
+		{
+		}
+	}
+}

@@ -175,6 +175,8 @@ namespace MathChain.Blazor.Services
             await _js.InvokeVoidAsync("sessionStorage.removeItem", RoleKey);
             await _js.InvokeVoidAsync("sessionStorage.removeItem", TokenKey);
             await _js.InvokeVoidAsync("sessionStorage.removeItem", TokenExpiresAtKey);
+            // The last practised formula belongs to this account: the next one must not resume it.
+            await _js.InvokeVoidAsync("localStorage.removeItem", "mathchain_current_formula");
         }
 
         private async Task RemoveLegacyEntriesAsync()

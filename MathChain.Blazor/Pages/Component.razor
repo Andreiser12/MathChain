@@ -1,4 +1,5 @@
 <style>
+	/* ---------- formula tiles (shared by every chapter page) ---------- */
 	.formula-card {
 		position: relative;
 		cursor: pointer;
@@ -7,7 +8,7 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
-		border-radius: 8px;
+		border-radius: var(--mc-r-sm);
 		background-color: transparent;
 	}
 
@@ -18,6 +19,7 @@
 		justify-content: center;
 		align-items: center;
 		height: 100%;
+		color: var(--mc-chalk);
 	}
 
 	.formula-2d .katex-display {
@@ -31,22 +33,110 @@
 		white-space: nowrap;
 	}
 
-	#shared-3d-canvas {
-		position: fixed;
-		pointer-events: none;
-		display: none;
-		z-index: 100;
+	/* Legacy chapter pages render their tiles as MudCard Elevation 4 on #222222: bring them onto the surface scale. */
+	.mud-card:has(> .formula-card) {
+		background-color: var(--mc-surface) !important;
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md) !important;
+		transition: border-color 0.15s ease;
+	}
+
+	.mud-card:has(> .formula-card):hover {
+		border-color: var(--mc-rule);
+	}
+
+	/* ---------- formula dialog ---------- */
+	.mc-formula-dialog.mud-dialog {
+		background: var(--mc-surface);
+		border: 1px solid var(--mc-rule);
+		border-radius: var(--mc-r-md);
+	}
+
+	.mc-fd-title {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+	}
+
+	.mc-fd-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		gap: 22px;
+		align-items: stretch;
 	}
 
 	.formula-3d-dialog {
 		width: 100%;
-		height: 300px;
+		height: 360px;
 		position: relative;
 	}
 
 	.formula-3d-dialog canvas {
 		width: 100% !important;
 		height: 100% !important;
+		cursor: grab;
 	}
 
+	.formula-3d-dialog canvas:active {
+		cursor: grabbing;
+	}
+
+	.mc-fd-side {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	.mc-fd-formula {
+		background: var(--mc-ink);
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md);
+		padding: 18px 12px;
+		overflow-x: auto;
+		font-size: 1.35rem;
+		color: var(--mc-chalk);
+	}
+
+	.mc-fd-formula .katex-display {
+		margin: 0;
+	}
+
+	.mc-fd-desc {
+		color: var(--mc-muted);
+		line-height: 1.6;
+		margin: 0;
+		max-width: 60ch;
+	}
+
+	.mc-fd-seen {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--mc-easy);
+		font-size: 0.875rem;
+	}
+
+	.mc-fd-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: 4px 8px 8px;
+	}
+
+	.mc-fd-spacer {
+		flex: 1 1 auto;
+	}
+
+	@@media (max-width: 760px) {
+		.mc-fd-body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.formula-3d-dialog {
+			height: 260px;
+		}
+	}
 </style>

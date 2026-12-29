@@ -1,0 +1,81 @@
+.mc-wallet {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mc-net {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    color: var(--mc-chain);
+    background: var(--mc-chain-tint);
+    border-radius: 99px;
+    padding: 3px 10px;
+}
+
+.mc-net::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mc-easy);
+}
+
+.mc-acct {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-avatar {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: conic-gradient(from 40deg, #2370E8, #62D2FF, #4FC99A, #2370E8);
+}
+
+.mc-acct-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 0.82rem;
+    color: var(--mc-chalk);
+}
+
+.mc-acct-text small {
+    color: var(--mc-faint);
+    font-size: 0.74rem;
+}
+
+.mc-copy {
+    all: unset;
+    cursor: pointer;
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--mc-r-sm);
+    color: var(--mc-faint);
+}
+
+.mc-copy:hover {
+    color: var(--mc-chalk);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mc-copy:focus-visible {
+    outline: 2px solid var(--mc-primary-text);
+}
+
+.mc-copy svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+}

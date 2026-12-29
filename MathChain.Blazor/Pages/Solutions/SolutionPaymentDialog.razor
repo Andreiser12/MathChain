@@ -2,64 +2,187 @@
 @inject ApiService Api
 @inject IJSRuntime JS
 
-<MudDialog Style="background-color: #16213e; color: #ffffff;">
+<style>
+	.mc-pay.mud-dialog {
+		background: var(--mc-surface);
+		border: 1px solid var(--mc-rule);
+		border-radius: var(--mc-r-md);
+		color: var(--mc-chalk);
+	}
+
+	.mc-cost {
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md);
+		overflow: hidden;
+	}
+
+	.mc-cost-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 11px 16px;
+		font-size: 0.9rem;
+		color: var(--mc-muted);
+	}
+
+	.mc-cost-row + .mc-cost-row {
+		border-top: 1px solid var(--mc-rule-soft);
+	}
+
+	.mc-cost-row b {
+		color: var(--mc-chalk);
+		font-weight: 600;
+	}
+
+	.mc-cost-row.total {
+		background: var(--mc-ink);
+		color: var(--mc-chalk);
+		font-weight: 600;
+	}
+
+	.mc-cost-row .free {
+		color: var(--mc-easy);
+		font-weight: 600;
+	}
+
+	.mc-pay-note {
+		color: var(--mc-muted);
+		font-size: 0.85rem;
+		line-height: 1.55;
+		margin: 0;
+	}
+
+	.mc-tx-steps {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.mc-tx-steps li {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--mc-faint);
+		font-size: 0.9rem;
+	}
+
+	.mc-tx-steps .mark {
+		flex: none;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		border: 1px solid var(--mc-rule);
+		display: grid;
+		place-items: center;
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	.mc-tx-steps li.done {
+		color: var(--mc-muted);
+	}
+
+	.mc-tx-steps li.done .mark {
+		background: rgba(79, 201, 154, 0.14);
+		border-color: transparent;
+		color: var(--mc-easy);
+	}
+
+	.mc-tx-steps li.now {
+		color: var(--mc-chalk);
+		font-weight: 500;
+	}
+
+	.mc-tx-steps li.now .mark {
+		border: 2px solid var(--mc-primary-text);
+	}
+</style>
+
+<MudDialog Class="mc-pay">
 	<TitleContent>
-		<MudText Typo="Typo.h6" Style="color: #ffffff;">Step-by-step solution</MudText>
+		<span class="mc-h2">Step-by-step solution</span>
 	</TitleContent>
 	<DialogContent>
 		<MudStack Spacing="3" id="solution-payment">
 			@if (_state == PaymentState.Intro)
 			{
-				<MudText Typo="Typo.body1">
-					The solution of this @Difficulty.ToLowerInvariant() exercise costs
-					<b id="solution-price">@FormatAmount(Price) @TokenSymbol</b>.
-				</MudText>
-				<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
-					You pay with your Web3 wallet (for example MetaMask). The wallet only asks you to sign the payment;
-					MathChain pays the network fee. After the payment, the solution stays unlocked for your account.
-				</MudText>
+				<div class="mc-cost mc-num">
+					<div class="mc-cost-row"><span>Solution, @Difficulty.ToLowerInvariant() exercise</span><b>@FormatAmount(Price) @TokenSymbol</b></div>
+					<div class="mc-cost-row"><span>Network fee@(string.IsNullOrEmpty(_networkName) ? "" : $" on {_networkName}")</span><span class="free">Paid by MathChain</span></div>
+					<div class="mc-cost-row total"><span>You pay</span><b id="solution-price">@FormatAmount(Price) @TokenSymbol</b></div>
+				</div>
+				<p class="mc-pay-note">
+					Your wallet (for example MetaMask) asks you to sign the payment. Signing does not cost gas:
+					MathChain sends the transaction and pays the network fee. After the payment, the solution stays unlocked for your account.
+				</p>
 			}
 			else if (_state == PaymentState.NoWallet)
 			{
-				<MudAlert Severity="Severity.Info" id="payment-no-wallet">
+				<MudAlert Severity="Severity.Info" Variant="Variant.Outlined" id="payment-no-wallet">
 					A Web3 wallet such as MetaMask is needed to pay for solutions. Install a wallet extension and try again, or press Cancel.
 				</MudAlert>
 			}
 			else if (_state == PaymentState.NotEnoughFunds && _quote != null)
 			{
-				<MudAlert Severity="Severity.Warning" id="payment-low-balance">
+				<MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" id="payment-low-balance">
 					The wallet @ShortAddress(_quote.PayerAddress) has @FormatAmount(_quote.PayerBalance) @_quote.TokenSymbol,
 					but the solution costs @FormatAmount(_quote.Price) @_quote.TokenSymbol.
 				</MudAlert>
-				<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
+				<p class="mc-pay-note">
 					On @_quote.NetworkName you can get test @_quote.TokenSymbol from faucet.circle.com.
-				</MudText>
+				</p>
 			}
-			else if (_state == PaymentState.Working)
+			else if (_state == PaymentState.Working || _state == PaymentState.Done)
 			{
-				<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-					<MudProgressCircular Indeterminate="true" Size="Size.Small" Color="Color.Primary" />
-					<MudText Typo="Typo.body1" id="payment-progress">@_progress</MudText>
-				</MudStack>
-			}
-			else if (_state == PaymentState.Done)
-			{
-				<MudAlert Severity="Severity.Success" id="payment-done">The payment was confirmed. The solution is unlocked.</MudAlert>
+				<ol class="mc-tx-steps" aria-live="polite">
+					@for (int i = 0; i < StepLabels.Length; i++)
+					{
+						var stepNumber = i + 1;
+						<li class="@StepCss(stepNumber)">
+							<span class="mark">
+								@if (stepNumber < _step || _state == PaymentState.Done)
+								{
+									<MudIcon Icon="@Icons.Material.Rounded.Check" Style="font-size: 14px;" />
+								}
+								else
+								{
+									@stepNumber
+								}
+							</span>
+							<span>@StepLabels[i]</span>
+						</li>
+					}
+				</ol>
+
+				@if (_state == PaymentState.Working)
+				{
+					<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+						<MudProgressCircular Indeterminate="true" Size="Size.Small" Color="Color.Primary" />
+						<span class="mc-muted" id="payment-progress">@_progress</span>
+					</MudStack>
+				}
+				else
+				{
+					<MudAlert Severity="Severity.Success" Variant="Variant.Outlined" id="payment-done">The payment was confirmed. The solution is unlocked.</MudAlert>
+				}
 			}
 
 			@if (!string.IsNullOrEmpty(_transactionUrl))
 			{
-				<MudLink Href="@_transactionUrl" Target="_blank" Style="word-break: break-all;">View the transaction</MudLink>
+				<a class="mc-chain-link" href="@_transactionUrl" target="_blank" rel="noopener noreferrer" style="word-break: break-all;">View the transaction on the block explorer</a>
 			}
 
 			@if (!string.IsNullOrEmpty(_error))
 			{
-				<MudAlert Severity="Severity.Error" id="payment-error">@_error</MudAlert>
+				<MudAlert Severity="Severity.Error" Variant="Variant.Outlined" id="payment-error">@_error</MudAlert>
 			}
 		</MudStack>
 	</DialogContent>
 	<DialogActions>
-		<MudButton OnClick="Cancel" Variant="Variant.Outlined" Disabled="@(_state == PaymentState.Working)" id="payment-cancel">Cancel</MudButton>
+		<MudButton OnClick="Cancel" Variant="Variant.Text" Color="Color.Default" Disabled="@(_state == PaymentState.Working)" id="payment-cancel">Cancel</MudButton>
 		@if (_state == PaymentState.Intro || _state == PaymentState.NotEnoughFunds)
 		{
 			<MudButton OnClick="PayAsync" Variant="Variant.Filled" Color="Color.Primary" id="payment-confirm">
@@ -105,6 +228,38 @@
 	public string TokenSymbol { get; set; } = string.Empty;
 
 	private PaymentState _state = PaymentState.Intro;
+	private int _step;
+	private string? _networkName;
+
+	private string[] StepLabels => new[]
+	{
+		"Connect your wallet",
+		"Sign the payment in your wallet (no gas)",
+		string.IsNullOrEmpty(_networkName) ? "Send the transaction" : $"Send the transaction on {_networkName}",
+		"Confirmed on-chain"
+	};
+
+	private string StepCss(int stepNumber)
+	{
+		if (_state == PaymentState.Done || stepNumber < _step) return "done";
+		return stepNumber == _step ? "now" : "";
+	}
+
+	protected override async Task OnInitializedAsync()
+	{
+		try
+		{
+			var setup = await Api.GetSolutionSetupAsync();
+			if (setup.Success && setup.Data != null && !string.IsNullOrWhiteSpace(setup.Data.NetworkName))
+			{
+				_networkName = setup.Data.NetworkName;
+			}
+		}
+		catch
+		{
+			// The network name only labels the cost breakdown.
+		}
+	}
 	private SolutionQuoteDto? _quote;
 	private string _progress = string.Empty;
 	private string? _error;
@@ -114,6 +269,7 @@
 	{
 		_error = null;
 		_state = PaymentState.Working;
+		_step = 1;
 		_progress = "Connecting to your wallet...";
 		StateHasChanged();
 
@@ -155,6 +311,7 @@
 			return;
 		}
 
+		_step = 2;
 		_progress = "Confirm the payment in your wallet...";
 		StateHasChanged();
 
@@ -176,6 +333,7 @@
 			return;
 		}
 
+		_step = 3;
 		_progress = "Sending the payment to the blockchain...";
 		StateHasChanged();
 
@@ -220,6 +378,7 @@
 				return;
 			}
 
+			_step = 4;
 			_progress = "Waiting for the blockchain to confirm the payment...";
 			StateHasChanged();
 			await Task.Delay(StatusCheckDelayMilliseconds);

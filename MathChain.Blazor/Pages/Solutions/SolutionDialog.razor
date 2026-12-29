@@ -3,9 +3,53 @@
 @inject ApiService Api
 @inject IJSRuntime JS
 
-<MudDialog Style="background-color: #16213e; color: #ffffff;">
+<style>
+	.mc-solution.mud-dialog {
+		background: var(--mc-surface);
+		border: 1px solid var(--mc-rule);
+		border-radius: var(--mc-r-md);
+		color: var(--mc-chalk);
+	}
+
+	.mc-solution .solution-step {
+		display: grid;
+		grid-template-columns: 28px minmax(0, 1fr);
+		gap: 4px 12px;
+		padding-top: 14px;
+		border-top: 1px solid var(--mc-rule-soft);
+	}
+
+	.mc-solution .solution-step .n {
+		grid-row: span 3;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		border: 1px solid var(--mc-rule);
+		display: grid;
+		place-items: center;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--mc-muted);
+	}
+
+	.mc-solution #solution-exercise {
+		background: var(--mc-ink);
+		border: 1px solid var(--mc-rule-soft);
+		border-radius: var(--mc-r-md);
+		padding: 14px;
+		overflow-x: auto;
+	}
+
+	.mc-solution #solution-answer {
+		background: var(--mc-primary-tint);
+		border-radius: var(--mc-r-sm);
+		padding: 12px 14px;
+	}
+</style>
+
+<MudDialog Class="mc-solution">
 	<TitleContent>
-		<MudText Typo="Typo.h6" Style="color: #ffffff;">Step-by-step solution</MudText>
+		<span class="mc-h2">Step-by-step solution</span>
 	</TitleContent>
 	<DialogContent>
 		@if (_solution == null && _error == null)
@@ -14,7 +58,7 @@
 		}
 		else if (_error != null)
 		{
-			<MudAlert Severity="Severity.Error" id="solution-error">@_error</MudAlert>
+			<MudAlert Severity="Severity.Error" Variant="Variant.Outlined" id="solution-error">@_error</MudAlert>
 		}
 		else
 		{
@@ -26,7 +70,7 @@
 					var number = i + 1;
 					var elementId = StepElementId(i);
 					<div class="solution-step">
-						<MudText Typo="Typo.subtitle1" Style="color: #90caf9;">Step @number</MudText>
+						<span class="n mc-num" aria-label="@($"Step {number}")">@number</span>
 						<MudText Typo="Typo.body1">@step.Text</MudText>
 						@if (!string.IsNullOrEmpty(step.Latex))
 						{

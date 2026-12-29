@@ -8,54 +8,330 @@
 @inject IDialogService DialogService
 @implements IDisposable
 
-<MudContainer MaxWidth="MaxWidth.Small" Class="mt-16">
-	<MudPaper Elevation="4" Class="pa-8 d-flex flex-column align-center gap-4" Style="background-color: #16213e; color: #ffffff; border-radius: 8px;">
-		<MudText Typo="Typo.h4" Style="font-weight: 600; color: #ffffff;">Connect Wallet</MudText>
-		<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.6); text-align: center;">
-			Alege portofelul pentru a te conecta în MathChain
-		</MudText>
+<PageTitle>Sign in - MathChain</PageTitle>
 
-		<MudStack Spacing="3" Class="w-100 mt-2" Style="max-width: 320px;">
-			<MudButton Variant="Variant.Filled"
-					   Style="background-color: #f6851b; color: #ffffff; font-weight: 600; text-transform: none; font-size: 1.05rem;"
-					   FullWidth="true"
-					   Size="Size.Large"
-					   StartIcon="@Icons.Material.Filled.AccountBalanceWallet"
-					   OnClick='() => ConnectWithWallet("metamask")'>
-				Connect MetaMask
-			</MudButton>
+<style>
+	.mc-login {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		min-height: 100vh;
+	}
 
-			<MudButton Variant="Variant.Filled"
-					   Style="background-color: #ab9ff2; color: #1a1a2e; font-weight: 600; text-transform: none; font-size: 1.05rem;"
-					   FullWidth="true"
-					   Size="Size.Large"
-					   StartIcon="@Icons.Material.Filled.Token"
-					   OnClick='() => ConnectWithWallet("phantom")'>
-				Connect Phantom
-			</MudButton>
-		</MudStack>
+	.mc-login-art {
+		display: flex;
+		flex-direction: column;
+		padding: 56px 64px;
+		border-right: 1px solid var(--mc-rule-soft);
+		/* squared maths-notebook paper */
+		background-color: var(--mc-ink);
+		background-image: linear-gradient(var(--mc-rule-soft) 1px, transparent 1px),
+			linear-gradient(90deg, var(--mc-rule-soft) 1px, transparent 1px);
+		background-size: 32px 32px;
+	}
 
-		@if (_googleAvailable)
-		{
-			<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.6);">or</MudText>
+	.mc-login-art .mc-brand {
+		padding: 0;
+		font: 600 1.6rem/1 var(--mc-serif);
+		color: var(--mc-chalk);
+	}
+
+	.mc-login-art .mc-brand span {
+		color: var(--mc-primary-text);
+	}
+
+	.mc-login-hero {
+		margin: auto 0;
+		max-width: 600px;
+	}
+
+	.mc-login-tex {
+		font-size: 3.4rem;
+		margin-bottom: 36px;
+		color: var(--mc-chalk);
+		/* scroll sideways only on narrow screens; never a vertical scrollbar beside the formula */
+		overflow-x: auto;
+		overflow-y: hidden;
+		padding: 0.1em 0;
+	}
+
+	.mc-login-tex .katex-display {
+		text-align: left;
+		margin: 0;
+	}
+
+	.mc-login-tex .katex-display > .katex {
+		text-align: left;
+	}
+
+	.mc-login-hero h1 {
+		font: 500 2.9rem/1.08 var(--mc-serif);
+		letter-spacing: -0.015em;
+		color: var(--mc-chalk);
+		margin: 0;
+	}
+
+	.mc-login-hero p {
+		color: var(--mc-muted);
+		font-size: 1.05rem;
+		margin: 14px 0 0;
+		max-width: 52ch;
+	}
+
+	.mc-login-form {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 48px 32px;
+		background: var(--mc-surface);
+	}
+
+	.mc-login-box {
+		width: 100%;
+		max-width: 400px;
+	}
+
+	.mc-login-box h2 {
+		font: 500 2rem/1.15 var(--mc-serif);
+		color: var(--mc-chalk);
+		margin: 0;
+	}
+
+	.mc-login-box > p {
+		color: var(--mc-muted);
+		margin: 8px 0 0;
+	}
+
+	.mc-login-steps {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 22px;
+		margin: 26px 0 0;
+		padding: 0;
+		font-size: 0.875rem;
+		color: var(--mc-faint);
+	}
+
+	.mc-login-steps li {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.mc-login-steps i {
+		font-style: normal;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		border: 1px solid var(--mc-rule);
+		display: grid;
+		place-items: center;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.mc-login-steps li.on {
+		color: var(--mc-chalk);
+	}
+
+	.mc-login-steps li.on i {
+		background: var(--mc-primary);
+		border-color: var(--mc-primary);
+		color: #fff;
+	}
+
+	.mc-wallets {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-top: 16px;
+	}
+
+	.mc-wbtn {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+		height: 60px;
+		border-radius: var(--mc-r-md);
+		border: 1px solid var(--mc-rule);
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 0 18px;
+		font-weight: 600;
+		font-size: 1rem;
+		color: var(--mc-chalk);
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.mc-wbtn:hover:not(:disabled) {
+		border-color: var(--mc-muted);
+	}
+
+	.mc-wbtn:focus-visible {
+		outline: 2px solid var(--mc-primary-text);
+		outline-offset: 2px;
+	}
+
+	.mc-wbtn:disabled {
+		cursor: progress;
+		opacity: 0.7;
+	}
+
+	.mc-wbtn .logo {
+		width: 30px;
+		height: 30px;
+		border-radius: 8px;
+		display: grid;
+		place-items: center;
+		font-size: 0.95rem;
+		flex: none;
+	}
+
+	.mc-wbtn small {
+		margin-left: auto;
+		color: var(--mc-faint);
+		font-weight: 500;
+		font-size: 0.8rem;
+	}
+
+	.mc-wbtn.primary {
+		background: var(--mc-primary);
+		border-color: var(--mc-primary);
+		color: #fff;
+	}
+
+	.mc-wbtn.primary:hover:not(:disabled) {
+		background: #1A5CC4;
+		border-color: #1A5CC4;
+	}
+
+	.mc-wbtn.primary small {
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.mc-login-or {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--mc-faint);
+		font-size: 0.85rem;
+		margin: 18px 0 12px;
+	}
+
+	.mc-login-or::before,
+	.mc-login-or::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: var(--mc-rule-soft);
+	}
+
+	.mc-login-note {
+		margin-top: 28px;
+		padding-top: 20px;
+		border-top: 1px solid var(--mc-rule-soft);
+		color: var(--mc-muted);
+		font-size: 0.85rem;
+		line-height: 1.55;
+		display: flex;
+		gap: 10px;
+	}
+
+	.mc-login-note svg {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		stroke: var(--mc-easy);
+		fill: none;
+		stroke-width: 1.8;
+		margin-top: 1px;
+	}
+
+	@@media (max-width: 960px) {
+		.mc-login {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		<div id="@GoogleButtonId"></div>
-
-		@if (!string.IsNullOrEmpty(_address))
-		{
-			<MudText Typo="Typo.body1"
-					 Color="Color.Success" Class="mt-2">
-				Connected: @_address[..8]...
-			</MudText>
+		.mc-login-art {
+			padding: 32px 24px;
+			border-right: none;
+			border-bottom: 1px solid var(--mc-rule-soft);
 		}
 
-		@if (!string.IsNullOrEmpty(_errorMessage))
-		{
-			<MudAlert Severity="Severity.Error" Class="mt-2 w-100">@_errorMessage</MudAlert>
+		.mc-login-hero {
+			margin-top: 32px;
 		}
-	</MudPaper>
-</MudContainer>
+
+		.mc-login-tex {
+			font-size: 2.2rem;
+			margin-bottom: 20px;
+		}
+
+		.mc-login-hero h1 {
+			font-size: 2.1rem;
+		}
+	}
+</style>
+
+<div class="mc-login">
+	<section class="mc-login-art">
+		<div class="mc-brand">Math<span>chain</span></div>
+		<div class="mc-login-hero">
+			<div class="mc-login-tex" id="login-hero-tex"></div>
+			<h1>Prepare for the admission exam, one formula at a time</h1>
+			<p>Practise each formula with exercises from easy to hard and get instant feedback. Key formulas come with interactive 3D models, and chapter certificates are issued on-chain to your wallet.</p>
+		</div>
+	</section>
+
+	<section class="mc-login-form">
+		<div class="mc-login-box">
+			<h2>Sign in with your wallet</h2>
+			<p>No password needed. Your wallet address is your account.</p>
+
+			<ol class="mc-login-steps" aria-label="Sign-in steps">
+				<li class="@(_step <= 1 ? "on" : "")"><i>1</i>Connect a wallet</li>
+				<li class="@(_step == 2 ? "on" : "")"><i>2</i>Sign the login message</li>
+			</ol>
+
+			<div class="mc-wallets">
+				<button type="button" class="mc-wbtn primary" id="connect-metamask" disabled="@_connecting"
+						@onclick='() => ConnectWithWallet("metamask")'>
+					<span class="logo" style="background: #F6851B; color: #fff;">M</span>
+					Continue with MetaMask
+					<small>@WalletHint(_wallets?.MetaMask)</small>
+				</button>
+				<button type="button" class="mc-wbtn" id="connect-phantom" disabled="@_connecting"
+						@onclick='() => ConnectWithWallet("phantom")'>
+					<span class="logo" style="background: #AB9FF2; color: #1B1340;">P</span>
+					Continue with Phantom
+					<small>@WalletHint(_wallets?.Phantom)</small>
+				</button>
+			</div>
+
+			@if (_googleAvailable)
+			{
+				<div class="mc-login-or">or</div>
+			}
+			<div id="@GoogleButtonId"></div>
+
+			@if (!string.IsNullOrEmpty(_address) && string.IsNullOrEmpty(_errorMessage))
+			{
+				<div class="mc-muted mt-3 mc-num">Connected: @ShortAddress(_address)</div>
+			}
+
+			@if (!string.IsNullOrEmpty(_errorMessage))
+			{
+				<MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="mt-4">@_errorMessage</MudAlert>
+			}
+
+			<div class="mc-login-note">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>
+				<span>Signing the login message is free: it is not a transaction and costs no gas. MathChain never asks for your recovery phrase.</span>
+			</div>
+		</div>
+	</section>
+</div>
 
 @code {
 	const string GoogleButtonId = "google-signin-button";
@@ -63,6 +339,25 @@
 	string _address = string.Empty;
 	string _errorMessage = string.Empty;
 	bool _googleAvailable;
+	bool _connecting;
+	int _step = 1;
+	WalletAvailability? _wallets;
+
+	private sealed class WalletAvailability
+	{
+		public bool MetaMask { get; set; }
+		public bool Phantom { get; set; }
+	}
+
+	private static string WalletHint(bool? detected) => detected switch
+	{
+		true => "Detected",
+		false => "Not installed",
+		_ => string.Empty
+	};
+
+	private static string ShortAddress(string address) =>
+		address.Length > 12 ? $"{address[..6]}…{address[^4..]}" : address;
 	DotNetObjectReference<Login>? _dotNetReference;
 
 	protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -70,6 +365,16 @@
 		if (!firstRender)
 		{
 			return;
+		}
+
+		try
+		{
+			await JS.InvokeVoidAsync("renderFormula", "login-hero-tex", @"\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^{n}=e");
+			_wallets = await JS.InvokeAsync<WalletAvailability>("detectWallets");
+			StateHasChanged();
+		}
+		catch (JSException)
+		{
 		}
 
 		var providers = await Api.GetSignInProvidersAsync();
@@ -173,6 +478,8 @@
 	async Task ConnectWithWallet(string walletType)
 	{
 		_errorMessage = string.Empty;
+		_connecting = true;
+		_step = 1;
 
 		try
 		{
@@ -182,7 +489,7 @@
 			if (string.IsNullOrEmpty(_address))
 			{
 				string walletName = walletType == "phantom" ? "Phantom" : "MetaMask";
-				_errorMessage = $"Conexiunea cu {walletName} nu a fost confirmată. Verifică popup-ul extensiei (sau dacă portofelul este deblocat) și încearcă din nou.";
+				_errorMessage = $"{walletName} did not confirm the connection. Check the extension pop-up, make sure the wallet is unlocked, and try again.";
 				return;
 			}
 
@@ -196,7 +503,7 @@
 
 				if (result == null || result.Canceled || result.Data == null)
 				{
-					_errorMessage = "Trebuie să selectezi un rol pentru a continua.";
+					_errorMessage = "Choose a role to continue.";
 					return;
 				}
 
@@ -225,6 +532,8 @@
 			}
 
 			string signature;
+			_step = 2;
+			StateHasChanged();
 
 			try
 			{
@@ -241,7 +550,7 @@
 
 			if (auth == null)
 			{
-				_errorMessage = "Nu s-a putut finaliza autentificarea. Te rugăm să încerci din nou.";
+				_errorMessage = "The sign-in could not be completed. Try again.";
 				return;
 			}
 
@@ -260,18 +569,26 @@
 		}
 		catch (JSException jsEx)
 		{
-			_errorMessage = $"Eroare JavaScript la conectare: {jsEx.Message}";
+			_errorMessage = $"The wallet returned an error: {jsEx.Message}";
 			Console.WriteLine($"JSException: {jsEx.Message}");
 		}
 		catch (HttpRequestException httpEx)
 		{
-			_errorMessage = $"Eroare API Server ({httpEx.StatusCode}): Asigură-te că backend-ul rulează.";
+			_errorMessage = $"The server could not be reached ({httpEx.StatusCode}). Make sure the API is running.";
 			Console.WriteLine($"HttpRequestException: {httpEx.Message}");
 		}
 		catch (Exception ex)
 		{
-			_errorMessage = $"A apărut o eroare la autentificare: {ex.Message}";
+			_errorMessage = $"Sign-in failed: {ex.Message}";
 			Console.WriteLine($"Exception: {ex.Message}");
+		}
+		finally
+		{
+			_connecting = false;
+			if (!string.IsNullOrEmpty(_errorMessage))
+			{
+				_step = 1;
+			}
 		}
 	}
 }

@@ -1,0 +1,85 @@
+@inject AppSession Session
+@inject ApiService Api
+@inject IJSRuntime JS
+
+@* Wallet and network, always visible in the sidebar footer. Only real data: the network comes from the API setup,
+   the address from the session. No balance is shown because the API does not expose the payment token balance. *@
+<div class="mc-wallet" id="wallet-chip">
+	@if (!string.IsNullOrEmpty(_networkName))
+	{
+		<span class="mc-net" title="@($"Chain {_chainId}")">@_networkName</span>
+	}
+	<div class="mc-acct">
+		<div class="mc-avatar" aria-hidden="true"></div>
+		<div class="mc-acct-text">
+			<span class="mc-num mc-addr" title="@Session.WalletAddress">@ShortAddress(Session.WalletAddress)</span>
+			<small>@RoleLabel</small>
+		</div>
+		<button class="mc-copy" type="button" aria-label="Copy wallet address" title="@(_copied ? "Copied" : "Copy address")" @onclick="CopyAsync">
+			@if (_copied)
+			{
+				<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+			}
+			else
+			{
+				<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" /></svg>
+			}
+		</button>
+	</div>
+</div>
+
+@code {
+	private string? _networkName;
+	private long _chainId;
+	private bool _copied;
+
+	private string RoleLabel => Session.Role switch
+	{
+		UserRole.Admin => "Admin",
+		UserRole.Teacher => "Teacher",
+		_ => "Student"
+	};
+
+	protected override async Task OnInitializedAsync()
+	{
+		try
+		{
+			var setup = await Api.GetSolutionSetupAsync();
+			if (setup.Success && setup.Data != null && !string.IsNullOrWhiteSpace(setup.Data.NetworkName))
+			{
+				_networkName = setup.Data.NetworkName;
+				_chainId = setup.Data.ChainId;
+			}
+		}
+		catch
+		{
+			// The network badge is informative; the sidebar works without it.
+		}
+	}
+
+	private async Task CopyAsync()
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("navigator.clipboard.writeText", Session.WalletAddress);
+			_copied = true;
+			StateHasChanged();
+			await Task.Delay(1500);
+			_copied = false;
+		}
+		catch
+		{
+			_copied = false;
+		}
+	}
+
+	private static string ShortAddress(string? address)
+	{
+		if (string.IsNullOrEmpty(address) || address.Length < 12)
+		{
+			return address ?? string.Empty;
+		}
+
+		return $"{address[..6]}…{address[^4..]}";
+	}
+}

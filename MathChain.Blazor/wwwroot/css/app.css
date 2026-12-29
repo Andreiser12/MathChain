@@ -1,5 +1,92 @@
+/* ==========================================================================
+   MathChain design tokens. Keep in step with Layout/AppTheme.cs.
+   ========================================================================== */
+:root {
+    --mc-ink: #0F1730;
+    --mc-surface: #16213E;
+    --mc-surface-2: #1C2B52;
+    --mc-surface-hover: #26386A;
+    --mc-rule: #2A3D6A;
+    --mc-rule-soft: #20305A;
+    --mc-chalk: #EAF0FB;
+    --mc-muted: #95A4C6;
+    --mc-faint: #64759E;
+    --mc-primary: #2370E8;
+    --mc-primary-text: #3D8BFF;
+    --mc-primary-tint: rgba(61, 139, 255, 0.12);
+    --mc-chain: #62D2FF;
+    --mc-chain-tint: rgba(98, 210, 255, 0.10);
+    --mc-easy: #4FC99A;
+    --mc-medium: #F2B84B;
+    --mc-hard: #F0776B;
+    --mc-stage: #4E4A45;
+    --mc-stage-rule: #65605A;
+    --mc-stage-text: #C4BEB6;
+    --mc-r-sm: 6px;
+    --mc-r-md: 10px;
+    --mc-serif: "Newsreader", Georgia, serif;
+    --mc-sans: "Instrument Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: var(--mc-sans);
+    background: var(--mc-ink);
+    color: var(--mc-chalk);
+    -webkit-font-smoothing: antialiased;
+}
+
+.mc-num { font-variant-numeric: tabular-nums; }
+
+/* Flat surfaces: the theme removes low elevations, borders separate the panels instead. */
+.mud-card,
+.mud-paper.mud-elevation-1, .mud-paper.mud-elevation-2, .mud-paper.mud-elevation-3,
+.mud-paper.mud-elevation-4, .mud-paper.mud-elevation-5, .mud-paper.mud-elevation-6 {
+    border: 1px solid var(--mc-rule-soft);
+}
+
+:focus-visible {
+    outline: 2px solid var(--mc-primary-text);
+    outline-offset: 2px;
+}
+
+/* ---------- page header ---------- */
+.mc-page { padding: 28px 40px 48px; max-width: 1480px; }
+.mc-crumbs { color: var(--mc-faint); font-size: 0.85rem; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-crumbs a { color: var(--mc-muted); text-decoration: none; }
+.mc-crumbs a:hover { color: var(--mc-chalk); }
+.mc-crumbs .sep { color: var(--mc-faint); }
+.mc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+.mc-title { font: 500 2.5rem/1.1 var(--mc-serif); letter-spacing: -0.015em; color: var(--mc-chalk); margin: 0; }
+.mc-lede { color: var(--mc-muted); margin-top: 6px; font-size: 0.97rem; max-width: 760px; }
+.mc-h2 { font: 500 1.375rem/1.2 var(--mc-serif); color: var(--mc-chalk); margin: 0; }
+
+/* ---------- panels ---------- */
+.mc-panel { background: var(--mc-surface); border: 1px solid var(--mc-rule-soft); border-radius: var(--mc-r-md); }
+.mc-muted { color: var(--mc-muted); }
+.mc-faint { color: var(--mc-faint); }
+.mc-chain-link { color: var(--mc-chain); font-weight: 500; text-decoration: none; }
+.mc-chain-link:hover { text-decoration: underline; }
+
+/* ---------- segmented control ---------- */
+.mc-seg { display: inline-flex; background: var(--mc-surface); border: 1px solid var(--mc-rule-soft); border-radius: 8px; padding: 3px; }
+.mc-seg button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 6px; color: var(--mc-muted); font-weight: 500; font-size: 0.875rem; }
+.mc-seg button.on { background: var(--mc-surface-2); color: var(--mc-chalk); }
+.mc-seg button:focus-visible { outline: 2px solid var(--mc-primary-text); }
+
+/* ---------- progress ---------- */
+.mc-bar { height: 6px; background: var(--mc-rule-soft); border-radius: 3px; overflow: hidden; display: flex; }
+.mc-bar > i { display: block; height: 100%; }
+.mc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---------- 3D stage: flat light lightbox so black and dark blue materials stay readable ---------- */
+.mc-stage { position: relative; background: var(--mc-stage); border: 1px solid var(--mc-rule-soft); border-radius: var(--mc-r-md); overflow: hidden; }
+.mc-stage canvas { display: block; }
+.mc-stage-tag { position: absolute; top: 8px; left: 10px; z-index: 2; font-size: 0.72rem; font-weight: 600; color: #9DC1FF; }
+.mc-stage-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mc-stage-text); font-size: 0.85rem; }
+
+@media (max-width: 700px) {
+    .mc-page { padding: 18px 16px 40px; }
+    .mc-title { font-size: 2rem; }
 }
 
 h1:focus {
@@ -7,7 +94,7 @@ h1:focus {
 }
 
 a, .btn-link {
-    color: #0071c1;
+    color: var(--mc-primary-text);
 }
 
 .btn-primary {
@@ -75,14 +162,14 @@ a, .btn-link {
 
     .loading-progress circle {
         fill: none;
-        stroke: #e0e0e0;
+        stroke: var(--mc-rule);
         stroke-width: 0.6rem;
         transform-origin: 50% 50%;
         transform: rotate(-90deg);
     }
 
         .loading-progress circle:last-child {
-            stroke: #1b6ec2;
+            stroke: var(--mc-primary);
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
             transition: stroke-dasharray 0.05s ease-in-out;
         }
@@ -104,8 +191,8 @@ code {
 
 /* Full-width class details tabs */
 .full-width-tabs .mud-tabs-tabbar {
-    background-color: #232238 !important;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    background-color: var(--mc-surface) !important;
+    border-bottom: 1px solid var(--mc-rule-soft);
     width: 100% !important;
 }
 
@@ -133,37 +220,38 @@ code {
     max-width: none !important;
     min-width: 0 !important;
     width: 100% !important;
-    color: #b0b0c0 !important;
+    color: var(--mc-muted) !important;
     font-size: 1.05rem !important;
     font-weight: 500 !important;
-    text-transform: uppercase !important;
+    text-transform: none !important;
     min-height: 48px !important;
     justify-content: center !important;
 }
 
 .full-width-tabs .mud-tab.mud-tab-active {
-    color: #9c88ff !important;
+    color: var(--mc-chalk) !important;
 }
 
 /* Materials Tab Styling */
 .btn-add-material {
-    background-color: #005ea6 !important;
+    background-color: var(--mc-primary) !important;
     color: #ffffff !important;
     font-size: 1.25rem !important;
     font-weight: 500 !important;
     text-transform: none !important;
     padding: 10px 24px !important;
-    border-radius: 0px !important;
+    border-radius: var(--mc-r-sm) !important;
 }
 
 .btn-add-material:hover {
-    background-color: #004e8a !important;
+    background-color: #1A5CC4 !important;
 }
 
 .week-card {
-    background-color: #005ea6 !important;
-    color: #ffffff !important;
-    border-radius: 0px !important;
+    background-color: var(--mc-surface) !important;
+    color: var(--mc-chalk) !important;
+    border: 1px solid var(--mc-rule-soft);
+    border-radius: var(--mc-r-md) !important;
 }
 
 .week-header {
@@ -171,9 +259,9 @@ code {
 }
 
 .week-toggle-btn {
-    background-color: #00447a !important;
-    color: #ffffff !important;
-    border-radius: 0px !important;
+    background-color: var(--mc-surface-2) !important;
+    color: var(--mc-chalk) !important;
+    border-radius: var(--mc-r-sm) !important;
     width: 54px !important;
     height: 54px !important;
 }
@@ -181,30 +269,174 @@ code {
 .week-title {
     font-size: 1.3rem !important;
     font-weight: 500 !important;
-    color: #ffffff !important;
+    color: var(--mc-chalk) !important;
 }
 
 .btn-delete-week,
 .btn-delete-material {
-    color: #e53935 !important;
+    color: var(--mc-hard) !important;
 }
 
 .collapse-content {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--mc-rule-soft);
 }
 
 .material-item-row {
     padding-left: 54px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--mc-rule-soft);
 }
 
 .material-title {
     font-size: 1.2rem !important;
-    color: #ffffff !important;
+    color: var(--mc-chalk) !important;
 }
 
 .empty-materials-text {
     font-size: 1.05rem !important;
-    color: rgba(255, 255, 255, 0.6) !important;
+    color: var(--mc-muted) !important;
     padding-left: 54px;
+}
+
+/* ==========================================================================
+   App shell (MainLayout): sidebar, wallet footer, mobile bar.
+   Global because MudBlazor renders the drawer and nav links, which scoped CSS cannot reach.
+   ========================================================================== */
+
+.mc-side.mud-drawer {
+    background: var(--mc-ink);
+    border-right: 1px solid var(--mc-rule-soft);
+}
+
+.mc-side-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    height: 100%;
+    padding: 26px 14px 18px;
+}
+
+.mc-brand {
+    font: 600 1.4rem/1 var(--mc-serif);
+    letter-spacing: -0.01em;
+    color: var(--mc-chalk);
+    text-decoration: none;
+    padding: 0 12px;
+}
+
+.mc-brand span {
+    color: var(--mc-primary-text);
+}
+
+.mc-brand-small {
+    font-size: 1.15rem;
+    padding: 0 4px;
+}
+
+.mc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mc-nav-group {
+    color: var(--mc-faint);
+    font-size: 0.78rem;
+    padding: 0 12px 6px;
+}
+
+.mc-nav .mud-nav-link {
+    border-radius: var(--mc-r-sm);
+    padding: 8px 12px;
+    color: var(--mc-muted);
+    font-weight: 500;
+    min-height: 40px;
+}
+
+.mc-nav .mud-nav-link .mud-nav-link-icon {
+    color: var(--mc-muted);
+    font-size: 1.2rem;
+    margin-right: 0;
+}
+
+.mc-nav .mud-nav-link .mud-nav-link-text {
+    margin-left: 12px;
+    font-size: 0.94rem;
+}
+
+.mc-nav .mud-nav-link:hover:not(.mud-nav-link-disabled) {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--mc-chalk);
+}
+
+.mc-nav .mud-nav-link.active:not(.mud-nav-link-disabled) {
+    background: var(--mc-surface-2);
+    color: var(--mc-chalk);
+}
+
+.mc-nav .mud-nav-link.active .mud-nav-link-icon {
+    color: var(--mc-primary-text);
+}
+
+.mc-nav .mc-nav-disconnect .mud-nav-link,
+.mc-nav .mc-nav-disconnect .mud-nav-link .mud-nav-link-icon,
+.mc-nav .mud-nav-link.mc-nav-disconnect,
+.mc-nav .mud-nav-link.mc-nav-disconnect .mud-nav-link-icon {
+    color: var(--mc-hard);
+}
+
+.mc-side-foot {
+    margin-top: auto;
+    border-top: 1px solid var(--mc-rule-soft);
+    padding: 16px 6px 0;
+}
+
+/* Mobile bar: only below the md breakpoint, where the drawer is temporary. */
+.mc-mobile-bar.mud-appbar {
+    background: var(--mc-ink);
+    border-bottom: 1px solid var(--mc-rule-soft);
+}
+
+@media (min-width: 960px) {
+    .mc-mobile-bar.mud-appbar {
+        display: none;
+    }
+
+    .mc-main.mud-main-content {
+        padding-top: 0;
+    }
+}
+
+.mc-main.mud-main-content {
+    min-height: 100vh;
+}
+
+.mc-back {
+    padding: 14px 32px 0;
+}
+
+@media (max-width: 700px) {
+    .mc-back {
+        padding: 10px 8px 0;
+    }
+}
+
+/* Empty, locked and not-found states */
+.mc-empty {
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-seg button { white-space: nowrap; }
+
+/* Squared maths-notebook paper: chapter emblems, formula tiles and the 2D formula view. */
+.mc-notebook {
+    background-color: #131B2F;
+    background-image: linear-gradient(var(--mc-rule-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--mc-rule-soft) 1px, transparent 1px);
+    background-size: 23px 23px;
+    background-position: -1px -1px;
 }

@@ -6,10 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MathChain</title>
     <base href="/" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/app.css?v=20261230_4" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link href="MathChain.Blazor.styles.css" rel="stylesheet" />
 </head>
@@ -53,6 +55,20 @@
             }
         };
 
+        // Renders every [data-tex] element under root (chapter card emblems). Redraws an element only when its
+        // formula changed, because Blazor reuses elements when the page shows another chapter.
+        window.renderTexIn = function (rootSelector) {
+            const root = rootSelector ? document.querySelector(rootSelector) : document;
+            if (!root || !window.katex) return;
+            root.querySelectorAll('[data-tex]').forEach(el => {
+                const tex = el.getAttribute('data-tex');
+                if (el.dataset.drawn === tex) return;
+                el.innerHTML = '';
+                katex.render(tex, el, { displayMode: true, throwOnError: false });
+                el.dataset.drawn = tex;
+            });
+        };
+
         window.autoScaleFormulas = async function () {
             await document.fonts.ready;
 
@@ -75,19 +91,12 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/postprocessing/EffectComposer.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/postprocessing/RenderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/postprocessing/ShaderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/shaders/CopyShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.138.0/examples/js/environments/RoomEnvironment.js"></script>
-    <script src="js/math3D.js?v=20261122_1"></script>
+    <script src="js/math3D.js?v=20261230_9"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    <script src="js/wallet.js?v=20261122_1"></script>
+    <script src="js/wallet.js?v=20261229_2"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="js/googleSignIn.js?v=20261114_1"></script>
+    <script src="js/googleSignIn.js?v=20261230_1"></script>
     <script src="js/filePreview.js?v=20261210_1"></script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>

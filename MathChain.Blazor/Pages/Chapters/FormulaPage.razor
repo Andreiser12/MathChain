@@ -1,0 +1,702 @@
+@page "/chapters/{ChapterSlug}/formulas/{FormulaKey}"
+@using MathChain.Blazor.DTOs
+@implements IAsyncDisposable
+@inject AppSession Session
+@inject ApiService Api
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject ISnackbar Snackbar
+
+<PageTitle>@(_formula?.Title ?? "Formula") - MathChain</PageTitle>
+
+<style>
+	.mc-fp-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 352px;
+		gap: 20px;
+		align-items: start;
+	}
+
+	.mc-fp-stage {
+		position: relative;
+		height: 540px;
+	}
+
+	.mc-fp-stage:fullscreen {
+		height: 100vh;
+		border-radius: 0;
+	}
+
+	.mc-fp-model {
+		position: absolute;
+		inset: 56px 0 48px;
+	}
+
+	.mc-fp-model canvas {
+		display: block;
+		width: 100% !important;
+		height: 100% !important;
+		cursor: grab;
+	}
+
+	.mc-fp-model canvas:active {
+		cursor: grabbing;
+	}
+
+	.mc-fp-2d {
+		position: absolute;
+		inset: 56px 24px 48px;
+		display: grid;
+		place-items: center;
+		font-size: 2.6rem;
+		color: #EDEFF3;
+		overflow: auto;
+	}
+
+	.mc-fp-top,
+	.mc-fp-bottom {
+		position: absolute;
+		left: 18px;
+		right: 18px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		z-index: 2;
+	}
+
+	.mc-fp-top {
+		top: 14px;
+	}
+
+	.mc-fp-bottom {
+		bottom: 14px;
+		color: var(--mc-stage-text);
+		font-size: 0.8rem;
+	}
+
+
+
+
+	.mc-fp-paper {
+		--mc-stage-text: var(--mc-muted);
+		--mc-stage-rule: var(--mc-rule);
+	}
+
+	.mc-fp-stage.mc-fp-paper .mc-seg button.on {
+		background: var(--mc-surface-hover);
+	}
+
+	.mc-fp-stage .mc-seg {
+		background: rgba(255, 255, 255, 0.06);
+		border-color: var(--mc-stage-rule);
+	}
+
+	.mc-fp-stage .mc-seg button {
+		color: var(--mc-stage-text);
+	}
+
+	.mc-fp-stage .mc-seg button.on {
+		background: #6A655F;
+		color: #fff;
+	}
+
+	.mc-fp-tools {
+		display: flex;
+		gap: 6px;
+	}
+
+	.mc-fp-tool {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+		width: 36px;
+		height: 36px;
+		border-radius: 8px;
+		display: grid;
+		place-items: center;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid var(--mc-stage-rule);
+		color: #E6E8EC;
+	}
+
+	.mc-fp-tool:hover {
+		border-color: #948E86;
+	}
+
+	.mc-fp-tool.on {
+		border-color: var(--mc-primary-text);
+		color: var(--mc-primary-text);
+	}
+
+	.mc-fp-tool:focus-visible {
+		outline: 2px solid var(--mc-primary);
+		outline-offset: 2px;
+	}
+
+	.mc-fp-tool svg,
+	.mc-fp-hint svg {
+		width: 16px;
+		height: 16px;
+		stroke: currentColor;
+		fill: none;
+		stroke-width: 1.8;
+	}
+
+	.mc-fp-hint {
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.mc-fp-hint span {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.mc-fp-strip {
+		margin-top: 16px;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+		gap: 8px;
+	}
+
+	.mc-fp-thumb {
+		position: relative;
+		display: block;
+		height: 72px;
+		border-radius: 8px;
+		border: 1px solid var(--mc-rule-soft);
+		background-color: var(--mc-stage);
+		overflow: hidden;
+		text-decoration: none;
+	}
+
+	.mc-fp-thumb:hover {
+		border-color: var(--mc-muted);
+	}
+
+	.mc-fp-thumb:focus-visible {
+		outline: 2px solid var(--mc-primary-text);
+		outline-offset: 2px;
+	}
+
+	.mc-fp-thumb.on {
+		border: 2px solid var(--mc-primary-text);
+	}
+
+	.mc-fp-thumb b {
+		position: absolute;
+		left: 7px;
+		top: 5px;
+		font-size: 0.7rem;
+		color: var(--mc-stage-text);
+		font-weight: 600;
+		z-index: 1;
+	}
+
+	.mc-fp-thumb.mc-fp-thumb-paper {
+		background-color: #131B2F;
+	}
+
+	.mc-fp-thumb-paper b {
+		color: var(--mc-muted);
+	}
+
+	.mc-fp-thumb-paper .tex {
+		color: var(--mc-chalk) !important;
+	}
+
+	.mc-fp-thumb img {
+		position: absolute;
+		inset: 10px 2px 2px;
+		width: calc(100% - 4px);
+		height: calc(100% - 12px);
+		object-fit: contain;
+	}
+
+	.mc-fp-thumb img:not([src]) {
+		visibility: hidden;
+	}
+
+	.mc-fp-thumb .tex {
+		position: absolute;
+		inset: 14px 4px 4px;
+		display: grid;
+		place-items: center;
+		color: #E6E8EC;
+		font-size: 0.62rem;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	.mc-fp-side {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.mc-fp-card {
+		padding: 22px 24px;
+	}
+
+	.mc-fp-card p {
+		color: var(--mc-muted);
+		font-size: 0.9rem;
+		line-height: 1.55;
+		margin: 8px 0 0;
+	}
+
+	.mc-fp-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 0.85rem;
+		color: var(--mc-muted);
+	}
+
+	.mc-fp-row b {
+		color: var(--mc-chalk);
+	}
+
+	.mc-fp-steps {
+		display: flex;
+		gap: 6px;
+		margin: 14px 0 6px;
+	}
+
+	.mc-fp-steps i {
+		flex: 1;
+		height: 6px;
+		border-radius: 3px;
+		background: var(--mc-rule);
+	}
+
+	.mc-fp-steps i.done {
+		background: var(--mc-easy);
+	}
+
+	.mc-fp-acts {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 18px;
+	}
+
+	.mc-fp-acts .mud-button-root {
+		height: 44px;
+	}
+
+
+
+
+
+
+	@@media (max-width: 1100px) {
+		.mc-fp-layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.mc-fp-stage {
+			height: 420px;
+		}
+	}
+
+	@@media (max-width: 600px) {
+		.mc-fp-stage {
+			height: 340px;
+		}
+
+		.mc-fp-2d {
+			font-size: 1.6rem;
+		}
+
+		.mc-fp-hint .zoom {
+			display: none;
+		}
+	}
+</style>
+
+<div class="mc-page">
+	@if (_loading)
+	{
+		<MudSkeleton SkeletonType="SkeletonType.Text" Width="320px" Height="20px" Animation="Animation.Wave" />
+		<MudSkeleton SkeletonType="SkeletonType.Text" Width="380px" Height="48px" Animation="Animation.Wave" Class="mb-4" />
+		<div class="mc-fp-layout">
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="540px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+			<MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="360px" Animation="Animation.Wave" Style="border-radius: var(--mc-r-md);" />
+		</div>
+	}
+	else if (_formula == null || _detail == null)
+	{
+		<div class="mc-panel mc-empty" id="formula-not-found">
+			<h1 class="mc-h2">This formula could not be found</h1>
+			<div class="mc-muted">It may have been moved or deleted. Open the chapter to see its formulas.</div>
+			<MudButton Class="mt-2" Variant="Variant.Filled" Color="Color.Primary" Href="@($"/chapters/{ChapterSlug}")">Open the chapter</MudButton>
+		</div>
+	}
+	else if (_detail.Chapter.Locked)
+	{
+		<div class="mc-panel mc-empty" id="chapter-locked-panel">
+			<h1 class="mc-h2">This chapter is locked</h1>
+			<div class="mc-muted">Finish the chapters it depends on first.</div>
+			<MudButton Class="mt-2" Variant="Variant.Filled" Color="Color.Primary" Href="/chapters">Back to chapters</MudButton>
+		</div>
+	}
+	else
+	{
+		<nav class="mc-crumbs" aria-label="Breadcrumb">
+			<a href="@ChaptersRootHref">Chapters</a>
+			@foreach (var crumb in _detail.Breadcrumbs)
+			{
+				<span class="sep">/</span>
+				<a href="@($"/chapters/{crumb.Slug}")">@crumb.Title</a>
+			}
+		</nav>
+
+		<div class="mc-head" style="margin-bottom: 18px;">
+			<div>
+				<h1 class="mc-title">@(string.IsNullOrWhiteSpace(_formula.Title) ? "Formula" : _formula.Title)</h1>
+				<div class="mc-lede mc-num">Formula @(_index + 1) of @_siblings.Count in @_detail.Chapter.Title</div>
+			</div>
+			<div class="d-flex" style="gap: 8px;">
+				<MudTooltip Text="Previous formula">
+					<MudIconButton Icon="@Icons.Material.Rounded.ChevronLeft" Variant="Variant.Outlined" aria-label="Previous formula"
+								   Disabled="@(_index <= 0)" Href="@(_index > 0 ? FormulaHref(_siblings[_index - 1]) : null)" />
+				</MudTooltip>
+				<MudTooltip Text="Next formula">
+					<MudIconButton Icon="@Icons.Material.Rounded.ChevronRight" Variant="Variant.Outlined" aria-label="Next formula"
+								   Disabled="@(_index >= _siblings.Count - 1)" Href="@(_index < _siblings.Count - 1 ? FormulaHref(_siblings[_index + 1]) : null)" />
+				</MudTooltip>
+			</div>
+		</div>
+
+		<div class="mc-fp-layout">
+			<div>
+				<section class="@($"mc-stage mc-fp-stage{(Shows2D ? " mc-notebook mc-fp-paper" : "")}")" id="formula-stage" aria-label="Formula viewer">
+					<div class="mc-fp-top">
+						@if (_ownModel == null)
+						{
+							<span style="color: var(--mc-stage-text); font-size: 0.8rem;">This formula has no 3D model yet</span>
+						}
+						else
+						{
+							<div class="mc-seg" role="group" aria-label="View">
+								<button type="button" class="@(_show3D ? "on" : "")" aria-pressed="@_show3D" @onclick="() => SetView(true)">3D model</button>
+								<button type="button" class="@(!_show3D ? "on" : "")" aria-pressed="@(!_show3D)" @onclick="() => SetView(false)">2D formula</button>
+							</div>
+						}
+
+						<div class="mc-fp-tools">
+							@if (_ownModel != null && _show3D)
+							{
+								<MudTooltip Text="@(_autoRotate ? "Stop rotating" : "Rotate automatically")">
+									<button type="button" class="@($"mc-fp-tool{(_autoRotate ? " on" : "")}")" aria-pressed="@_autoRotate" aria-label="Rotate automatically" @onclick="ToggleAutoRotate">
+										<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6" /><path d="M20 4v5h-5" /></svg>
+									</button>
+								</MudTooltip>
+								<MudTooltip Text="Reset view">
+									<button type="button" class="mc-fp-tool" aria-label="Reset view" @onclick="ResetView">
+										<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg>
+									</button>
+								</MudTooltip>
+							}
+							<MudTooltip Text="Full screen">
+								<button type="button" class="mc-fp-tool" aria-label="Full screen" @onclick="ToggleFullscreen">
+									<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+								</button>
+							</MudTooltip>
+						</div>
+					</div>
+
+					@if (_ownModel != null)
+					{
+						<div class="mc-fp-model" style="@(_show3D ? "" : "visibility: hidden;")">
+							<canvas @key="CanvasId" id="@CanvasId"></canvas>
+						</div>
+					}
+					@* The 2D view; also what formulas without a 3D model show, so the stage is never empty. *@
+					<div class="mc-fp-2d" id="formula-2d-big" style="@(_ownModel != null && _show3D ? "display: none;" : "")"></div>
+
+					<div class="mc-fp-bottom">
+						@if (_ownModel != null && _show3D)
+						{
+							<div class="mc-fp-hint">
+								<span><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /><circle cx="12" cy="12" r="2" /></svg>Drag to rotate</span>
+								<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M11 8v6M8 11h6" /></svg>Scroll to zoom</span>
+							</div>
+						}
+					</div>
+				</section>
+
+				@if (_siblings.Count > 1)
+				{
+					<nav class="mc-fp-strip" id="formula-strip" aria-label="Formulas in this chapter">
+						@for (int i = 0; i < _siblings.Count; i++)
+						{
+							var sibling = _siblings[i];
+							var isCurrent = i == _index;
+							var siblingModel = FormulaModels.OwnModel(sibling);
+							<a class="@($"mc-fp-thumb{(isCurrent ? " on" : "")}{(siblingModel == null ? " mc-notebook mc-fp-thumb-paper" : "")}")" href="@FormulaHref(sibling)"
+							   aria-current="@(isCurrent ? "page" : null)" title="@sibling.Title">
+								<b class="mc-num">@(i + 1)</b>
+								@if (siblingModel != null)
+								{
+									<img data-model="@siblingModel" alt="" />
+								}
+								else
+								{
+									<span class="tex">@InlineLatex(sibling.Latex)</span>
+								}
+							</a>
+						}
+					</nav>
+				}
+			</div>
+
+			<div class="mc-fp-side">
+
+				<section class="mc-panel mc-fp-card" aria-label="Practice">
+					@if (_progress != null && _progress.Exercises.Count > 0)
+					{
+						<div class="mc-fp-row"><span>Your exercises</span><b class="mc-num">@_progress.SolvedIndices.Count of @_progress.Exercises.Count solved</b></div>
+						<div class="mc-fp-steps" aria-hidden="true">
+							@foreach (var exercise in _progress.Exercises.OrderBy(e => e.Index))
+							{
+								<i class="@(_progress.SolvedIndices.Contains(exercise.Index) ? "done" : "")"></i>
+							}
+						</div>
+					}
+					else
+					{
+						<div class="mc-fp-row"><span>Practise this formula with exercises from easy to hard.</span></div>
+					}
+					<div class="mc-fp-acts">
+						<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="PracticeThis" id="practice-this">Practice this formula</MudButton>
+						<MudButton Variant="Variant.Outlined" Color="Color.Default" OnClick="MarkAsSeen" Disabled="_seen" id="mark-seen">
+							@(_seen ? "Marked as seen" : "Mark as seen")
+						</MudButton>
+					</div>
+				</section>
+
+			</div>
+		</div>
+	}
+</div>
+
+@code {
+	[Parameter] public string ChapterSlug { get; set; } = string.Empty;
+	[Parameter] public string FormulaKey { get; set; } = string.Empty;
+
+	private bool _loading = true;
+	private ChapterDetailDto? _detail;
+	private List<Formula> _siblings = new();
+	private Formula? _formula;
+	private int _index;
+	private string? _ownModel;
+	private PracticeFormulaDto? _progress;
+	private bool _seen;
+	private bool _autoRotate;
+	private bool _show3D = true;
+
+	private string? _renderedKey;
+	private string? _loadedModelCanvas;
+	private bool _needsJsRender;
+
+	// The 2D formula (chosen, or the only view when there is no 3D model) sits on notebook paper.
+	private bool Shows2D => _ownModel == null || !_show3D;
+
+	private string CanvasId => $"formula-page-canvas-{_formula?.Id:N}";
+
+	private const string ChaptersRootHref = "/chapters";
+
+	public static string FormulaHref(string chapterSlug, Formula formula) =>
+		$"/chapters/{Uri.EscapeDataString(chapterSlug)}/formulas/{Uri.EscapeDataString(string.IsNullOrWhiteSpace(formula.FormulaCode) ? formula.Id.ToString() : formula.FormulaCode)}";
+
+	private string FormulaHref(Formula formula) => FormulaHref(ChapterSlug, formula);
+
+	protected override async Task OnInitializedAsync()
+	{
+		if (!Session.IsConnected)
+		{
+			await Session.RestoreSessionAsync();
+		}
+
+		if (!Session.IsConnected)
+		{
+			Nav.NavigateTo("/login");
+		}
+	}
+
+	protected override async Task OnParametersSetAsync()
+	{
+		var key = $"{ChapterSlug}|{FormulaKey}";
+		if (key == _renderedKey || !Session.IsConnected)
+		{
+			return;
+		}
+
+		_renderedKey = key;
+		await StopModelAsync();
+		await LoadAsync();
+	}
+
+	private async Task LoadAsync()
+	{
+		var sameChapter = _detail != null && string.Equals(_detail.Chapter.ChapterSlug, ChapterSlug, StringComparison.OrdinalIgnoreCase);
+		_loading = !sameChapter;
+		_progress = null;
+		_autoRotate = false;
+		_show3D = true;
+
+		try
+		{
+			if (!sameChapter)
+			{
+				_detail = await Api.GetChapterDetailAsync(ChapterSlug, forceRefresh: Session.Role == UserRole.Student);
+				_siblings = new();
+
+				if (_detail != null && !_detail.Chapter.Locked)
+				{
+					var formulas = await Api.GetFormulasByChapterAsync(_detail.Chapter.Id.ToString());
+					var category = _detail.Chapter.Category;
+					_siblings = formulas
+						.OrderBy(f => f.Order)
+						.Select(f => new Formula
+						{
+							Id = f.Id,
+							Title = f.Title,
+							FormulaCode = f.FormulaCode,
+							Latex = f.Latex.StartsWith("$$") ? f.Latex : $"$${f.Latex}$$",
+							ModelPath = f.Model3D ?? "",
+							Category = category,
+							Description = f.Description ?? "",
+							Requirement = f.Requirement ?? "",
+							ExercisesJson = f.ExercisesJson,
+							Order = f.Order
+						}).ToList();
+				}
+			}
+
+			_index = _siblings.FindIndex(f =>
+				string.Equals(f.FormulaCode, FormulaKey, StringComparison.OrdinalIgnoreCase)
+				|| string.Equals(f.Id.ToString(), FormulaKey, StringComparison.OrdinalIgnoreCase));
+			_formula = _index >= 0 ? _siblings[_index] : null;
+			_ownModel = FormulaModels.OwnModel(_formula);
+			_seen = _formula != null && Session.MarkedFormulas.Contains(_formula.Id);
+
+			if (_formula != null && Session.Role == UserRole.Student)
+			{
+				var progress = await Api.GetPracticeFormulaAsync(_formula.Id);
+				_progress = progress.Success ? progress.Data : null;
+			}
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"[FormulaPage] Loading failed: {ex.Message}");
+			Snackbar.Add("The formula could not be loaded.", Severity.Error);
+		}
+		finally
+		{
+			_loading = false;
+			_needsJsRender = true;
+		}
+	}
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (!_needsJsRender || _loading || _formula == null)
+		{
+			return;
+		}
+
+		_needsJsRender = false;
+
+		try
+		{
+			var latex = Strip(_formula.Latex);
+			await JS.InvokeVoidAsync("renderFormula", "formula-2d-big", latex);
+
+			if (_ownModel != null)
+			{
+				await JS.InvokeVoidAsync("math3D.loadModel", CanvasId, _ownModel);
+				_loadedModelCanvas = CanvasId;
+			}
+
+			await JS.InvokeVoidAsync("formatMath");
+			await JS.InvokeVoidAsync("math3D.renderThumbnails", "#formula-strip");
+		}
+		catch (JSException ex)
+		{
+			Console.WriteLine($"[FormulaPage] Rendering failed: {ex.Message}");
+		}
+	}
+
+	private async Task SetView(bool show3D)
+	{
+		_show3D = show3D;
+		if (!show3D && _autoRotate)
+		{
+			_autoRotate = false;
+			await JS.InvokeVoidAsync("math3D.setAutoRotate", CanvasId, false);
+		}
+	}
+
+	private async Task ToggleAutoRotate()
+	{
+		_autoRotate = !_autoRotate;
+		await JS.InvokeVoidAsync("math3D.setAutoRotate", CanvasId, _autoRotate);
+	}
+
+	private async Task ResetView()
+	{
+		await JS.InvokeVoidAsync("math3D.resetView", CanvasId);
+	}
+
+	private async Task ToggleFullscreen()
+	{
+		await JS.InvokeAsync<bool>("math3D.toggleFullscreen", "formula-stage");
+	}
+
+	private async Task PracticeThis()
+	{
+		if (_formula == null) return;
+		await Session.SetCurrentFormulaAsync(_formula);
+		Nav.NavigateTo("/practice");
+	}
+
+	private void MarkAsSeen()
+	{
+		if (_formula == null) return;
+		Session.MarkedFormulas.Add(_formula.Id);
+		_seen = true;
+	}
+
+	private async Task StopModelAsync()
+	{
+		if (_loadedModelCanvas == null) return;
+		try
+		{
+			await JS.InvokeVoidAsync("math3D.stopModel", _loadedModelCanvas);
+		}
+		catch (JSException)
+		{
+		}
+		catch (JSDisconnectedException)
+		{
+		}
+		_loadedModelCanvas = null;
+	}
+
+	public async ValueTask DisposeAsync()
+	{
+		await StopModelAsync();
+	}
+
+	private static string Strip(string? latex) => (latex ?? string.Empty).Trim().Trim('$').Trim();
+
+	// Inline delimiters so formatMath renders the small strip previews.
+	private static string InlineLatex(string? latex) => $"${Strip(latex)}$";
+
+}

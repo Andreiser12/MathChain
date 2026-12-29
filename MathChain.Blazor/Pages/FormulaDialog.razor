@@ -1,40 +1,65 @@
-﻿@inject IDialogService DialogService
+@inject IDialogService DialogService
 @inject	IJSRuntime JS
 @inject AppSession Session
 @inject NavigationManager Nav
-@using MathChain.Blazor.Pages.Chapters.Calculus.Integrals
 @using MathChain.Domain.Entities
 @implements	IAsyncDisposable
 
 <Component/>
 
-<MudDialog Style="background-color: #222222;">
-	<DialogContent>
-		<div class="formula-3d-dialog">
-			<canvas id="@($"{Formula.Id}-dialog-canvas")"></canvas>
+<MudDialog Class="mc-formula-dialog">
+	<TitleContent>
+		<div class="mc-fd-title">
+			<span class="mc-h2">@(string.IsNullOrWhiteSpace(Formula.Title) ? "Formula" : Formula.Title)</span>
+			@if (!string.IsNullOrWhiteSpace(Formula.FormulaCode))
+			{
+				<span class="mc-faint mc-num">@Formula.FormulaCode</span>
+			}
 		</div>
+	</TitleContent>
+	<DialogContent>
+		<div class="mc-fd-body">
+			<div class="mc-stage formula-3d-dialog">
+				@if (HasModel)
+				{
+					<span class="mc-stage-tag">3D model · drag to rotate</span>
+					<canvas id="@CanvasId"></canvas>
+				}
+				else
+				{
+					<div class="mc-stage-msg">This formula has no 3D model yet.</div>
+				}
+			</div>
 
-		<MudText Class="mt-4">
-			@Formula.Description
-		</MudText>
+			<div class="mc-fd-side">
+				<div class="mc-fd-formula" id="@($"{Formula.Id}-dialog-latex")"></div>
+
+				@if (!string.IsNullOrWhiteSpace(Formula.Description))
+				{
+					<p class="mc-fd-desc">@Formula.Description</p>
+				}
+
+				@if (_seen)
+				{
+					<span class="mc-fd-seen"><MudIcon Icon="@Icons.Material.Rounded.Check" Size="Size.Small" /> Marked as seen</span>
+				}
+			</div>
+		</div>
 	</DialogContent>
 	<DialogActions>
-		<MudStack Row="true" Style="width: 100%;" Justify="Justify.SpaceBetween">
-			<MudButton OnClick="Cancel" Variant="Variant.Outlined">Back</MudButton>
-
-			<MudButton Variant="Variant.Filled" Color="Color.Primary"
-					   OnClick="PracticeThis">
-				Practice This
+		<div class="mc-fd-actions">
+			<MudButton OnClick="Cancel" Variant="Variant.Text" Color="Color.Default">Back</MudButton>
+			<span class="mc-fd-spacer"></span>
+			<MudButton OnClick="MarkAsSeen" Variant="Variant.Text" Color="Color.Default" Disabled="_seen">
+				@(_seen ? "Seen" : "Mark as seen")
 			</MudButton>
-
-			<MudButton OnClick="PracticeAll" Variant="Variant.Filled" Color="Color.Primary" Disabled="!CanPracticeAll">
-				Practice All
+			<MudButton OnClick="PracticeAll" Variant="Variant.Outlined" Color="Color.Primary" Disabled="!CanPracticeAll">
+				Practice all
 			</MudButton>
-
-			<MudButton OnClick="MarkAsSeen" Variant="Variant.Outlined" Color="Color.Secondary">
-				Mark as Seen
+			<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="PracticeThis">
+				Practice this formula
 			</MudButton>
-		</MudStack>
+		</div>
 	</DialogActions>
 </MudDialog>
 
@@ -42,17 +67,30 @@
 @code {
 
 	[CascadingParameter]
-	public IMudDialogInstance Dialog { get; set; }
+	public IMudDialogInstance Dialog { get; set; } = default!;
 
 	[Parameter]
-	public Formula Formula { get; set; }
+	public Formula Formula { get; set; } = default!;
 
 	[Parameter]
 	public int TotalFormulas { get; set; }
 
+	private bool _seen;
+
+	private string CanvasId => $"{Formula.Id}-dialog-canvas";
+
+	private string? OwnModelPath => FormulaModels.OwnModel(Formula);
+
+	private bool HasModel => OwnModelPath != null;
+
 	bool CanPracticeAll => Session.MarkedFormulas.Count == TotalFormulas;
 
-	async Task Cancel()
+	protected override void OnParametersSet()
+	{
+		_seen = Session.MarkedFormulas.Contains(Formula.Id);
+	}
+
+	void Cancel()
 	{
 		Dialog.Cancel();
 	}
@@ -72,18 +110,31 @@
 	void MarkAsSeen()
 	{
 		Session.MarkedFormulas.Add(Formula.Id);
+		_seen = true;
 	}
 
-    public async ValueTask DisposeAsync()
-    {
-        await JS.InvokeVoidAsync("math3D.stopModel", Formula.Id + "-dialog-canvas");
-    }
+	public async ValueTask DisposeAsync()
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("math3D.stopModel", CanvasId);
+		}
+		catch (JSDisconnectedException)
+		{
+		}
+	}
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
 		if (firstRender)
 		{
-			await JS.InvokeVoidAsync("math3D.loadModel", Formula.Id + "-dialog-canvas", Formula.ModelPath);
+			var latex = (Formula.Latex ?? string.Empty).Trim().Trim('$').Trim();
+			await JS.InvokeVoidAsync("renderFormula", $"{Formula.Id}-dialog-latex", latex);
+
+			if (HasModel)
+			{
+				await JS.InvokeVoidAsync("math3D.loadModel", CanvasId, OwnModelPath);
+			}
 		}
 	}
 }

@@ -16,52 +16,136 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "(x+1)^{{a}}:\\ \\text{the number of terms}",
+          "wolframQuery": "{a}+1",
+          "hint": "(a + b)^n has n + 1 terms.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(x+2)^3:\\ \\text{the coefficient of }x^2",
+          "wolframQuery": "6",
+          "hint": "C(3, 1) * 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "(1+x)^{{a}}:\\ \\text{the sum of the coefficients}",
+          "wolframQuery": "2^{a}",
+          "hint": "Substitute x = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "(1+{a}x)^4:\\ \\text{the coefficient of }x^2",
+          "wolframQuery": "6*{a}^2",
+          "hint": "C(4, 2) a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "(2x-1)^{{a}}:\\ \\text{the sum of the coefficients}",
+          "wolframQuery": "1",
+          "hint": "Substitute x = 1: (2 - 1)^n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(x+{a})^5:\\ \\text{the coefficient of }x^3",
+          "wolframQuery": "10*{a}^2",
+          "hint": "C(5, 2) a^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left(x+\\frac{1}{x}\\right)^6:\\ \\text{the term free of }x",
+          "wolframQuery": "20",
+          "hint": "C(6, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
+              1,
               5
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(a+b)^n=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\binom{n}{2}a^{n-2}b^2+...+\\binom{n}{n}b^n\\\\\n\t\t\t\t\t(a+b)^n \\Rightarrow n+1 \\text{ terms}\\\\\n\t\t\t\t\t\\binom{n}{k}=\\text{the binomial coefficients of the development}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_newtonbenome_f1"
+          "latexTemplate": "\\left(x^2+\\frac{{a}}{x}\\right)^6:\\ \\text{the term free of }x",
+          "wolframQuery": "15*{a}^4",
+          "hint": "The exponent of x in T_(k+1) is 12 - 3k, so k = 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "(1+x)^n:\\ \\text{the sum of the binomial coefficients is }{2**a},\\qquad \\text{the coefficient of }x^2",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "2^n = 2^a, so n = a and the coefficient is C(a, 2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +160,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(x+1)^5:\\ T_3",
+          "wolframQuery": "10",
+          "hint": "T_3 = C(5, 2) x^3; enter its coefficient.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(x+2)^4:\\ T_2",
+          "wolframQuery": "8",
+          "hint": "T_2 = C(4, 1) x^3 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "(1+x)^{{a}}:\\ T_2",
+          "wolframQuery": "{a}",
+          "hint": "T_2 = C(n, 1) x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "(x+{a})^6:\\ T_3",
+          "wolframQuery": "15*{a}^2",
+          "hint": "T_3 = C(6, 2) x^4 a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(x-{a})^5:\\ T_4",
+          "wolframQuery": "-10*{a}^3",
+          "hint": "T_4 = C(5, 3) x^2 (-a)^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Enter the coefficient of the requested term. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(2x+1)^{6}:\\ \\text{the middle term } T_4",
+          "wolframQuery": "160",
+          "hint": "T_4 = C(6, 3) (2x)^3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left(\\sqrt{x}+\\frac{1}{\\sqrt{x}}\\right)^{8}:\\ \\text{the rank }k+1\\text{ of the term free of }x",
+          "wolframQuery": "5",
+          "hint": "The exponent of x in T_(k+1) is 4 - k, so k = 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tT_{k+1}=\\binom{n}{k}a^{n-k}b^k\\\\\n\t\t\t\t\tk=\\text{the term rank}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_newtonbenome_f2"
+          "latexTemplate": "(1+x)^{{a}}:\\ \\frac{T_3}{T_2}\\text{ at }x=1",
+          "wolframQuery": "({a}-1)/2",
+          "hint": "C(n, 2) / C(n, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "latexTemplate": "\\left(x+\\frac{{a}}{x^2}\\right)^{9}:\\ \\text{the term free of }x",
+          "wolframQuery": "84*{a}^3",
+          "hint": "The exponent of x in T_(k+1) is 9 - 3k, so k = 3 and T_4 = C(9, 3) a^3.",
+          "solutionIpfs": null
         }
       ]
     }

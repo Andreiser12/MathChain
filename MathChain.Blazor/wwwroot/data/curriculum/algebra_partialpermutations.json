@@ -16,52 +16,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "P(5,2)",
+          "wolframQuery": "20",
+          "hint": "5 * 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "P(6,3)",
+          "wolframQuery": "120",
+          "hint": "6 * 5 * 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "P(n,k)=\\frac{n!}{(n-k)!}",
-          "wolframQuery": "simplify P(n,k)=\\frac{n!}{(n-k)!}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "P({a},1)",
+          "wolframQuery": "{a}",
+          "hint": "P(n, 1) = n.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "P(n,k)=\\frac{n!}{(n-k)!}",
-          "wolframQuery": "simplify P(n,k)=\\frac{n!}{(n-k)!}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "P({a},2)",
+          "wolframQuery": "{a}*({a}-1)",
+          "hint": "n (n - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{P(7,3)}{P(7,2)}",
+          "wolframQuery": "5",
+          "hint": "P(7,3) = P(7,2) * 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "P(n,2)={a*(a-1)},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n (n - 1) = a (a - 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "P(n,k)=\\frac{n!}{(n-k)!}",
-          "wolframQuery": "simplify P(n,k)=\\frac{n!}{(n-k)!}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_partialpermutations_f1"
+          "latexTemplate": "\\text{The number of ways to award gold, silver and bronze among }{a}\\text{ athletes}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)",
+          "hint": "Ordered choice of 3 out of a: P(a, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              20
+            ]
+          },
+          "latexTemplate": "P(n,3)={a-2}\\cdot P(n,2),\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "P(n,3) = (n - 2) P(n,2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of 3-digit numbers with distinct digits}",
+          "wolframQuery": "648",
+          "hint": "9 choices for the first digit, then P(9, 2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +150,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=2,\\ |B|=3,\\qquad \\text{the number of injective functions }f:A\\to B",
+          "wolframQuery": "6",
+          "hint": "P(3, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=3,\\ |B|=5,\\qquad \\text{the number of injective functions }f:A\\to B",
+          "wolframQuery": "60",
+          "hint": "P(5, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|A|=1,\\ |B|={a},\\qquad \\text{the number of injective functions }f:A\\to B",
+          "wolframQuery": "{a}",
+          "hint": "Any function from a one-element set is injective.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|A|=2,\\ |B|={a},\\qquad \\text{the number of injective functions }f:A\\to B",
+          "wolframQuery": "{a}*({a}-1)",
+          "hint": "P(n, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=4,\\ |B|=3,\\qquad \\text{the number of injective functions }f:A\\to B",
+          "wolframQuery": "0",
+          "hint": "An injection needs |A| <= |B|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              15
+            ]
+          },
+          "latexTemplate": "|A|=3,\\ |B|={a},\\qquad \\text{functions }f:A\\to B\\text{ that are not injective}",
+          "wolframQuery": "{a}^3-{a}*({a}-1)*({a}-2)",
+          "hint": "All functions minus the injective ones.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,2,3,4,5\\},\\qquad \\text{injective }f:A\\to B\\text{ with }f(1)=1",
+          "wolframQuery": "12",
+          "hint": "f(2), f(3) are chosen injectively from the remaining 4 values.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of injective functions }f:A\\to B=P(n,k)\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_partialpermutations_f2"
+          "latexTemplate": "|A|=2,\\ |B|=n,\\ \\text{there are }{a*(a-1)}\\text{ injective functions }f:A\\to B,\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n (n - 1) = a (a - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,2,3,4\\},\\qquad \\text{injective }f:A\\to B\\text{ with }f(1)<f(2)<f(3)",
+          "wolframQuery": "4",
+          "hint": "Choose the 3-element image; the order is forced.",
+          "solutionIpfs": null
         }
       ]
     }

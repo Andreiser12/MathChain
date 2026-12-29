@@ -93,6 +93,50 @@
         outline-offset: 2px;
     }
 
+    .tests-table.student .tests-head,
+    .tests-table.student .tests-row {
+        grid-template-columns: 25% 16% 21% 21% 17%;
+    }
+
+    .tests-status {
+        white-space: nowrap;
+    }
+
+    .tests-status.muted {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .tests-status.late {
+        color: #ff8a80;
+    }
+
+    .tests-status.grade {
+        color: #f5a623;
+    }
+
+    .tests-start {
+        padding: 6px 22px;
+        background-color: #f5a623;
+        border: none;
+        color: #002b4f;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .tests-start.late {
+        background-color: #e53935;
+        color: #ffffff;
+    }
+
+    .tests-start:hover {
+        filter: brightness(1.08);
+    }
+
+    .tests-start:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
     .tests-error {
         margin: 12px 16px;
         color: #ffd54f;
@@ -130,6 +174,15 @@
             padding: 0 0 4px;
             text-align: left;
         }
+
+        .tests-table.student .tests-row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tests-status-cell {
+            justify-self: start;
+            margin-top: 4px;
+        }
     }
 </style>
 
@@ -154,7 +207,54 @@
     <div class="tests-error" role="alert">@_error</div>
 }
 
-@if (_tests.Count > 0)
+@if (IsStudent && _myTests.Count > 0)
+{
+    <div class="tests-table student" role="table" aria-label="Tests">
+        <div class="tests-head" role="row">
+            <span role="columnheader">Title</span>
+            <span role="columnheader">Type</span>
+            <span role="columnheader">Opens at</span>
+            <span role="columnheader">Closes at</span>
+            <span role="columnheader">Status</span>
+        </div>
+
+        @foreach (var test in _myTests)
+        {
+            <div class="tests-row openable" role="row" @onclick="() => OpenTest(test)">
+                <span role="cell">
+                    <button type="button" class="tests-open" aria-label="@($"Open the test {test.Title}")"
+                            @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">@test.Title</button>
+                </span>
+                <span class="tests-cell tests-type" role="cell" data-label="Type">@TypeLabel(test.Type)</span>
+                <span class="tests-cell tests-when" role="cell" data-label="Opens at">@FormatWhen(test.OpensAt)</span>
+                <span class="tests-cell tests-when" role="cell" data-label="Closes at">@FormatWhen(test.ClosesAt)</span>
+                <span class="tests-status-cell" role="cell">
+                    @switch (test.Status)
+                    {
+                        case StudentTestStatus.Open:
+                            <button type="button" class="tests-start" aria-label="@($"Start the test {test.Title}")"
+                                    @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">Start</button>
+                            break;
+                        case StudentTestStatus.Overdue:
+                            <button type="button" class="tests-start late" aria-label="@($"Submit the test {test.Title} late")"
+                                    @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">Submit late</button>
+                            break;
+                        case StudentTestStatus.Graded:
+                            <span class="tests-status grade">@test.Grade/100</span>
+                            break;
+                        case StudentTestStatus.Submitted:
+                            <span class="tests-status @(test.IsLate ? "late" : "muted")">@(test.IsLate ? "Submitted late" : "Submitted")</span>
+                            break;
+                        default:
+                            <span class="tests-status muted">Not open yet</span>
+                            break;
+                    }
+                </span>
+            </div>
+        }
+    </div>
+}
+else if (!IsStudent && _tests.Count > 0)
 {
     <div class="tests-table" role="table" aria-label="Tests">
         <div class="tests-head" role="row">
@@ -217,10 +317,13 @@
     public string? ClassId { get; set; }
 
     private List<TestSummaryDto> _tests = new();
+    private List<StudentTestSummaryDto> _myTests = new();
     private string? _error;
     private Guid _loadedFor;
 
     private bool IsTeacher => Session.Role == UserRole.Teacher;
+
+    private bool IsStudent => Session.Role == UserRole.Student;
 
     private Guid? ClassRoomId => ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var id) ? id : null);
 
@@ -255,9 +358,22 @@
             return;
         }
 
+        if (IsStudent)
+        {
+            var mine = await Api.GetMyTestsAsync(id);
+            _myTests = mine.Data ?? new List<StudentTestSummaryDto>();
+            _error = mine.Error;
+            return;
+        }
+
         var result = await Api.GetTestsAsync(id);
         _tests = result.Data ?? new List<TestSummaryDto>();
         _error = result.Error;
+    }
+
+    private void OpenTest(StudentTestSummaryDto test)
+    {
+        Nav.NavigateTo($"/class/{test.ClassRoomId}/tests/{test.Id}/take");
     }
 
     private void OpenSubmissions(TestSummaryDto test)

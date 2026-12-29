@@ -303,7 +303,7 @@ else
                                 @foreach (var g in MyStudent.Dto.Grades)
                                 {
                                     <MudText Class="grade-entry-row">
-                                        @($"{g.GradedAt:dd.MM.yyyy}: {g.Score} / 10")
+                                        @($"{g.GradedAt:dd.MM.yyyy}: {g.Score} / 100")
                                     </MudText>
                                 }
                             </MudStack>

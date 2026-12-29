@@ -16,52 +16,134 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{3+2\\sqrt{2}}",
+          "wolframQuery": "1+sqrt(2)",
+          "hint": "3 + 2 sqrt 2 = (1 + sqrt 2)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{4-2\\sqrt{3}}",
+          "wolframQuery": "sqrt(3)-1",
+          "hint": "4 - 2 sqrt 3 = (sqrt 3 - 1)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\sqrt{{a+1}+2\\sqrt{{a}}}",
+          "wolframQuery": "sqrt({a})+1",
+          "hint": "(sqrt a + 1)^2 = a + 1 + 2 sqrt a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{7-4\\sqrt{3}}",
+          "wolframQuery": "2-sqrt(3)",
+          "hint": "c^2 = 49 - 48 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt{{a+b}+2\\sqrt{{a*b}}}",
+          "wolframQuery": "sqrt({a})+sqrt({b})",
+          "hint": "(sqrt a + sqrt b)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              9
             ],
             "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sqrt{{a+b}-2\\sqrt{{a*b}}}",
+          "wolframQuery": "sqrt({a})-sqrt({b})",
+          "hint": "(sqrt a - sqrt b)^2, with a > b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{3+2\\sqrt{2}}+\\sqrt{3-2\\sqrt{2}}",
+          "wolframQuery": "2*sqrt(2)",
+          "hint": "(sqrt 2 + 1) + (sqrt 2 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t \\sqrt{a\\pm\\sqrt{b}}=\\sqrt{\\frac{a+c}{2}}\\pm \\sqrt{\\frac{a-c}{2}} \\\\\n\t\t\t\t\t c^2=a^2-b\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_composedradicals_f1"
+          "latexTemplate": "\\sqrt{{2*a+1}+2\\sqrt{{a*a+a}}}",
+          "wolframQuery": "sqrt({a}+1)+sqrt({a})",
+          "hint": "(sqrt(a + 1) + sqrt a)^2 = 2a + 1 + 2 sqrt(a^2 + a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Simplify the radical. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x={a*a+1},\\qquad \\sqrt{x+2\\sqrt{x-1}}",
+          "wolframQuery": "{a}+1",
+          "hint": "x + 2 sqrt(x - 1) = (sqrt(x - 1) + 1)^2.",
+          "solutionIpfs": null
         }
       ]
     }

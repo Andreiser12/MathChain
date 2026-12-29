@@ -16,52 +16,174 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,{b}),\\ B({a},0),\\qquad \\text{slope of }AB",
+          "wolframQuery": "-{b}/{a}",
+          "hint": "Expand the determinant: bx + ay - ab = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\qquad \\text{slope of }AB",
+          "wolframQuery": "{b}/{a}",
+          "hint": "The determinant gives b x - a y = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,{a}),\\ B(2,{a+b}),\\qquad \\text{the value of }y\\text{ on }AB\\text{ at }x=3",
+          "wolframQuery": "{a}+2*{b}",
+          "hint": "The slope is b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({a},0),\\ B(0,{b}),\\qquad \\text{the value of }y\\text{ on }AB\\text{ at }x=-{a}",
+          "wolframQuery": "2*{b}",
+          "hint": "AB: x/a + y/b = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ B(3,{2*a+2}),\\qquad \\text{the }y\\text{-intercept of }AB",
+          "wolframQuery": "2-{a}",
+          "hint": "The slope is a; put x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,1),\\ B({a+1},{b+1}),\\qquad \\text{the }x\\text{-intercept of }AB",
+          "wolframQuery": "1-{a}/{b}",
+          "hint": "Put y = 0 in the determinant equation.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The equation of line }AB\\text{ written using}\\\\\n\t\t\t\t\t&\\text{the determinant is }AB:\\begin{vmatrix}\n\t\t\t\t\t\tx & y & 1\\\\\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_determinantsgeometry_f1"
+          "latexTemplate": "A(m,1),\\ B(2,3)\\text{ and }C({a+2},{2*a+3})\\text{ on the same line},\\qquad m=\\,?",
+          "wolframQuery": "1",
+          "hint": "The slope BC is 2, so the slope AB must be 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(-{a},0),\\ B(0,{b}),\\qquad \\text{the area between }AB\\text{ and the axes}",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "The line cuts the axes at (-a, 0) and (0, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,{a}),\\ B({b+1},{a+b}),\\qquad d(O,AB)=\\,?",
+          "wolframQuery": "Abs({a}-1)/sqrt(2)",
+          "hint": "AB: x - y + (a - 1) = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +198,198 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B({a},0),\\ C(0,{b})",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "Delta = ab.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,1),\\ B({a+1},1),\\ C(1,{b+1})",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "A right triangle with legs a and b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\ C({c},{d})",
+          "wolframQuery": "Abs({a}*{d}-{b}*{c})/2",
+          "hint": "Delta = ad - bc.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({a},{b}),\\ B({a+c},{b}),\\ C({a},{b+d})",
+          "wolframQuery": "{c}*{d}/2",
+          "hint": "Translate A to the origin: the area does not change.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ B({a+1},{b+2}),\\ C({c+1},{d+2})",
+          "wolframQuery": "Abs({a}*{d}-{b}*{c})/2",
+          "hint": "Subtract the coordinates of A from B and C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(-{a},0),\\ B({a},0),\\ C(0,{b})",
+          "wolframQuery": "{a}*{b}",
+          "hint": "The base is 2a and the height is b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&A_{ABC}=\\frac{1}{2}|\\Delta|,\\,\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_determinantsgeometry_f2"
+          "latexTemplate": "A(m,0),\\ B(0,2),\\ C(0,0),\\ m>0,\\ S_{ABC}={a},\\qquad m=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "S = 2m/2 = m.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the area of triangle ABC. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{quadrilateral }A(0,0),\\ B({a},0),\\ C({a},{b}),\\ D(0,{2*b})",
+          "wolframQuery": "3*{a}*{b}/2",
+          "hint": "Split along the diagonal AC into two triangles.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,1),\\ B({a+1},{a+1}),\\ C(m,0),\\ S_{ABC}={a},\\ m>0,\\qquad m=\\,?",
+          "wolframQuery": "2",
+          "hint": "S = |det(AB, AC)|/2 = a|m|/2 with AB = (a, a), AC = (m - 1, -1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +404,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B(1,{a}),\\ C(2,m)",
+          "wolframQuery": "2*{a}",
+          "hint": "The slope OB is a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,1),\\ B(2,{a+1}),\\ C(m,{2*a+1})",
+          "wolframQuery": "3",
+          "hint": "The slope AB is a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},0),\\ B(0,{b}),\\ C(m,{2*b})",
+          "wolframQuery": "-{a}",
+          "hint": "C lies on x/a + y/b = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ B(3,{2+2*a}),\\ C(m,{2+5*a})",
+          "wolframQuery": "6",
+          "hint": "Slope AB = a, so y - 2 = a(x - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "A(m,1),\\ B(1,m),\\ C({a},{a}),\\ m\\neq 1",
+          "wolframQuery": "2*{a}-1",
+          "hint": "A and B are symmetric about y = x; the line is x + y = m + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(0,{a}),\\ B({b},0),\\ C(m,m)",
+          "wolframQuery": "{a}*{b}/({a}+{b})",
+          "hint": "C lies on x/b + y/a = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\\text{The points A,\\,B,\\,C are collinear}\\Leftrightarrow\\Delta=\\begin{vmatrix}\n\t\t\t\t\t\tx_A & y_A & 1\\\\\n\t\t\t\t\t\tx_B & y_B & 1\\\\\n\t\t\t\t\t\tx_C & y_C & 1\n\t\t\t\t\t\\end{vmatrix}=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_determinantsgeometry_f3"
+          "latexTemplate": "A(1,m),\\ B(2,{a}),\\ C(3,{b})",
+          "wolframQuery": "2*{a}-{b}",
+          "hint": "B is the midpoint in x, so it must be the midpoint in y too.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(m,m+{b}),\\ B(0,{a}),\\ C(1,{a+2})",
+          "wolframQuery": "{b}-{a}",
+          "hint": "BC: y = 2x + a; substitute A: m + b = 2m + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the parameter m so that A, B, C are collinear. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(m,0),\\ B(0,m),\\ C({a},{b})",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The line AB is x + y = m.",
+          "solutionIpfs": null
         }
       ]
     }

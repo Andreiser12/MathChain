@@ -16,52 +16,246 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B({3*a},0),\\ C(0,{3*b}),\\qquad x_G=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "x_G = (x_A + x_B + x_C)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
+              1,
+              9
+            ],
+            "m": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ C({k},{m}),\\qquad y_G=\\,?",
+          "wolframQuery": "({b}+{d}+{m})/3",
+          "hint": "y_G = (y_A + y_B + y_C)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
+              1,
+              9
+            ],
+            "m": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ C({k},{m}),\\qquad x_G+y_G=\\,?",
+          "wolframQuery": "({a}+{c}+{k}+{b}+{d}+{m})/3",
+          "hint": "Add the two coordinates of G.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ G(0,0)\\text{ centroid of }ABC,\\qquad x_C=\\,?",
+          "wolframQuery": "-{a}-{c}",
+          "hint": "x_A + x_B + x_C = 3 x_G = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
+              1,
+              9
+            ],
+            "m": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ G({k},{m})\\text{ centroid of }ABC,\\qquad y_C=\\,?",
+          "wolframQuery": "3*{m}-{b}-{d}",
+          "hint": "y_C = 3 y_G - y_A - y_B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({6*a},0),\\ C(0,{6*b}),\\qquad OG=\\,?",
+          "wolframQuery": "2*sqrt({a}^2+{b}^2)",
+          "hint": "G = (2a, 2b).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the centroid }G\\text{ of the triangle }ABC\\\\\n\t\t\t\t\t&\\text{are }G\\left( \\frac{x_A+x_B+x_C}{3},\\, \\frac{y_A+y_B+y_C}{3} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_centroid_f1"
+          "latexTemplate": "A(m,1),\\ B(2,m),\\ C(1,2),\\ G\\left(\\frac{{a+3}}{3},\\frac{{a+3}}{3}\\right),\\qquad m=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "x_G = (m + 3)/3 and y_G = (m + 3)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({6*a},0),\\ C({6*b},{6*c}),\\qquad S_{GAB}=\\,?",
+          "wolframQuery": "6*{a}*{c}",
+          "hint": "G is at height 2c, one third of the height of C; S_GAB = S_ABC/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,{a}),\\ B({b},1),\\ C({c},{d}),\\ G\\text{ on the line }y=x,\\qquad \\text{the sum }x_G+y_G=\\,?",
+          "wolframQuery": "2*(1+{b}+{c})/3",
+          "hint": "On y = x the coordinates of G are equal, so the sum is 2 x_G.",
+          "solutionIpfs": null
         }
       ]
     }

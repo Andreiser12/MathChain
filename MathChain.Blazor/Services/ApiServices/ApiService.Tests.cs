@@ -59,6 +59,30 @@ namespace MathChain.Blazor.Services
                 _httpClient.GetAsync($"{_baseUrl}/classroom/tests/submissions/{submissionId}/classic"));
         }
 
+        public Task<ApiResult<List<StudentTestSummaryDto>>> GetMyTestsAsync(Guid classRoomId)
+        {
+            return SendForResultAsync<List<StudentTestSummaryDto>>(() =>
+                _httpClient.GetAsync($"{_baseUrl}/classroom/{classRoomId}/tests/mine"));
+        }
+
+        public Task<ApiResult<StudentTestDto>> GetTestToTakeAsync(Guid testId)
+        {
+            return SendForResultAsync<StudentTestDto>(() =>
+                _httpClient.GetAsync($"{_baseUrl}/classroom/tests/{testId}/take"));
+        }
+
+        public Task<ApiResult<StudentAnswerOnlyItemDto>> SaveTestAnswerAsync(Guid testId, SaveTestAnswerRequestDto request)
+        {
+            return SendForResultAsync<StudentAnswerOnlyItemDto>(() =>
+                _httpClient.PostAsJsonAsync($"{_baseUrl}/classroom/tests/{testId}/answers", request, _jsonOptions));
+        }
+
+        public Task<ApiResult<StudentTestDto>> SubmitTestAsync(Guid testId, SubmitTestRequestDto request)
+        {
+            return SendForResultAsync<StudentTestDto>(() =>
+                _httpClient.PostAsJsonAsync($"{_baseUrl}/classroom/tests/{testId}/submit", request, _jsonOptions));
+        }
+
         public Task<ApiResult<ClassicReviewDto>> GradeClassicSubmissionAsync(Guid submissionId, GradeClassicRequestDto request)
         {
             return SendForResultAsync<ClassicReviewDto>(() =>

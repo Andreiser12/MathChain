@@ -16,52 +16,169 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "a_n=a_{n-1}+r",
-          "wolframQuery": "simplify a_n=a_{n-1}+r",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "a_1={a},\\ r={b},\\qquad a_2",
+          "wolframQuery": "{a}+{b}",
+          "hint": "a_2 = a_1 + r.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_5={a},\\ a_6={a+b},\\qquad r",
+          "wolframQuery": "{b}",
+          "hint": "r = a_6 - a_5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_3={a},\\ r={b},\\qquad a_2+a_4",
+          "wolframQuery": "2*{a}",
+          "hint": "a_2 = a_3 - r and a_4 = a_3 + r.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "a_n=a_{n-1}+r",
-          "wolframQuery": "simplify a_n=a_{n-1}+r",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "{a},\\ x,\\ {a+2*b}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{a}+{b}",
+          "hint": "x - a = (a + 2b) - x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_1={a},\\ a_n=a_{n-1}+{b},\\qquad a_4",
+          "wolframQuery": "{a}+3*{b}",
+          "hint": "Add r three times.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x,\\ 2x+{a},\\ 5x\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "2(2x + a) = x + 5x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_2={a},\\ a_5={a+3*b},\\qquad a_{10}",
+          "wolframQuery": "{a}+8*{b}",
+          "hint": "3r = a_5 - a_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "a_n=a_{n-1}+r",
-          "wolframQuery": "simplify a_n=a_{n-1}+r",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_aritmeticprogressions_f1"
+          "latexTemplate": "a_1=1,\\ r={b},\\ a_n={1+b*(a-1)},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "1 + (n - 1) b = a_n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{the angles of the triangle form an AP; the middle angle in radians}",
+          "wolframQuery": "pi/3",
+          "hint": "The middle angle is one third of the sum pi.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +193,182 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "a_n=a_1+(n-1)r",
-          "wolframQuery": "simplify a_n=a_1+(n-1)r",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "a_1={a},\\ r={b},\\qquad a_{10}",
+          "wolframQuery": "{a}+9*{b}",
+          "hint": "a_n = a_1 + (n - 1) r.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_1={a},\\ r=-{b},\\qquad a_5",
+          "wolframQuery": "{a}-4*{b}",
+          "hint": "a_5 = a_1 + 4r.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_1={a},\\ a_{11}={a+10*b},\\qquad r",
+          "wolframQuery": "{b}",
+          "hint": "10r = a_11 - a_1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "a_n=a_1+(n-1)r",
-          "wolframQuery": "simplify a_n=a_1+(n-1)r",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "a_3={a},\\ a_7={a+4*b},\\qquad a_1",
+          "wolframQuery": "{a}-2*{b}",
+          "hint": "4r = a_7 - a_3, then a_1 = a_3 - 2r.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_4={a},\\ a_9={a+5*b},\\qquad a_{20}",
+          "wolframQuery": "{a}+16*{b}",
+          "hint": "r = b and a_20 = a_4 + 16r.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "k": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "{a},\\ {a+b},\\ {a+2*b},\\ \\dots,\\ {a+k*b}:\\ \\text{number of terms}",
+          "wolframQuery": "{k}+1",
+          "hint": "a + (n - 1) b = a + kb.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              8
-            ],
             "b": [
               2,
-              5
+              9
+            ],
+            "k": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "a_n=a_1+(n-1)r",
-          "wolframQuery": "simplify a_n=a_1+(n-1)r",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_aritmeticprogressions_f2"
+          "latexTemplate": "a_1={b*k+1},\\ r=-{b},\\qquad \\text{the index of the first negative term}",
+          "wolframQuery": "{k}+2",
+          "hint": "a_n < 0 means bk + 1 - (n - 1) b < 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_1+a_7={2*a},\\qquad a_4",
+          "wolframQuery": "{a}",
+          "hint": "a_1 + a_7 = 2a_1 + 6r = 2a_4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is an arithmetic progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_5={a},\\ a_9={b},\\qquad a_{13}",
+          "wolframQuery": "2*{b}-{a}",
+          "hint": "a_9 is the arithmetic mean of a_5 and a_13.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +383,161 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "wolframQuery": "simplify a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "a_{n-1}={a},\\ a_{n+1}={b},\\qquad a_n",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "a_n = (a_(n-1) + a_(n+1))/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\text{ is the arithmetic mean of }{a}\\text{ and }{a+2*b},\\qquad x",
+          "wolframQuery": "{a}+{b}",
+          "hint": "x = (a + a + 2b)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_4={a},\\ a_6={a+2*b},\\qquad a_5",
+          "wolframQuery": "{a}+{b}",
+          "hint": "a_5 is the mean of its neighbours.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x-1,\\ 2x,\\ x+{2*a+1}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "2(2x) = (x - 1) + (x + 2a + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ],
+            "b": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "{a},\\ x^2,\\ {2*b*b-a}\\ \\text{ (consecutive terms)},\\ x>0",
+          "wolframQuery": "{b}",
+          "hint": "2x^2 = a + 2b^2 - a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_2+a_8={2*a},\\qquad a_5",
+          "wolframQuery": "{a}",
+          "hint": "a_2 + a_8 = 2a_5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x+1,\\ 3x,\\ 4x+{k}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{k}+1",
+          "hint": "6x = (x + 1) + (4x + k).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\lg 2,\\ \\lg(2^x-1),\\ \\lg(2^x+3)\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "ln(5)/ln(2)",
+          "hint": "(2^x - 1)^2 = 2(2^x + 3), so 2^x = 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Use the arithmetic-mean property of an arithmetic progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              9
             ],
             "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "wolframQuery": "simplify a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\text{three terms in AP: sum }{3*a},\\ \\text{product }{a*(a*a-b*b)};\\ \\text{the largest term}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The terms are a - r, a, a + r; then a(a^2 - r^2) gives r.",
           "solutionIpfs": null
-        },
-        {
-          "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "wolframQuery": "simplify a_n=\\frac{a_{n-1}+a_{a+1}}{2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_aritmeticprogressions_f3"
         }
       ]
     },
@@ -196,52 +552,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              100
             ]
           },
-          "latexTemplate": "S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "wolframQuery": "simplify S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "1+2+\\dots+{a}",
+          "wolframQuery": "{a}*({a}+1)/2",
+          "hint": "S_n = n(n + 1)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the sum. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "a_1={a},\\ a_{10}={b},\\qquad S_{10}",
+          "wolframQuery": "5*({a}+{b})",
+          "hint": "S_n = n(a_1 + a_n)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the sum. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "a_1={a},\\ r={b},\\qquad S_5",
+          "wolframQuery": "5*{a}+10*{b}",
+          "hint": "S_n = n a_1 + r n(n - 1)/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              50
+            ]
+          },
+          "latexTemplate": "1+3+5+\\dots+{2*a-1}",
+          "wolframQuery": "{a}^2",
+          "hint": "There are a odd numbers.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "wolframQuery": "simplify S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "{a}+{a+b}+{a+2*b}+\\dots+{a+9*b}",
+          "wolframQuery": "10*{a}+45*{b}",
+          "hint": "Ten terms with r = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the sum. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "S_n=n^2+{a}n,\\qquad a_5",
+          "wolframQuery": "9+{a}",
+          "hint": "a_n = S_n - S_(n-1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the sum. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "wolframQuery": "simplify S_n=a_1+a_2+a_3+\\dots +a_n=\\frac{n(a_1+a_n)}{2}=na_1+r\\frac{n(n-1)}{2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_aritmeticprogressions_f4"
+          "latexTemplate": "S_n=n^2+{a}n,\\qquad \\text{the common difference }r",
+          "wolframQuery": "2",
+          "hint": "a_n = 2n - 1 + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              30
+            ]
+          },
+          "latexTemplate": "2+4+\\dots+2x={a*a+a}",
+          "wolframQuery": "{a}",
+          "hint": "2 + 4 + ... + 2x = x(x + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{the sum of the multiples of }{a}\\text{ from }{a}\\text{ to }{10*a}",
+          "wolframQuery": "55*{a}",
+          "hint": "a(1 + 2 + ... + 10).",
+          "solutionIpfs": null
         }
       ]
     }

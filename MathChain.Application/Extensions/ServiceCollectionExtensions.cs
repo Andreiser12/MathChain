@@ -18,6 +18,7 @@ namespace MathChain.Application.Extensions
             services.AddScoped<IAssignmentContext, AssignmentContext>();
             services.AddScoped<IClassTestContext, ClassTestContext>();
             services.AddScoped<ITestReviewContext, TestReviewContext>();
+            services.AddScoped<IStudentTestContext, StudentTestContext>();
             services.AddScoped<IDashboardContext, DashboardContext>();
             services.AddScoped<IGradebookContext, GradebookContext>();
             services.AddScoped<IClassStatisticsContext, ClassStatisticsContext>();

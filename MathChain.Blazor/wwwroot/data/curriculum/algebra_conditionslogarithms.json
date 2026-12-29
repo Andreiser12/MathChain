@@ -16,52 +16,145 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              12
+            ]
+          },
+          "latexTemplate": "\\log_2 x={a}",
+          "wolframQuery": "2^{a}",
+          "hint": "x = 2^a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\log_{{a}}{a*a*a}",
+          "wolframQuery": "3",
+          "hint": "a^3 = a^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\log_x {a*a}=2",
+          "wolframQuery": "{a}",
+          "hint": "x^2 = a^2 with x > 0, x not 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              5
             ],
             "b": [
-              1,
-              4
+              7,
+              12
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\lg(x-{a})+\\lg({b}-x),\\qquad \\text{number of integers in the domain}",
+          "wolframQuery": "{b}-{a}-1",
+          "hint": "a < x < b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              20
+            ]
+          },
+          "latexTemplate": "\\log_{x-1}({a}-x),\\qquad \\text{the smallest integer in the domain}",
+          "wolframQuery": "3",
+          "hint": "x - 1 > 0, x - 1 is not 1, and x < a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\log_3(x+{a})=2",
+          "wolframQuery": "9-{a}",
+          "hint": "x + a = 9.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\log_2(\\log_3 x)=1",
+          "wolframQuery": "9",
+          "hint": "log_3 x = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\log_{a}{x}=y \\Rightarrow x=a^y \\\\\n\t\t\t\t\ta=\\text{base, } a\\in \\mathbb{R}^*_+ \\setminus \\{1\\} \\\\\n\t\t\t\t\tx=\\text{argument, } x>0\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_conditionslogarithms_f1"
+          "latexTemplate": "\\log_x({a}x-{a-1})=2",
+          "wolframQuery": "{a}-1",
+          "hint": "x^2 = ax - (a - 1): x = 1 (not a valid base) or x = a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\log_{x}({a}-x),\\qquad \\text{number of integers in the domain}",
+          "wolframQuery": "{a}-2",
+          "hint": "x > 0, x is not 1, x < a.",
+          "solutionIpfs": null
         }
       ]
     }

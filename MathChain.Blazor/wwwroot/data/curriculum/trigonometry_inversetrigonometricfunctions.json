@@ -16,52 +16,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arcsin\\frac{1}{2}",
+          "wolframQuery": "pi/6",
+          "hint": "sin(pi/6) = 1/2 and pi/6 is in [-pi/2, pi/2].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arcsin\\left(-\\frac{\\sqrt{2}}{2}\\right)",
+          "wolframQuery": "-pi/4",
+          "hint": "arcsin is odd.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\arcsin 1",
+          "wolframQuery": "{a}*pi/2",
+          "hint": "arcsin 1 = pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              3
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\arcsin\\left(\\sin\\frac{{a}\\pi}{7}\\right)",
+          "wolframQuery": "{a}*pi/7",
+          "hint": "a pi/7 is in [-pi/2, pi/2].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\arcsin\\left(\\sin\\frac{{a}\\pi}{{a+1}}\\right)",
+          "wolframQuery": "pi/({a}+1)",
+          "hint": "sin(pi - t) = sin t, and pi/(a+1) is in [-pi/2, pi/2].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\left(\\arcsin\\frac{1}{{a}}\\right)",
+          "wolframQuery": "1/{a}",
+          "hint": "sin(arcsin y) = y for y in [-1, 1].",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t\t&\\arcsin:[-1,1]\\to \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\sin{a}=b\\Leftrightarrow a=\\arcsin{b},\\,a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{a})}=a,\\, \\forall a\\in \\left[ -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right]\\\\\n\t\t\t\t\t\t&\\arcsin{(\\sin{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t\t&\\arcsin{(-a)}=-\\arcsin{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f1"
+          "latexTemplate": "\\cos\\left(\\arcsin\\frac{1}{{a}}\\right)",
+          "wolframQuery": "sqrt({a}^2-1)/{a}",
+          "hint": "cos(arcsin y) = sqrt(1 - y^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arcsin\\frac{1}{2}+\\arcsin\\left(-\\frac{1}{2}\\right)+\\arcsin 1",
+          "wolframQuery": "pi/2",
+          "hint": "The first two cancel (arcsin is odd).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\left(\\arcsin\\frac{1}{{a}}\\right)",
+          "wolframQuery": "1/sqrt({a}^2-1)",
+          "hint": "tan = sin / cos with cos(arcsin y) = sqrt(1 - y^2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +155,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arccos\\frac{1}{2}",
+          "wolframQuery": "pi/3",
+          "hint": "cos(pi/3) = 1/2 and pi/3 is in [0, pi].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arccos\\left(-\\frac{\\sqrt{3}}{2}\\right)",
+          "wolframQuery": "5*pi/6",
+          "hint": "arccos(-y) = pi - arccos y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\arccos(-1)",
+          "wolframQuery": "{a}*pi",
+          "hint": "arccos(-1) = pi.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\arccos\\left(\\cos\\frac{{a}\\pi}{7}\\right)",
+          "wolframQuery": "{a}*pi/7",
+          "hint": "a pi/7 is in [0, pi].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\arccos\\left(\\cos\\left(-\\frac{\\pi}{{a}}\\right)\\right)",
+          "wolframQuery": "pi/{a}",
+          "hint": "cos is even, and pi/a is in [0, pi].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arccos\\left(-\\frac{1}{2}\\right)-\\arccos\\frac{1}{2}",
+          "wolframQuery": "pi/3",
+          "hint": "2pi/3 - pi/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arccos:[-1,1]\\to [0,\\pi]\\\\\n\t\t\t\t\t&\\cos{a}=b\\Leftrightarrow a=\\arccos{b},\\,a\\in [0,\\pi],\\, b\\in[-1,1]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{a})}=a,\\, \\forall a\\in [0,\\pi]\\\\\n\t\t\t\t\t&\\arccos{(\\cos{b})}=b,\\, \\forall b\\in [-1,1]\\\\\n\t\t\t\t\t&\\arccos{(-a)}=\\pi-\\arccos{a},\\, \\forall a\\in[-1,1]\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f2"
+          "latexTemplate": "\\sin\\left(\\arccos\\frac{1}{{a}}\\right)",
+          "wolframQuery": "sqrt({a}^2-1)/{a}",
+          "hint": "sin(arccos y) = sqrt(1 - y^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "\\arccos\\left(\\cos\\frac{{a+7}\\pi}{7}\\right)",
+          "wolframQuery": "(7-{a})*pi/7",
+          "hint": "For t in (pi, 2pi), arccos(cos t) = 2pi - t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\arccos\\frac{1}{{a}}+\\arccos\\left(-\\frac{1}{{a}}\\right)",
+          "wolframQuery": "pi",
+          "hint": "arccos y + arccos(-y) = pi.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +294,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan 1",
+          "wolframQuery": "pi/4",
+          "hint": "tan(pi/4) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan\\left(-\\sqrt{3}\\right)",
+          "wolframQuery": "-pi/3",
+          "hint": "arctan is odd.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\arctan\\frac{\\sqrt{3}}{3}",
+          "wolframQuery": "{a}*pi/6",
+          "hint": "arctan(sqrt(3)/3) = pi/6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              3
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\arctan\\left(\\tan\\frac{{a}\\pi}{7}\\right)",
+          "wolframQuery": "{a}*pi/7",
+          "hint": "a pi/7 is in (-pi/2, pi/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "latexTemplate": "\\arctan\\left(\\tan\\frac{{a+7}\\pi}{7}\\right)",
+          "wolframQuery": "{a}*pi/7",
+          "hint": "tan has period pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\tan(\\arctan {a})",
+          "wolframQuery": "{a}",
+          "hint": "tan(arctan y) = y.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan 1+\\arctan 2+\\arctan 3",
+          "wolframQuery": "pi",
+          "hint": "tan(arctan 2 + arctan 3) = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan\\frac{1}{2}+\\arctan\\frac{1}{3}",
+          "wolframQuery": "pi/4",
+          "hint": "tan of the sum is (1/2 + 1/3)/(1 - 1/6) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\arctan:\\mathbb{R}\\to \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\tan{a}=b\\Leftrightarrow a=\\arctan{b},\\,a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(\\tan{a})}=a,\\, \\forall a\\in \\left( -\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)\\\\\n\t\t\t\t\t&\\arctan{(\\tan{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\arctan{(-a)}=-\\arctan{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f3"
+          "latexTemplate": "\\cos(\\arctan {a})",
+          "wolframQuery": "1/sqrt(1+{a}^2)",
+          "hint": "1 + tan^2 = 1/cos^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +428,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\operatorname{ arccot} 1",
+          "wolframQuery": "pi/4",
+          "hint": "cot(pi/4) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\operatorname{ arccot}(-1)",
+          "wolframQuery": "3*pi/4",
+          "hint": "arccot(-y) = pi - arccot y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\operatorname{ arccot}\\sqrt{3}",
+          "wolframQuery": "{a}*pi/6",
+          "hint": "arccot(sqrt 3) = pi/6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\operatorname{ arccot}\\left(\\cot\\frac{{a}\\pi}{7}\\right)",
+          "wolframQuery": "{a}*pi/7",
+          "hint": "a pi/7 is in (0, pi).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\operatorname{ arccot}\\left(-\\sqrt{3}\\right)",
+          "wolframQuery": "5*pi/6",
+          "hint": "pi - pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\cot\\left(\\operatorname{ arccot} {a}\\right)",
+          "wolframQuery": "{a}",
+          "hint": "cot(arccot y) = y.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\operatorname{arccot}:\\mathbb{R}\\to (0,\\pi)\\\\\n\t\t\t\t\t&\\cot{a}=b\\Leftrightarrow a=\\operatorname{arccot}{b},\\,a\\in (0,\\pi),\\, b\\in\\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{a})}=a,\\, \\forall a\\in (0,\\pi)\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(\\cot{b})}=b,\\, \\forall b\\in \\mathbb{R}\\\\\n\t\t\t\t\t&\\operatorname{arccot}{(-a)}=\\pi-\\operatorname{arccot}{a},\\, \\forall a\\in\\mathbb{R}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f4"
+          "latexTemplate": "\\operatorname{ arccot}(-{a})+\\operatorname{ arccot} {a}",
+          "wolframQuery": "pi",
+          "hint": "arccot(-y) + arccot y = pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\operatorname{ arccot} 2+\\operatorname{ arccot} 3",
+          "wolframQuery": "pi/4",
+          "hint": "arccot 2 + arccot 3 = arctan(1/2) + arctan(1/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\left(\\operatorname{ arccot} {a}\\right)",
+          "wolframQuery": "1/sqrt(1+{a}^2)",
+          "hint": "1 + cot^2 = 1/sin^2, and sin > 0 on (0, pi).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +562,140 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "wolframQuery": "simplify \\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\arcsin\\frac{1}{{a}}+\\arccos\\frac{1}{{a}}",
+          "wolframQuery": "pi/2",
+          "hint": "arcsin y + arccos y = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "\\arcsin x=\\frac{\\pi}{{a}},\\qquad \\arccos x=\\,?",
+          "wolframQuery": "pi/2-pi/{a}",
+          "hint": "arccos x = pi/2 - arcsin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "{a}\\left(\\arcsin\\frac{1}{{b}}+\\arccos\\frac{1}{{b}}\\right)",
+          "wolframQuery": "{a}*pi/2",
+          "hint": "The bracket is pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arcsin x=2\\arccos x,\\qquad x=\\,?",
+          "wolframQuery": "sqrt(3)/2",
+          "hint": "With arcsin x = pi/2 - arccos x: arccos x = pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arcsin x-\\arccos x=\\frac{\\pi}{6},\\qquad x=\\,?",
+          "wolframQuery": "sqrt(3)/2",
+          "hint": "Add arcsin x + arccos x = pi/2: arcsin x = pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "wolframQuery": "simplify \\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sin\\left(\\arcsin\\frac{1}{{a}}+\\arccos\\frac{1}{{a}}\\right)",
+          "wolframQuery": "1",
+          "hint": "The argument is pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "\\arcsin x={a}\\arccos x,\\qquad x=\\,?",
+          "wolframQuery": "cos(pi/(2*{a}+2))",
+          "hint": "arccos x (a + 1) = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "wolframQuery": "simplify \\arcsin{a}+\\arccos{a}=\\frac{\\pi}{2},\\, \\forall a\\in [-1,1]",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f5"
+          "latexTemplate": "\\arcsin x+\\arccos\\frac{1}{{a}}=\\frac{\\pi}{2},\\qquad x=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "arcsin x = pi/2 - arccos(1/a) = arcsin(1/a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\arcsin\\frac{{a}}{{a+1}}+\\arccos\\frac{{a}}{{a+1}}+\\arctan 1",
+          "wolframQuery": "3*pi/4",
+          "hint": "pi/2 + pi/4.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +710,140 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\arctan {a}+\\operatorname{ arccot} {a}",
+          "wolframQuery": "pi/2",
+          "hint": "arctan y + arccot y = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "\\arctan x=\\frac{\\pi}{{a}},\\qquad \\operatorname{ arccot} x=\\,?",
+          "wolframQuery": "pi/2-pi/{a}",
+          "hint": "arccot x = pi/2 - arctan x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\left(\\arctan {b}+\\operatorname{ arccot} {b}\\right)",
+          "wolframQuery": "{a}*pi/2",
+          "hint": "The bracket is pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan x=2\\operatorname{ arccot} x,\\qquad x=\\,?",
+          "wolframQuery": "sqrt(3)",
+          "hint": "arccot x = pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\arctan x-\\operatorname{ arccot} x=0,\\qquad x=\\,?",
+          "wolframQuery": "1",
+          "hint": "arctan x = pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sin\\left(\\arctan {a}+\\operatorname{ arccot} {a}\\right)",
+          "wolframQuery": "1",
+          "hint": "The argument is pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              6
             ]
           },
-          "latexTemplate": "\\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\arctan{a}+\\operatorname{arccot}{a}=\\frac{\\pi}{2},\\, \\forall a\\in \\mathbb{R}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_inversetrigonometricfunctions_f6"
+          "latexTemplate": "\\arctan x={a}\\operatorname{ arccot} x,\\qquad x=\\,?",
+          "wolframQuery": "1/tan(pi/(2*{a}+2))",
+          "hint": "arccot x (a + 1) = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\operatorname{ arccot}(-{a})-\\arctan {a}",
+          "wolframQuery": "pi/2",
+          "hint": "arccot(-a) = pi - arccot a = pi/2 + arctan a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\arctan\\frac{1}{{a}}+\\operatorname{ arccot}\\frac{1}{{a}}+\\arcsin 1",
+          "wolframQuery": "pi",
+          "hint": "pi/2 + pi/2.",
+          "solutionIpfs": null
         }
       ]
     }

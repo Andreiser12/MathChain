@@ -16,52 +16,145 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is monotone and bounded. Calculate its limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "a_n=\\frac{{a}n+1}{n+1}",
+          "wolframQuery": "{a}",
+          "hint": "a_n is increasing and bounded; its limit is the ratio of the leading coefficients.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate a_2 - a_1 (its sign shows the monotonicity). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=\\frac{n}{n+{a}}",
+          "wolframQuery": "{a}/(({a}+1)*({a}+2))",
+          "hint": "Compute a_2 and a_1 directly.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the index n for which a_n is the smallest term of the sequence.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=n^2-{2*a}n",
+          "wolframQuery": "{a}",
+          "hint": "a_(n+1) - a_n = 2n + 1 - 2a changes sign at n = a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the smallest n >= 1 for which a_(n+1) <= a_n.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "a_n=\\frac{{a}^n}{n!}",
+          "wolframQuery": "{a}-1",
+          "hint": "a_(n+1)/a_n = a/(n+1) <= 1 exactly when n >= a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the index of the largest term of the sequence.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "a_n=\\frac{n^2}{2^n}",
+          "wolframQuery": "3",
+          "hint": "a_(n+1)/a_n = (n+1)^2/(2n^2) < 1 for n >= 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the largest term of the sequence. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              9
             ],
             "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "a_n=\\frac{n+{a}}{n+{b}}",
+          "wolframQuery": "(1+{a})/(1+{b})",
+          "hint": "With a > b the sequence is decreasing, so a_1 is the largest term.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the smallest index of the largest term of the sequence.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&a_n \\text{ is ascending if }a_n\\leq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly ascending if }a_n< a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is descending if }a_n\\geq a_{n+1}\\\\\n\t\t\t\t\t&a_n \\text{ is strictly descending if }a_n> a_{n+1}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_monotonesequences_f1"
+          "latexTemplate": "a_n=n\\left(\\frac{{a}}{{a+1}}\\right)^n",
+          "wolframQuery": "{a}",
+          "hint": "a_(n+1)/a_n = (n+1)a/(n(a+1)); it equals 1 at n = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is monotone and bounded. Calculate its limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "c": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "a_1=1,\\quad a_{n+1}=\\sqrt{{c*c-c}+a_n}",
+          "wolframQuery": "{c}",
+          "hint": "The limit L satisfies L^2 = (c^2 - c) + L, L > 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is monotone and bounded. Calculate its limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "x_1={a},\\quad x_{n+1}=\\frac{x_n}{2}+\\frac{{a}}{x_n}",
+          "wolframQuery": "sqrt(2*{a})",
+          "hint": "The limit L satisfies L = L/2 + a/L.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +169,152 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "a_n=\\frac{{a}^n}{n}",
+          "wolframQuery": "{a}",
+          "hint": "a_(n+1)/a_n = a n/(n+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=\\frac{n}{{a}^n}",
+          "wolframQuery": "1/{a}",
+          "hint": "a_(n+1)/a_n = (n+1)/(a n).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate a_(n+1) - a_n for n = {b}. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=n^2+{a}n",
+          "wolframQuery": "2*{b}+1+{a}",
+          "hint": "a_(n+1) - a_n = 2n + 1 + a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate a_(n+1)/a_n for n = {b}. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "a_n=\\frac{n!}{{a}^n}",
+          "wolframQuery": "({b}+1)/{a}",
+          "hint": "a_(n+1)/a_n = (n+1)/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate a_(n+1)/a_n for n = {b}. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=\\frac{2^n}{n!}",
+          "wolframQuery": "2/({b}+1)",
+          "hint": "a_(n+1)/a_n = 2/(n+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "a_n=\\frac{(n+{a})!}{n!\\cdot{b}^n}",
+          "wolframQuery": "1/{b}",
+          "hint": "a_(n+1)/a_n = (n+1+a)/((n+1) b).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
+              1,
               5
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{We can verify if a sequence is ascending or}\\\\\n\t\t\t\t\t&\\text{descending by using:}\\\\\n\t\t\t\t\t&a_{n+1}-a_n>0 \\text{ or } \\frac{a_{n+1}}{a_n}>1\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_monotonesequences_f2"
+          "latexTemplate": "a_n=\\frac{{a}^n}{n^{{b}}}",
+          "wolframQuery": "{a}",
+          "hint": "a_(n+1)/a_n = a (n/(n+1))^b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "a_n=\\frac{(2n)!}{(n!)^2}",
+          "wolframQuery": "4",
+          "hint": "a_(n+1)/a_n = (2n+1)(2n+2)/(n+1)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the limit of the ratio a_{n+1}/a_n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "a_n=\\frac{n^n}{n!}",
+          "wolframQuery": "e",
+          "hint": "a_(n+1)/a_n = (1 + 1/n)^n.",
+          "solutionIpfs": null
         }
       ]
     }

@@ -48,7 +48,7 @@ namespace MathChain.Application.IntegrationTests.Practice
                 }
             }
 
-            Assert.Equal(19, withOwnExercises);
+            Assert.Equal(360, withOwnExercises);
         }
     }
 }

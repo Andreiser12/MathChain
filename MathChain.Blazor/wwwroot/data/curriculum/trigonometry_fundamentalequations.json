@@ -16,52 +16,115 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x=\\frac{1}{2},\\quad x\\in\\left[0,\\frac{\\pi}{2}\\right]",
+          "wolframQuery": "pi/6",
+          "hint": "arcsin(1/2) = pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x=\\frac{\\sqrt{2}}{2},\\quad x\\in\\left(\\frac{\\pi}{2},\\pi\\right)",
+          "wolframQuery": "3*pi/4",
+          "hint": "x = pi - pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x=-\\frac{1}{2},\\quad x\\in\\left(-\\frac{\\pi}{2},0\\right)",
+          "wolframQuery": "-pi/6",
+          "hint": "arcsin(-1/2) = -pi/6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
-            "b": [
-              1,
+            "k": [
+              2,
               4
             ]
           },
-          "latexTemplate": "\\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sin x=\\frac{1}{{a}},\\quad x\\in[0,{2*k}\\pi)",
+          "wolframQuery": "2*{k}",
+          "hint": "Two solutions in every period of length 2pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the sum of all solutions of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 2x=\\frac{1}{2},\\quad x\\in\\left(0,\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "pi/2",
+          "hint": "2x = pi/6 or 2x = 5pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the sum of all solutions of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x=\\frac{1}{2},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "pi",
+          "hint": "The solutions are pi/6 and 5pi/6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "2\\sin^2 x-\\sin x-1=0,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "3",
+          "hint": "sin x = 1 or sin x = -1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\sin{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{ (-1)^k\\cdot \\arcsin{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_fundamentalequations_f1"
+          "latexTemplate": "\\sin({a}x)=0,\\quad x\\in[0,\\pi]",
+          "wolframQuery": "{a}+1",
+          "hint": "x = k pi/a with k = 0, 1, ..., a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\left(x+\\frac{\\pi}{6}\\right)=1,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "pi/3",
+          "hint": "x + pi/6 = pi/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +139,115 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x=\\frac{1}{2},\\quad x\\in[0,\\pi]",
+          "wolframQuery": "pi/3",
+          "hint": "arccos(1/2) = pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x=-\\frac{\\sqrt{2}}{2},\\quad x\\in[0,\\pi]",
+          "wolframQuery": "3*pi/4",
+          "hint": "arccos(-a) = pi - arccos a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x=-\\frac{1}{2},\\quad x\\in[0,\\pi]",
+          "wolframQuery": "2*pi/3",
+          "hint": "arccos(-1/2) = 2pi/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
-            "b": [
-              1,
+            "k": [
+              2,
               4
             ]
           },
-          "latexTemplate": "\\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\cos x=\\frac{1}{{a}},\\quad x\\in[0,{2*k}\\pi)",
+          "wolframQuery": "2*{k}",
+          "hint": "Two solutions in every period of length 2pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the sum of all solutions of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x=\\frac{1}{2},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "2*pi",
+          "hint": "The solutions are pi/3 and 5pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos({a}x)=0,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "{a}",
+          "hint": "x = (pi/2 + k pi)/a with k = 0, ..., a-1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cos{x}=a,\\, a\\in[-1,1]\\Rightarrow x\\in\\{\\pm \\arccos{a}+2k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_fundamentalequations_f2"
+          "order": 7,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "2\\cos^2 x-3\\cos x+1=0,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "3",
+          "hint": "cos x = 1 or cos x = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\left(2x-\\frac{\\pi}{3}\\right)=1,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "pi/6",
+          "hint": "2x - pi/3 = 0 (mod 2pi).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos^2 x=\\frac{1}{4},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "4",
+          "hint": "cos x = 1/2 or cos x = -1/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +262,115 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=1,\\quad x\\in\\left(0,\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "pi/4",
+          "hint": "arctan 1 = pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=\\sqrt{3},\\quad x\\in\\left(0,\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "pi/3",
+          "hint": "arctan(sqrt 3) = pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=-1,\\quad x\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "-pi/4",
+          "hint": "arctan(-1) = -pi/4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
-            ]
-          },
-          "latexTemplate": "\\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
-          "solutionIpfs": null
-        },
-        {
-          "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
+              9
             ],
-            "b": [
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\tan{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\arctan{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_fundamentalequations_f3"
+          "latexTemplate": "\\tan x={a},\\quad x\\in[0,{k}\\pi)",
+          "wolframQuery": "{k}",
+          "hint": "One solution in every period of length pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 2x=1,\\quad x\\in\\left(0,\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "pi/8",
+          "hint": "2x is in (0, pi), so 2x = pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the sum of all solutions of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=\\frac{\\sqrt{3}}{3},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "4*pi/3",
+          "hint": "The solutions are pi/6 and 7pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              4
+            ]
+          },
+          "latexTemplate": "\\tan^2 x=3,\\quad x\\in[0,{k}\\pi)",
+          "wolframQuery": "2*{k}",
+          "hint": "tan x = sqrt 3 or tan x = -sqrt 3: two solutions per period.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\left(x-\\frac{\\pi}{4}\\right)=\\sqrt{3},\\quad x\\in(0,\\pi)",
+          "wolframQuery": "7*pi/12",
+          "hint": "x - pi/4 = pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=2\\sin x,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "4",
+          "hint": "sin x (1/cos x - 2) = 0: sin x = 0 or cos x = 1/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +385,115 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot x=1,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "pi/4",
+          "hint": "arccot 1 = pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot x=\\sqrt{3},\\quad x\\in(0,\\pi)",
+          "wolframQuery": "pi/6",
+          "hint": "arccot(sqrt 3) = pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot x=-1,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "3*pi/4",
+          "hint": "arccot(-1) = pi - pi/4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot x=-\\sqrt{3},\\quad x\\in(0,\\pi)",
+          "wolframQuery": "5*pi/6",
+          "hint": "arccot(-sqrt 3) = pi - pi/6.",
           "solutionIpfs": null
         },
         {
-          "difficulty": "Hard",
-          "order": 3,
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
-            "b": [
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "wolframQuery": "simplify \\cot{x}=a,\\, a\\in \\mathbb{R}\\Rightarrow x\\in\\{\\operatorname{arccot}{a}+k\\pi|k\\in \\mathbb{Z} \\}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_fundamentalequations_f4"
+          "latexTemplate": "\\cot x={a},\\quad x\\in(0,{k}\\pi)",
+          "wolframQuery": "{k}",
+          "hint": "One solution in every period of length pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot({a}x)=0,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "{a}",
+          "hint": "a x = pi/2 + k pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Calculate the sum of all solutions of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot^2 x=3,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "pi",
+          "hint": "The solutions are pi/6 and 5pi/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot\\left(x+\\frac{\\pi}{6}\\right)=0,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "pi/3",
+          "hint": "x + pi/6 = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan x=\\cot x,\\quad x\\in(0,2\\pi)",
+          "wolframQuery": "4",
+          "hint": "tan^2 x = 1.",
+          "solutionIpfs": null
         }
       ]
     }

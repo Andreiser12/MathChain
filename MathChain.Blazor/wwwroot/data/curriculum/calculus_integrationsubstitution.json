@@ -16,52 +16,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
+              1,
               5
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\int_{0}^{1} 2x\\left(x^2+1\\right)^{{a}} \\,dx",
+          "wolframQuery": "(2^({a}+1)-1)/({a}+1)",
+          "hint": "t = x^2 + 1, dt = 2x dx.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\frac{{a}\\cdot 2x}{x^2+1} \\,dx",
+          "wolframQuery": "{a}*ln(2)",
+          "hint": "t = x^2 + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} {a}x^2e^{x^3} \\,dx",
+          "wolframQuery": "{a}*(e-1)/3",
+          "hint": "t = x^3, dt = 3x^2 dx.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{1}^{e} \\frac{\\ln^{{a}} x}{x} \\,dx",
+          "wolframQuery": "1/({a}+1)",
+          "hint": "t = ln x, dt = dx/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{\\frac{\\pi}{2}} \\sin^{{a}}x\\cos x \\,dx",
+          "wolframQuery": "1/({a}+1)",
+          "hint": "t = sin x, dt = cos x dx.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\int_{0}^{1} \\frac{x}{\\sqrt{x^2+{a*a-1}}} \\,dx",
+          "wolframQuery": "{a}-sqrt({a*a-1})",
+          "hint": "t = x^2 + a^2 - 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& \\text{An expression is substituted with }t \\text{ in order to transform the entire}\\\\\n\t\t\t\t\t&\\text{function to be integrated depending on }t.\\\\\n\t\t\t\t\t&\\text{example:}\\\\\n\t\t\t\t\t&I=\\int \\frac{2x-1}{x^2-x+11}\\,dx=\\int \\frac{1}{x^2-x+11}\\cdot (2x-1)\\,dx\\Rightarrow \\\\\n\t\t\t\t\t&x^2-x+11=t \\\\\n\t\t\t\t\t&\\downarrow\\text{(differentiation)}\\\\\n\t\t\t\t\t&(2x-1)\\,dx=dt \\Rightarrow \\\\\n\t\t\t\t\t&I=\\int \\frac{1}{t}\\,dt=\\ln{|t|}=\\ln{|x^2-x+11|}+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_integrationsubstitution_f1"
+          "latexTemplate": "\\int_{0}^{1} \\frac{2x+{a}}{x^2+{a}x+1} \\,dx",
+          "wolframQuery": "ln({a}+2)",
+          "hint": "The numerator is the derivative of the denominator.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{\\ln 2} \\frac{e^x}{e^x+{a}} \\,dx",
+          "wolframQuery": "ln((2+{a})/(1+{a}))",
+          "hint": "t = e^x + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\frac{{a}e^x}{1+e^{2x}} \\,dx",
+          "wolframQuery": "{a}*(arctan(e)-pi/4)",
+          "hint": "t = e^x, then use 1/(1+t^2).",
+          "solutionIpfs": null
         }
       ]
     }

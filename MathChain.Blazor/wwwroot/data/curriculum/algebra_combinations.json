@@ -16,52 +16,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of 2-element subsets of }\\{1,2,3,4\\}",
+          "wolframQuery": "6",
+          "hint": "C(4, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of 3-element subsets of }\\{1,2,3,4,5\\}",
+          "wolframQuery": "10",
+          "hint": "C(5, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              3,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\text{The number of 2-element subsets of }\\{1,\\dots,{a}\\}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "C(n, 2) = n(n - 1)/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              3,
+              25
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\text{The number of ways to choose 3 students from }{a}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/6",
+          "hint": "C(n, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "\\text{The number of segments determined by }{a}\\text{ points, no three collinear}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "Every pair of points gives one segment.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              30
+            ]
+          },
+          "latexTemplate": "\\text{The number of diagonals of the convex polygon with }{a}\\text{ sides}",
+          "wolframQuery": "{a}*({a}-3)/2",
+          "hint": "C(n, 2) minus the n sides.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              25
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number of subsets with }k \\text{ elements from a set} \\\\\n\t\t\t\t\t\\text{ with }n \\text{ elements}=\\binom{n}{k}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f1"
+          "latexTemplate": "\\text{The number of 3-element subsets of }\\{1,\\dots,{a}\\}\\text{ that contain }1",
+          "wolframQuery": "({a}-1)*({a}-2)/2",
+          "hint": "Choose the other 2 elements from a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              25
+            ]
+          },
+          "latexTemplate": "\\text{The number of triangles with vertices among }{a}\\text{ points, no three collinear}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/6",
+          "hint": "C(n, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Committees of 3 from 5 men and 4 women with at least one woman}",
+          "wolframQuery": "74",
+          "hint": "C(9, 3) - C(5, 3) = 84 - 10.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +155,136 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{5}{2}",
+          "wolframQuery": "10",
+          "hint": "5! / (2! 3!).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{6}{3}",
+          "wolframQuery": "20",
+          "hint": "6! / (3! 3!).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{a}}{1}+\\binom{{a}}{0}",
+          "wolframQuery": "{a}+1",
+          "hint": "C(n, 1) = n and C(n, 0) = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{a}}{2}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "n! / (2! (n - 2)!).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{3}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/6",
+          "hint": "n (n - 1)(n - 2)/6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{n}{2}={a*(a-1)/2},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n (n - 1) = a (a - 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{n}{2}=\\binom{n}{1}+{a*(a-3)/2},\\ n\\ge 2,\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n (n - 1)/2 - n = n (n - 3)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{n!}{k!\\cdot (n-k)!}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f2"
+          "latexTemplate": "\\binom{n+1}{2}-\\binom{n}{2},\\ n={a}",
+          "wolframQuery": "{a}",
+          "hint": "The difference is n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{n}{3}={a-2}\\binom{n}{2}\\cdot\\frac{1}{3},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "C(n,3) = C(n,2) (n - 2)/3.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +299,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{P(5,2)}{2!}",
+          "wolframQuery": "10",
+          "hint": "C(5, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{P(6,3)}{3!}",
+          "wolframQuery": "20",
+          "hint": "120 / 6.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\frac{P({a},2)}{2!}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "C(n, 2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "P(n,2)=\\binom{n}{2}\\cdot x,\\qquad x",
+          "wolframQuery": "2",
+          "hint": "P(n,k) = C(n,k) k!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{P({a},3)}{\\binom{{a}}{3}}",
+          "wolframQuery": "6",
+          "hint": "The ratio is 3!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "P({a},2)+\\binom{{a}}{2}",
+          "wolframQuery": "3*{a}*({a}-1)/2",
+          "hint": "P = 2C.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\frac{P(n,k)}{k!}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f3"
+          "latexTemplate": "P(n,2)={a*(a-1)},\\qquad \\binom{n}{2}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "Divide by 2!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{n}{3}={a*(a-1)*(a-2)/6},\\qquad P(n,3)",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)",
+          "hint": "Multiply by 3!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{P(n,4)}{\\binom{n}{4}}+\\frac{P(n,2)}{\\binom{n}{2}}",
+          "wolframQuery": "26",
+          "hint": "4! + 2!.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +433,140 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{10}{8}",
+          "wolframQuery": "45",
+          "hint": "C(10, 8) = C(10, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n}{n-k}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n}{n-k}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{a}}{{a-1}}",
+          "wolframQuery": "{a}",
+          "hint": "C(n, n - 1) = C(n, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{{a}}",
+          "wolframQuery": "1",
+          "hint": "C(n, n) = C(n, 0).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n}{n-k}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n}{n-k}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{a}}{{a-2}}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "C(n, n - 2) = C(n, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{{a-2}}-\\binom{{a}}{2}",
+          "wolframQuery": "0",
+          "hint": "Complementary combinations are equal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              7,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{x}=\\binom{{a}}{3},\\ x\\neq 3,\\qquad x",
+          "wolframQuery": "{a}-3",
+          "hint": "C(n, k) = C(n, n - k).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              10,
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n}{n-k}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n}{n-k}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f4"
+          "latexTemplate": "\\binom{n}{{a}}=\\binom{n}{{b}},\\ {a}\\neq {b},\\qquad n",
+          "wolframQuery": "{a}+{b}",
+          "hint": "k = n - j.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{20}{x}=\\binom{20}{2x+2},\\ x\\neq -2,\\qquad x",
+          "wolframQuery": "6",
+          "hint": "Either x = 2x + 2 (rejected) or x + (2x + 2) = 20.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{{a-3}}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/6",
+          "hint": "C(n, n - 3) = C(n, 3).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +581,136 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{5}{2}+\\binom{5}{3}",
+          "wolframQuery": "20",
+          "hint": "Pascal: C(5,2) + C(5,3) = C(6,3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{a}}{0}+\\binom{{a}}{1}",
+          "wolframQuery": "{a}+1",
+          "hint": "C(n + 1, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{7}{3}-\\binom{6}{2}",
+          "wolframQuery": "20",
+          "hint": "C(7,3) - C(6,2) = C(6,3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{1}+\\binom{{a}}{2}",
+          "wolframQuery": "{a}*({a}+1)/2",
+          "hint": "C(n + 1, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{a+1}}{2}-\\binom{{a}}{1}",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "C(n+1, 2) - C(n, 1) = C(n, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{2}+\\binom{{a}}{3}",
+          "wolframQuery": "({a}+1)*{a}*({a}-1)/6",
+          "hint": "C(n + 1, 3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "wolframQuery": "simplify \\binom{n}{k}=\\binom{n-k}{k}-\\binom{n-1}{k-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f5"
+          "latexTemplate": "\\binom{2}{2}+\\binom{3}{2}+\\binom{4}{2}+\\dots+\\binom{{a}}{2}",
+          "wolframQuery": "({a}+1)*{a}*({a}-1)/6",
+          "hint": "Repeated Pascal: the sum is C(n + 1, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{3}+2\\binom{{a}}{2}+\\binom{{a}}{1}",
+          "wolframQuery": "({a}+2)*({a}+1)*{a}/6",
+          "hint": "Apply Pascal twice: C(n + 2, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{n}{2}+\\binom{n}{3}=\\binom{{a+1}}{3},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "The left side is C(n + 1, 3).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +725,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{4}{0}+\\binom{4}{2}+\\binom{4}{4}",
+          "wolframQuery": "8",
+          "hint": "2^(4-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{6}{0}+\\binom{6}{2}+\\binom{6}{4}+\\binom{6}{6}",
+          "wolframQuery": "32",
+          "hint": "2^5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              10
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{2*a}}{0}+\\binom{{2*a}}{2}+\\dots+\\binom{{2*a}}{{2*a}}",
+          "wolframQuery": "2^(2*{a}-1)",
+          "hint": "The even-index sum is 2^(n-1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{a}}{0}+\\binom{{a}}{2}+\\binom{{a}}{4}+\\dots",
+          "wolframQuery": "2^({a}-1)",
+          "hint": "Even-index binomial coefficients sum to 2^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{8}{2}+\\binom{8}{4}+\\binom{8}{6}",
+          "wolframQuery": "126",
+          "hint": "2^7 minus the terms C(8,0) and C(8,8).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{The number of subsets with an even number of elements of }\\{1,\\dots,{a}\\}",
+          "wolframQuery": "2^({a}-1)",
+          "hint": "Sum of C(n, k) over even k.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f6"
+          "latexTemplate": "\\binom{n}{0}+\\binom{n}{2}+\\binom{n}{4}+\\dots={2**(a-1)},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "The sum is 2^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{Nonempty subsets of }\\{1,\\dots,{a}\\}\\text{ with an even number of elements}",
+          "wolframQuery": "2^({a}-1)-1",
+          "hint": "Remove the empty set from 2^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{0}+\\binom{{a}}{2}+\\dots-\\left(\\binom{{a}}{1}+\\binom{{a}}{3}+\\dots\\right)",
+          "wolframQuery": "0",
+          "hint": "(1 - 1)^n = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +864,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{4}{1}+\\binom{4}{3}",
+          "wolframQuery": "8",
+          "hint": "2^(4-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{5}{1}+\\binom{5}{3}+\\binom{5}{5}",
+          "wolframQuery": "16",
+          "hint": "2^4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{a}}{1}+\\binom{{a}}{3}+\\binom{{a}}{5}+\\dots",
+          "wolframQuery": "2^({a}-1)",
+          "hint": "Odd-index coefficients sum to 2^(n-1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              10
             ]
           },
-          "latexTemplate": "\\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{2*a+1}}{1}+\\binom{{2*a+1}}{3}+\\dots+\\binom{{2*a+1}}{{2*a+1}}",
+          "wolframQuery": "2^(2*{a})",
+          "hint": "2^(n-1) with n = 2a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{7}{3}+\\binom{7}{5}+\\binom{7}{7}",
+          "wolframQuery": "57",
+          "hint": "2^6 minus C(7,1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{The number of subsets with an odd number of elements of }\\{1,\\dots,{a}\\}",
+          "wolframQuery": "2^({a}-1)",
+          "hint": "Sum of C(n, k) over odd k.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "wolframQuery": "simplify \\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+...+\\binom{n}{n}=2^{n-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f7"
+          "latexTemplate": "\\binom{n}{1}+\\binom{n}{3}+\\binom{n}{5}+\\dots={2**(a-1)},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "The sum is 2^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{\\binom{{a}}{1}+\\binom{{a}}{3}+\\dots}{\\binom{{a}}{0}+\\binom{{a}}{2}+\\dots}",
+          "wolframQuery": "1",
+          "hint": "Both sums equal 2^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{Subsets of }\\{1,\\dots,{a}\\}\\text{ with an odd number of elements that contain }1",
+          "wolframQuery": "2^({a}-2)",
+          "hint": "Add 1 to any subset of the other a - 1 elements with an even size.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1003,136 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{3}{0}+\\binom{3}{1}+\\binom{3}{2}+\\binom{3}{3}",
+          "wolframQuery": "8",
+          "hint": "2^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\binom{{a}}{0}+\\binom{{a}}{1}+\\dots+\\binom{{a}}{{a}}",
+          "wolframQuery": "2^{a}",
+          "hint": "(1 + 1)^n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\binom{5}{1}+\\binom{5}{2}+\\binom{5}{3}+\\binom{5}{4}",
+          "wolframQuery": "30",
+          "hint": "2^5 - 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{The number of nonempty subsets of }\\{1,\\dots,{a}\\}",
+          "wolframQuery": "2^{a}-1",
+          "hint": "All subsets except the empty set.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\binom{n}{0}+\\binom{n}{1}+\\dots+\\binom{n}{n}={2**a},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "The sum is 2^n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\binom{{a}}{1}+\\binom{{a}}{2}+\\dots+\\binom{{a}}{{a-1}}",
+          "wolframQuery": "2^{a}-2",
+          "hint": "Remove C(n,0) and C(n,n) from 2^n.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              12
             ]
           },
-          "latexTemplate": "\\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "wolframQuery": "simplify \\binom{n}{0}+\\binom{n}{1}+\\binom{n}{2}+...+\\binom{n}{n}=2^n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f8"
+          "latexTemplate": "\\binom{{a}}{0}+2\\binom{{a}}{1}+4\\binom{{a}}{2}+\\dots+2^{{a}}\\binom{{a}}{{a}}",
+          "wolframQuery": "3^{a}",
+          "hint": "(1 + 2)^n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              15
+            ]
+          },
+          "latexTemplate": "\\binom{{a}}{1}+2\\binom{{a}}{2}+3\\binom{{a}}{3}+\\dots+{a}\\binom{{a}}{{a}}",
+          "wolframQuery": "{a}*2^({a}-1)",
+          "hint": "k C(n,k) = n C(n-1,k-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{Subsets of }\\{1,\\dots,{a}\\}\\text{ with at least 2 elements}",
+          "wolframQuery": "2^{a}-{a}-1",
+          "hint": "Subtract the empty set and the a singletons.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1147,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=2,\\ |B|=3,\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "6",
+          "hint": "2 C(3, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=3,\\ |B|=5,\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "20",
+          "hint": "2 C(5, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|A|=2,\\ |B|={a},\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "{a}*({a}-1)",
+          "hint": "2 C(n, 2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\{1,2,3\\},\\ |B|={a},\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/3",
+          "hint": "2 C(n, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=4,\\ |B|=4,\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "2",
+          "hint": "Only the increasing and the decreasing bijection.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=5,\\ |B|=3,\\qquad \\text{strictly monotone functions }f:A\\to B",
+          "wolframQuery": "0",
+          "hint": "A strictly monotone function is injective.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly monotone functions }f:A\\to B=2\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f9"
+          "latexTemplate": "|A|=2,\\ |B|=n,\\ \\text{there are }{a*(a-1)}\\text{ strictly monotone }f:A\\to B,\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "2 C(n, 2) = n (n - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,\\dots,6\\},\\qquad \\text{strictly monotone }f:A\\to B\\text{ with }f(2)=3",
+          "wolframQuery": "12",
+          "hint": "Increasing: 2 choices for f(1) and 3 for f(3); decreasing: the same, mirrored.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "|A|=3,\\ |B|={a},\\qquad \\text{injective functions that are not strictly monotone}",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)*2/3",
+          "hint": "P(n, 3) - 2 C(n, 3) = 4 C(n, 3).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1276,131 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=2,\\ |B|=4,\\qquad \\text{strictly increasing functions }f:A\\to B",
+          "wolframQuery": "6",
+          "hint": "C(4, 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=3,\\ |B|=6,\\qquad \\text{strictly decreasing functions }f:A\\to B",
+          "wolframQuery": "20",
+          "hint": "C(6, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|A|=1,\\ |B|={a},\\qquad \\text{strictly increasing functions }f:A\\to B",
+          "wolframQuery": "{a}",
+          "hint": "Every function on one point counts.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|A|=2,\\ |B|={a},\\qquad \\text{strictly increasing functions }f:A\\to B",
+          "wolframQuery": "{a}*({a}-1)/2",
+          "hint": "C(n, 2): choose the image, the order is forced.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|A|={a},\\ |B|={a},\\qquad \\text{strictly increasing functions }f:A\\to B",
+          "wolframQuery": "1",
+          "hint": "C(n, n) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "|A|=3,\\ |B|={a},\\qquad \\text{strictly decreasing functions }f:A\\to B",
+          "wolframQuery": "{a}*({a}-1)*({a}-2)/6",
+          "hint": "C(n, 3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The number strictly ascending/descending functions }f:A\\to B=\\binom{n}{k}\\\\\n\t\t\t\t\tn=|B| \\\\\n\t\t\t\t\tk=|A|\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_combinations_f10"
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,\\dots,{a}\\},\\qquad \\text{strictly increasing }f\\text{ with }f(1)=1",
+          "wolframQuery": "({a}-1)*({a}-2)/2",
+          "hint": "Choose f(2) < f(3) from the remaining a - 1 values.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of 3-digit numbers whose digits are strictly increasing}",
+          "wolframQuery": "84",
+          "hint": "Choose 3 distinct nonzero digits: C(9, 3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,\\dots,{a}\\},\\qquad \\text{strictly increasing }f\\text{ with }f(3)={a}",
+          "wolframQuery": "({a}-1)*({a}-2)/2",
+          "hint": "Choose f(1) < f(2) below a.",
+          "solutionIpfs": null
         }
       ]
     }

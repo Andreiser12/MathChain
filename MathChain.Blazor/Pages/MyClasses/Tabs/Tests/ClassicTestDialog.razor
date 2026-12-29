@@ -99,6 +99,7 @@
         <div class="classic-body">
             <div class="classic-file-row">
                 <MudFileUpload T="IBrowserFile" FilesChanged="OnFileChosen" Accept="@AcceptedFiles">
+                    <SelectedTemplate></SelectedTemplate>
                     <CustomContent>
                         <button type="button" class="classic-choose" @onclick="context.OpenFilePickerAsync">Choose file</button>
                     </CustomContent>

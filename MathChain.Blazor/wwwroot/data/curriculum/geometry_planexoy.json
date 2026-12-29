@@ -16,52 +16,198 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "wolframQuery": "simplify \\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\qquad x_u+y_u",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The coordinates are (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}-{b}\\overrightarrow{j},\\qquad y_u",
+          "wolframQuery": "-{b}",
+          "hint": "The coordinate on j.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=-{a}\\overrightarrow{j},\\qquad x_u",
+          "wolframQuery": "0",
+          "hint": "There is no i component.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "wolframQuery": "simplify \\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\ \\overrightarrow{v}={c}\\overrightarrow{i}-{d}\\overrightarrow{j},\\qquad x\\text{ of }\\overrightarrow{u}+\\overrightarrow{v}",
+          "wolframQuery": "{a}+{c}",
+          "hint": "Add the coordinates.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "k": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\qquad y\\text{ of }{k}\\overrightarrow{u}",
+          "wolframQuery": "{k}*{b}",
+          "hint": "Multiply each coordinate by k.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\ \\overrightarrow{v}={c}\\overrightarrow{i}+{d}\\overrightarrow{j},\\qquad y\\text{ of }2\\overrightarrow{u}-3\\overrightarrow{v}",
+          "wolframQuery": "2*{b}-3*{d}",
+          "hint": "2b - 3d.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{w}=(m+1)\\overrightarrow{i}+{a}\\overrightarrow{j}=\\overrightarrow{u}+\\overrightarrow{v},\\ \\overrightarrow{u}=2\\overrightarrow{i},\\ \\overrightarrow{v}={b}\\overrightarrow{i}+{a}\\overrightarrow{j},\\qquad m=\\,?",
+          "wolframQuery": "{b}+1",
+          "hint": "m + 1 = 2 + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\ \\overrightarrow{u}+{a}\\overrightarrow{i}={b}\\overrightarrow{j}-\\overrightarrow{u},\\qquad x+y",
+          "wolframQuery": "({b}-{a})/2",
+          "hint": "2u = -a i + b j.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "wolframQuery": "simplify \\text{A vector }\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j}\\text{ has the coordinates } (x,y)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f1"
+          "latexTemplate": "x\\overrightarrow{i}+y\\overrightarrow{j}={a}(\\overrightarrow{i}+\\overrightarrow{j})+{b}(\\overrightarrow{i}-\\overrightarrow{j}),\\qquad x\\cdot y",
+          "wolframQuery": "({a}+{b})*({a}-{b})",
+          "hint": "x = a + b and y = a - b.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +222,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              5
+            "k": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "|\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "wolframQuery": "simplify |\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{u}={3*k}\\overrightarrow{i}+{4*k}\\overrightarrow{j}",
+          "wolframQuery": "5*{k}",
+          "hint": "|u| = sqrt(9k^2 + 16k^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}-{b}\\overrightarrow{j}",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|u| = sqrt(x^2 + y^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}={a}\\overrightarrow{i}+{a}\\overrightarrow{j}",
+          "wolframQuery": "{a}*sqrt(2)",
+          "hint": "sqrt(2a^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "|\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "wolframQuery": "simplify |\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{u}+\\overrightarrow{v},\\ \\overrightarrow{u}={a}\\overrightarrow{i}+\\overrightarrow{j},\\ \\overrightarrow{v}=\\overrightarrow{i}+{b}\\overrightarrow{j}",
+          "wolframQuery": "sqrt(({a}+1)^2+({b}+1)^2)",
+          "hint": "Add the vectors first.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "{k}\\overrightarrow{u},\\ \\overrightarrow{u}=3\\overrightarrow{i}-4\\overrightarrow{j}",
+          "wolframQuery": "5*{k}",
+          "hint": "|k u| = |k| |u|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=m\\overrightarrow{i}+{a}\\overrightarrow{j},\\ |\\overrightarrow{u}|={a+1},\\ m>0,\\qquad m=\\,?",
+          "wolframQuery": "sqrt(2*{a}+1)",
+          "hint": "m^2 + a^2 = (a + 1)^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "|\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "wolframQuery": "simplify |\\overrightarrow{u}|=\\sqrt{x^2+y^2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f2"
+          "latexTemplate": "\\overrightarrow{u}-\\overrightarrow{v},\\ \\overrightarrow{u}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\ \\overrightarrow{v}={b}\\overrightarrow{i}+{a}\\overrightarrow{j}",
+          "wolframQuery": "sqrt(2)*Abs({a}-{b})",
+          "hint": "u - v = (a - b)(i - j).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the length of the vector. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the unit vector along }{3*k}\\overrightarrow{i}+{4*k}\\overrightarrow{j};\\ \\text{its }x\\text{-coordinate}",
+          "wolframQuery": "3/5",
+          "hint": "Divide by the length 5k.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the minimum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\min_{t\\in\\mathbb{R}}|\\overrightarrow{u}+t\\overrightarrow{v}|,\\ \\overrightarrow{u}={a}\\overrightarrow{j},\\ \\overrightarrow{v}=\\overrightarrow{i}+\\overrightarrow{j}",
+          "wolframQuery": "{a}/sqrt(2)",
+          "hint": "The minimum is the distance from (0, a) to the line y = x.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +388,182 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "m\\overrightarrow{i}+{a}\\overrightarrow{j}={b}\\overrightarrow{i}+{a}\\overrightarrow{j}",
+          "wolframQuery": "{b}",
+          "hint": "Equal vectors have equal coordinates.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(m+{a})\\overrightarrow{i}+\\overrightarrow{j}={b}\\overrightarrow{i}+\\overrightarrow{j}",
+          "wolframQuery": "{b}-{a}",
+          "hint": "m + a = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "2m\\overrightarrow{i}+{a}\\overrightarrow{j}=(m+{b})\\overrightarrow{i}+{a}\\overrightarrow{j}",
+          "wolframQuery": "{b}",
+          "hint": "2m = m + b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "m^2\\overrightarrow{i}+m\\overrightarrow{j}={a*a}\\overrightarrow{i}-{a}\\overrightarrow{j}",
+          "wolframQuery": "-{a}",
+          "hint": "Both coordinates must match: m = -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{AB}=\\overrightarrow{DC},\\ A(0,0),\\ B({a},{b}),\\ C({c},{d}),\\ D(m,\\cdot)",
+          "wolframQuery": "{c}-{a}",
+          "hint": "ABCD is a parallelogram: x_D = x_C - (x_B - x_A).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(m+1)\\overrightarrow{i}+(n-1)\\overrightarrow{j}={a}\\overrightarrow{i}+{b}\\overrightarrow{j};\\ \\text{find }m+n",
+          "wolframQuery": "{a}+{b}",
+          "hint": "m = a - 1 and n = b + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{AB}=\\overrightarrow{CD},\\ A(1,1),\\ B({a},{b}),\\ C(0,0),\\ D(m,\\cdot)",
+          "wolframQuery": "{a}-1",
+          "hint": "x_D - x_C = x_B - x_A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}=x\\overrightarrow{i}+y\\overrightarrow{j},\\,\\overrightarrow{v}=z\\overrightarrow{i}+t\\overrightarrow{j}\\\\\n\t\t\t\t\t&\\overrightarrow{u}=\\overrightarrow{v}\\Leftrightarrow x=z,\\,y=t\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f3"
+          "latexTemplate": "(m^2-{a+1}m)\\overrightarrow{i}+(m-1)\\overrightarrow{j}=-{a}\\overrightarrow{i}+{a-1}\\overrightarrow{j}",
+          "wolframQuery": "{a}",
+          "hint": "m - 1 = a - 1 and then check m^2 - (a+1)m = -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{OA}+\\overrightarrow{OB}=\\overrightarrow{OC},\\ A({a},1),\\ B(m,2),\\ C({b},3)",
+          "wolframQuery": "{b}-{a}",
+          "hint": "a + m = b.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +578,173 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{u}=({a},{b}),\\ \\overrightarrow{v}=({c},{d}),\\qquad \\overrightarrow{u}\\cdot\\overrightarrow{v}",
+          "wolframQuery": "{a}*{c}+{b}*{d}",
+          "hint": "u . v = xz + yt.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=({a},-{b}),\\ \\overrightarrow{v}=({b},{a}),\\qquad \\overrightarrow{u}\\cdot\\overrightarrow{v}",
+          "wolframQuery": "0",
+          "hint": "ab - ba = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "|\\overrightarrow{u}|={a},\\ |\\overrightarrow{v}|={b},\\ (\\overrightarrow{u},\\overrightarrow{v})=\\frac{\\pi}{3},\\qquad \\overrightarrow{u}\\cdot\\overrightarrow{v}",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "|u||v| cos(pi/3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(1,1),\\ \\overrightarrow{v}=(1,{a}),\\qquad \\cos(\\overrightarrow{u},\\overrightarrow{v})",
+          "wolframQuery": "(1+{a})/(sqrt(2)*sqrt(1+{a}^2))",
+          "hint": "cos = u . v/(|u||v|).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{u}=({a},0),\\ \\overrightarrow{v}=({b},{b}),\\qquad (\\overrightarrow{u},\\overrightarrow{v})",
+          "wolframQuery": "pi/4",
+          "hint": "cos = ab/(a * b sqrt 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "|\\overrightarrow{u}|={a},\\ |\\overrightarrow{v}|={b},\\ \\overrightarrow{u}\\cdot\\overrightarrow{v}={a*b}/2,\\qquad |\\overrightarrow{u}+\\overrightarrow{v}|^2",
+          "wolframQuery": "{a}^2+{b}^2+{a}*{b}",
+          "hint": "|u + v|^2 = |u|^2 + 2 u . v + |v|^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=x\\cdot z+y\\cdot t\\\\\n\t\t\t\t\t&\\overrightarrow{u}\\cdot \\overrightarrow{v}=|\\overrightarrow{u}|\\cdot |\\overrightarrow{v}|\\cdot \\cos{(\\overrightarrow{u},\\overrightarrow{v})}\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})<\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}>0\\\\\n\t\t\t\t\t&(\\overrightarrow{u},\\overrightarrow{v})>\\frac{\\pi}{2}\\Leftrightarrow \\cos{(\\overrightarrow{u},\\overrightarrow{v})}<0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f4"
+          "latexTemplate": "\\overrightarrow{u}=(m,1),\\ \\overrightarrow{v}=({a},{b}),\\ \\overrightarrow{u}\\cdot\\overrightarrow{v}={a+b},\\qquad m=\\,?",
+          "wolframQuery": "1",
+          "hint": "am + b = a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overrightarrow{u}=(1,0),\\ \\overrightarrow{v}=(-1,\\sqrt{3}),\\qquad (\\overrightarrow{u},\\overrightarrow{v})",
+          "wolframQuery": "2*pi/3",
+          "hint": "cos = -1/2; the angle is obtuse.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the largest integer }m\\text{ such that }(\\overrightarrow{u},\\overrightarrow{v})\\text{ is obtuse},\\ \\overrightarrow{u}=(m,1),\\ \\overrightarrow{v}=(1,{a})",
+          "wolframQuery": "-{a}-1",
+          "hint": "Obtuse means u . v = m + a < 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +759,170 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{u}=(m,1)\\perp\\overrightarrow{v}=({a},{b})",
+          "wolframQuery": "-{b}/{a}",
+          "hint": "am + b = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m,{a})\\perp\\overrightarrow{v}=(1,1)",
+          "wolframQuery": "-{a}",
+          "hint": "m + a = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=({a},m)\\perp\\overrightarrow{v}=({b},-{c})",
+          "wolframQuery": "{a}*{b}/{c}",
+          "hint": "ab - cm = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m,m+1)\\perp\\overrightarrow{v}=({a},1)",
+          "wolframQuery": "-1/({a}+1)",
+          "hint": "am + m + 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{AB}\\perp\\overrightarrow{AC},\\ A(0,0),\\ B({a},{b}),\\ C(m,{a})",
+          "wolframQuery": "-{b}",
+          "hint": "am + ab = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m,1)\\perp\\overrightarrow{v}=(m,-{a*a}),\\ m>0",
+          "wolframQuery": "{a}",
+          "hint": "m^2 - a^2 = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\cdot \\overrightarrow{v}=0 \\Leftrightarrow \\overrightarrow{u}\\text{ is perpendicular to }\\overrightarrow{v}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f5"
+          "latexTemplate": "(\\overrightarrow{u}+m\\overrightarrow{v})\\perp\\overrightarrow{v},\\ \\overrightarrow{u}=({a},0),\\ \\overrightarrow{v}=(1,1)",
+          "wolframQuery": "-{a}/2",
+          "hint": "u . v + m |v|^2 = a + 2m = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              9
+            ],
+            "b": [
+              1,
+              2
+            ]
+          },
+          "latexTemplate": "\\text{triangle }A(1,1),\\ B({a+1},1),\\ C(m,{b+1})\\text{ right-angled at }C,\\ m>\\frac{{a+2}}{2}",
+          "wolframQuery": "1+({a}+sqrt({a}^2-4*{b}^2))/2",
+          "hint": "CA . CB = 0: (m - 1)(m - 1 - a) + b^2 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(\\overrightarrow{u}+\\overrightarrow{v})\\perp(\\overrightarrow{u}-\\overrightarrow{v}),\\ \\overrightarrow{u}=({a},{b}),\\ \\overrightarrow{v}=(m,{a}),\\ m>0",
+          "wolframQuery": "{b}",
+          "hint": "|u|^2 = |v|^2: a^2 + b^2 = m^2 + a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +937,153 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{u}=(m,{a})\\parallel\\overrightarrow{v}=(2,1)",
+          "wolframQuery": "2*{a}",
+          "hint": "m/2 = a/1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=({a},{b})\\parallel\\overrightarrow{v}=(m,{2*b})",
+          "wolframQuery": "2*{a}",
+          "hint": "a/m = b/(2b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m,1)\\parallel\\overrightarrow{v}=({a},{b})",
+          "wolframQuery": "{a}/{b}",
+          "hint": "m/a = 1/b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m,m+1)\\parallel\\overrightarrow{v}=(1,{a})",
+          "wolframQuery": "1/({a}-1)",
+          "hint": "m a = m + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overrightarrow{u}=(m,4)\\parallel\\overrightarrow{v}=(1,m),\\ m>0",
+          "wolframQuery": "2",
+          "hint": "m^2 = 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\ C(m,{2*b})\\text{ collinear (}\\overrightarrow{AB}\\parallel\\overrightarrow{AC})",
+          "wolframQuery": "2*{a}",
+          "hint": "a/m = b/(2b).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "wolframQuery": "simplify \\overrightarrow{u}\\text{ is parallel to }\\overrightarrow{v}\\Leftrightarrow \\frac{x}{z}=\\frac{y}{t}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f6"
+          "latexTemplate": "\\overrightarrow{u}=(m,{a*a})\\parallel\\overrightarrow{v}=(1,m),\\ m<0",
+          "wolframQuery": "-{a}",
+          "hint": "m^2 = a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}+m\\overrightarrow{v}\\parallel\\overrightarrow{w},\\ \\overrightarrow{u}=(1,0),\\ \\overrightarrow{v}=(0,1),\\ \\overrightarrow{w}=(1,{a})",
+          "wolframQuery": "{a}",
+          "hint": "u + m v = (1, m), parallel to (1, a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{u}=(m-1,2)\\parallel\\overrightarrow{v}=({a},m),\\ m>0",
+          "wolframQuery": "(1+sqrt(1+8*{a}))/2",
+          "hint": "(m - 1) m = 2a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +1098,218 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A({a},{b}),\\qquad \\overrightarrow{r_A}=x\\overrightarrow{i}+y\\overrightarrow{j};\\ x+y",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The position vector has the point's coordinates.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},-{b}),\\qquad |\\overrightarrow{r_A}|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|r_A| = OA.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{r_A}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\ \\overrightarrow{r_B}={c}\\overrightarrow{i}+{d}\\overrightarrow{j},\\qquad \\text{the }x\\text{-coordinate of }\\overrightarrow{AB}",
+          "wolframQuery": "{c}-{a}",
+          "hint": "AB = r_B - r_A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{r_M}=\\frac{1}{2}(\\overrightarrow{r_A}+\\overrightarrow{r_B}),\\ A({a},{b}),\\ B({c},{d}),\\qquad y_M",
+          "wolframQuery": "({b}+{d})/2",
+          "hint": "M is the midpoint of AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{r_G}=\\frac{1}{3}(\\overrightarrow{r_A}+\\overrightarrow{r_B}+\\overrightarrow{r_C}),\\ A({a},0),\\ B(0,{b}),\\ C(0,0),\\qquad x_G+y_G",
+          "wolframQuery": "({a}+{b})/3",
+          "hint": "G is the centroid.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{r_A}\\cdot\\overrightarrow{r_B},\\ A({a},{b}),\\ B({c},{d})",
+          "wolframQuery": "{a}*{c}+{b}*{d}",
+          "hint": "The dot product of the position vectors.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The position vector of the vector}\\\\\n\t\t\t\t\t&A(x_A,y_A)\\in xOy\\text{ is }\\overrightarrow{r_A}=x_A\\overrightarrow{i}+y_A\\overrightarrow{j}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f7"
+          "latexTemplate": "\\cos\\angle AOB,\\ A({a},0),\\ B({b},{b})",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "The angle between r_A and r_B is pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "k": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{r_P}={k}\\overrightarrow{r_A},\\ A({a},{b}),\\qquad OP",
+          "wolframQuery": "{k}*sqrt({a}^2+{b}^2)",
+          "hint": "OP = k OA.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "S_{AOB},\\ A({a},{b}),\\ B({c},{d})",
+          "wolframQuery": "Abs({a}*{d}-{b}*{c})/2",
+          "hint": "S = |x_A y_B - x_B y_A|/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1324,230 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "wolframQuery": "simplify \\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\qquad x\\text{ of }\\overrightarrow{AB}",
+          "wolframQuery": "{c}-{a}",
+          "hint": "x_B - x_A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\qquad y\\text{ of }\\overrightarrow{BA}",
+          "wolframQuery": "{b}-{d}",
+          "hint": "BA = A - B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(-{a},{b}),\\ B({c},-{d}),\\qquad |\\overrightarrow{AB}|",
+          "wolframQuery": "sqrt(({a}+{c})^2+({b}+{d})^2)",
+          "hint": "AB = (c + a, -d - b).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "wolframQuery": "simplify \\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(1,2),\\ \\overrightarrow{AB}={a}\\overrightarrow{i}+{b}\\overrightarrow{j},\\qquad x_B+y_B",
+          "wolframQuery": "{a}+{b}+3",
+          "hint": "B = A + AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ C(0,0),\\qquad \\overrightarrow{AB}\\cdot\\overrightarrow{AC}",
+          "wolframQuery": "({c}-{a})*(-{a})+({d}-{b})*(-{b})",
+          "hint": "AC = (-a, -b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{AB}+\\overrightarrow{BC},\\ A({a},{b}),\\ C({c},{d});\\ \\text{its }x\\text{-coordinate}",
+          "wolframQuery": "{c}-{a}",
+          "hint": "AB + BC = AC.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "wolframQuery": "simplify \\text{For two points }A,\\,B\\in xOy \\Rightarrow \\overrightarrow{AB}=(x_B-x_A)\\overrightarrow{i}+(y_B-y_A)\\overrightarrow{j}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_planexoy_f8"
+          "latexTemplate": "\\overrightarrow{AB}=2\\overrightarrow{AC},\\ A(0,0),\\ B({2*a},{2*b}),\\qquad x_C+y_C",
+          "wolframQuery": "{a}+{b}",
+          "hint": "C is the midpoint of AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{AB}=\\overrightarrow{CD},\\ A(1,1),\\ B({a},{b}),\\ C({c},{d}),\\qquad x_D+y_D",
+          "wolframQuery": "{a}+{b}+{c}+{d}-2",
+          "hint": "D = C + AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({a},0),\\ C(0,{b}),\\ \\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AC},\\qquad BM+CM",
+          "wolframQuery": "{a}+{b}",
+          "hint": "ABMC is a rectangle with sides a and b.",
+          "solutionIpfs": null
         }
       ]
     }

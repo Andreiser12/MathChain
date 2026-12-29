@@ -16,52 +16,246 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A({2*a},0),\\ B(0,{2*b}),\\qquad x_M=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "x_M = (x_A + x_B)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\qquad y_M=\\,?",
+          "wolframQuery": "({b}+{d})/2",
+          "hint": "y_M = (y_A + y_B)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(-{a},{b}),\\ B({c},-{d}),\\qquad x_M+y_M=\\,?",
+          "wolframQuery": "({c}-{a}+{b}-{d})/2",
+          "hint": "Add the two coordinates of M.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({a},{b}),\\ M({c},{d})\\text{ midpoint of }AB,\\qquad x_B=\\,?",
+          "wolframQuery": "2*{c}-{a}",
+          "hint": "x_B = 2 x_M - x_A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ M({c},{d})\\text{ midpoint of }AB,\\qquad y_B=\\,?",
+          "wolframQuery": "2*{d}-{b}",
+          "hint": "y_B = 2 y_M - y_A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({2*a},0),\\ C({2*b},{2*c}),\\ M\\text{ midpoint of }BC,\\qquad AM=\\,?",
+          "wolframQuery": "sqrt(({a}+{b})^2+{c}^2)",
+          "hint": "M = (a + b, c); AM is the median from A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
+              1,
+              9
+            ],
+            "m": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The coordinated of the middle }M\\text{ of segment }AB\\\\\n\t\t\t\t\t&\\text{are }M\\left( \\frac{x_A+x_B}{2},\\, \\frac{y_A+y_B}{2} \\right)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_middlepoint_f1"
+          "latexTemplate": "\\text{parallelogram }ABCD:\\ A({a},{b}),\\ B({c},{d}),\\ C({k},{m}),\\qquad x_D=\\,?",
+          "wolframQuery": "{a}+{k}-{c}",
+          "hint": "The diagonals share their midpoint: x_A + x_C = x_B + x_D.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
+              1,
+              9
+            ],
+            "m": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{parallelogram }ABCD:\\ A({a},{b}),\\ B({c},{d}),\\ C({k},{m}),\\qquad y_D=\\,?",
+          "wolframQuery": "{b}+{m}-{d}",
+          "hint": "y_A + y_C = y_B + y_D.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(m,3),\\ B(5,m),\\ M\\left(\\frac{{a+5}}{2},\\frac{{a+3}}{2}\\right)\\text{ midpoint of }AB,\\qquad m=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(m + 5)/2 = x_M.",
+          "solutionIpfs": null
         }
       ]
     }

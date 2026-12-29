@@ -16,52 +16,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\lim_{x\\to {a}}\\frac{x^2-{a*a}}{x-{a}}",
+          "wolframQuery": "2*{a}",
+          "hint": "This is the derivative of x^2 at a (or factor the numerator).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\lim_{x\\to 1}\\frac{x^{{a}}-1}{x-1}",
+          "wolframQuery": "{a}",
+          "hint": "This is the derivative of x^a at x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\lim_{h\\to 0}\\frac{({a}+h)^2-{a*a}}{h}",
+          "wolframQuery": "2*{a}",
+          "hint": "Definition of the derivative of x^2 at a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\lim_{x\\to {a*a}}\\frac{\\sqrt{x}-{a}}{x-{a*a}}",
+          "wolframQuery": "1/(2*{a})",
+          "hint": "Derivative of sqrt(x) at a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\lim_{x\\to {a}}\\frac{\\ln x-\\ln {a}}{x-{a}}",
+          "wolframQuery": "1/{a}",
+          "hint": "Derivative of ln x at a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\lim_{x\\to\\frac{\\pi}{3}}\\frac{{a}\\cos x-\\frac{{a}}{2}}{x-\\frac{\\pi}{3}}",
+          "wolframQuery": "-{a}*sqrt(3)/2",
+          "hint": "Derivative of a cos x at pi/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f:\\mathbb{R}\\to \\mathbb{R}\\text{ has a derivative in } a\\in \\mathbb{R}\\text{ if there exists }\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=f'(a)\\\\\n\t\t\t\t\t& \\text{If }f'(a)\\in \\mathbb{R}\\text{, then } f\\text{ is differentiable at the point }a.\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_definition_f1"
+          "latexTemplate": "f(x)=x^3+{a}x,\\qquad \\lim_{x\\to 1}\\frac{f(x)-f(1)}{x-1}",
+          "wolframQuery": "3+{a}",
+          "hint": "The limit is f'(1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\ln\\left(x^2+{a}\\right),\\qquad \\lim_{x\\to 1}\\frac{f(x)-f(1)}{x-1}",
+          "wolframQuery": "2/(1+{a})",
+          "hint": "The limit is f'(1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the limit. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arctan({a}x),\\qquad \\lim_{x\\to 0}\\frac{f(x)}{x}",
+          "wolframQuery": "{a}",
+          "hint": "f(0) = 0, so the limit is f'(0).",
+          "solutionIpfs": null
         }
       ]
     }

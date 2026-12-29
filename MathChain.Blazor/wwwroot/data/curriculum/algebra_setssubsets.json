@@ -16,52 +16,135 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\{1,2,3,{a+3}\\},\\qquad |A|",
+          "wolframQuery": "4",
+          "hint": "Count the distinct elements.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\{x\\in\\mathbb{N}\\mid x\\le {a}\\},\\qquad |A|",
+          "wolframQuery": "{a}+1",
+          "hint": "0, 1, ..., a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\{x\\in\\mathbb{Z}\\mid |x|\\le {a}\\},\\qquad |A|",
+          "wolframQuery": "2*{a}+1",
+          "hint": "-a, ..., a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{x\\in\\mathbb{N}^*\\mid x\\mid 12\\},\\qquad |A|",
+          "wolframQuery": "6",
+          "hint": "The divisors are 1, 2, 3, 4, 6, 12.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\{x\\in\\mathbb{Z}\\mid x^2<{a*a}\\},\\qquad |A|",
+          "wolframQuery": "2*{a}-1",
+          "hint": "-(a - 1), ..., a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\{x\\in\\mathbb{N}\\mid x\\le {2*a},\\ x\\text{ even}\\},\\qquad \\text{the sum of the elements}",
+          "wolframQuery": "{a}*({a}+1)",
+          "hint": "0 + 2 + ... + 2a = 2(1 + ... + a).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\left\\{x\\in\\mathbb{Z}\\ \\middle|\\ \\frac{7}{x}\\in\\mathbb{Z}\\right\\},\\qquad |A|",
+          "wolframQuery": "4",
+          "hint": "x is one of -7, -1, 1, 7.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\left\\{x\\in\\mathbb{Z}\\ \\middle|\\ \\frac{7}{x-1}\\in\\mathbb{Z}\\right\\},\\qquad \\text{the sum of the elements}",
+          "wolframQuery": "4",
+          "hint": "x - 1 divides 7: x - 1 is one of -7, -1, 1, 7.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              10,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\text{set of numbers}\\\\\n\t\t\t\t\t|A|=n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_setssubsets_f1"
+          "latexTemplate": "A=\\{x\\in\\mathbb{Z}\\mid x^2-{a+b}x+{a*b}\\le 0\\},\\qquad |A|",
+          "wolframQuery": "{b}-{a}+1",
+          "hint": "(x - a)(x - b) <= 0 means a <= x <= b.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +159,141 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\qquad \\text{the number of subsets of }A",
+          "wolframQuery": "8",
+          "hint": "2^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{The number of subsets of }A=2^n",
-          "wolframQuery": "simplify \\text{The number of subsets of }A=2^n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|A|={a},\\qquad \\text{the number of subsets of }A",
+          "wolframQuery": "2^{a}",
+          "hint": "Each element is either in or out.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|A|={a},\\qquad \\text{the number of proper subsets of }A",
+          "wolframQuery": "2^{a}-1",
+          "hint": "Exclude A itself.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\text{The number of subsets of }A=2^n",
-          "wolframQuery": "simplify \\text{The number of subsets of }A=2^n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\{1,\\dots,{a}\\},\\qquad \\text{subsets of }A\\text{ that contain }1",
+          "wolframQuery": "2^({a}-1)",
+          "hint": "Choose freely among the other a - 1 elements.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\{1,\\dots,{a}\\},\\qquad \\text{subsets of }A\\text{ that contain neither }1\\text{ nor }2",
+          "wolframQuery": "2^({a}-2)",
+          "hint": "Subsets of the other a - 2 elements.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|A|=n,\\ A\\text{ has }{2**a}\\text{ subsets},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "2^n subsets.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\text{The number of subsets of }A=2^n",
-          "wolframQuery": "simplify \\text{The number of subsets of }A=2^n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_setssubsets_f2"
+          "latexTemplate": "A=\\{1,\\dots,{a}\\},\\qquad \\text{subsets }X\\text{ with }\\{1,2\\}\\subseteq X\\subseteq A",
+          "wolframQuery": "2^({a}-2)",
+          "hint": "1 and 2 are forced; the rest are free.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\{1,\\dots,{a}\\},\\qquad \\text{subsets containing }1\\text{ or }2",
+          "wolframQuery": "2^{a}-2^({a}-2)",
+          "hint": "Complement: subsets with neither.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|A|=n,\\ \\text{the number of subsets exceeds }{2**a-1}\\text{ by exactly one},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "2^n = 2^a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +308,129 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "wolframQuery": "simplify \\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=2,\\ |B|=3,\\qquad \\text{the number of functions }f:A\\to B",
+          "wolframQuery": "9",
+          "hint": "|B|^(|A|) = 3^2.",
           "solutionIpfs": null
         },
         {
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|A|=3,\\ |B|=2,\\qquad \\text{the number of functions }f:A\\to B",
+          "wolframQuery": "8",
+          "hint": "|B|^(|A|) = 2^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
+              1,
               6
             ],
             "b": [
               1,
-              4
+              6
             ]
           },
-          "latexTemplate": "\\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "wolframQuery": "simplify \\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|A|={a},\\ |B|={b},\\qquad \\text{the number of functions }f:A\\to B",
+          "wolframQuery": "{b}^{a}",
+          "hint": "Each of the a elements has b possible images.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{0,1\\},\\qquad \\text{functions }f:A\\to B\\text{ with }f(1)=0",
+          "wolframQuery": "4",
+          "hint": "f(2) and f(3) are free.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ],
+            "b": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "|A|={a},\\ |B|={b},\\qquad \\text{functions }f:A\\to B\\text{ with one prescribed value at one given point}",
+          "wolframQuery": "{b}^({a}-1)",
+          "hint": "The other a - 1 points are free.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,2\\},\\qquad \\text{surjective functions }f:A\\to B",
+          "wolframQuery": "6",
+          "hint": "All 8 functions minus the 2 constant ones.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "wolframQuery": "simplify \\text{The number of functions }f:A\\to B=|A|^{|B|}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_setssubsets_f3"
+          "latexTemplate": "A=\\{1,\\dots,{a}\\},\\ B=\\{0,1\\},\\qquad \\text{non-constant functions }f:A\\to B",
+          "wolframQuery": "2^{a}-2",
+          "hint": "Remove the 2 constant functions.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\ B=\\{1,2,3,4\\},\\qquad f:A\\to B\\text{ with }f(1)\\neq f(2)",
+          "wolframQuery": "48",
+          "hint": "4 * 3 choices for f(1), f(2), times 4 for f(3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              3,
+              15
+            ]
+          },
+          "latexTemplate": "A=\\{1,2,3\\},\\ |B|={b},\\qquad \\text{functions }f:A\\to B\\text{ that are not injective}",
+          "wolframQuery": "{b}^3-{b}*({b}-1)*({b}-2)",
+          "hint": "All functions minus the injective ones.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +445,130 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{A menu offers 3 soups and 4 salads; one dish is chosen}",
+          "wolframQuery": "7",
+          "hint": "Rule of sum: 3 + 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              30
+            ],
+            "b": [
+              1,
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\text{Choose one book from }{a}\\text{ novels or }{b}\\text{ poems}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Disjoint choices: add.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Numbers in }\\{1,\\dots,20\\}\\text{ divisible by }7\\text{ or by }9",
+          "wolframQuery": "4",
+          "hint": "7, 14 and 9, 18; no number is a multiple of both.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              30
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\text{Numbers in }\\{1,\\dots,{6*a}\\}\\text{ divisible by }2\\text{ or by }3",
+          "wolframQuery": "4*{a}",
+          "hint": "3a + 2a - a (inclusion-exclusion).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{One-digit or two-digit natural numbers (}0\\text{ excluded)}",
+          "wolframQuery": "99",
+          "hint": "9 + 90.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "\\text{Subsets of }\\{1,\\dots,{a}\\}\\text{ with at most one element}",
+          "wolframQuery": "{a}+1",
+          "hint": "The empty set or one of the a singletons.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              10
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\t\\text{such that no choice of }A\\text{ coincides with no choice of }B,\\\\\n\t\t\t\t\t\t\\text{then the choice of }A \\text{ or }B\\text{ can be made in } m+n \\text{ ways}\\\\\n\t\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_setssubsets_f4"
+          "latexTemplate": "\\text{Numbers in }\\{1,\\dots,{30*a}\\}\\text{ divisible by }2,3\\text{ or }5",
+          "wolframQuery": "22*{a}",
+          "hint": "Inclusion-exclusion: 15a + 10a + 6a - 5a - 3a - 2a + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Passwords of length 1 or 2 made of the digits }0\\text{ to }9",
+          "wolframQuery": "110",
+          "hint": "10 + 10^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              30
+            ]
+          },
+          "latexTemplate": "\\text{Subsets of }\\{1,\\dots,{a}\\}\\text{ with exactly 1 or exactly 2 elements}",
+          "wolframQuery": "{a}*({a}+1)/2",
+          "hint": "a + C(a, 2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +583,129 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{3 shirts and 4 trousers; the number of outfits}",
+          "wolframQuery": "12",
+          "hint": "Rule of product: 3 * 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\text{Choose one of }{a}\\text{ starters and one of }{b}\\text{ desserts}",
+          "wolframQuery": "{a}*{b}",
+          "hint": "Every pair is one choice.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Two-digit numbers}",
+          "wolframQuery": "90",
+          "hint": "9 choices for the tens digit, 10 for the units digit.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Three-digit numbers with all digits odd}",
+          "wolframQuery": "125",
+          "hint": "5 * 5 * 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\text{Licence codes: 2 letters (26 options) followed by }{a}\\text{ digits}",
+          "wolframQuery": "676*10^{a}",
+          "hint": "26^2 * 10^a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{Divisors of }2^{{a}}\\cdot 3^{{b}}",
+          "wolframQuery": "({a}+1)*({b}+1)",
+          "hint": "A divisor is 2^i 3^j with 0 <= i <= a and 0 <= j <= b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Three-digit numbers with distinct digits}",
+          "wolframQuery": "648",
+          "hint": "9 * 9 * 8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{Even three-digit numbers}",
+          "wolframQuery": "450",
+          "hint": "9 * 10 * 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              10
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{If an object }A\\text{ can be chosen in }m\\text{ ways},\\\\\n\t\t\t\t\t\\text{and after each such choice,}\\\\\n\t\t\t\t\t\\text{and an object }B\\text{ can be chosen in }n\\text{ ways},\\\\\n\t\t\t\t\t\\text{then the choice of the pair}(A,B)\\text{ can be made in } m\\cdot n \\text{ ways}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_setssubsets_f5"
+          "latexTemplate": "\\text{Ordered pairs }(X,Y)\\text{ of subsets of }\\{1,\\dots,{a}\\}\\text{ with }X\\subseteq Y",
+          "wolframQuery": "3^{a}",
+          "hint": "Each element is in X, in Y only, or outside Y.",
+          "solutionIpfs": null
         }
       ]
     }

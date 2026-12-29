@@ -16,52 +16,145 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=(a_{ij})\\in M_2(\\mathbb{R}),\\ a_{ij}=i+j,\\qquad a_{21}",
+          "wolframQuery": "3",
+          "hint": "Substitute i = 2 and j = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad a_{12}",
+          "wolframQuery": "{b}",
+          "hint": "a_(12) is on row 1, column 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad a_{11}+a_{22}",
+          "wolframQuery": "{a}+{d}",
+          "hint": "The sum of the main-diagonal entries (the trace).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=(a_{ij})\\in M_3(\\mathbb{R}),\\ a_{ij}=i\\cdot j,\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "36",
+          "hint": "(1 + 2 + 3)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=(a_{ij})\\in M_3(\\mathbb{R}),\\ a_{ij}={a}i-j,\\qquad a_{23}",
+          "wolframQuery": "2*{a}-3",
+          "hint": "Substitute i = 2 and j = 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A\\in M_{3,{a}}(\\mathbb{R}),\\qquad \\text{the number of entries}",
+          "wolframQuery": "3*{a}",
+          "hint": "3 rows and a columns.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta_{11} & a_{12} & \\cdots & a_{1n} \\\\\n\t\t\t\t\t\ta_{21} & a_{22} & \\cdots & a_{2n} \\\\\n\t\t\t\t\t\t\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\t\t\t\t\t\ta_{m1} & a_{m2} & \\cdots & a_{mn}\n\t\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f1"
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=(a_{ij})\\in M_3(\\mathbb{R}),\\ a_{ij}=\\max(i,j),\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "22",
+          "hint": "Write the matrix: rows (1,2,3), (2,2,3), (3,3,3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=(a_{ij})\\in M_4(\\mathbb{R}),\\ a_{ij}=(-1)^{i+j},\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "Each row has two entries 1 and two entries -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=(a_{ij})\\in M_3(\\mathbb{R}),\\ a_{ij}=i^2-j,\\qquad \\mathrm{tr}\\,A",
+          "wolframQuery": "8",
+          "hint": "a_11 + a_22 + a_33 = 0 + 2 + 6.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +169,147 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{tr}\\,I_3",
+          "wolframQuery": "3",
+          "hint": "Three ones on the diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\det I_3",
+          "wolframQuery": "1",
+          "hint": "The product of the diagonal entries.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}I_3,\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "3*{a}",
+          "hint": "Three entries equal to a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 1 \\\\ 0 & {b}\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A\\cdot I_2",
+          "wolframQuery": "1",
+          "hint": "A I_2 = A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\mathrm{tr}\\,I_3^{{k}}",
+          "wolframQuery": "3",
+          "hint": "I_3^k = I_3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(I_2+I_2)^2,\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "8",
+          "hint": "(2I_2)^2 = 4I_2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}0 & {a} \\\\ m & 0\\end{pmatrix},\\ A^2=I_2,\\qquad m",
+          "wolframQuery": "1/{a}",
+          "hint": "A^2 = (am) I_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify I_3=\\begin{pmatrix}\n\t\t\t\t\t1 & 0 & 0\\\\\n\t\t\t\t\t0 & 1 & 0\\\\\n\t\t\t\t\t0 & 0 & 1\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f2"
+          "latexTemplate": "\\det({a}I_3)",
+          "wolframQuery": "{a}^3",
+          "hint": "The diagonal entries are all a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "X+I_2=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\mathrm{tr}\\,X",
+          "wolframQuery": "{a}+{d}-2",
+          "hint": "X = A - I_2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +324,164 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{tr}\\left({a}I_3+O_3\\right)",
+          "wolframQuery": "3*{a}",
+          "hint": "Adding O_3 changes nothing.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\det O_3",
+          "wolframQuery": "0",
+          "hint": "Every entry is 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad A\\cdot O_2:\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "Any matrix times O_2 is O_2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}0 & {a} \\\\ 0 & 0\\end{pmatrix},\\qquad A^2:\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "A^2 = O_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "X+\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix}=O_2,\\qquad x_{11}",
+          "wolframQuery": "-{a}",
+          "hint": "X = -A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 1 \\\\ m & -{a}\\end{pmatrix},\\ A^2=O_2,\\qquad m",
+          "wolframQuery": "-{a}^2",
+          "hint": "A^2 = (a^2 + m) I_2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {a} \\\\ -{a} & -{a}\\end{pmatrix},\\qquad A^2:\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "A^2 = O_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "wolframQuery": "simplify O_3=\\begin{pmatrix}\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\\\\\n\t\t\t\t\t0 & 0 & 0\n\t\t\t\t\\end{pmatrix}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f3"
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix},\\qquad (A-{a}I_2)(A-{b}I_2):\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "Each diagonal entry is killed by one of the factors.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "X=\\begin{pmatrix}m & 4 \\\\ -1 & -2\\end{pmatrix},\\ X^2=O_2,\\qquad m",
+          "wolframQuery": "2",
+          "hint": "The entry (1,2) of X^2 is 4m - 8.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +496,210 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}+\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(2,1)",
+          "wolframQuery": "3+{c}",
+          "hint": "Add the entries in the same position.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {a}\\end{pmatrix},\\ B=\\begin{pmatrix}{b} & {b} \\\\ {b} & {b}\\end{pmatrix},\\qquad A+B:\\ \\text{the sum of all entries}",
+          "wolframQuery": "2*{a}+4*{b}",
+          "hint": "Add entry by entry.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix},\\ A+B=I_2,\\qquad b_{11}",
+          "wolframQuery": "1-{a}",
+          "hint": "B = I_2 - A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "2X+\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix}=\\begin{pmatrix}{3*a} & {b} \\\\ {c} & {3*d}\\end{pmatrix},\\qquad x_{11}",
+          "wolframQuery": "{a}",
+          "hint": "2X = (2a, 0; 0, 2d).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ {b} & 2\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A+A^t",
+          "wolframQuery": "{a}+{b}",
+          "hint": "(A^t)_(12) = a_(21).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "X-\\begin{pmatrix}{a} & 1 \\\\ 1 & {b}\\end{pmatrix}=I_2,\\qquad \\mathrm{tr}\\,X",
+          "wolframQuery": "{a}+{b}+2",
+          "hint": "X = I_2 + A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA+B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2 & 3\\\\\n\t\t\t\t\t\t4 & 5 & 6\\\\\n\t\t\t\t\t\t7 & 8 & 9\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t+\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b & c\\\\\n\t\t\t\t\t\td & e & f\\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1+a & 2+b & 3+c\\\\\n\t\t\t\t\t\t4+d & 5+e & 6+f\\\\\n\t\t\t\t\t\t7+g & 8+h & 9+i\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\tA+B=B+A\\\\\n\t\t\t\t\tA+O_3=A\\\\\n\t\t\t\t\tA-A=O_3\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f4"
+          "latexTemplate": "X+Y=\\begin{pmatrix}{2*a} & 0 \\\\ 0 & {2*b}\\end{pmatrix},\\ X-Y=\\begin{pmatrix}0 & {2*c} \\\\ {2*c} & 0\\end{pmatrix},\\qquad \\det X",
+          "wolframQuery": "{a}*{b}-{c}^2",
+          "hint": "Add the equations: 2X = (2a, 2c; 2c, 2b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              21,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix},\\ \\det(A+xI_2)=0,\\qquad \\text{the sum of the values of }x",
+          "wolframQuery": "-({a}+{b})",
+          "hint": "(a + x)(b + x) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 1 \\\\ 2 & {b}\\end{pmatrix},\\ B=\\begin{pmatrix}{c} & 3 \\\\ 4 & {d}\\end{pmatrix},\\qquad \\mathrm{tr}(A+B)",
+          "wolframQuery": "{a}+{b}+{c}+{d}",
+          "hint": "The trace of a sum is the sum of the traces.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +714,214 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "3\\cdot\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(2,2)",
+          "wolframQuery": "3*{d}",
+          "hint": "Multiply every entry by 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "{k}\\cdot\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix},\\qquad \\text{the sum of all entries}",
+          "wolframQuery": "10*{k}",
+          "hint": "k(1 + 2 + 3 + 4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "(2+3)\\cdot\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(1,1)",
+          "wolframQuery": "5*{a}",
+          "hint": "(x + y)A = xA + yA.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
+            ],
+            "k": [
+              2,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "{k}\\left(\\begin{pmatrix}{a} & 0 \\\\ 0 & 0\\end{pmatrix}+\\begin{pmatrix}{b} & 0 \\\\ 0 & 0\\end{pmatrix}\\right),\\qquad \\text{the entry }(1,1)",
+          "wolframQuery": "{k}*({a}+{b})",
+          "hint": "k(A + B) = kA + kB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "xA=\\begin{pmatrix}{2*a} & {2*b} \\\\ {2*c} & {2*d}\\end{pmatrix},\\ A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad x",
+          "wolframQuery": "2",
+          "hint": "Compare any nonzero entry.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\det(2A)",
+          "wolframQuery": "4*({a}*{d}-{b}*{c})",
+          "hint": "det(kA) = k^n det A with n = 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
-            "b": [
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t(x+B)\\cdot A=x\\cdot A + B\\cdot A\\\\\n\t\t\t\t\tx\\cdot (A+B)=x\\cdot A+x\\cdot B\\\\\n\t\t\t\t\tx\\cdot A=A\\cdot x\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f5"
+          "latexTemplate": "A\\in M_3(\\mathbb{R}),\\ \\det A={a},\\qquad \\det({k}A)",
+          "wolframQuery": "{k}^3*{a}",
+          "hint": "det(kA) = k^3 det A for 3 x 3 matrices.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "xI_2+y\\begin{pmatrix}0 & 1 \\\\ 1 & 0\\end{pmatrix}=\\begin{pmatrix}{a} & {b} \\\\ {b} & {a}\\end{pmatrix},\\qquad x+y",
+          "wolframQuery": "{a}+{b}",
+          "hint": "x = a and y = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "k": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\mathrm{tr}\\,A={a},\\qquad \\mathrm{tr}({k}A-A)",
+          "wolframQuery": "({k}-1)*{a}",
+          "hint": "tr(kA - A) = (k - 1) tr A.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +936,230 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}\\cdot\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(1,1)",
+          "wolframQuery": "{a}+2*{c}",
+          "hint": "Row 1 times column 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}\\cdot\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(2,2)",
+          "wolframQuery": "3*{b}+4*{d}",
+          "hint": "Row 2 times column 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix}\\cdot\\begin{pmatrix}{c} & 0 \\\\ 0 & {d}\\end{pmatrix},\\qquad \\text{the trace}",
+          "wolframQuery": "{a}*{c}+{b}*{d}",
+          "hint": "Diagonal matrices multiply entry by entry.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{pmatrix}1 & 1 \\\\ 0 & 1\\end{pmatrix}\\cdot\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\text{the entry }(1,2)",
+          "wolframQuery": "{b}+{d}",
+          "hint": "Row (1, 1) times column (b, d).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix},\\ B=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\mathrm{tr}(AB-BA)",
+          "wolframQuery": "0",
+          "hint": "tr(AB) = tr(BA).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{pmatrix}{a} & {b}\\end{pmatrix}\\cdot\\begin{pmatrix}{c} \\\\ {d}\\end{pmatrix}",
+          "wolframQuery": "{a}*{c}+{b}*{d}",
+          "hint": "A 1 x 2 matrix times a 2 x 1 matrix is a number.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA\\cdot B=C \\\\\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t\\cdot \n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta & b\\\\\n\t\t\t\t\t\tc & d\\\\\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\t=\n\t\t\t\t\t\\begin{pmatrix}\n\t\t\t\t\t\ta+2c & b+2d\\\\\n\t\t\t\t\t\t3a+4c & 3b+4d\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A\\cdot B)\\cdot C=A\\cdot (B\\cdot C)\\\\\n\t\t\t\t\tA\\cdot B \\neq B\\cdot A\\\\\n\t\t\t\t\tA\\cdot I_2=A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f6"
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 0 & 1\\end{pmatrix},\\ B=\\begin{pmatrix}x & y \\\\ 0 & {a}\\end{pmatrix},\\ AB=BA,\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "Compare the entries (1,2): y + a = x + y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^2",
+          "wolframQuery": "{a}^2+2*{b}*{c}+{d}^2",
+          "hint": "Compute the diagonal entries of A^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 1 \\\\ 1 & {a}\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^2",
+          "wolframQuery": "2*{a}",
+          "hint": "Row (a, 1) times column (1, a).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +1174,143 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "wolframQuery": "simplify A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix},\\qquad \\text{the entry }(1,1)\\text{ of }A^2",
+          "wolframQuery": "{a}^2",
+          "hint": "Powers of diagonal matrices act on the diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^2",
+          "wolframQuery": "2",
+          "hint": "A^2 = (1, 2; 0, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}0 & 1 \\\\ 1 & 0\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^2",
+          "wolframQuery": "2",
+          "hint": "A^2 = I_2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^3",
+          "wolframQuery": "3*{a}",
+          "hint": "A^n = (1, na; 0, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "wolframQuery": "simplify A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {b}\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^3",
+          "wolframQuery": "{a}^3+{b}^3",
+          "hint": "Cube the diagonal entries.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix},\\qquad A^2:\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "A^2 = O_2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+            "k": [
+              1,
+              12
             ]
           },
-          "latexTemplate": "A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "wolframQuery": "simplify A^n=A\\cdot A\\cdot A\\cdot ...\\cdot A \\text{ }(n\\text{ times})",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f7"
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 1 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,1)\\text{ of }A^{{k}}",
+          "wolframQuery": "2^({k}-1)",
+          "hint": "A^2 = 2A, so A^k = 2^{k-1} A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              10
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}0 & -1 \\\\ 1 & 0\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^{{4*k}}",
+          "wolframQuery": "2",
+          "hint": "A^4 = I_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 0 \\\\ {a} & 1\\end{pmatrix},\\qquad \\text{the entry }(2,1)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*{a}",
+          "hint": "A^n = (1, 0; na, 1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1325,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*{a}",
+          "hint": "A^n = (1, na; 0, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               5
+            ],
+            "k": [
+              2,
+              6
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,1)\\text{ of }A^{{k}}",
+          "wolframQuery": "{a}^{k}",
+          "hint": "A^n = (a^n, 0; 0, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 0 & 1\\end{pmatrix},\\qquad A^{{k}}:\\ \\text{the sum of all entries}",
+          "wolframQuery": "{k}+2",
+          "hint": "A^n = (1, n; 0, 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              10
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}2 & 1 \\\\ 0 & 2\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*2^({k}-1)",
+          "hint": "A^n = (2^n, n 2^(n-1); 0, 2^n).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              12
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 1 & 1\\end{pmatrix},\\qquad \\text{the entry }(2,2)\\text{ of }A^{{k}}",
+          "wolframQuery": "2^({k}-1)",
+          "hint": "A^n = 2^(n-1) A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              30
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 0 \\\\ 1 & 1\\end{pmatrix},\\qquad A^{{k}}:\\ \\text{the sum of all entries}",
+          "wolframQuery": "{k}+2",
+          "hint": "A^n = (1, 0; n, 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              3
             ],
-            "b": [
+            "k": [
               2,
-              5
+              6
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Induction:}\\\\\n\t\t\t\t\t1.\\text{ Calculate } A^2,\\text{ } A^3,\\text{ } A^4\\\\\n\t\t\t\t\t2. \\text{ Assume that } A^n \\text{ has a formula}\\\\\n\t\t\t\t\t3. \\text{ } A^{n+1}=A^n\\cdot A \\Rightarrow \\text{ has the same formula}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f8"
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {a} \\\\ {a} & {a}\\end{pmatrix},\\qquad \\text{the entry }(1,1)\\text{ of }A^{{k}}",
+          "wolframQuery": "(2*{a})^({k}-1)*{a}",
+          "hint": "A^2 = 2aA, so A^n = (2a)^(n-1) A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,3)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*({k}+1)/2",
+          "hint": "Compute A^2, A^3 and spot the pattern n(n + 1)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the formula for A^n by induction, then calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              8
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}2 & 0 \\\\ 0 & 3\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^{{k}}",
+          "wolframQuery": "2^{k}+3^{k}",
+          "hint": "A^n = (2^n, 0; 0, 3^n).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1491,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "B=\\begin{pmatrix}0 & {a} \\\\ 0 & 0\\end{pmatrix},\\qquad B^2:\\ \\text{the sum of all entries}",
+          "wolframQuery": "0",
+          "hint": "B^2 = O_2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "B=\\begin{pmatrix}0 & {a} \\\\ 0 & 0\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }(I_2+B)^2",
+          "wolframQuery": "2*{a}",
+          "hint": "(I + B)^2 = I + 2B because B^2 = O.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              30
+            ]
+          },
+          "latexTemplate": "B=\\begin{pmatrix}0 & 1 \\\\ 0 & 0\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }(I_2+B)^{{k}}",
+          "wolframQuery": "{k}",
+          "hint": "(I + B)^n = I + nB.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              5
             ],
             "b": [
               1,
-              4
-            ]
-          },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
-          "solutionIpfs": null
-        },
-        {
-          "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
+              3
             ],
-            "b": [
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{Newton's Binomial:}\\\\\n\t\t\t\t\t1.\\text{ } A=I+B\\\\\n\t\t\t\t\t2. \\text{ } A^n=(I+B)^n\\\\\n\t\t\t\t\t3. \\text{ } A^n=\\binom{n}{0}I^n+\\binom{n}{1}I^{n-1}B+\\binom{n}{2}I^{n-2}B^2+...+\\binom{n}{n}B^n\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f9"
+          "latexTemplate": "A=\\begin{pmatrix}{b} & {a} \\\\ 0 & {b}\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*{b}^({k}-1)*{a}",
+          "hint": "A = bI + B with B^2 = O: A^n = b^n I + n b^(n-1) B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} & 0 \\\\ 0 & 1 & {a} \\\\ 0 & 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,3)\\text{ of }A^2",
+          "wolframQuery": "{a}^2",
+          "hint": "A = I + B, A^2 = I + 2B + B^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,3)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}*({k}-1)/2",
+          "hint": "A^n = I + nB + C(n,2) B^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              10
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}2 & 1 \\\\ 0 & 2\\end{pmatrix},\\qquad \\mathrm{tr}\\,A^{{k}}",
+          "wolframQuery": "2^({k}+1)",
+          "hint": "A^n = 2^n I + n 2^(n-1) B, and tr B = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A^{{k}}",
+          "wolframQuery": "{k}",
+          "hint": "A = I + B; only the term nB contributes to the entry (1,2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Write A = I + B (or A = bI + B) with B nilpotent and use Newton's binomial. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "k": [
+              2,
+              15
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ 0 & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A+A^2+\\dots+A^{{k}}",
+          "wolframQuery": "{a}*{k}*({k}+1)/2",
+          "hint": "A^j = I + jB.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1657,197 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad (A^t)_{12}",
+          "wolframQuery": "{c}",
+          "hint": "(A^t)_(ij) = a_(ji).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\mathrm{tr}(A+A^t)",
+          "wolframQuery": "2*({a}+{d})",
+          "hint": "A and A^t have the same diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 \\\\ 3 & 4 \\\\ 5 & 6\\end{pmatrix},\\qquad (A^t)_{23}",
+          "wolframQuery": "6",
+          "hint": "(A^t)_(23) = a_(32).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ 0 & 1\\end{pmatrix},\\ B=\\begin{pmatrix}1 & 0 \\\\ {b} & 1\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }(AB)^t",
+          "wolframQuery": "{b}",
+          "hint": "(AB)^t = B^t A^t; or transpose AB = (1 + ab, a; b, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ {b} & 2\\end{pmatrix},\\qquad \\text{the entry }(1,2)\\text{ of }A-A^t",
+          "wolframQuery": "{a}-{b}",
+          "hint": "a_(12) - a_(21).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\det(A^t)",
+          "wolframQuery": "{a}*{d}-{b}*{c}",
+          "hint": "det(A^t) = det A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 2\\\\\n\t\t\t\t\t\t3 & 4\\\\\n\t\t\t\t\t\t5 & 6\n\t\t\t\t\t\\end{pmatrix}\n\t\t\t\t\tA^t=\\begin{pmatrix}\n\t\t\t\t\t\t1 & 3 & 5\\\\\n\t\t\t\t\t\t2 & 4 & 6\n\t\t\t\t\t\\end{pmatrix}\\\\\n\t\t\t\t\t(A+B)^t=A^t+B^t\\\\\n\t\t\t\t\t(A\\cdot B)^t=A^t\\cdot B^t\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_basicsmatrices_f10"
+          "latexTemplate": "A=\\begin{pmatrix}1 & m \\\\ {a} & 2\\end{pmatrix},\\ A^t=A,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "A symmetric means a_(12) = a_(21).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\mathrm{tr}(A\\cdot A^t)",
+          "wolframQuery": "{a}^2+{b}^2+{c}^2+{d}^2",
+          "hint": "tr(A A^t) is the sum of the squares of all entries.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}0 & m \\\\ {a} & 0\\end{pmatrix},\\ A^t=-A,\\qquad m",
+          "wolframQuery": "-{a}",
+          "hint": "Antisymmetric: a_(12) = -a_(21).",
+          "solutionIpfs": null
         }
       ]
     }

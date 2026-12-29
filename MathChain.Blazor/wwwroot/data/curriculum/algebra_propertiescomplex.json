@@ -16,52 +16,142 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "{a}",
+          "hint": "z = a + ib: a is the real part.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}-{b}i,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "-{b}",
+          "hint": "The imaginary part is the coefficient of i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z=({a}+i)+({b}-2i),\\qquad \\mathrm{Re}\\,z+\\mathrm{Im}\\,z",
+          "wolframQuery": "{a}+{b}-1",
+          "hint": "z = (a + b) - i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(1+i)^2,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "2",
+          "hint": "1 + 2i + i^2 = 2i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(2+3i)(1-i),\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "5",
+          "hint": "2 - 2i + 3i - 3i^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z=({a}+i)({a}-i),\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "0",
+          "hint": "The product equals a^2 + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=\\frac{1+i}{1-i},\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "1",
+          "hint": "Multiply by the conjugate 1 + i: z = i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz=a+ib\\\\\n\t\t\t\t\ta,b\\in \\mathbb{R}\\\\\n\t\t\t\t\ta=\\text{the real part of } z\\\\\n\t\t\t\t\tb=\\text{the imaginary part of } z\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f1"
+          "latexTemplate": "(m-{a})+(m+{b})i\\in\\mathbb{R},\\qquad m",
+          "wolframQuery": "-{b}",
+          "hint": "A complex number is real when its imaginary part is 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(1+i)^4,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "-4",
+          "hint": "(1 + i)^2 = 2i, so z = (2i)^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +166,135 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "i=\\sqrt{-1}",
-          "wolframQuery": "simplify i=\\sqrt{-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\sqrt{-{a*a}}=bi,\\ b>0,\\qquad b",
+          "wolframQuery": "{a}",
+          "hint": "sqrt(-a^2) = a i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{-4}+\\sqrt{-9}=bi,\\qquad b",
+          "wolframQuery": "5",
+          "hint": "2i + 3i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt{-{a*a}}\\cdot i",
+          "wolframQuery": "-{a}",
+          "hint": "a i * i = -a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "i=\\sqrt{-1}",
-          "wolframQuery": "simplify i=\\sqrt{-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x^2+{a*a}=0,\\qquad \\text{product of the solutions}",
+          "wolframQuery": "{a}^2",
+          "hint": "x = ai or x = -ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x^2-2x+{a*a+1}=0,\\qquad \\text{the imaginary part of the solution with positive imaginary part}",
+          "wolframQuery": "{a}",
+          "hint": "x = 1 + ai or x = 1 - ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt{-2}\\cdot\\sqrt{-8}",
+          "wolframQuery": "-4",
+          "hint": "Write each root with i: (i sqrt 2)(i sqrt 8) = -4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x^2+x+1=0,\\qquad |x_1|",
+          "wolframQuery": "1",
+          "hint": "x = (-1 +- i sqrt 3)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "i=\\sqrt{-1}",
-          "wolframQuery": "simplify i=\\sqrt{-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f2"
+          "latexTemplate": "x^2-{2*a}x+{a*a+b*b}=0,\\qquad |x_1|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "x = a +- bi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x^2+{a}=0,\\qquad x_1\\cdot x_2",
+          "wolframQuery": "{a}",
+          "hint": "Vieta: x_1 x_2 = a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +309,130 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "i^2+{a}",
+          "wolframQuery": "{a}-1",
+          "hint": "i^2 = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(2i)^2",
+          "wolframQuery": "-4",
+          "hint": "4 i^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "i^2=-1",
-          "wolframQuery": "simplify i^2=-1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "({a}i)^2",
+          "wolframQuery": "-{a}^2",
+          "hint": "a^2 i^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(1+i)^2+(1-i)^2",
+          "wolframQuery": "0",
+          "hint": "2i + (-2i).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z=({a}+i)^2,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "{a}^2-1",
+          "hint": "a^2 + 2ai + i^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "i^2=-1",
-          "wolframQuery": "simplify i^2=-1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "(1+{a}i)(1-{a}i)",
+          "wolframQuery": "1+{a}^2",
+          "hint": "1 - a^2 i^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "i^2=-1",
-          "wolframQuery": "simplify i^2=-1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f3"
+          "latexTemplate": "z=({a}+{b}i)^2,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "2*{a}*{b}",
+          "hint": "(a + bi)^2 = a^2 - b^2 + 2abi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=\\frac{1+i}{\\sqrt{2}},\\qquad \\mathrm{Im}\\,\\,z^2",
+          "wolframQuery": "1",
+          "hint": "z^2 = 2i/2 = i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(\\sqrt{3}+i)^2,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "2",
+          "hint": "3 + 2 sqrt 3 i + i^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +447,120 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,i^3",
+          "wolframQuery": "-1",
+          "hint": "i^3 = -i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "i^3+i",
+          "wolframQuery": "0",
+          "hint": "-i + i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "i^3=-i",
-          "wolframQuery": "simplify i^3=-i",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{Im}\\,\\left({a}i^3\\right)",
+          "wolframQuery": "-{a}",
+          "hint": "a i^3 = -ai.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
+            "k": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "i^3=-i",
-          "wolframQuery": "simplify i^3=-i",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\mathrm{Im}\\,\\,i^{{4*k+3}}",
+          "wolframQuery": "-1",
+          "hint": "i^{4k+3} = i^3 = -i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(1+i)^3,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "-2",
+          "hint": "(1 + i)^2 = 2i, then 2i(1 + i).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "i+i^2+i^3",
+          "wolframQuery": "-1",
+          "hint": "i - 1 - i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(1-i)^3,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "-2",
+          "hint": "(1 - i)^2 = -2i, then -2i(1 - i).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              8
+            "k": [
+              1,
+              20
             ],
-            "b": [
-              2,
-              5
+            "m": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "i^3=-i",
-          "wolframQuery": "simplify i^3=-i",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f4"
+          "latexTemplate": "i^{{4*k+3}}+i^{{4*m+1}}",
+          "wolframQuery": "0",
+          "hint": "-i + i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=\\left(\\frac{1+i}{\\sqrt{2}}\\right)^3,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "-sqrt(2)/2",
+          "hint": "(1 + i)/sqrt 2 = cos(pi/4) + i sin(pi/4).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +575,135 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              5
+            "k": [
+              1,
+              30
             ]
           },
-          "latexTemplate": "i^4=1",
-          "wolframQuery": "simplify i^4=1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "i^{{4*k}}",
+          "wolframQuery": "1",
+          "hint": "i^4 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "i^{{4*k+2}}",
+          "wolframQuery": "-1",
+          "hint": "i^{4k+2} = i^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "i^4+i^8",
+          "wolframQuery": "2",
+          "hint": "1 + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "i+i^2+i^3+i^4",
+          "wolframQuery": "0",
+          "hint": "i - 1 - i + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
+            "k": [
               1,
-              4
+              20
+            ],
+            "m": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "i^4=1",
-          "wolframQuery": "simplify i^4=1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "i^{{4*k+1}}\\cdot i^{{4*m+3}}",
+          "wolframQuery": "1",
+          "hint": "The exponent 4(k + m + 1) is a multiple of 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "(1+i)^4",
+          "wolframQuery": "-4",
+          "hint": "(2i)^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+            "k": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "i^4=1",
-          "wolframQuery": "simplify i^4=1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f5"
+          "latexTemplate": "i+i^2+\\dots+i^{{4*k}}",
+          "wolframQuery": "0",
+          "hint": "Every block of four consecutive powers adds up to 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              12
+            ]
+          },
+          "latexTemplate": "i\\cdot i^2\\cdot i^3\\cdots i^{{4*k}}",
+          "wolframQuery": "(-1)^{k}",
+          "hint": "The exponent is 2k(4k + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              8
+            ]
+          },
+          "latexTemplate": "(1+i)^{{4*k}}",
+          "wolframQuery": "(-4)^{k}",
+          "hint": "(1 + i)^4 = -4.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +718,148 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "|{3*k}+{4*k}i|",
+          "wolframQuery": "5*{k}",
+          "hint": "sqrt(9k^2 + 16k^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "|{a}+{b}i|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|z| = sqrt(a^2 + b^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|=\\sqrt{a^2+b^2}",
-          "wolframQuery": "simplify |z|=\\sqrt{a^2+b^2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|{a}i|",
+          "wolframQuery": "{a}",
+          "hint": "sqrt(0 + a^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(1+i)^2|",
+          "wolframQuery": "2",
+          "hint": "(1 + i)^2 = 2i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "|z|=\\sqrt{a^2+b^2}",
-          "wolframQuery": "simplify |z|=\\sqrt{a^2+b^2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\left|\\frac{1}{{a}+{a}i}\\right|",
+          "wolframQuery": "1/({a}*sqrt(2))",
+          "hint": "|1/z| = 1/|z|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z=m+{a}i,\\ m>0,\\ |z|={a+1},\\qquad m",
+          "wolframQuery": "sqrt(2*{a}+1)",
+          "hint": "m^2 + a^2 = (a + 1)^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z|=|z-2|,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "1",
+          "hint": "z is equally far from 0 and 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|=\\sqrt{a^2+b^2}",
-          "wolframQuery": "simplify |z|=\\sqrt{a^2+b^2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f6"
+          "latexTemplate": "z={a}+{b}i,\\qquad |z^2|",
+          "wolframQuery": "{a}^2+{b}^2",
+          "hint": "|z^2| = |z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ],
+            "b": [
+              2,
+              2
+            ]
+          },
+          "latexTemplate": "z+|z|={2*a}+{2*b}i,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "({a}^2-{b}^2)/{a}",
+          "hint": "Im z = 2b; then x + sqrt(x^2 + 4b^2) = 2a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +874,160 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\overline{z}=a-ib",
-          "wolframQuery": "simplify \\overline{z}=a-ib",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{{a}+{b}i}",
+          "wolframQuery": "-{b}",
+          "hint": "The conjugate changes the sign of the imaginary part.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad z+\\overline{z}",
+          "wolframQuery": "2*{a}",
+          "hint": "z + conj(z) = 2 Re z.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Im}\\,(z-\\overline{z})",
+          "wolframQuery": "2*{b}",
+          "hint": "z - conj(z) = 2i Im z.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\overline{z}=a-ib",
-          "wolframQuery": "simplify \\overline{z}=a-ib",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z={a}+{b}i,\\qquad z\\cdot\\overline{z}",
+          "wolframQuery": "{a}^2+{b}^2",
+          "hint": "z conj(z) = |z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{(1+i)^2}",
+          "wolframQuery": "-2",
+          "hint": "(1 + i)^2 = 2i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z+2\\overline{z}={3*a}-{b}i,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "{b}",
+          "hint": "With z = x + iy: 3x - iy = 3a - bi.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
+            ]
+          },
+          "latexTemplate": "z=\\frac{{a}+i}{1-{a}i},\\qquad \\mathrm{Im}\\,\\,\\overline{z}",
+          "wolframQuery": "-1",
+          "hint": "a + i = i(1 - ai), so z = i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z^2=\\overline{z},\\qquad \\text{number of solutions}",
+          "wolframQuery": "4",
+          "hint": "|z|^2 = |z|: z = 0 or |z| = 1, then z^3 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\overline{z}=a-ib",
-          "wolframQuery": "simplify \\overline{z}=a-ib",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f7"
+          "latexTemplate": "2z-\\overline{z}={a}+{3*b}i,\\qquad |z|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "With z = x + iy: x + 3iy = a + 3bi.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1042,152 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|=|\\overline{z}|",
-          "wolframQuery": "simplify |z|=|\\overline{z}|",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\left|\\overline{{3*k}-{4*k}i}\\right|",
+          "wolframQuery": "5*{k}",
+          "hint": "|conj(z)| = |z|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad |\\overline{z}|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|conj(z)| = |z|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad |z|-|\\overline{z}|",
+          "wolframQuery": "0",
+          "hint": "The two moduli are equal.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left|\\overline{1+i}\\right|^2",
+          "wolframQuery": "2",
+          "hint": "|1 + i|^2 = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|\\overline{z}|={a},\\qquad z\\cdot\\overline{z}",
+          "wolframQuery": "{a}^2",
+          "hint": "z conj(z) = |z|^2 = |conj(z)|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "|z|=|\\overline{z}|",
-          "wolframQuery": "simplify |z|=|\\overline{z}|",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z={a}i,\\qquad |\\overline{z}^2|",
+          "wolframQuery": "{a}^2",
+          "hint": "|conj(z)|^2 = a^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z|=1,\\qquad \\left|\\frac{1}{z}-\\overline{z}\\right|",
+          "wolframQuery": "0",
+          "hint": "|z| = 1 gives 1/z = conj(z).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|=|\\overline{z}|",
-          "wolframQuery": "simplify |z|=|\\overline{z}|",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f8"
+          "latexTemplate": "z={a}+{b}i,\\qquad |z+\\overline{z}|",
+          "wolframQuery": "2*{a}",
+          "hint": "z + conj(z) = 2a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad \\frac{|\\overline{z}|^2}{|z|}",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|conj(z)| = |z|.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1202,144 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|\\cdot |\\overline{z}|=|z|^2",
-          "wolframQuery": "simplify |z|\\cdot |\\overline{z}|=|z|^2",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z={a}+{b}i,\\qquad |z|\\cdot|\\overline{z}|",
+          "wolframQuery": "{a}^2+{b}^2",
+          "hint": "|z| |conj(z)| = |z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|z|=\\sqrt{{a}},\\qquad z\\cdot\\overline{z}",
+          "wolframQuery": "{a}",
+          "hint": "z conj(z) = |z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={3*k}+{4*k}i,\\qquad z\\cdot\\overline{z}",
+          "wolframQuery": "25*{k}^2",
+          "hint": "|z|^2 = 25k^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "|z|\\cdot |\\overline{z}|=|z|^2",
-          "wolframQuery": "simplify |z|\\cdot |\\overline{z}|=|z|^2",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z\\cdot\\overline{z}={a*a},\\qquad |z|",
+          "wolframQuery": "{a}",
+          "hint": "|z|^2 = a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z|=2,\\qquad \\left|\\frac{4}{z}-\\overline{z}\\right|",
+          "wolframQuery": "0",
+          "hint": "4/z = z conj(z)/z = conj(z).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+i,\\qquad \\mathrm{Re}\\,\\frac{1}{z}",
+          "wolframQuery": "{a}/({a}^2+1)",
+          "hint": "1/z = conj(z)/|z|^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=\\frac{3+4i}{5},\\qquad \\mathrm{Im}\\,\\left(z+\\frac{1}{z}\\right)",
+          "wolframQuery": "0",
+          "hint": "|z| = 1, so 1/z = conj(z) and z + conj(z) is real.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z|\\cdot |\\overline{z}|=|z|^2",
-          "wolframQuery": "simplify |z|\\cdot |\\overline{z}|=|z|^2",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f9"
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Re}\\,\\frac{1}{z}",
+          "wolframQuery": "{a}/({a}^2+{b}^2)",
+          "hint": "1/z = conj(z)/|z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z\\cdot\\overline{z}-{2*a}\\,\\mathrm{Re}\\,z+{a*a}=0,\\qquad \\mathrm{Re}\\,z",
+          "wolframQuery": "{a}",
+          "hint": "The relation is |z - a|^2 = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1354,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "|z_1+z_2|\\leq |z_1|+|z_2|",
-          "wolframQuery": "simplify |z_1+z_2|\\leq |z_1|+|z_2|",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|z|={a},\\ |w|={b},\\qquad \\max|z+w|",
+          "wolframQuery": "{a}+{b}",
+          "hint": "|z + w| <= |z| + |w|, with equality for w a positive multiple of z.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              10,
+              20
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "|z|={a},\\ |w|={b},\\qquad \\min|z+w|",
+          "wolframQuery": "{a}-{b}",
+          "hint": "|z + w| >= |z| - |w|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|3+4i|+|-{a}|",
+          "wolframQuery": "5+{a}",
+          "hint": "|3 + 4i| = 5.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "|z_1+z_2|\\leq |z_1|+|z_2|",
-          "wolframQuery": "simplify |z_1+z_2|\\leq |z_1|+|z_2|",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|z|=1,\\qquad \\max|z-({3*k}+{4*k}i)|",
+          "wolframQuery": "5*{k}+1",
+          "hint": "The farthest point of the unit circle from 3k + 4ki.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "|z|=1,\\qquad \\min|z-({3*k}+{4*k}i)|",
+          "wolframQuery": "5*{k}-1",
+          "hint": "The nearest point of the unit circle to 3k + 4ki.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "|z|\\le {a},\\qquad \\max|z+{b}i|",
+          "wolframQuery": "{a}+{b}",
+          "hint": "|z + bi| <= |z| + b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "|z_1+z_2|\\leq |z_1|+|z_2|",
-          "wolframQuery": "simplify |z_1+z_2|\\leq |z_1|+|z_2|",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f10"
+          "latexTemplate": "\\min_{z\\in\\mathbb{C}}\\left(|z-{a}|+|z+{a}|\\right)",
+          "wolframQuery": "2*{a}",
+          "hint": "|z - a| + |z + a| >= |(z + a) - (z - a)|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|z|={a},\\qquad \\max|z^2+1|",
+          "wolframQuery": "{a}^2+1",
+          "hint": "|z^2 + 1| <= |z|^2 + 1, equality for z real.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|z|=1,\\qquad \\max|z+{a}|",
+          "wolframQuery": "{a}+1",
+          "hint": "|z + a| <= |z| + a, equality at z = 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -616,52 +1520,130 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(1+i)(1-i)|",
+          "wolframQuery": "2",
+          "hint": "|1 + i| |1 - i| = sqrt 2 sqrt 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "|z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "wolframQuery": "simplify |z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|({a}+i)(1+{a}i)|",
+          "wolframQuery": "{a}^2+1",
+          "hint": "Each factor has modulus sqrt(a^2 + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "|(3+4i)\\cdot{a}i|",
+          "wolframQuery": "5*{a}",
+          "hint": "5 * a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              12
+            ]
+          },
+          "latexTemplate": "|(1+i)^{{a}}|",
+          "wolframQuery": "2^({a}/2)",
+          "hint": "|1 + i| = sqrt 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(3+4i)(5+12i)|",
+          "wolframQuery": "65",
+          "hint": "5 * 13.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "|z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "wolframQuery": "simplify |z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|z_1|={a},\\ |z_2|={b},\\qquad |z_1 z_2^2|",
+          "wolframQuery": "{a}*{b}^2",
+          "hint": "|z_1| |z_2|^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z|=2,\\qquad |z^3\\cdot i|",
+          "wolframQuery": "8",
+          "hint": "|z|^3 |i|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              10
             ]
           },
-          "latexTemplate": "|z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "wolframQuery": "simplify |z_1\\cdot z_2| = |z_1|\\cdot |z_2|",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f11"
+          "latexTemplate": "|(1+i\\sqrt{3})^{{a}}|",
+          "wolframQuery": "2^{a}",
+          "hint": "|1 + i sqrt 3| = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(1+i)(2+i)(3+i)|",
+          "wolframQuery": "10",
+          "hint": "sqrt 2 * sqrt 5 * sqrt 10.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -676,52 +1658,139 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left|\\frac{3+4i}{1+i}\\right|",
+          "wolframQuery": "5/sqrt(2)",
+          "hint": "|3 + 4i| / |1 + i|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "wolframQuery": "simplify \\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\left|\\frac{{a}}{{a}i}\\right|",
+          "wolframQuery": "1",
+          "hint": "a / a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left|\\frac{1+i}{1-i}\\right|",
+          "wolframQuery": "1",
+          "hint": "Equal moduli.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "wolframQuery": "simplify \\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\left|\\frac{{3*k}+{4*k}i}{{5*k}i}\\right|",
+          "wolframQuery": "1",
+          "hint": "5k / 5k.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left|\\frac{5+12i}{3-4i}\\right|",
+          "wolframQuery": "13/5",
+          "hint": "13 / 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\left|\\frac{1}{{a}+{b}i}\\right|",
+          "wolframQuery": "1/sqrt({a}^2+{b}^2)",
+          "hint": "1/|z|.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              12
+            ]
+          },
+          "latexTemplate": "\\left|\\frac{(1+i)^{{a}}}{(1-i)^{{a}}}\\right|",
+          "wolframQuery": "1",
+          "hint": "|1 + i| = |1 - i|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
+            ]
+          },
+          "latexTemplate": "z={a}i,\\qquad \\left|\\frac{z-1}{z+1}\\right|",
+          "wolframQuery": "1",
+          "hint": "|ai - 1| = |ai + 1|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "wolframQuery": "simplify \\left|\\frac{z_1}{z_2}\\right|= \\frac{|z_1|}{|z_2|}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f12"
+          "latexTemplate": "z={a}+{b}i,\\qquad \\left|\\frac{z}{\\overline{z}}\\right|",
+          "wolframQuery": "1",
+          "hint": "|z| = |conj(z)|.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -736,52 +1805,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(1+i)^4|",
+          "wolframQuery": "4",
+          "hint": "(sqrt 2)^4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "|z^n|=|z|^n",
-          "wolframQuery": "simplify |z^n|=|z|^n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "|({a}i)^3|",
+          "wolframQuery": "{a}^3",
+          "hint": "|ai|^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(\\sqrt{3}+i)^3|",
+          "wolframQuery": "8",
+          "hint": "|sqrt 3 + i| = 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|(3+4i)^2|",
+          "wolframQuery": "25",
+          "hint": "5^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "|z^n|=|z|^n",
-          "wolframQuery": "simplify |z^n|=|z|^n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|z|={a},\\qquad |z^4|",
+          "wolframQuery": "{a}^4",
+          "hint": "|z|^4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              10
+            ]
+          },
+          "latexTemplate": "|(1-i)^{{2*a}}|",
+          "wolframQuery": "2^{a}",
+          "hint": "(sqrt 2)^{2a}.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z^3|=27,\\qquad |z|",
+          "wolframQuery": "3",
+          "hint": "|z|^3 = 27.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "|z^n|=|z|^n",
-          "wolframQuery": "simplify |z^n|=|z|^n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f13"
+          "latexTemplate": "\\left|\\left(\\frac{1+i}{\\sqrt{2}}\\right)^{{a}}\\right|",
+          "wolframQuery": "1",
+          "hint": "The base has modulus 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|z|^2+|z^2|={2*a*a},\\qquad |z|",
+          "wolframQuery": "{a}",
+          "hint": "|z^2| = |z|^2, so 2|z|^2 = 2a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -796,52 +1939,151 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{(1+2i)+(3-i)}",
+          "wolframQuery": "-1",
+          "hint": "conj(4 + i) = 4 - i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z_1={a}+i,\\ z_2={b}-2i,\\qquad \\mathrm{Re}\\,\\,\\overline{z_1+z_2}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The conjugate keeps the real part.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_1={a}i,\\ z_2={b}i,\\qquad \\mathrm{Im}\\,\\,\\overline{z_1+z_2}",
+          "wolframQuery": "-({a}+{b})",
+          "hint": "conj((a + b) i) = -(a + b) i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_1=1+{a}i,\\ z_2=2-{b}i,\\qquad \\mathrm{Im}\\,\\left(\\overline{z_1}+\\overline{z_2}\\right)",
+          "wolframQuery": "{b}-{a}",
+          "hint": "conj(z_1) + conj(z_2) = 3 + (b - a) i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Re}\\,\\,\\overline{(2+i)+(1+2i)}",
+          "wolframQuery": "3",
+          "hint": "The real part of 3 + 3i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z+\\overline{z}={2*a},\\ z-\\overline{z}={2*b}i,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "{b}",
+          "hint": "z - conj(z) = 2i Im z.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1+z_2}=\\overline{z_1}+\\overline{z_2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f14"
+          "latexTemplate": "z+2\\overline{z}={3*a}+{b}i,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "-{b}",
+          "hint": "With z = x + iy: 3x - iy = 3a + bi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z+\\overline{z}=4,\\ z\\cdot\\overline{z}=8,\\ \\mathrm{Im}\\,z>0,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "2",
+          "hint": "Re z = 2 and |z|^2 = 8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z+\\overline{z}=0,\\ |z|={a},\\ \\mathrm{Im}\\,z>0,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "{a}",
+          "hint": "z is purely imaginary.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -856,52 +2098,133 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{(1+i)(2-i)}",
+          "wolframQuery": "-1",
+          "hint": "(1 + i)(2 - i) = 3 + i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_1={a}i,\\ z_2={b}i,\\qquad \\mathrm{Re}\\,\\,\\overline{z_1 z_2}",
+          "wolframQuery": "-{a}*{b}",
+          "hint": "z_1 z_2 = -ab.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overline{(2+i)}\\cdot\\overline{(2-i)}",
+          "wolframQuery": "5",
+          "hint": "conj((2 + i)(2 - i)) = conj(5).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{({a}+i)^2}",
+          "wolframQuery": "-2*{a}",
+          "hint": "(a + i)^2 = a^2 - 1 + 2ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Re}\\,\\left(\\overline{1+i}\\cdot\\overline{1+2i}\\right)",
+          "wolframQuery": "-1",
+          "hint": "conj((1 + i)(1 + 2i)) = conj(-1 + 3i).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Im}\\,\\,\\overline{iz}",
+          "wolframQuery": "-{a}",
+          "hint": "iz = -b + ai.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "wolframQuery": "simplify \\overline{z_1\\cdot z_2}=\\overline{z_1}\\cdot \\overline{z_2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f15"
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Im}\\,\\,\\overline{z}^2",
+          "wolframQuery": "-2*{a}*{b}",
+          "hint": "conj(z)^2 = conj(z^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=1+2i,\\ w=3-i,\\qquad z\\overline{w}+\\overline{z}w",
+          "wolframQuery": "2",
+          "hint": "The sum equals 2 Re(z conj(w)).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{(1+i)^3}",
+          "wolframQuery": "-2",
+          "hint": "(1 + i)^3 = -2 + 2i.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -916,52 +2239,138 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{\\left(\\frac{1}{i}\\right)}",
+          "wolframQuery": "1",
+          "hint": "1/i = -i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "wolframQuery": "simplify \\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{\\left(\\frac{{a}}{i}\\right)}",
+          "wolframQuery": "{a}",
+          "hint": "a/i = -ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{\\left(\\frac{1+i}{1-i}\\right)}",
+          "wolframQuery": "-1",
+          "hint": "(1 + i)/(1 - i) = i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{\\left(\\frac{2+i}{1+i}\\right)}",
+          "wolframQuery": "1/2",
+          "hint": "(2 + i)/(1 + i) = (3 - i)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "wolframQuery": "simplify \\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z={a}i,\\ w={b},\\qquad \\mathrm{Im}\\,\\,\\overline{\\left(\\frac{z}{w}\\right)}",
+          "wolframQuery": "-{a}/{b}",
+          "hint": "conj(z)/conj(w) = -ai/b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\mathrm{Re}\\,\\,\\overline{\\left(\\frac{1}{{a}+i}\\right)}",
+          "wolframQuery": "{a}/({a}^2+1)",
+          "hint": "1/(a + i) = (a - i)/(a^2 + 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "wolframQuery": "simplify \\overline{\\left(\\frac{z_1}{z_2}\\right)}= \\frac{\\overline{z_1}}{\\overline{z_2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f16"
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{\\left(\\frac{{a}+{b}i}{{b}-{a}i}\\right)}",
+          "wolframQuery": "-1",
+          "hint": "a + bi = i(b - ai), so the fraction is i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={a}+{b}i,\\qquad \\mathrm{Im}\\,\\,\\overline{\\left(\\frac{1}{z}\\right)}",
+          "wolframQuery": "{b}/({a}^2+{b}^2)",
+          "hint": "conj(1/z) = 1/conj(z) = z/|z|^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=1+i,\\qquad \\mathrm{Im}\\,\\frac{z}{\\overline{z}}",
+          "wolframQuery": "1",
+          "hint": "(1 + i)/(1 - i) = i.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -976,52 +2385,111 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{i^3}",
+          "wolframQuery": "1",
+          "hint": "i^3 = -i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\overline{z^n}=(\\overline{z})^n",
-          "wolframQuery": "simplify \\overline{z^n}=(\\overline{z})^n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overline{({a}i)^2}",
+          "wolframQuery": "-{a}^2",
+          "hint": "(ai)^2 = -a^2 is real.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\left(\\overline{1+i}\\right)^2",
+          "wolframQuery": "-2",
+          "hint": "(1 - i)^2 = -2i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overline{(1+i)^4}",
+          "wolframQuery": "-4",
+          "hint": "(1 + i)^4 = -4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\overline{z^n}=(\\overline{z})^n",
-          "wolframQuery": "simplify \\overline{z^n}=(\\overline{z})^n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\mathrm{Re}\\,\\,\\overline{({a}+i)^2}",
+          "wolframQuery": "{a}^2-1",
+          "hint": "(a + i)^2 = a^2 - 1 + 2ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=i,\\qquad \\mathrm{Im}\\,\\left(\\overline{z}\\right)^3",
+          "wolframQuery": "1",
+          "hint": "(-i)^3 = i.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\overline{z^n}=(\\overline{z})^n",
-          "wolframQuery": "simplify \\overline{z^n}=(\\overline{z})^n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f17"
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overline{z}^2=z,\\ z\\neq 0,\\qquad \\text{number of solutions}",
+          "wolframQuery": "3",
+          "hint": "|z| = 1 and z^3 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left(\\overline{1+i\\sqrt{3}}\\right)^3",
+          "wolframQuery": "-8",
+          "hint": "(1 + i sqrt 3)^3 = -8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\,\\overline{(2+i)^3}",
+          "wolframQuery": "-11",
+          "hint": "(2 + i)^3 = 2 + 11i.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -1036,52 +2504,129 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\frac{1}{i}",
+          "wolframQuery": "-1",
+          "hint": "Multiply by conj(i) = -i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Re}\\,\\frac{1}{1+i}",
+          "wolframQuery": "1/2",
+          "hint": "(1 - i)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "wolframQuery": "simplify \\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{Im}\\,\\frac{{a}}{1-i}",
+          "wolframQuery": "{a}/2",
+          "hint": "a(1 + i)/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Re}\\,\\frac{3+4i}{1+2i}",
+          "wolframQuery": "11/5",
+          "hint": "(3 + 4i)(1 - 2i)/5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "wolframQuery": "simplify \\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\mathrm{Re}\\,\\frac{{a}+{b}i}{i}",
+          "wolframQuery": "{b}",
+          "hint": "(a + bi)(-i) = b - ai.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Im}\\,\\frac{2+i}{2-i}",
+          "wolframQuery": "4/5",
+          "hint": "(2 + i)^2/5 = (3 + 4i)/5.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\mathrm{Im}\\,\\frac{{a}+i}{{a}-i}",
+          "wolframQuery": "2*{a}/({a}^2+1)",
+          "hint": "(a + i)^2/(a^2 + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{Re}\\,\\frac{(1+i)^2}{1-i}",
+          "wolframQuery": "-1",
+          "hint": "2i(1 + i)/2 = -1 + i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "wolframQuery": "simplify \\frac{z_1}{z_2}=\\frac{z_1\\cdot \\overline{z_2}}{|z_2|^2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_propertiescomplex_f18"
+          "latexTemplate": "z={a}+{b}i,\\qquad \\frac{1}{z}+\\frac{1}{\\overline{z}}",
+          "wolframQuery": "2*{a}/({a}^2+{b}^2)",
+          "hint": "(conj(z) + z)/|z|^2.",
+          "solutionIpfs": null
         }
       ]
     }

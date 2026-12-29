@@ -923,6 +923,9 @@ namespace MathChain.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AssignmentId", "StudentWallet")
+                        .IsUnique();
+
                     b.ToTable("Submissions", (string)null);
                 });
 
@@ -954,6 +957,42 @@ namespace MathChain.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("SubmissionFiles", (string)null);
+                });
+
+            modelBuilder.Entity("MathChain.Domain.Entities.TestAnswerAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Answer")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("ItemIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("StudentWallet")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("TestId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TestId", "StudentWallet", "ItemIndex", "Number")
+                        .IsUnique();
+
+                    b.ToTable("TestAnswerAttempts", (string)null);
                 });
 
             modelBuilder.Entity("MathChain.Domain.Entities.User", b =>
@@ -1087,6 +1126,15 @@ namespace MathChain.Persistence.Migrations
                     b.HasOne("MathChain.Domain.Entities.Submission", null)
                         .WithMany()
                         .HasForeignKey("SubmissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathChain.Domain.Entities.TestAnswerAttempt", b =>
+                {
+                    b.HasOne("MathChain.Domain.Entities.Test", null)
+                        .WithMany()
+                        .HasForeignKey("TestId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

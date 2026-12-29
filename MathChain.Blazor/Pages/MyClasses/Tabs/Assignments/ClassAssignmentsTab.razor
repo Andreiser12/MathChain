@@ -320,7 +320,7 @@ else
                                                   Variant="Variant.Outlined"
                                                   Margin="Margin.Dense"
                                                   Class="grade-input" />
-                                    <MudText Style="font-size: 1.2rem; color: #ffffff;">/ 10</MudText>
+                                    <MudText Style="font-size: 1.2rem; color: #ffffff;">/ 100</MudText>
                                 </MudStack>
 
                                 <div>
@@ -372,7 +372,7 @@ else
                         @if (_mySubmission.Score.HasValue)
                         {
                             <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Style="border-radius: 0px; font-size: 1.1rem; padding: 18px 16px;">
-                                Graded: @_mySubmission.Score.Value / 10
+                                Graded: @_mySubmission.Score.Value / 100
                             </MudChip>
                         }
                         else if (IsSubmissionLate(_selectedHomework, _mySubmission))
@@ -531,7 +531,7 @@ else
                                             Grade:
                                         </MudText>
                                         <MudText Style="font-size: 1.35rem; font-weight: bold; color: #f5a623;">
-                                            @(_mySubmission.Score.HasValue ? $"{_mySubmission.Score.Value} / 10" : "Pending")
+                                            @(_mySubmission.Score.HasValue ? $"{_mySubmission.Score.Value} / 100" : "Pending")
                                         </MudText>
                                     </MudStack>
 
@@ -573,7 +573,7 @@ else
     {
         public SubmissionItemDto Dto { get; set; } = new();
         public bool IsExpanded { get; set; }
-        public string GradeInput { get; set; } = "10";
+        public string GradeInput { get; set; } = "100";
         public string FeedbackInput { get; set; } = string.Empty;
     }
 
@@ -617,7 +617,7 @@ else
         {
             Dto = s,
             IsExpanded = false,
-            GradeInput = s.Score.HasValue ? s.Score.Value.ToString() : "10",
+            GradeInput = s.Score.HasValue ? s.Score.Value.ToString() : "100",
             FeedbackInput = s.Feedback ?? string.Empty
         }).ToList();
 

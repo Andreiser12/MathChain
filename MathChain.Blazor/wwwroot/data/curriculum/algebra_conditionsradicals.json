@@ -16,52 +16,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "wolframQuery": "simplify \\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\sqrt{x}={a}",
+          "wolframQuery": "{a}^2",
+          "hint": "Square both sides.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt{x-{b}}={a}",
+          "wolframQuery": "{a}^2+{b}",
+          "hint": "x - b = a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt{2x+1}={2*a+1}",
+          "wolframQuery": "2*{a}^2+2*{a}",
+          "hint": "2x + 1 = (2a + 1)^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt{x^2+{b}}=x+1",
+          "wolframQuery": "({b}-1)/2",
+          "hint": "Square: x^2 + b = x^2 + 2x + 1; check x + 1 >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt{{a}-x}=x-{a}",
+          "wolframQuery": "{a}",
+          "hint": "Both sides must be non-negative: x <= a and x >= a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "wolframQuery": "simplify \\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sqrt{{a}-x}+\\sqrt{x+{b}},\\qquad \\text{number of integers in the domain}",
+          "wolframQuery": "{a}+{b}+1",
+          "hint": "-b <= x <= a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              6
             ]
           },
-          "latexTemplate": "\\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "wolframQuery": "simplify \\sqrt{f(x)}=g(x), \\text{ where } f(x),\\text{ } g(x)\\geq0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_conditionsradicals_f1"
+          "latexTemplate": "\\sqrt{x+{b*b}-{a+b}}=x-{a}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Square, solve the quadratic and keep only the root with x - a >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt{x^2-{a*a}}=x-1",
+          "wolframQuery": "({a}^2+1)/2",
+          "hint": "Square: -a^2 = -2x + 1; check x >= 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt{x}+\\sqrt{x+{2*a+1}}={2*a+1}",
+          "wolframQuery": "{a}^2",
+          "hint": "Isolate sqrt(x + 2a + 1), square, and solve for sqrt x.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +182,149 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "wolframQuery": "simplify \\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\sqrt[3]{x}={a}",
+          "wolframQuery": "{a}^3",
+          "hint": "Cube both sides.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt[3]{x}=-{a}",
+          "wolframQuery": "-{a}^3",
+          "hint": "The cube root is defined for negative numbers too.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sqrt[3]{x-1}={a}",
+          "wolframQuery": "{a}^3+1",
+          "hint": "x - 1 = a^3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Solve the equation and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt[3]{x^3+{a}}=x+1,\\qquad \\text{sum of the solutions}",
+          "wolframQuery": "-1",
+          "hint": "Cube: 3x^2 + 3x + 1 - a = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              5
             ]
           },
-          "latexTemplate": "\\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "wolframQuery": "simplify \\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sqrt[3]{2x-{a}}=-{b}",
+          "wolframQuery": "({a}-{b}^3)/2",
+          "hint": "2x - a = -b^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt[3]{x+{a}}=\\sqrt[3]{2x-{b}}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Cube both sides.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sqrt[3]{x}=x,\\qquad \\text{number of real solutions}",
+          "wolframQuery": "3",
+          "hint": "x = x^3: x = 0, 1, -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\sqrt[3]{x^2-{a*a+1}}=-1,\\qquad \\text{product of the solutions}",
+          "wolframQuery": "-{a}^2",
+          "hint": "x^2 - a^2 - 1 = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Solve the equation and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "wolframQuery": "simplify \\sqrt[3]{f(x)}= g(x), \\text{ } x\\in R",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_conditionsradicals_f2"
+          "latexTemplate": "\\left(\\sqrt[3]{x}\\right)^2-{a+1}\\sqrt[3]{x}+{a}=0,\\qquad \\text{sum of the solutions}",
+          "wolframQuery": "1+{a}^3",
+          "hint": "With u = cube root of x: u = 1 or u = a.",
+          "solutionIpfs": null
         }
       ]
     }

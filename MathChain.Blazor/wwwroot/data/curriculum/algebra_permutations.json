@@ -16,52 +16,141 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "0!+1!",
+          "wolframQuery": "2",
+          "hint": "0! = 1 and 1! = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "0!=1",
-          "wolframQuery": "simplify 0!=1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "{a}\\cdot 0!",
+          "wolframQuery": "{a}",
+          "hint": "0! = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{{a}!}{{a}!}+0!",
+          "wolframQuery": "2",
+          "hint": "The fraction equals 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "0!=1",
-          "wolframQuery": "simplify 0!=1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\frac{n!}{(n-1)!},\\ n={a}",
+          "wolframQuery": "{a}",
+          "hint": "n! = n (n-1)!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              0,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{(n+1)!-n!}{n!},\\ n={a}",
+          "wolframQuery": "{a}",
+          "hint": "(n + 1)! - n! = n * n!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{{a}!}{0!\\cdot{a}!}",
+          "wolframQuery": "1",
+          "hint": "0! = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "0!=1",
-          "wolframQuery": "simplify 0!=1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_permutations_f1"
+          "latexTemplate": "(n-{a})!=1,\\ n\\ge {a},\\qquad \\text{the sum of all such }n",
+          "wolframQuery": "2*{a}+1",
+          "hint": "k! = 1 for k = 0 and k = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "\\frac{(n+1)!}{n!}+\\frac{n!}{(n-1)!}={2*a+1},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "(n + 1) + n = 2n + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{(n+1)!}{(n-1)!}={a*(a+1)},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "(n + 1)! / (n - 1)! = n (n + 1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +165,126 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "n!=1\\cdot 2\\cdot ... \\cdot n",
-          "wolframQuery": "simplify n!=1\\cdot 2\\cdot ... \\cdot n",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "4!",
+          "wolframQuery": "24",
+          "hint": "1 * 2 * 3 * 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{6!}{4!}",
+          "wolframQuery": "30",
+          "hint": "6 * 5.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "3!+2!+1!",
+          "wolframQuery": "9",
+          "hint": "6 + 2 + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{({a}+2)!}{{a}!}",
+          "wolframQuery": "({a}+1)*({a}+2)",
+          "hint": "Simplify by a!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "n!=1\\cdot 2\\cdot ... \\cdot n",
-          "wolframQuery": "simplify n!=1\\cdot 2\\cdot ... \\cdot n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\frac{{a}!}{({a}-2)!}",
+          "wolframQuery": "{a}*({a}-1)",
+          "hint": "Simplify by (a - 2)!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "1\\cdot 1!+2\\cdot 2!+3\\cdot 3!+4\\cdot 4!",
+          "wolframQuery": "119",
+          "hint": "k * k! = (k + 1)! - k!, so the sum telescopes to 5! - 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "n!=1\\cdot 2\\cdot ... \\cdot n",
-          "wolframQuery": "simplify n!=1\\cdot 2\\cdot ... \\cdot n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_permutations_f2"
+          "latexTemplate": "n!={a}\\cdot (n-1)!,\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n! = n (n - 1)!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the natural number n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\frac{(n+1)!}{(n-1)!}={a*(a+1)},\\ n\\in\\mathbb{N},\\qquad n",
+          "wolframQuery": "{a}",
+          "hint": "n (n + 1) = a (a + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The expression equals m! for a natural number m. Enter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              12
+            ]
+          },
+          "latexTemplate": "1\\cdot 1!+2\\cdot 2!+\\dots+{a}\\cdot {a}!+1",
+          "wolframQuery": "{a}+1",
+          "hint": "The sum telescopes to (a + 1)! - 1; enter the number m with m! equal to the expression.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +299,101 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\text{The number of bijective functions }f:A\\to A=n!",
-          "wolframQuery": "simplify \\text{The number of bijective functions }f:A\\to A=n!",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3\\},\\qquad \\text{the number of bijective functions }f:A\\to A",
+          "wolframQuery": "6",
+          "hint": "3! bijections.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of ways to arrange the letters of the word MATH}",
+          "wolframQuery": "24",
+          "hint": "4 distinct letters: 4!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of ways to seat 5 people in 5 chairs}",
+          "wolframQuery": "120",
+          "hint": "5!.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\text{The number of bijective functions }f:A\\to A=n!",
-          "wolframQuery": "simplify \\text{The number of bijective functions }f:A\\to A=n!",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of permutations of }\\{1,2,3,4,5\\}\\text{ with }1\\text{ in first position}",
+          "wolframQuery": "24",
+          "hint": "Arrange the other 4 numbers.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of permutations of }\\{1,\\dots,5\\}\\text{ in which }1,2\\text{ are next to each other}",
+          "wolframQuery": "48",
+          "hint": "Glue 1 and 2 into one block: 4! * 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3,4\\},\\qquad \\text{bijections }f:A\\to A\\text{ with }f(1)=1",
+          "wolframQuery": "6",
+          "hint": "f permutes the remaining 3 elements.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\text{The number of bijective functions }f:A\\to A=n!",
-          "wolframQuery": "simplify \\text{The number of bijective functions }f:A\\to A=n!",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_permutations_f3"
+          "order": 7,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of 5-digit numbers with distinct digits from }\\{0,1,2,3,4\\}",
+          "wolframQuery": "96",
+          "hint": "All permutations minus those starting with 0: 5! - 4!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\{1,2,3,4\\},\\qquad \\text{bijections }f:A\\to A\\text{ with }f(x)\\neq x\\text{ for every }x",
+          "wolframQuery": "9",
+          "hint": "Derangements of 4 elements: 24 - 4*6 + 6*2 - 4*1 + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Count the requested objects. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\text{The number of permutations of }\\{1,\\dots,6\\}\\text{ in which }1\\text{ is before }2",
+          "wolframQuery": "360",
+          "hint": "By symmetry, half of 6!.",
+          "solutionIpfs": null
         }
       ]
     }

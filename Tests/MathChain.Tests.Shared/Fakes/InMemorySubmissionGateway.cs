@@ -5,6 +5,13 @@ namespace MathChain.Tests.Shared.Fakes
 {
     public class InMemorySubmissionGateway : ISubmissionGateway
     {
+        private readonly InMemorySubmissionFileGateway? _files;
+
+        public InMemorySubmissionGateway(InMemorySubmissionFileGateway? files = null)
+        {
+            _files = files;
+        }
+
         public List<Submission> Submissions { get; } = new();
 
         public Task<List<Submission>> GetByAssignmentIdAsync(Guid assignmentId)
@@ -37,6 +44,19 @@ namespace MathChain.Tests.Shared.Fakes
 
             Submissions.Add(submission);
             return Task.FromResult(submission);
+        }
+
+        public Task<bool> CreateWithFilesAsync(Submission submission, IReadOnlyList<SubmissionFile> files)
+        {
+            if (Submissions.Any(s => s.AssignmentId == submission.AssignmentId && s.StudentWallet == submission.StudentWallet))
+            {
+                return Task.FromResult(false);
+            }
+
+            Submissions.Add(EntityCopy.Detached(submission)!);
+            _files?.Files.AddRange(files.Select(f => EntityCopy.Detached(f)!));
+
+            return Task.FromResult(true);
         }
 
         public Task<List<Submission>> GetAllAsync()

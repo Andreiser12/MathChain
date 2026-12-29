@@ -16,6 +16,7 @@ namespace MathChain.Persistence.Context
         public DbSet<AssignmentBase> Assignments { get; set; }
         public DbSet<Submission> Submissions { get; set; }
         public DbSet<SubmissionFile> SubmissionFiles { get; set; }
+        public DbSet<TestAnswerAttempt> TestAnswerAttempts { get; set; }
         public DbSet<Grade> Grades { get; set; }
         public DbSet<ClassResource> ClassResources { get; set; }
         public DbSet<ClassAnnouncement> ClassAnnouncements { get; set; }

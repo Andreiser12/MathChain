@@ -16,52 +16,143 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{Sarrus's Rule}",
-          "wolframQuery": "simplify \\text{Sarrus's Rule}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}1 & 0 & 0 \\\\ 0 & {a} & 0 \\\\ 0 & 0 & {b}\\end{vmatrix}",
+          "wolframQuery": "{a}*{b}",
+          "hint": "Only the main diagonal product is nonzero.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & {a}\\end{vmatrix}",
+          "wolframQuery": "{a}",
+          "hint": "Triangular: the product of the diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 0 & 0 \\\\ 1 & {b} & 0 \\\\ 2 & 3 & {c}\\end{vmatrix}",
+          "wolframQuery": "{a}*{b}*{c}",
+          "hint": "Lower triangular matrix.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\text{Sarrus's Rule}",
-          "wolframQuery": "simplify \\text{Sarrus's Rule}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & {a}\\end{vmatrix}",
+          "wolframQuery": "{a}-5",
+          "hint": "Apply Sarrus: 2a + 3 + 3 - 2 - 9 - a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}2 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 2\\end{vmatrix}",
+          "wolframQuery": "4",
+          "hint": "8 - 2 - 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 1 & 1 \\\\ 1 & {a} & 1 \\\\ 1 & 1 & {a}\\end{vmatrix}",
+          "wolframQuery": "({a}-1)^2*({a}+2)",
+          "hint": "a^3 + 2 - 3a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}m & 1 & 1 \\\\ 1 & m & 1 \\\\ 1 & 1 & m\\end{vmatrix}=0,\\ m\\neq 1,\\qquad m",
+          "wolframQuery": "-2",
+          "hint": "The determinant is (m - 1)^2 (m + 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{Sarrus's Rule}",
-          "wolframQuery": "simplify \\text{Sarrus's Rule}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f1"
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & {a}\\end{vmatrix}",
+          "wolframQuery": "27-3*{a}",
+          "hint": "Sarrus: 5a + 84 + 96 - 105 - 48 - 8a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the determinant (Sarrus's rule). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}0 & 1 & 2 \\\\ 1 & 0 & 1 \\\\ 2 & 1 & 0\\end{vmatrix}",
+          "wolframQuery": "4",
+          "hint": "0 + 2 + 2 - 0 - 0 - 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +167,181 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} \\\\ {c} & {d}\\end{vmatrix}",
+          "wolframQuery": "{a}*{d}-{b}*{c}",
+          "hint": "ad - bc.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 0 & 0 \\\\ {b} & 2 & 1 \\\\ {c} & 1 & 1\\end{vmatrix}",
+          "wolframQuery": "{a}",
+          "hint": "Expand along the first row: a(2 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9\\end{pmatrix},\\qquad \\text{the cofactor }A_{11}",
+          "wolframQuery": "-3",
+          "hint": "(+1) * (5*9 - 6*8).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 0 & 2 \\\\ 0 & {a} & 0 \\\\ 3 & 0 & 4\\end{vmatrix}",
+          "wolframQuery": "-2*{a}",
+          "hint": "Expand along row 2: a(4 - 6).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & {a}\\end{pmatrix},\\qquad \\text{the cofactor }A_{12}",
+          "wolframQuery": "42-4*{a}",
+          "hint": "(-1)^(1+2) (4a - 42).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}0 & {a} & 0 \\\\ {b} & 0 & 0 \\\\ 0 & 0 & {c}\\end{vmatrix}",
+          "wolframQuery": "-{a}*{b}*{c}",
+          "hint": "Expand along column 3, then a 2 x 2 determinant.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\det{A}=\\begin{vmatrix}\n\t\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\t\td & e & f \\\\\n\t\t\t\t\t\tg & h & i\n\t\t\t\t\t\\end{vmatrix}=a\\cdot (-1)^{1+1}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\te&f\\\\\n\t\t\t\t\t\th&i\n\t\t\t\t\t\\end{vmatrix}+b\\cdot (-1)^{1+2}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&f\\\\\n\t\t\t\t\t\tg&i\n\t\t\t\t\t\\end{vmatrix}+c\\cdot (-1)^{1+3}\\cdot \\begin{vmatrix}\n\t\t\t\t\t\td&e\\\\\n\t\t\t\t\t\tg&h\n\t\t\t\t\t\\end{vmatrix}\\\\\n\t\t\t\t\ta,\\text{ }b,\\text{ }c \\text{ must be on the same line or column}\\\\\n\t\t\t\t\tb\\cdot(-1)^{1+2}\\implies\\\\\n\t\t\t\t\t1=\\text{current line of }b\\\\\n\t\t\t\t\t2=\\text{current column of }b\n\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f2"
+          "latexTemplate": "\\begin{vmatrix}1 & 0 & 0 & 0 \\\\ {a} & 2 & 0 & 0 \\\\ {b} & {c} & 3 & 0 \\\\ 1 & 1 & 1 & {d}\\end{vmatrix}",
+          "wolframQuery": "6*{d}",
+          "hint": "Triangular 4 x 4 determinant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 1 & 0 \\\\ 1 & {a} & 1 \\\\ 0 & 1 & {a}\\end{vmatrix}",
+          "wolframQuery": "{a}^3-2*{a}",
+          "hint": "Expand along the first row.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value (expand along a row or a column). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 & 1 \\\\ 1 & 2 & 1 & 1 \\\\ 1 & 1 & 3 & 1 \\\\ 1 & 1 & 1 & {a+1}\\end{vmatrix}",
+          "wolframQuery": "2*{a}",
+          "hint": "Subtract row 1 from the others: a triangular matrix with diagonal 1, 1, 2, a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +356,177 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {a} & {a} \\\\ 1 & 2 & 3 \\\\ {a} & {a} & {a}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Two equal rows.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} \\\\ {a} & {b}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Two equal rows.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ {a} & {b} & {c} \\\\ 1 & 2 & 3\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Rows 1 and 3 are equal.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ {a} & {b} & {c}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Row 2 = 2 * row 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & m & 3 \\\\ 1 & {a} & 3 \\\\ 4 & 5 & 6\\end{vmatrix}=0,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The determinant equals 6(m - a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {a+1} & {a+2} \\\\ {b} & {b+1} & {b+2} \\\\ 1 & 1 & 1\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Row 1 - row 2 is a multiple of row 3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta & a & a \\\\\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\ta & a & a\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f3"
+          "latexTemplate": "\\begin{vmatrix}1 & m & m^2 \\\\ 1 & 1 & 1 \\\\ 1 & {a} & {a*a}\\end{vmatrix}=0,\\qquad \\text{the sum of the values of }m",
+          "wolframQuery": "{a}+1",
+          "hint": "The determinant vanishes when row 1 equals row 2 or row 3: m = 1 or m = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}\\sin^2 x & \\cos^2 x & 1 \\\\ \\sin^2 y & \\cos^2 y & 1 \\\\ 1 & 1 & 2\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Column 1 + column 2 = column 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} & {a+b} \\\\ {c} & {d} & {c+d} \\\\ 1 & 2 & 3\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Column 3 = column 1 + column 2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +541,169 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}0 & 0 & 0 \\\\ {a} & {b} & {c} \\\\ 1 & 2 & 3\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "A zero row.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 0 \\\\ {b} & 0\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "A zero column.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}0 & 0 & 0 & 0 \\\\ 1 & 2 & 3 & 4 \\\\ {a} & 1 & 1 & 1 \\\\ 2 & {b} & 5 & 7\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "A zero row gives determinant 0 in any size.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ m-{a} & 0 & 0\\end{vmatrix}=0,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "Expanding along row 3 gives -3(m - a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 1 & {a}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "R_2 - 2R_1 is a zero row.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} \\\\ {2*a} & {2*b}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "R_2 - 2R_1 is a zero row.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              3,
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\t0 & 0 & 0 \\\\\t\n\t\t\t\t\td & e & f \\\\\n\t\t\t\t\tg & h & i\n\t\t\t\t\\end{vmatrix}=0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f4"
+          "latexTemplate": "\\begin{vmatrix}m-1 & m-1 & m-1 \\\\ 1 & 2 & 3 \\\\ 0 & 1 & {a}\\end{vmatrix}=0,\\qquad m",
+          "wolframQuery": "1",
+          "hint": "The determinant is (m - 1)(a - 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 2 & 3 & 4\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "R_3 - R_1 - R_2 is a zero row.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} & {c} \\\\ {b} & {c} & {a} \\\\ {a+b} & {b+c} & {c+a}\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "R_3 - R_1 - R_2 is a zero row.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +718,174 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ],
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}{k*a} & {k*b} \\\\ {c} & {d}\\end{vmatrix}",
+          "wolframQuery": "{k}*({a}*{d}-{b}*{c})",
+          "hint": "Factor k out of row 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}2 & 4 \\\\ 6 & {2*a}\\end{vmatrix}",
+          "wolframQuery": "4*({a}-6)",
+          "hint": "Factor 2 out of each row.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{k} & {k} \\\\ {k} & {2*k}\\end{vmatrix}",
+          "wolframQuery": "{k}^2",
+          "hint": "Factor k out of each row: k^2 (2 - 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "k": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "A\\in M_2(\\mathbb{R}),\\ \\det A={a},\\qquad \\det({k}A)",
+          "wolframQuery": "{k}^2*{a}",
+          "hint": "det(kA) = k^2 det A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}{2*a} & 2 \\\\ {3*b} & 3\\end{vmatrix}",
+          "wolframQuery": "6*{a}-6*{b}",
+          "hint": "Factor 2 from column 2... or compute 6a - 6b directly.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A\\in M_3(\\mathbb{R}),\\ \\det A={a},\\qquad \\det(-A)",
+          "wolframQuery": "-{a}",
+          "hint": "det(-A) = (-1)^3 det A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\tx\\cdot a & x\\cdot b \\\\\n\t\t\t\t\tx\\cdot c & x\\cdot d \\\\\n\t\t\t\t\\end{vmatrix}=x\\cdot \\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f5"
+          "latexTemplate": "\\begin{vmatrix}{a} & {a} & {a} \\\\ {b} & {2*b} & {3*b} \\\\ 1 & 4 & 9\\end{vmatrix}",
+          "wolframQuery": "2*{a}*{b}",
+          "hint": "Factor a from row 1 and b from row 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A\\in M_3(\\mathbb{R}),\\ \\det A={a},\\qquad \\det(2A)",
+          "wolframQuery": "8*{a}",
+          "hint": "2^3 det A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A\\in M_2(\\mathbb{R}),\\ \\det A={a},\\qquad \\det(3A^t)",
+          "wolframQuery": "9*{a}",
+          "hint": "3^2 det A^t = 9 det A.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +900,209 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}{a}+1 & {b}+1 \\\\ 1 & 1\\end{vmatrix}",
+          "wolframQuery": "{a}-{b}",
+          "hint": "Split row 1: det(a, b; 1, 1) + det(1, 1; 1, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 \\\\ 3 & 4\\end{vmatrix}+\\begin{vmatrix}1 & 2 \\\\ {a} & {b}\\end{vmatrix}",
+          "wolframQuery": "{b}-2*{a}-2",
+          "hint": "Same first row: add the second rows.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & 1 \\\\ {c} & 1\\end{vmatrix}+\\begin{vmatrix}{b} & 1 \\\\ {d} & 1\\end{vmatrix}",
+          "wolframQuery": "{a}+{b}-{c}-{d}",
+          "hint": "Same second column: add the first columns.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}{a}+{b} & {c}+{d} \\\\ 1 & 2\\end{vmatrix}",
+          "wolframQuery": "2*({a}+{b})-({c}+{d})",
+          "hint": "Compute directly or split row 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1+{a} & 1 & 1 \\\\ 1+{b} & 2 & 1 \\\\ 1+{c} & 3 & 1\\end{vmatrix}",
+          "wolframQuery": "-{a}+2*{b}-{c}",
+          "hint": "Split column 1; the first part has two equal columns.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}x+{a} & {b} \\\\ x+{c} & {d}\\end{vmatrix},\\qquad \\text{the coefficient of }x",
+          "wolframQuery": "{d}-{b}",
+          "hint": "Split column 1: x(d - b) + (ad - bc).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "wolframQuery": "simplify \\begin{vmatrix}\n\t\t\t\t\ta+e & b+f\\\\\n\t\t\t\t\tc+g & d+h\n\t\t\t\t\\end{vmatrix}=\\begin{vmatrix}\n\t\t\t\t\t a & b \\\\\n\t\t\t\t\t c & d \\\\\n\t\t\t\t\\end{vmatrix}+\\begin{vmatrix}\n\t\t\t\t\t e & f \\\\\n\t\t\t\t\t g & h \\\\\n\t\t\t\t\\end{vmatrix}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f6"
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & {a}\\end{pmatrix},\\ B=\\begin{pmatrix}{b} & 0 \\\\ 0 & {b}\\end{pmatrix},\\qquad \\det(A+B)-\\det A-\\det B",
+          "wolframQuery": "2*{a}*{b}",
+          "hint": "The determinant is not additive: (a + b)^2 - a^2 - b^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}\\sin^2 x & 1 \\\\ \\cos^2 x & 1\\end{vmatrix}+\\begin{vmatrix}\\cos^2 x & 1 \\\\ \\sin^2 x & 1\\end{vmatrix}",
+          "wolframQuery": "0",
+          "hint": "Add the first columns: (1, 1) and (1, 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} & 1 \\\\ {c} & {d} & 1 \\\\ 1 & 1 & 1\\end{vmatrix}+\\begin{vmatrix}{a} & {b} & 1 \\\\ {c} & {d} & 1 \\\\ 2 & 3 & 4\\end{vmatrix}",
+          "wolframQuery": "5*({a}*{d}-{b}*{c})-4*({a}-{c})+3*({b}-{d})",
+          "hint": "Add the third rows: (3, 4, 5), then expand along row 3.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +1117,181 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\det{A}=\\det{(A^t)}",
-          "wolframQuery": "simplify \\det{A}=\\det{(A^t)}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\det(A^t)",
+          "wolframQuery": "{a}*{d}-{b}*{c}",
+          "hint": "det(A^t) = det A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\qquad \\det(A^t)",
+          "wolframQuery": "{a}",
+          "hint": "Transposing does not change the determinant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & {a}\\end{pmatrix},\\qquad \\det(A^t)",
+          "wolframQuery": "{a}",
+          "hint": "A^t is lower triangular with the same diagonal.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\qquad \\det(A\\cdot A^t)",
+          "wolframQuery": "{a}^2",
+          "hint": "det A * det A^t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\det{A}=\\det{(A^t)}",
-          "wolframQuery": "simplify \\det{A}=\\det{(A^t)}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}{a} & {b} \\\\ {c} & {d}\\end{pmatrix},\\qquad \\det(A^tA)",
+          "wolframQuery": "({a}*{d}-{b}*{c})^2",
+          "hint": "det(A^t) det A = (det A)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} \\\\ {b} & 1\\end{pmatrix},\\qquad \\det(A+A^t)",
+          "wolframQuery": "4-({a}+{b})^2",
+          "hint": "A + A^t = (2, a + b; a + b, 2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\det{A}=\\det{(A^t)}",
-          "wolframQuery": "simplify \\det{A}=\\det{(A^t)}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f7"
+          "latexTemplate": "A=\\begin{pmatrix}1 & {a} & {b} \\\\ {c} & 2 & {d} \\\\ 3 & {a} & 4\\end{pmatrix},\\qquad \\det(A-A^t)",
+          "wolframQuery": "0",
+          "hint": "A - A^t is antisymmetric of odd order: det = -det.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\qquad \\det(A^t)\\cdot\\det(A^{-1})",
+          "wolframQuery": "1",
+          "hint": "det A^t = det A and det A^(-1) = 1/det A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6\\end{pmatrix},\\qquad \\det(A\\cdot A^t)",
+          "wolframQuery": "54",
+          "hint": "A A^t = (14, 32; 32, 77).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1306,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "wolframQuery": "simplify \\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\det A={a},\\ \\det B={b},\\qquad \\det(AB)",
+          "wolframQuery": "{a}*{b}",
+          "hint": "det(AB) = det A det B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\qquad \\det(A^2)",
+          "wolframQuery": "{a}^2",
+          "hint": "det(A A).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 0 \\\\ 0 & 1\\end{pmatrix},\\ B=\\begin{pmatrix}1 & 0 \\\\ 0 & {b}\\end{pmatrix},\\qquad \\det(AB)",
+          "wolframQuery": "{a}*{b}",
+          "hint": "a * b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix},\\ B=\\begin{pmatrix}{a} & 1 \\\\ 1 & 1\\end{pmatrix},\\qquad \\det(AB)",
+          "wolframQuery": "-2*({a}-1)",
+          "hint": "det A = -2 and det B = a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det B={b},\\ A\\text{ invertible},\\qquad \\det(ABA^{-1})",
+          "wolframQuery": "{b}",
+          "hint": "det A det B / det A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "wolframQuery": "simplify \\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A,B\\in M_2(\\mathbb{R}),\\ \\det A={a},\\ \\det B={b},\\qquad \\det(2AB)",
+          "wolframQuery": "4*{a}*{b}",
+          "hint": "2^2 det A det B.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "wolframQuery": "simplify \\det{(A\\cdot B)}=det{A}\\cdot \\det{B}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f8"
+          "latexTemplate": "AB=I_2,\\ \\det A={a},\\qquad \\det B",
+          "wolframQuery": "1/{a}",
+          "hint": "det A det B = det I_2 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\ \\det B={b},\\qquad \\det(A^2B^3)",
+          "wolframQuery": "{a}^2*{b}^3",
+          "hint": "(det A)^2 (det B)^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\ \\det B={b},\\qquad \\det(A^{-1}B)",
+          "wolframQuery": "{b}/{a}",
+          "hint": "det B / det A.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1480,135 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\det{(A^n)}=(\\det{A})^n",
-          "wolframQuery": "simplify \\det{(A^n)}=(\\det{A})^n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\det A={a},\\qquad \\det(A^3)",
+          "wolframQuery": "{a}^3",
+          "hint": "(det A)^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ],
+            "k": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}1 & 1 \\\\ 0 & {a}\\end{pmatrix},\\qquad \\det(A^{{k}})",
+          "wolframQuery": "{a}^{k}",
+          "hint": "det A = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A=-1,\\qquad \\det(A^{{2*k}})",
+          "wolframQuery": "1",
+          "hint": "(-1)^{2k} = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\det{(A^n)}=(\\det{A})^n",
-          "wolframQuery": "simplify \\det{(A^n)}=(\\det{A})^n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A=\\begin{pmatrix}2 & 1 \\\\ 1 & 1\\end{pmatrix},\\qquad \\det(A^{{k}})",
+          "wolframQuery": "1",
+          "hint": "det A = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "A=\\begin{pmatrix}{a} & 1 \\\\ 1 & 1\\end{pmatrix},\\qquad \\det(A^2)",
+          "wolframQuery": "({a}-1)^2",
+          "hint": "det A = a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A^2=A,\\ A\\text{ invertible},\\qquad \\det A",
+          "wolframQuery": "1",
+          "hint": "(det A)^2 = det A and det A is not 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A\\in M_3(\\mathbb{R}),\\ A^3=2I_3,\\qquad \\det A",
+          "wolframQuery": "2",
+          "hint": "(det A)^3 = det(2I_3) = 8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A\\in M_2(\\mathbb{R}),\\ A^2=-I_2,\\qquad \\det A",
+          "wolframQuery": "1",
+          "hint": "(det A)^2 = det(-I_2) = 1, and the real matrix A has no real eigenvalues, so det A > 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\det{(A^n)}=(\\det{A})^n",
-          "wolframQuery": "simplify \\det{(A^n)}=(\\det{A})^n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f9"
+          "latexTemplate": "\\det(A^2)={a*a},\\ \\det A>0,\\qquad \\det A",
+          "wolframQuery": "{a}",
+          "hint": "(det A)^2 = a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1623,138 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 4 & 9\\end{vmatrix}",
+          "wolframQuery": "2",
+          "hint": "(3 - 2)(3 - 1)(2 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ {a} & {b} & {c} \\\\ {a*a} & {b*b} & {c*c}\\end{vmatrix}",
+          "wolframQuery": "({c}-{b})*({c}-{a})*({b}-{a})",
+          "hint": "Vandermonde: (c - b)(c - a)(b - a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 1 \\\\ {a} & {b}\\end{vmatrix}",
+          "wolframQuery": "{b}-{a}",
+          "hint": "The 2 x 2 Vandermonde determinant.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & {a} \\\\ 1 & 4 & {a*a}\\end{vmatrix}",
+          "wolframQuery": "({a}-2)*({a}-1)",
+          "hint": "(a - 2)(a - 1)(2 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & m \\\\ 1 & 4 & m^2\\end{vmatrix}=0,\\qquad \\text{the number of real values of }m",
+          "wolframQuery": "2",
+          "hint": "(m - 2)(m - 1) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 2 & 3 & 5 \\\\ 4 & 9 & 25\\end{vmatrix}",
+          "wolframQuery": "6",
+          "hint": "(5 - 3)(5 - 2)(3 - 2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=(c-b)(c-a)(b-a)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f10"
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ {a} & {a+1} & {a+2} \\\\ {a*a} & {(a+1)*(a+1)} & {(a+2)*(a+2)}\\end{vmatrix}",
+          "wolframQuery": "2",
+          "hint": "1 * 2 * 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the determinant (Vandermonde). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 & 1 \\\\ 1 & 2 & 3 & 4 \\\\ 1 & 4 & 9 & 16 \\\\ 1 & 8 & 27 & 64\\end{vmatrix}",
+          "wolframQuery": "12",
+          "hint": "The product of all differences x_j - x_i with i < j.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Solve the equation and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & {b} & x \\\\ 1 & {b*b} & x^2\\end{vmatrix}=0,\\qquad \\text{the sum of the solutions}",
+          "wolframQuery": "{b}+1",
+          "hint": "(x - b)(x - 1)(b - 1) = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -616,52 +1769,124 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & 3 \\\\ 1 & 4 & 9 \\\\ 1 & 8 & 27\\end{vmatrix}",
+          "wolframQuery": "12",
+          "hint": "abc(c - b)(c - a)(b - a) with a = 1, b = 2, c = 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
+              1,
+              5
+            ],
+            "b": [
+              1,
+              5
+            ],
+            "c": [
+              1,
               5
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} & {c} \\\\ {a*a} & {b*b} & {c*c} \\\\ {a*a*a} & {b*b*b} & {c*c*c}\\end{vmatrix}",
+          "wolframQuery": "{a}*{b}*{c}*({c}-{b})*({c}-{a})*({b}-{a})",
+          "hint": "Factor a, b, c out of the columns.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 2 & {c} \\\\ 1 & 4 & {c*c} \\\\ 1 & 8 & {c*c*c}\\end{vmatrix}",
+          "wolframQuery": "2*{c}*({c}-2)*({c}-1)",
+          "hint": "a = 1, b = 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}2 & 3 & 4 \\\\ 4 & 9 & 16 \\\\ 8 & 27 & 64\\end{vmatrix}",
+          "wolframQuery": "48",
+          "hint": "24 * (4 - 3)(4 - 2)(3 - 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & m & 2 \\\\ 1 & m^2 & 4 \\\\ 1 & m^3 & 8\\end{vmatrix}=0,\\qquad \\text{the number of real values of }m",
+          "wolframQuery": "3",
+          "hint": "2m(2 - m)(m - 1) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {2*a} \\\\ {a*a} & {4*a*a}\\end{vmatrix}",
+          "wolframQuery": "2*{a}^3",
+          "hint": "ab(b - a) with b = 2a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta^3 & b^3 & c^3\n\t\t\t\t\\end{vmatrix}=a\\cdot b\\cdot c(c-b)(c-a)(b-a)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f11"
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & m & 2 \\\\ 1 & m^2 & 4 \\\\ 1 & m^3 & 8\\end{vmatrix}=0,\\qquad \\text{the sum of the values of }m",
+          "wolframQuery": "3",
+          "hint": "m = 0, 1 or 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\begin{vmatrix}1 & 2 & 3 \\\\ 1 & 4 & 9 \\\\ 1 & 8 & 27\\end{vmatrix}}{\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 4 & 9\\end{vmatrix}}",
+          "wolframQuery": "6",
+          "hint": "The ratio is abc = 1 * 2 * 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & -1 & 2 \\\\ 1 & 1 & 4 \\\\ 1 & -1 & 8\\end{vmatrix}",
+          "wolframQuery": "12",
+          "hint": "x = 1, y = -1, z = 2: xyz(z - y)(z - x)(y - x).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -676,52 +1901,159 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 4 & 9 \\\\ 1 & 2 & 3\\end{vmatrix}",
+          "wolframQuery": "-2",
+          "hint": "Swapping rows 2 and 3 changes the sign of the Vandermonde determinant 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\det A={a},\\ B\\text{ is }A\\text{ with two rows swapped},\\qquad \\det B",
+          "wolframQuery": "-{a}",
+          "hint": "A row swap changes the sign.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ {a*a} & {b*b} & {c*c} \\\\ {a} & {b} & {c}\\end{vmatrix}",
+          "wolframQuery": "-({c}-{b})*({c}-{a})*({b}-{a})",
+          "hint": "Swap rows 2 and 3 to get the Vandermonde determinant.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} \\\\ 1 & 1\\end{vmatrix}",
+          "wolframQuery": "{a}-{b}",
+          "hint": "It is the opposite of det(1, 1; a, b) = b - a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ 1 & 9 & 25 \\\\ 1 & 3 & 5\\end{vmatrix}",
+          "wolframQuery": "-16",
+          "hint": "-(5 - 3)(5 - 1)(3 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\det A={a},\\ B\\text{ has the rows of }A\\text{ in the order }2,3,1,\\qquad \\det B",
+          "wolframQuery": "{a}",
+          "hint": "A cyclic permutation of three rows is two swaps.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{vmatrix}1 & 1 & 1 \\\\ x^2 & 4 & 9 \\\\ x & 2 & 3\\end{vmatrix}=0,\\qquad \\text{the sum of the solutions}",
+          "wolframQuery": "5",
+          "hint": "The determinant is -(3 - 2)(3 - x)(2 - x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "wolframQuery": "simplify A=\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta^2 & b^2 & c^2 \\\\\n\t\t\t\t\ta & b & c\n\t\t\t\t\\end{vmatrix}=-\\begin{vmatrix}\n\t\t\t\t\t1 & 1 & 1 \\\\\n\t\t\t\t\ta & b & c \\\\\n\t\t\t\t\ta^2 & b^2 & c^2\n\t\t\t\t\\end{vmatrix}=-(c-b)(c-a)(b-a)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_determinants_f12"
+          "latexTemplate": "\\begin{vmatrix}{a*a} & {b*b} & {c*c} \\\\ {a} & {b} & {c} \\\\ 1 & 1 & 1\\end{vmatrix}",
+          "wolframQuery": "-({c}-{b})*({c}-{a})*({b}-{a})",
+          "hint": "Swap rows 1 and 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{vmatrix}{a} & {b} & {c} \\\\ 1 & 1 & 1 \\\\ {a*a} & {b*b} & {c*c}\\end{vmatrix}",
+          "wolframQuery": "-({c}-{b})*({c}-{a})*({b}-{a})",
+          "hint": "Swap rows 1 and 2.",
+          "solutionIpfs": null
         }
       ]
     }

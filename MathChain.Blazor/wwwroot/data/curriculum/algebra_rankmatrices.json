@@ -16,52 +16,111 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{rank }A\\leq \\min(m,n)",
-          "wolframQuery": "simplify \\text{rank }A\\leq \\min(m,n)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A\\in M_{2,{a+2}}(\\mathbb{R}),\\qquad \\text{the largest possible rank}",
+          "wolframQuery": "2",
+          "hint": "rank A <= min(2, a + 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "The rows are proportional.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "A 2 x 2 nonzero minor exists.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\text{rank }A\\leq \\min(m,n)",
-          "wolframQuery": "simplify \\text{rank }A\\leq \\min(m,n)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 \\\\ 3 & 4 \\\\ 5 & 6\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "The minor from rows 1, 2 is -2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\,O_3",
+          "wolframQuery": "0",
+          "hint": "Every minor is 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "All rows are equal and nonzero.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "det = 0, but a 2 x 2 minor is nonzero.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & m \\\\ m & 1\\end{pmatrix}=1,\\ m>0,\\qquad m",
+          "wolframQuery": "1",
+          "hint": "det = 1 - m^2 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              6,
+              20
             ]
           },
-          "latexTemplate": "\\text{rank }A\\leq \\min(m,n)",
-          "wolframQuery": "simplify \\text{rank }A\\leq \\min(m,n)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_rankmatrices_f1"
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & {a}\\end{pmatrix}",
+          "wolframQuery": "3",
+          "hint": "det = a - 5, which is not 0 here.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +135,128 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\,I_3",
+          "wolframQuery": "3",
+          "hint": "det I_3 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\text{ rank for }m=n",
-          "wolframQuery": "simplify \\text{ rank for }m=n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}{a} & {b} \\\\ {k*a} & {k*b}\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "Proportional rows; the matrix is not zero.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "det = -2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}m & 1 \\\\ 1 & m\\end{pmatrix}<2,\\ m>0,\\qquad m",
+          "wolframQuery": "1",
+          "hint": "det = m^2 - 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 3 & 6 & 9\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "Every row is a multiple of the first.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\text{ rank for }m=n",
-          "wolframQuery": "simplify \\text{ rank for }m=n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}{a} & 0 & 0 \\\\ 0 & {b} & 0 \\\\ 0 & 0 & 0\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "Two nonzero diagonal entries.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 1 & 1 \\\\ 1 & m & 1 \\\\ 1 & 1 & m\\end{pmatrix}=1,\\qquad m",
+          "wolframQuery": "1",
+          "hint": "All 2 x 2 minors must vanish.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}m & 1 & 1 \\\\ 1 & m & 1 \\\\ 1 & 1 & m\\end{pmatrix}=2,\\qquad m",
+          "wolframQuery": "-2",
+          "hint": "det = (m - 1)^2 (m + 2); for m = 1 the rank is 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value (square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              10,
+              20
             ]
           },
-          "latexTemplate": "\\text{ rank for }m=n",
-          "wolframQuery": "simplify \\text{ rank for }m=n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_rankmatrices_f2"
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & {a}\\end{pmatrix}",
+          "wolframQuery": "3",
+          "hint": "det = 27 - 3a, not 0 here.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +271,119 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 0 & 1 & 2\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "The minor from columns 1, 2 is 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 \\\\ 2 \\\\ 3\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "A nonzero column.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{rank for } m\\neq n",
-          "wolframQuery": "simplify \\text{rank for } m\\neq n",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}{a} & {b} & {c}\\end{pmatrix}",
+          "wolframQuery": "1",
+          "hint": "A nonzero row.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\text{rank for } m\\neq n",
-          "wolframQuery": "simplify \\text{rank for } m\\neq n",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 \\\\ 2 & 4 & m\\end{pmatrix}=1,\\qquad m",
+          "wolframQuery": "6",
+          "hint": "The rows must be proportional.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 1 \\\\ 1 & 2 \\\\ 2 & 3\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "Row 3 = row 1 + row 2, and a 2 x 2 minor is nonzero.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 6 & 8 \\\\ 1 & 1 & 1 & 1\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "Row 2 = 2 * row 1; rows 1 and 3 are independent.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & m & 1 \\\\ 2 & 4 & 2\\end{pmatrix}=1,\\qquad m",
+          "wolframQuery": "2",
+          "hint": "The rows must be proportional.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{rank for } m\\neq n",
-          "wolframQuery": "simplify \\text{rank for } m\\neq n",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_rankmatrices_f3"
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 2 & 1 & 0 \\\\ 2 & 4 & 2 & 0 \\\\ 0 & 0 & 0 & {a}\\end{pmatrix}",
+          "wolframQuery": "2",
+          "hint": "Rows 1 and 2 are proportional; row 3 is independent.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value (non-square matrices). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\mathrm{rank}\\begin{pmatrix}1 & 1 & 1 & 1 \\\\ 1 & 2 & 3 & 4 \\\\ 1 & 4 & 9 & 16\\end{pmatrix}",
+          "wolframQuery": "3",
+          "hint": "The 3 x 3 minor from the first three columns is a Vandermonde determinant, 2.",
+          "solutionIpfs": null
         }
       ]
     }

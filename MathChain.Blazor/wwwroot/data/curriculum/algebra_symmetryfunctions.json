@@ -16,52 +16,170 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=x^2-{2*a}x+{b}:\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "{a}",
+          "hint": "The vertex abscissa -b/(2a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=|x-{a}|:\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "{a}",
+          "hint": "f(a - x) = f(a + x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(x+{a})^2:\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "-{a}",
+          "hint": "The vertex is at x = -a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=x^2+mx+{b}\\text{ has the axis of symmetry }x={a},\\qquad m",
+          "wolframQuery": "-2*{a}",
+          "hint": "-m/2 = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=|x-{a}|+|x-{b}|:\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "The midpoint of a and b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(x-{a})(x-{b}):\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "The midpoint of the roots.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The line } x=a \\text{ is axis of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)=f(a+x), \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_symmetryfunctions_f1"
+          "latexTemplate": "f(x)=x^4-{4*a}x^3+{6*a*a}x^2-{4*a**3}x:\\ \\text{the axis of symmetry is }x=p,\\qquad p",
+          "wolframQuery": "{a}",
+          "hint": "f(x) = (x - a)^4 - a^4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\cos\\left(x-\\frac{\\pi}{{a}}\\right):\\ \\text{the smallest positive }p\\text{ with axis }x=p",
+          "wolframQuery": "pi/{a}",
+          "hint": "cos is symmetric about 0; shift by pi/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f\\text{ has the axis }x={a},\\ f({a}+{b})={c},\\qquad f({a}-{b})",
+          "wolframQuery": "{c}",
+          "hint": "f(a - x) = f(a + x).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +194,169 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=x^3:\\ \\text{the center of symmetry }M(p,q),\\qquad p+q",
+          "wolframQuery": "0",
+          "hint": "f is odd: the center is the origin.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=(x-{a})^3+{b}:\\ \\text{the center }M(p,q),\\qquad p+q",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Shift of x^3 by (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{x-{a}}+{b}:\\ \\text{the center }M(p,q),\\qquad p\\cdot q",
+          "wolframQuery": "{a}*{b}",
+          "hint": "Shift of 1/x by (a, b).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
+            ],
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f\\text{ has the center }M({a},{b}),\\ f({a}+1)={c},\\qquad f({a}-1)",
+          "wolframQuery": "2*{b}-{c}",
+          "hint": "f(a - x) + f(a + x) = 2b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{b}x+1}{x-{a}}:\\ \\text{the center }M(p,q),\\qquad p+q",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The asymptotes x = a and y = b meet at the center.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^3-{3*a}x^2:\\ \\text{the center }M(p,q),\\qquad p",
+          "wolframQuery": "{a}",
+          "hint": "The inflection point: f''(x) = 6x - 6a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The point } M(a,b)\\in xOy \\text{ is the center of symmetry for the graph} \\\\\n\t\t\t\t\t\\text{of the function } f:A \\to \\mathbb{R} \\text{ if } f(a-x)+f(a+x)=2b, \\\\\n\t\t\t\t\t\\text{such that } a-x, \\text{ } a+x \\in A\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_symmetryfunctions_f2"
+          "latexTemplate": "f(x)=x^3-{3*a}x^2:\\ \\text{the center }M(p,q),\\qquad q",
+          "wolframQuery": "-2*{a}^3",
+          "hint": "q = f(a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f\\text{ has the center }M({a},{b}),\\qquad f({a}-{c})+f({a}+{c})",
+          "wolframQuery": "2*{b}",
+          "hint": "The defining relation.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x^2+{a}}{x}:\\ \\text{the center }M(p,q),\\qquad p+q",
+          "wolframQuery": "0",
+          "hint": "f is odd: the center is the origin.",
+          "solutionIpfs": null
         }
       ]
     }

@@ -16,52 +16,130 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad \\omega^3",
+          "wolframQuery": "1",
+          "hint": "Multiply omega^2 + omega + 1 = 0 by omega - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              5
+            "k": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad \\omega^{{3*k}}",
+          "wolframQuery": "1",
+          "hint": "omega^3 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad 1+\\omega+\\omega^2",
+          "wolframQuery": "0",
+          "hint": "This is the given equation.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
+            "k": [
               1,
-              4
+              10
+            ],
+            "m": [
+              1,
+              10
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad \\omega^{{3*k+1}}+\\omega^{{3*m+2}}+1",
+          "wolframQuery": "0",
+          "hint": "Reduce the exponents modulo 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad (1+\\omega)^3",
+          "wolframQuery": "-1",
+          "hint": "1 + omega = -omega^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z^2-z+1=0,\\qquad z^{{3*k}}",
+          "wolframQuery": "(-1)^{k}",
+          "hint": "z^3 = -1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+            "k": [
+              1,
+              12
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tz_2+z+1=0\\Rightarrow z^3=1 \\\\\n\t\t\t\t\tz_2-z+1=0\\Rightarrow z^3=-1\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_cuberootscomplex_f1"
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad (1+\\omega^2)^{{3*k}}",
+          "wolframQuery": "(-1)^{k}",
+          "hint": "1 + omega^2 = -omega.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              10
+            ]
+          },
+          "latexTemplate": "z^2-z+1=0,\\qquad z^{{6*k+3}}",
+          "wolframQuery": "-1",
+          "hint": "z^3 = -1, so z^6 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\omega^2+\\omega+1=0,\\ \\omega\\notin\\mathbb{R},\\qquad (1-\\omega)(1-\\omega^2)",
+          "wolframQuery": "3",
+          "hint": "Expand: 1 - (omega + omega^2) + omega^3.",
+          "solutionIpfs": null
         }
       ]
     }

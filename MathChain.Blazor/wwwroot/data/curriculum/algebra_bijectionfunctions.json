@@ -16,52 +16,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)={a}x+{b},\\qquad f(1)",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Substitute x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x^2-{a},\\qquad f(-{b})",
+          "wolframQuery": "{b}^2-{a}",
+          "hint": "Substitute x = -b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\{0,1,2\\}\\to\\mathbb{R},\\ f(x)=x^2+{a},\\qquad f(0)+f(1)+f(2)",
+          "wolframQuery": "5+3*{a}",
+          "hint": "0 + 1 + 4 + 3a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)={a}x+{b},\\ f(x_0)={a+b},\\qquad x_0",
+          "wolframQuery": "1",
+          "hint": "Solve a x + b = a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{x-{a}},\\qquad \\text{the smallest element of the maximal domain}",
+          "wolframQuery": "{a}",
+          "hint": "x - a >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{x^2-{a*a}},\\qquad \\text{the number of real points excluded from the domain}",
+          "wolframQuery": "2",
+          "hint": "x = a or x = -a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B, \\text{ } f(x)=y\\\\\n\t\t\t\t\tA = \\text{domain of definition, }x\\in A \\\\\n\t\t\t\t\tB = \\text{codomain, }y\\in B\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f1"
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x+1)={a}x+{b},\\qquad f({c})",
+          "wolframQuery": "{a}*({c}-1)+{b}",
+          "hint": "Put x = c - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)+2f(-x)={3*a}x,\\qquad f(1)",
+          "wolframQuery": "-3*{a}",
+          "hint": "Write the relation for x and for -x, then solve the system.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{{a*a}-x^2},\\qquad \\text{the length of the maximal domain}",
+          "wolframQuery": "2*{a}",
+          "hint": "The domain is [-a, a].",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +190,153 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}x+{b},\\ f(x_1)=f(x_2)\\Rightarrow x_1-x_2=\\,?",
+          "wolframQuery": "0",
+          "hint": "a x_1 + b = a x_2 + b gives x_1 = x_2 (f is injective).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x^2,\\ f(x_1)=f(x_2),\\ x_1={a},\\ x_2\\neq x_1,\\qquad x_2",
+          "wolframQuery": "-{a}",
+          "hint": "f is not injective: f(a) = f(-a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=mx+{a}\\text{ is injective on }\\mathbb{R}\\text{ for every }m\\text{ except }m=\\,?",
+          "wolframQuery": "0",
+          "hint": "A constant function is not injective.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=(x-{a})^2,\\ f({a}+{b})=f(x_2),\\ x_2\\neq {a}+{b},\\qquad x_2",
+          "wolframQuery": "{a}-{b}",
+          "hint": "Symmetric points around a have equal values.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2-{2*a}x\\text{ is injective on }[m,\\infty),\\qquad \\text{the smallest }m",
+          "wolframQuery": "{a}",
+          "hint": "The vertex is at x = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=|x-{a}|,\\ f(x_1)=f(x_2)={b},\\ x_1\\neq x_2,\\qquad x_1+x_2",
+          "wolframQuery": "2*{a}",
+          "hint": "x = a + b and x = a - b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2+mx+{a}\\text{ is injective on }[1,\\infty),\\qquad \\text{the smallest }m",
+          "wolframQuery": "-2",
+          "hint": "The vertex -m/2 must satisfy -m/2 <= 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f:\\{1,2,3\\}\\to\\{1,2,3,4\\},\\qquad \\text{the number of injective functions}",
+          "wolframQuery": "24",
+          "hint": "4 * 3 * 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is injective if from } f(x_1)=f(x_2) \\Rightarrow x_1=x_2 \\\\\n\t\t\t\t\tf \\text{ is not injective if } x_1\\neq x_2 \\text{ such that } f(x_1)=f(x_2) \n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f2"
+          "latexTemplate": "f(x)=\\frac{{a}x+1}{x+p}\\ (x\\neq -p)\\text{ is constant},\\qquad p",
+          "wolframQuery": "1/{a}",
+          "hint": "The function is constant when a p - 1 = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +351,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)={a}x+{b},\\ f(x)={c},\\qquad x",
+          "wolframQuery": "({c}-{b})/{a}",
+          "hint": "f is surjective: solve a x + b = c.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to[m,\\infty),\\ f(x)=x^2+{a}\\text{ is surjective},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The minimum value is a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to B,\\ f(x)=x^2-{2*a}x\\text{ is surjective},\\ B=[m,\\infty),\\qquad m",
+          "wolframQuery": "-{a}^2",
+          "hint": "The vertex value is -a^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x^3+{a},\\ f(x)={a+8},\\qquad x",
+          "wolframQuery": "2",
+          "hint": "x^3 = 8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f:\\mathbb{R}\\to[{a},m],\\ f(x)={a}+\\frac{{b}}{x^2+1}\\text{ is surjective},\\qquad m",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The maximum is at x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:[0,{a}]\\to B,\\ f(x)=2x+{b}\\text{ is surjective},\\ B=[p,q],\\qquad p+q",
+          "wolframQuery": "2*{a}+2*{b}",
+          "hint": "f is increasing: B = [b, 2a + b].",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=mx+{a}\\text{ is surjective for every }m\\text{ except }m=\\,?",
+          "wolframQuery": "0",
+          "hint": "A linear function is surjective iff its slope is not 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f3"
+          "latexTemplate": "f:\\mathbb{R}\\to(0,\\infty),\\ f(x)={a}^x,\\ f(x)={a**3},\\qquad x",
+          "wolframQuery": "3",
+          "hint": "a^x = a^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to[m,M],\\ f(x)={a}\\sin x+{b}\\text{ is surjective},\\qquad M-m",
+          "wolframQuery": "2*{a}",
+          "hint": "f takes all values between b - a and b + a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +525,153 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x^2+{a}:\\ \\text{the smallest value of }y\\text{ for which }f(x)=y\\text{ has solutions}",
+          "wolframQuery": "{a}",
+          "hint": "x^2 >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              99
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=x^2-{2*a}x+{b},\\ f(x)=y\\text{ has solutions iff }y\\ge m,\\qquad m",
+          "wolframQuery": "{b}-{a}^2",
+          "hint": "Complete the square.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}}{x^2+1}:\\ \\text{the largest }y\\text{ for which }f(x)=y\\text{ has solutions}",
+          "wolframQuery": "{a}",
+          "hint": "The maximum is at x = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=x^2+{a},\\ f(x)={a+b*b},\\qquad \\text{the positive solution}",
+          "wolframQuery": "{b}",
+          "hint": "x^2 = b^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=-x^2+{2*a}x,\\ f(x)=y\\text{ has solutions iff }y\\le M,\\qquad M",
+          "wolframQuery": "{a}^2",
+          "hint": "The vertex value.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=|x|+{a},\\ f(x)={a+b},\\qquad \\text{the number of solutions}",
+          "wolframQuery": "2",
+          "hint": "|x| = b > 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:[0,\\infty)\\to\\mathbb{R},\\ f(x)=\\sqrt{x}+{a},\\ f(x)=y\\text{ has solutions iff }y\\ge m,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "sqrt(x) >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=\\frac{x}{x^2+1}:\\ \\text{the largest }y\\text{ for which }f(x)=y\\text{ has solutions}",
+          "wolframQuery": "1/2",
+          "hint": "y x^2 - x + y = 0 has real roots iff 1 - 4y^2 >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is surjective if the ecuation } f(x)=y \\text{ has at least one solution} \\\\\n\t\t\t\t\tf \\text{ is not surjective if the ecuation } f(x)=y \\text{ does not have solutions}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f4"
+          "latexTemplate": "f(x)=\\frac{{a}x}{x^2+1}:\\ \\text{the length of the image}",
+          "wolframQuery": "{a}",
+          "hint": "The image is [-a/2, a/2].",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +686,152 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)={a}x+{b}\\text{ is bijective},\\ f(x)={a*c+b},\\qquad x",
+          "wolframQuery": "{c}",
+          "hint": "The unique solution of a x + b = ac + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f:\\{1,2,3\\}\\to\\{1,2,3\\},\\qquad \\text{the number of bijective functions}",
+          "wolframQuery": "6",
+          "hint": "3!.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x^3+{a}\\text{ is bijective},\\ f(x)={a-1},\\qquad x",
+          "wolframQuery": "-1",
+          "hint": "x^3 = -1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f:[0,\\infty)\\to[{a},\\infty),\\ f(x)=x^2+{a}\\text{ is bijective},\\ f(x)={a+b*b},\\qquad x",
+          "wolframQuery": "{b}",
+          "hint": "The unique non-negative solution.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=mx+{a}\\text{ is bijective and }f(1)={a+3},\\qquad m",
+          "wolframQuery": "3",
+          "hint": "m + a = a + 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f:[m,\\infty)\\to[{-a*a},\\infty),\\ f(x)=x^2-{2*a}x\\text{ is bijective},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "f is bijective from its vertex onward.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf:A\\to B\\\\\n\t\t\t\t\tf \\text{ is bijective if } f\\text{ is injective and surjective} \\\\\n\t\t\t\t\tf \\text{ is bijective if the ecuation } f(x)=y \\text{ has a unique solution}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f5"
+          "latexTemplate": "f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=x+{a}x^3\\text{ is bijective},\\ f(x)={a+1},\\qquad x",
+          "wolframQuery": "1",
+          "hint": "f is strictly increasing and f(1) = a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f:\\{1,2,3,4\\}\\to\\{1,2,3,4\\}\\text{ bijective with }f(1)=2,\\qquad \\text{the number of such }f",
+          "wolframQuery": "6",
+          "hint": "Arrange the remaining 3 values.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:\\mathbb{R}\\setminus\\{-{a}\\}\\to\\mathbb{R}\\setminus\\{1\\},\\ f(x)=\\frac{x-{b}}{x+{a}}\\text{ is bijective},\\ f(x)=0,\\qquad x",
+          "wolframQuery": "{b}",
+          "hint": "The numerator vanishes.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +846,161 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}x+{b},\\qquad f^{-1}({a}+{b})",
+          "wolframQuery": "1",
+          "hint": "f(1) = a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=2x+{a},\\qquad f^{-1}({a})",
+          "wolframQuery": "0",
+          "hint": "f(0) = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^3,\\qquad f^{-1}({a**3})",
+          "wolframQuery": "{a}",
+          "hint": "f(a) = a^3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)={a}x-{b},\\qquad f^{-1}(x)=px+q,\\qquad p+q",
+          "wolframQuery": "(1+{b})/{a}",
+          "hint": "f^(-1)(x) = (x + b)/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "latexTemplate": "f:(0,\\infty)\\to\\mathbb{R},\\ f(x)=\\ln x,\\qquad f^{-1}({a})",
+          "wolframQuery": "e^{a}",
+          "hint": "f^(-1)(x) = e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x+{a}}{2},\\qquad (f\\circ f^{-1})({b})",
+          "wolframQuery": "{b}",
+          "hint": "f(f^(-1)(y)) = y.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=x^3+x,\\qquad f^{-1}(2)+f^{-1}(10)",
+          "wolframQuery": "3",
+          "hint": "f(1) = 2 and f(2) = 10.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f:[0,\\infty)\\to[{a},\\infty),\\ f(x)=x^2+{a},\\qquad f^{-1}({a+b*b})",
+          "wolframQuery": "{b}",
+          "hint": "Solve x^2 + a = a + b^2 with x >= 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
-              5
+              10,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\tf \\text{ is invertible if it is bijective and satisfies}  \\\\ \\text{ the property } f(x)=y \\Leftrightarrow x=f^{-1}(y)\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_bijectionfunctions_f6"
+          "latexTemplate": "f(x)=\\frac{{a}x+1}{x-{a}},\\ x\\neq {a},\\qquad f^{-1}({b})",
+          "wolframQuery": "({a}*{b}+1)/({b}-{a})",
+          "hint": "f is its own inverse: f^(-1)(y) = f(y).",
+          "solutionIpfs": null
         }
       ]
     }

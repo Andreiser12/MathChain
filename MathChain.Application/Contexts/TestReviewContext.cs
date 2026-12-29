@@ -241,14 +241,15 @@ namespace MathChain.Application.Contexts
             var reviewItems = items.Select((item, index) =>
             {
                 var itemAttempts = attempts[index];
-                var correctAttempt = itemAttempts.FirstOrDefault(attempt => AnswerMatcher.IsCorrect(attempt, item.CorrectAnswer));
-                var automaticScore = correctAttempt != null ? TestScoring.AnswerOnlyItemScore : 0m;
+                var finalAnswer = itemAttempts.LastOrDefault();
+                var isCorrect = AnswerMatcher.IsCorrect(finalAnswer, item.CorrectAnswer);
+                var automaticScore = isCorrect ? TestScoring.AnswerOnlyItemScore : 0m;
 
                 return new AnswerOnlyReviewItemDto
                 {
                     Statement = item.Statement,
-                    StudentAnswer = correctAttempt ?? itemAttempts.LastOrDefault(),
-                    IsCorrect = correctAttempt != null,
+                    StudentAnswer = finalAnswer,
+                    IsCorrect = isCorrect,
                     Attempts = itemAttempts.ToList(),
                     AutomaticScore = automaticScore,
                     ItemScore = savedScores?[index] ?? automaticScore

@@ -16,52 +16,111 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 75^\\circ+\\sin 15^\\circ",
+          "wolframQuery": "sqrt(6)/2",
+          "hint": "2 sin 45 cos 30.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 105^\\circ+\\sin 75^\\circ",
+          "wolframQuery": "(sqrt(6)+sqrt(2))/2",
+          "hint": "2 sin 90 cos 15.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              3,
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\frac{\\sin 3x+\\sin x}{\\sin 2x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*cos(pi/{a})",
+          "hint": "sin 3x + sin x = 2 sin 2x cos x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 10^\\circ+\\sin 50^\\circ-\\sin 70^\\circ",
+          "wolframQuery": "0",
+          "hint": "sin 50 + sin 10 = 2 sin 30 cos 20 = sin 70.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\sin 5x+\\sin 3x}{\\cos x},\\quad x=\\frac{\\pi}{24}",
+          "wolframQuery": "1",
+          "hint": "The fraction simplifies to 2 sin 4x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x+\\sin 3x=0,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "2",
+          "hint": "2 sin 2x cos x = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x+\\sin 2x+\\sin 3x=0,\\quad x\\in(0,\\pi)",
+          "wolframQuery": "2",
+          "hint": "sin x + sin 3x = 2 sin 2x cos x, so sin 2x (2 cos x + 1) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\sin 70^\\circ+\\sin 50^\\circ}{\\cos 10^\\circ}",
+          "wolframQuery": "sqrt(3)",
+          "hint": "sin 70 + sin 50 = 2 sin 60 cos 10.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              5,
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\sin{a}+\\sin{b}=2\\sin{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f1"
+          "latexTemplate": "\\frac{\\sin x+\\sin 5x}{\\sin 3x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*cos(2*pi/{a})",
+          "hint": "sin x + sin 5x = 2 sin 3x cos 2x.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +135,116 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 75^\\circ-\\sin 15^\\circ",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "2 sin 30 cos 45.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 165^\\circ-\\sin 105^\\circ",
+          "wolframQuery": "-sqrt(2)/2",
+          "hint": "2 sin 30 cos 135.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              5,
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "wolframQuery": "simplify \\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\frac{\\sin 3x-\\sin x}{\\cos 2x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*sin(pi/{a})",
+          "hint": "sin 3x - sin x = 2 sin x cos 2x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "wolframQuery": "simplify \\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\sin 80^\\circ-\\sin 20^\\circ}{\\sin 40^\\circ}",
+          "wolframQuery": "1",
+          "hint": "sin 80 - sin 20 = 2 sin 30 cos 50 = sin 40.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 3x-\\sin x=0,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "3",
+          "hint": "2 sin x cos 2x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\sin 5x-\\sin 3x}{\\sin x},\\quad x=\\frac{\\pi}{12}",
+          "wolframQuery": "1",
+          "hint": "The fraction simplifies to 2 cos 4x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              7,
+              11
+            ]
+          },
+          "latexTemplate": "\\frac{\\sin 4x-\\sin 2x}{\\cos 3x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*sin(pi/{a})",
+          "hint": "sin 4x - sin 2x = 2 sin x cos 3x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "wolframQuery": "simplify \\sin{a}-\\sin{b}=2\\sin{\\frac{a-b}{2}}\\cdot \\cos{\\frac{a+b}{2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f2"
+          "latexTemplate": "\\cos x=\\frac{1}{{a}},\\qquad \\sin\\left(x+\\frac{\\pi}{3}\\right)-\\sin\\left(x-\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "sqrt(3)/{a}",
+          "hint": "The difference is 2 cos x sin(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\sin 40^\\circ-\\sin 20^\\circ}{\\sin 10^\\circ}",
+          "wolframQuery": "sqrt(3)",
+          "hint": "sin 40 - sin 20 = 2 cos 30 sin 10.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +259,111 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 75^\\circ+\\cos 15^\\circ",
+          "wolframQuery": "sqrt(6)/2",
+          "hint": "2 cos 45 cos 30.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 20^\\circ+\\cos 100^\\circ+\\cos 140^\\circ",
+          "wolframQuery": "0",
+          "hint": "cos 100 + cos 140 = 2 cos 120 cos 20 = -cos 20.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              3,
+              9
             ]
           },
-          "latexTemplate": "\\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\frac{\\cos 3x+\\cos x}{\\cos x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*cos(2*pi/{a})",
+          "hint": "cos 3x + cos x = 2 cos 2x cos x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{\\pi}{5}+\\cos\\frac{3\\pi}{5}",
+          "wolframQuery": "1/2",
+          "hint": "Multiply and divide by sin(pi/5).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x+\\cos 3x=0,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "3",
+          "hint": "2 cos 2x cos x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\cos 50^\\circ+\\cos 10^\\circ}{\\cos 20^\\circ}",
+          "wolframQuery": "sqrt(3)",
+          "hint": "cos 50 + cos 10 = 2 cos 30 cos 20.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{2\\pi}{7}+\\cos\\frac{4\\pi}{7}+\\cos\\frac{6\\pi}{7}",
+          "wolframQuery": "-1/2",
+          "hint": "Multiply by 2 sin(pi/7) and telescope.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 80^\\circ+\\cos 40^\\circ-\\cos 20^\\circ",
+          "wolframQuery": "0",
+          "hint": "cos 80 + cos 40 = 2 cos 60 cos 20 = cos 20.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}+\\cos{b}=2\\cos{\\frac{a+b}{2}}\\cdot \\cos{\\frac{a-b}{2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f3"
+          "latexTemplate": "\\cos {a}+\\cos\\left({a}+\\frac{2\\pi}{3}\\right)+\\cos\\left({a}+\\frac{4\\pi}{3}\\right)",
+          "wolframQuery": "0",
+          "hint": "Group the last two terms: 2 cos(a + pi) cos(pi/3) = -cos a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +378,116 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 15^\\circ-\\cos 75^\\circ",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "-2 sin 45 sin(-30).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 75^\\circ-\\cos 15^\\circ",
+          "wolframQuery": "-sqrt(2)/2",
+          "hint": "-2 sin 45 sin 30.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              3,
+              9
             ]
           },
-          "latexTemplate": "\\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\frac{\\cos x-\\cos 3x}{\\sin x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*sin(2*pi/{a})",
+          "hint": "cos x - cos 3x = 2 sin 2x sin x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 20^\\circ-\\cos 40^\\circ-\\cos 80^\\circ",
+          "wolframQuery": "0",
+          "hint": "cos 20 - cos 40 = 2 sin 30 sin 10 = cos 80.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos x-\\cos 3x=0,\\quad x\\in[0,\\pi)",
+          "wolframQuery": "2",
+          "hint": "2 sin 2x sin x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\cos 10^\\circ-\\cos 70^\\circ}{\\sin 40^\\circ}",
+          "wolframQuery": "1",
+          "hint": "cos 10 - cos 70 = 2 sin 40 sin 30.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              9
+            ]
+          },
+          "latexTemplate": "\\frac{\\cos 2x-\\cos 4x}{\\sin 3x},\\quad x=\\frac{\\pi}{{a}}",
+          "wolframQuery": "2*sin(pi/{a})",
+          "hint": "cos 2x - cos 4x = 2 sin 3x sin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "wolframQuery": "simplify \\cos{a}-\\cos{b}=-2\\sin{\\frac{a+b}{2}}\\cdot \\sin{\\frac{a-b}{2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f4"
+          "latexTemplate": "\\sin x=\\frac{1}{{a}},\\qquad \\cos\\left(x-\\frac{\\pi}{3}\\right)-\\cos\\left(x+\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "sqrt(3)/{a}",
+          "hint": "The difference is 2 sin x sin(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 36^\\circ-\\cos 72^\\circ",
+          "wolframQuery": "1/2",
+          "hint": "Write the difference as a product and use sin 18 cos 36 = 1/4.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +502,125 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{\\pi}{12}+\\cos\\frac{\\pi}{12}",
+          "wolframQuery": "sqrt(6)/2",
+          "hint": "sin t + cos t = sqrt(2) sin(t + pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the maximum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\max_{x\\in\\mathbb{R}}\\ {a}(\\sin x+\\cos x)",
+          "wolframQuery": "{a}*sqrt(2)",
+          "hint": "sin x + cos x = sqrt(2) sin(x + pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the minimum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\min_{x\\in\\mathbb{R}}\\ (\\sin x+\\cos x+{a})",
+          "wolframQuery": "{a}-sqrt(2)",
+          "hint": "The minimum of sqrt(2) sin(x + pi/4) is -sqrt(2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x+\\cos x=1,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "2",
+          "hint": "sin(x + pi/4) = sqrt(2)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x+\\cos x=\\sqrt{2},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "pi/4",
+          "hint": "sin(x + pi/4) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x+\\cos x=\\frac{\\sqrt{6}}{2},\\quad x\\in\\left(0,\\frac{\\pi}{4}\\right)",
+          "wolframQuery": "pi/12",
+          "hint": "sin(x + pi/4) = sqrt(3)/2 and x + pi/4 is in (pi/4, pi/2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{\\frac{\\pi}{2}} \\frac{1}{(\\sin x+\\cos x)^2} \\,dx",
+          "wolframQuery": "1",
+          "hint": "(sin x + cos x)^2 = 2 sin^2(x + pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the maximum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}+\\cos{a}=\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f5"
+          "latexTemplate": "\\max_{x\\in\\mathbb{R}}\\ ({a}\\sin x+{b}\\cos x)",
+          "wolframQuery": "sqrt({a*a+b*b})",
+          "hint": "a sin x + b cos x = sqrt(a^2 + b^2) sin(x + phi).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin x+\\cos x=\\frac{{a}}{{a+1}},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "2",
+          "hint": "sqrt(2) sin(x + pi/4) takes the value a/(a+1) (in (0, 1)) twice per period.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +635,120 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{5\\pi}{12}-\\cos\\frac{5\\pi}{12}",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "sin t - cos t = sqrt(2) sin(t - pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the maximum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\max_{x\\in\\mathbb{R}}\\ {a}(\\sin x-\\cos x)",
+          "wolframQuery": "{a}*sqrt(2)",
+          "hint": "sin x - cos x = sqrt(2) sin(x - pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{\\pi}{12}-\\cos\\frac{\\pi}{12}",
+          "wolframQuery": "-sqrt(2)/2",
+          "hint": "sqrt(2) sin(pi/12 - pi/4) = sqrt(2) sin(-pi/6).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "How many solutions does the equation have in the given interval?",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x-\\cos x=1,\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "2",
+          "hint": "sin(x - pi/4) = sqrt(2)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x-\\cos x=\\sqrt{2},\\quad x\\in[0,2\\pi)",
+          "wolframQuery": "3*pi/4",
+          "hint": "sin(x - pi/4) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the solution of the equation in the given interval. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin x-\\cos x=\\frac{\\sqrt{6}}{2},\\quad x\\in\\left(\\frac{\\pi}{2},\\frac{3\\pi}{4}\\right)",
+          "wolframQuery": "7*pi/12",
+          "hint": "sin(x - pi/4) = sqrt(3)/2 with x - pi/4 in (pi/4, pi/2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the minimum value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "wolframQuery": "simplify \\sin{a}-\\cos{a}=-\\sqrt{2}\\sin{\\left( \\frac{\\pi}{4}+a \\right)}=-\\sqrt{2}\\cos{\\left( \\frac{\\pi}{4}-a \\right)}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f6"
+          "latexTemplate": "\\min_{x\\in\\mathbb{R}}\\ ({a}\\sin x-{b}\\cos x)",
+          "wolframQuery": "-sqrt({a*a+b*b})",
+          "hint": "a sin x - b cos x = sqrt(a^2 + b^2) sin(x - phi).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{\\frac{\\pi}{2}}^{\\pi} \\frac{1}{(\\sin x-\\cos x)^2} \\,dx",
+          "wolframQuery": "1",
+          "hint": "(sin x - cos x)^2 = 2 sin^2(x - pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "\\left(\\sin\\frac{\\pi}{{a}}-\\cos\\frac{\\pi}{{a}}\\right)^2",
+          "wolframQuery": "1-sin(2*pi/{a})",
+          "hint": "(sin t - cos t)^2 = 1 - sin 2t.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +763,125 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 15^\\circ+\\tan 75^\\circ",
+          "wolframQuery": "4",
+          "hint": "sin 90/(cos 15 cos 75) and cos 15 cos 75 = 1/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{\\pi}{8}+\\tan\\frac{3\\pi}{8}",
+          "wolframQuery": "2*sqrt(2)",
+          "hint": "sin(pi/2)/(cos(pi/8) cos(3pi/8)).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 30^\\circ+\\tan 60^\\circ",
+          "wolframQuery": "4*sqrt(3)/3",
+          "hint": "sin 90/(cos 30 cos 60).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\tan x={a},\\ \\tan y={b},\\qquad \\frac{\\sin(x+y)}{\\cos x\\cos y}=\\,?",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The fraction equals tan x + tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "x+y=\\frac{\\pi}{6},\\ \\cos x\\cos y=\\frac{1}{{a}},\\qquad \\tan x+\\tan y=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "tan x + tan y = sin(x+y)/(cos x cos y).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 20^\\circ+\\tan 40^\\circ+\\sqrt{3}\\tan 20^\\circ\\tan 40^\\circ",
+          "wolframQuery": "sqrt(3)",
+          "hint": "tan 60 = (tan 20 + tan 40)/(1 - tan 20 tan 40).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}+\\tan{b}=\\frac{\\sin{(a+b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f7"
+          "latexTemplate": "x+y=\\frac{\\pi}{4},\\ \\tan x+\\tan y={a},\\qquad \\tan x\\tan y=\\,?",
+          "wolframQuery": "1-{a}",
+          "hint": "tan(x + y) = 1 gives tan x + tan y = 1 - tan x tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan x\\tan y=\\frac{1}{{a}},\\qquad \\frac{\\tan x+\\tan y}{\\tan(x+y)}=\\,?",
+          "wolframQuery": "1-1/{a}",
+          "hint": "The ratio equals 1 - tan x tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 9^\\circ+\\tan 81^\\circ-\\tan 27^\\circ-\\tan 63^\\circ",
+          "wolframQuery": "4",
+          "hint": "tan t + tan(90 - t) = 2/sin 2t, then sin 54 - sin 18 = 1/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +896,125 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 75^\\circ-\\tan 15^\\circ",
+          "wolframQuery": "2*sqrt(3)",
+          "hint": "sin 60/(cos 75 cos 15) and cos 75 cos 15 = 1/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{3\\pi}{8}-\\tan\\frac{\\pi}{8}",
+          "wolframQuery": "2",
+          "hint": "sin(pi/4)/(cos(3pi/8) cos(pi/8)).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 60^\\circ-\\tan 30^\\circ",
+          "wolframQuery": "2*sqrt(3)/3",
+          "hint": "sin 30/(cos 60 cos 30).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\tan x={a},\\ \\tan y={b},\\qquad \\frac{\\sin(x-y)}{\\cos x\\cos y}=\\,?",
+          "wolframQuery": "{a}-{b}",
+          "hint": "The fraction equals tan x - tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "x-y=\\frac{\\pi}{6},\\ \\cos x\\cos y=\\frac{1}{{a}},\\qquad \\tan x-\\tan y=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "tan x - tan y = sin(x-y)/(cos x cos y).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\tan 70^\\circ-\\tan 20^\\circ}{\\tan 50^\\circ}",
+          "wolframQuery": "2",
+          "hint": "tan 70 - tan 20 = sin 50/(cos 70 cos 20) = 2 tan 50.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "wolframQuery": "simplify \\tan{a}-\\tan{b}=\\frac{\\sin{(a-b)}}{\\cos{a}\\cdot \\cos{b}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_sumstoproducts_f8"
+          "latexTemplate": "x-y=\\frac{\\pi}{4},\\ \\tan x-\\tan y={a},\\qquad \\tan x\\tan y=\\,?",
+          "wolframQuery": "{a}-1",
+          "hint": "tan(x - y) = 1 gives tan x - tan y = 1 + tan x tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan x\\tan y={a},\\qquad \\frac{\\tan x-\\tan y}{\\tan(x-y)}=\\,?",
+          "wolframQuery": "1+{a}",
+          "hint": "The ratio equals 1 + tan x tan y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\frac{\\tan 50^\\circ-\\tan 40^\\circ}{\\tan 10^\\circ}",
+          "wolframQuery": "2",
+          "hint": "tan 50 - tan 40 = sin 10/(cos 50 cos 40) = 2 tan 10.",
+          "solutionIpfs": null
         }
       ]
     }

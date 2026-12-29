@@ -16,52 +16,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2+(m-{a})x\\text{ is even},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The odd-power coefficient must vanish.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f\\text{ even},\\ f({a})={b},\\qquad f(-{a})",
+          "wolframQuery": "{b}",
+          "hint": "f(-x) = f(x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is even if } f(-x)=f(x)",
-          "wolframQuery": "simplify f \\text{ is even if } f(-x)=f(x)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=x^4+{a}x^2+{b},\\qquad f(-1)-f(1)",
+          "wolframQuery": "0",
+          "hint": "Only even powers: f is even.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2+mx+{a}\\text{ is even},\\qquad m",
+          "wolframQuery": "0",
+          "hint": "f(-x) = f(x) forces m = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=|x-{a}|+|x+m|\\text{ is even},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "f(-x) = |x + a| + |x - m|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is even if } f(-x)=f(x)",
-          "wolframQuery": "simplify f \\text{ is even if } f(-x)=f(x)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\cos({a}x)+x^2,\\qquad f(\\pi)-f(-\\pi)",
+          "wolframQuery": "0",
+          "hint": "f is even.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is even if } f(-x)=f(x)",
-          "wolframQuery": "simplify f \\text{ is even if } f(-x)=f(x)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_paritiyfunctions_f1"
+          "latexTemplate": "f\\text{ even},\\ f(x)=x^2+{a}x\\text{ for }x\\ge 0,\\qquad f(-{b})",
+          "wolframQuery": "{b}^2+{a}*{b}",
+          "hint": "f(-b) = f(b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(m^2-{a*a})x^3+x^2,\\ \\text{even},\\ m>0,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The x^3 coefficient must vanish.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\left(\\ln\\frac{{a}+x}{{a}-x}\\right)^2,\\ |x|<{a},\\qquad f\\left(\\frac{{a}}{2}\\right)",
+          "wolframQuery": "ln(3)^2",
+          "hint": "f is even (the square of an odd function); (a + a/2)/(a - a/2) = 3.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +182,153 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is odd if } f(-x)=-f(x)",
-          "wolframQuery": "simplify f \\text{ is odd if } f(-x)=-f(x)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f\\text{ odd},\\ f({a})={b},\\qquad f(-{a})",
+          "wolframQuery": "-{b}",
+          "hint": "f(-x) = -f(x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^3+(m-{a})x^2\\text{ is odd},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The even-power coefficient must vanish.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f\\text{ odd on }\\mathbb{R},\\qquad f(0)",
+          "wolframQuery": "0",
+          "hint": "f(0) = -f(0).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is odd if } f(-x)=-f(x)",
-          "wolframQuery": "simplify f \\text{ is odd if } f(-x)=-f(x)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=x^5+{a}x^3+{b}x,\\qquad f(2)+f(-2)",
+          "wolframQuery": "0",
+          "hint": "f is odd.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^3+mx+{a}-m\\text{ is odd},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "f(0) = a - m must be 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\sin({a}x)+x^3,\\qquad f(1)+f(-1)",
+          "wolframQuery": "0",
+          "hint": "A sum of odd functions is odd.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is odd if } f(-x)=-f(x)",
-          "wolframQuery": "simplify f \\text{ is odd if } f(-x)=-f(x)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_paritiyfunctions_f2"
+          "latexTemplate": "f\\text{ odd},\\ f(x)=x^2+{a}x\\text{ for }x>0,\\qquad f(-{b})",
+          "wolframQuery": "-{b}^2-{a}*{b}",
+          "hint": "f(-b) = -f(b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\ln\\frac{{a}-x}{{a}+x},\\ |x|<{a},\\qquad f\\left(\\frac{{a}}{2}\\right)+f\\left(-\\frac{{a}}{2}\\right)",
+          "wolframQuery": "0",
+          "hint": "f is odd.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}^x-1}{{a}^x+1},\\qquad f(1)+f(-1)",
+          "wolframQuery": "0",
+          "hint": "f(-x) = -f(x).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +343,135 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "wolframQuery": "simplify f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\sin({a}x):\\ \\text{the principal period}",
+          "wolframQuery": "2*pi/{a}",
+          "hint": "sin has period 2pi; divide by a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\tan({a}x):\\ \\text{the principal period}",
+          "wolframQuery": "pi/{a}",
+          "hint": "tan has period pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f\\text{ periodic with period }{a},\\ f(1)={b},\\qquad f({1+2*a})",
+          "wolframQuery": "{b}",
+          "hint": "1 + 2a = 1 + 2T.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=\\cos^2 x:\\ \\text{the principal period}",
+          "wolframQuery": "pi",
+          "hint": "cos^2 x = (1 + cos 2x)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=x-[x]:\\ \\text{the principal period}",
+          "wolframQuery": "1",
+          "hint": "The fractional part repeats with period 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "wolframQuery": "simplify f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\sin({a}x)+\\cos({2*a}x):\\ \\text{the principal period}",
+          "wolframQuery": "2*pi/{a}",
+          "hint": "The least common multiple of 2pi/a and pi/a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "wolframQuery": "simplify f \\text{ is periodic with period } T \\text{ if } f(x+T)=f(x)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_paritiyfunctions_f3"
+          "latexTemplate": "f\\text{ periodic with period }{a},\\ f(x)=x^2\\text{ on }[0,{a}),\\qquad f({a}+1)",
+          "wolframQuery": "1",
+          "hint": "f(a + 1) = f(1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=\\sin\\frac{x}{2}+\\sin\\frac{x}{3}:\\ \\text{the principal period}",
+          "wolframQuery": "12*pi",
+          "hint": "lcm(4pi, 6pi).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x+{a})=-f(x)\\text{ for all }x:\\ \\text{one period of }f\\text{ (the smallest one guaranteed)}",
+          "wolframQuery": "2*{a}",
+          "hint": "f(x + 2a) = -f(x + a) = f(x).",
+          "solutionIpfs": null
         }
       ]
     }

@@ -16,52 +16,116 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{5\\pi}{6}",
+          "wolframQuery": "1/2",
+          "hint": "sin(pi - t) = sin t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{7\\pi}{6}",
+          "wolframQuery": "-1/2",
+          "hint": "sin(pi + t) = -sin t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{5\\pi}{3}",
+          "wolframQuery": "-sqrt(3)/2",
+          "hint": "sin(2pi - t) = -sin t.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sin x=\\frac{1}{{a}},\\qquad \\sin(\\pi-x)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "sin(pi - x) = sin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos x=\\frac{1}{{a}},\\qquad \\sin\\left(\\frac{\\pi}{2}-x\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "sin(pi/2 - x) = cos x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin 120^\\circ\\cdot\\sin 240^\\circ",
+          "wolframQuery": "-3/4",
+          "hint": "sin 120 = sin 60 and sin 240 = -sin 60.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin\\frac{11\\pi}{6}+\\sin\\frac{2\\pi}{3}",
+          "wolframQuery": "(sqrt(3)-1)/2",
+          "hint": "-sin(pi/6) + sin(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\sin{\\left( \\frac{\\pi}{2}-a \\right)}=\\cos{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi-a)}=\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(\\pi+a)}=-\\sin{a}\\\\\n\t\t\t\t\t&\\sin{(2\\pi-a)}=-\\sin{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_referenceangle_f1"
+          "latexTemplate": "\\sin x=\\frac{1}{{a}},\\qquad \\sin(\\pi+x)+\\sin(2\\pi-x)=\\,?",
+          "wolframQuery": "-2/{a}",
+          "hint": "Both terms equal -sin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\sin^2 100^\\circ+\\sin^2 10^\\circ",
+          "wolframQuery": "1",
+          "hint": "sin 100 = cos 10.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +140,116 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{5\\pi}{6}",
+          "wolframQuery": "-sqrt(3)/2",
+          "hint": "cos(pi - t) = -cos t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{4\\pi}{3}",
+          "wolframQuery": "-1/2",
+          "hint": "cos(pi + t) = -cos t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{7\\pi}{4}",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "cos(2pi - t) = cos t.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\cos x=\\frac{1}{{a}},\\qquad \\cos(\\pi-x)=\\,?",
+          "wolframQuery": "-1/{a}",
+          "hint": "cos(pi - x) = -cos x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin x=\\frac{1}{{a}},\\qquad \\cos\\left(\\frac{\\pi}{2}-x\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "cos(pi/2 - x) = sin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos 120^\\circ\\cdot\\cos 300^\\circ",
+          "wolframQuery": "-1/4",
+          "hint": "cos 120 = -1/2 and cos 300 = 1/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos\\frac{5\\pi}{4}+\\cos\\frac{\\pi}{4}+\\cos\\frac{2\\pi}{3}",
+          "wolframQuery": "-1/2",
+          "hint": "The first two cancel.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cos{\\left( \\frac{\\pi}{2}-a \\right)}=\\sin{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi-a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(\\pi+a)}=-\\cos{a}\\\\\n\t\t\t\t\t&\\cos{(2\\pi-a)}=\\cos{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_referenceangle_f2"
+          "latexTemplate": "\\cos x=\\frac{1}{{a}},\\qquad \\cos(\\pi+x)-\\cos(2\\pi-x)=\\,?",
+          "wolframQuery": "-2/{a}",
+          "hint": "cos(pi + x) = -cos x and cos(2pi - x) = cos x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cos^2 20^\\circ+\\cos^2 70^\\circ",
+          "wolframQuery": "1",
+          "hint": "cos 70 = sin 20.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +264,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{3\\pi}{4}",
+          "wolframQuery": "-1",
+          "hint": "tan(pi - t) = -tan t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{5\\pi}{4}",
+          "wolframQuery": "1",
+          "hint": "tan(pi + t) = tan t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{2\\pi}{3}",
+          "wolframQuery": "-sqrt(3)",
+          "hint": "tan(pi - pi/3) = -tan(pi/3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\tan x={a},\\qquad \\tan(\\pi-x)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "tan(pi - x) = -tan x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan x={a},\\qquad \\tan\\left(\\frac{\\pi}{2}-x\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "tan(pi/2 - x) = cot x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan 150^\\circ\\cdot\\tan 300^\\circ",
+          "wolframQuery": "1",
+          "hint": "tan 150 = -1/sqrt(3) and tan 300 = -sqrt(3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{7\\pi}{6}+\\tan\\frac{5\\pi}{3}",
+          "wolframQuery": "-2/sqrt(3)",
+          "hint": "tan(pi/6) - tan(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan x={a},\\qquad \\tan(\\pi+x)\\cdot\\tan(2\\pi-x)=\\,?",
+          "wolframQuery": "-{a}^2",
+          "hint": "tan(pi + x) = tan x and tan(2pi - x) = -tan x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\left( \\frac{\\pi}{2}-a \\right)}=\\cot{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi-a)}=-\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(\\pi+a)}=\\tan{a}\\\\\n\t\t\t\t\t&\\tan{(2\\pi-a)}=-\\tan{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_referenceangle_f3"
+          "latexTemplate": "{a}\\tan 1^\\circ\\cdot\\tan 89^\\circ",
+          "wolframQuery": "{a}",
+          "hint": "tan 89 = cot 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +393,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
-          "variables": {
-            "a": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot\\frac{3\\pi}{4}",
+          "wolframQuery": "-1",
+          "hint": "cot(pi - t) = -cot t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot\\frac{7\\pi}{6}",
+          "wolframQuery": "sqrt(3)",
+          "hint": "cot(pi + t) = cot t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot\\frac{5\\pi}{3}",
+          "wolframQuery": "-sqrt(3)/3",
+          "hint": "cot(2pi - t) = -cot t.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\cot x={a},\\qquad \\cot(\\pi-x)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "cot(pi - x) = -cot x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan x={a},\\qquad \\cot\\left(\\frac{\\pi}{2}-x\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "cot(pi/2 - x) = tan x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot 135^\\circ\\cdot\\cot 225^\\circ",
+          "wolframQuery": "-1",
+          "hint": "cot 135 = -1 and cot 225 = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\cot\\frac{5\\pi}{6}+\\cot\\frac{4\\pi}{3}",
+          "wolframQuery": "-2/sqrt(3)",
+          "hint": "-cot(pi/6) + cot(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\cot{\\left( \\frac{\\pi}{2}-a \\right)}=\\tan{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi-a)}=-\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(\\pi+a)}=\\cot{a}\\\\\n\t\t\t\t\t&\\cot{(2\\pi-a)}=-\\cot{a}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_referenceangle_f4"
+          "latexTemplate": "\\cot x={a},\\qquad \\cot(\\pi+x)\\cdot\\cot(2\\pi-x)=\\,?",
+          "wolframQuery": "-{a}^2",
+          "hint": "cot(pi + x) = cot x and cot(2pi - x) = -cot x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "{a}\\cot 10^\\circ\\cdot\\cot 80^\\circ",
+          "wolframQuery": "{a}",
+          "hint": "cot 80 = tan 10.",
+          "solutionIpfs": null
         }
       ]
     }

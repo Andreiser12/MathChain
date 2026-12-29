@@ -16,52 +16,140 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=x+y+{a},\\qquad (1\\circ 2)\\circ 3",
+          "wolframQuery": "6+2*{a}",
+          "hint": "Compute 1 o 2 first.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad 1\\circ(2\\circ 3)-(1\\circ 2)\\circ 3",
+          "wolframQuery": "0",
+          "hint": "The law is associative.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy,\\qquad ({a}\\circ {b})\\circ 2",
+          "wolframQuery": "2*{a}*{b}",
+          "hint": "Ordinary multiplication.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=xy-{a}(x+y)+{a*a+a},\\qquad (({a}+1)\\circ({a}+2))\\circ({a}+3)",
+          "wolframQuery": "{a}+6",
+          "hint": "x o y = (x - a)(y - a) + a, so the result is 1 * 2 * 3 + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=x+y+xy,\\qquad (1\\circ 1)\\circ 1",
+          "wolframQuery": "7",
+          "hint": "x o y = (x + 1)(y + 1) - 1, so the result is 2^3 - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y+{a}xy,\\qquad (x\\circ y)\\circ z-x\\circ(y\\circ z)\\text{ at }x=1,y=2,z=3",
+          "wolframQuery": "0",
+          "hint": "The law is associative for every a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-xy,\\qquad \\underbrace{2\\circ 2\\circ\\dots\\circ 2}_{{a}\\text{ terms}}",
+          "wolframQuery": "1-(-1)^{a}",
+          "hint": "1 - x o y = (1 - x)(1 - y), so the result is 1 - (1 - 2)^a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is associative if } (x \\circ y) \\circ z = x \\circ (y \\circ z), \\forall x, y, z \\in H \\\\\n\t\t\t\t\t\\text{The equality is proven by direct calculation.} \\\\\n\t\t\t\t\tH \\text{ is an interval.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f1"
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad ({a}+2)\\circ({a}+2)\\circ({a}+2)",
+          "wolframQuery": "{a}+8",
+          "hint": "x o y = (x - a)(y - a) + a; the result is 2^3 + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=\\sqrt[3]{x^3+y^3},\\qquad 1\\circ 1\\circ 1",
+          "wolframQuery": "cbrt(3)",
+          "hint": "x o y o z = cbrt(x^3 + y^3 + z^3).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +164,157 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=xy+{a}(x+y),\\qquad 2\\circ 3-3\\circ 2",
+          "wolframQuery": "0",
+          "hint": "The rule is symmetric in x and y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y+{a},\\qquad {b}\\circ{c}",
+          "wolframQuery": "{b}+{c}+{a}",
+          "hint": "Substitute.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=2x+my,\\qquad \\text{commutative},\\qquad m",
+          "wolframQuery": "2",
+          "hint": "x o y = y o x forces m = 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy+mx+{a}y,\\qquad \\text{commutative},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "Compare the coefficients of x and y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=x+y-xy,\\qquad {a}\\circ{b}",
+          "wolframQuery": "{a}+{b}-{a}*{b}",
+          "hint": "Substitute.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=mx+{a}y+xy,\\qquad \\text{commutative},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "m x + a y = a x + m y for all x, y.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ is commutative if } x \\circ y = y \\circ x,\\forall x, y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f2"
+          "latexTemplate": "x\\circ y=x^2+y^2-{a}xy,\\qquad 1\\circ {b}",
+          "wolframQuery": "1+{b}^2-{a}*{b}",
+          "hint": "Substitute.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=(m-1)x+(2m-{a+1})y,\\qquad \\text{commutative},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "m - 1 = 2m - a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy+m^2x+{a*a}y,\\qquad \\text{commutative},\\ m<0,\\qquad m",
+          "wolframQuery": "-{a}",
+          "hint": "m^2 = a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +329,136 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad \\text{the identity element }e",
+          "wolframQuery": "{a}",
+          "hint": "x + e - a = x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y+{a},\\qquad \\text{the identity element }e",
+          "wolframQuery": "-{a}",
+          "hint": "x + e + a = x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=xy,\\qquad \\text{the identity element on }\\mathbb{R}",
+          "wolframQuery": "1",
+          "hint": "x * 1 = x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad \\text{the identity element }e",
+          "wolframQuery": "{a}+1",
+          "hint": "x o y = (x - a)(y - a) + a: e - a = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=x+y+xy,\\qquad \\text{the identity element }e",
+          "wolframQuery": "0",
+          "hint": "x + e + xe = x for all x gives e = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy+{a}x+{a}y+{a*a-a},\\qquad \\text{the identity element }e",
+          "wolframQuery": "1-{a}",
+          "hint": "x o y = (x + a)(y + a) - a, so e + a = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an identity element if there exists } e \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ e = e \\circ x = x, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } e \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f3"
+          "latexTemplate": "x\\circ y=\\frac{xy}{{a}},\\qquad \\text{on }(0,\\infty):\\ \\text{the identity element }e",
+          "wolframQuery": "{a}",
+          "hint": "xe/a = x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=\\sqrt{x^2+y^2-{a*a}},\\qquad \\text{on }[{a},\\infty):\\ \\text{the identity element}",
+          "wolframQuery": "{a}",
+          "hint": "x^2 + e^2 - a^2 = x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad \\text{on }\\mathbb{Z}:\\ e\\circ e\\circ e",
+          "wolframQuery": "{a}",
+          "hint": "e o e = e.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +473,143 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad \\text{the absorbing element}",
+          "wolframQuery": "{a}",
+          "hint": "x o y = (x - a)(y - a) + a: x o a = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=xy,\\qquad \\text{the absorbing element on }\\mathbb{R}",
+          "wolframQuery": "0",
+          "hint": "x * 0 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy+{a}x+{a}y+{a*a-a},\\qquad \\text{the absorbing element}",
+          "wolframQuery": "-{a}",
+          "hint": "x o y = (x + a)(y + a) - a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=x+y+xy,\\qquad \\text{the absorbing element}",
+          "wolframQuery": "-1",
+          "hint": "x o y = (x + 1)(y + 1) - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=x+y-xy,\\qquad \\text{the absorbing element}",
+          "wolframQuery": "1",
+          "hint": "1 - x o y = (1 - x)(1 - y).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
             ],
             "b": [
               1,
-              4
+              20
+            ],
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad {a}\\circ {b}\\circ {c}",
+          "wolframQuery": "{a}",
+          "hint": "a is absorbing.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t''\\circ'' \\text{ has an absorbing element if there exists } a \\in H \\\\\n\t\t\t\t\t\\text{such that } x \\circ a = a \\circ x = a, \\forall x \\in H \\\\\n\t\t\t\t\t\\text{The element } a \\text{ is explicitly determined.}\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f4"
+          "latexTemplate": "x\\circ y=2xy-{2*a}x-{2*a}y+{2*a*a+a},\\qquad \\text{the absorbing element}",
+          "wolframQuery": "{a}",
+          "hint": "x o y = 2(x - a)(y - a) + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy-{a+b}x-{a+b}y+m,\\qquad \\text{has the absorbing element }{a+b},\\qquad m",
+          "wolframQuery": "({a}+{b})^2+{a}+{b}",
+          "hint": "x o y = (x - c)(y - c) + c requires m = c^2 + c.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad 1\\circ 2\\circ 3\\circ\\dots\\circ {2*a}",
+          "wolframQuery": "{a}",
+          "hint": "The factor a appears and absorbs everything.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +624,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=x+y,\\qquad \\text{the inverse of }{a}",
+          "wolframQuery": "-{a}",
+          "hint": "x + x' = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad \\text{the inverse of }{b}",
+          "wolframQuery": "2*{a}-{b}",
+          "hint": "e = a; b + x' - a = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy,\\qquad \\text{on }\\mathbb{R}^*:\\ \\text{the inverse of }{a}",
+          "wolframQuery": "1/{a}",
+          "hint": "x x' = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=x+y+{a},\\qquad \\text{the inverse of }{b}",
+          "wolframQuery": "-2*{a}-{b}",
+          "hint": "e = -a; b + x' + a = -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad \\text{on }({a},\\infty):\\ \\text{the inverse of }{a+2}",
+          "wolframQuery": "{a}+1/2",
+          "hint": "(x - a)(x' - a) = 1 with e = a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y+xy,\\qquad \\text{the inverse of }{a}",
+          "wolframQuery": "-{a}/({a}+1)",
+          "hint": "(x + 1)(x' + 1) = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The inverse of } x \\text{ is } x' \\text{ if } x \\circ x' = x' \\circ x = e \\\\\n\t\t\t\t\t\\text{The element } x' \\text{ is determined in terms of } x.\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f5"
+          "latexTemplate": "x\\circ y=\\frac{xy}{{a}},\\qquad \\text{on }(0,\\infty):\\ \\text{the inverse of }{b}",
+          "wolframQuery": "{a}^2/{b}",
+          "hint": "e = a; x x'/a = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad x\\circ x'=e,\\ x+x'=\\,?",
+          "wolframQuery": "2*{a}",
+          "hint": "x' = 2a - x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "x\\circ y=xy+{a}x+{a}y+{a*a-a},\\qquad \\text{on }(-{a},\\infty):\\ \\text{the inverse of }{1-a}+{b}",
+          "wolframQuery": "1/(1+{b})-{a}",
+          "hint": "x o y = (x + a)(y + a) - a, e = 1 - a; (x + a)(x' + a) = 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +794,134 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y-{a},\\qquad \\text{on }\\mathbb{Z}:\\ {b}\\circ{c}",
+          "wolframQuery": "{b}+{c}-{a}",
+          "hint": "The result is again an integer.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad H=({a},\\infty)\\text{ is closed}:\\ ({a}+1)\\circ({a}+2)",
+          "wolframQuery": "{a}+2",
+          "hint": "(x - a)(y - a) + a > a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=xy,\\qquad H=[-1,1]\\text{ is closed}:\\ \\max_{x,y\\in H} x\\circ y",
+          "wolframQuery": "1",
+          "hint": "|xy| <= 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=x+y-xy,\\qquad H=(-\\infty,1)\\text{ is closed}:\\ \\frac{1}{2}\\circ\\frac{1}{2}",
+          "wolframQuery": "3/4",
+          "hint": "1 - x o y = (1 - x)(1 - y) > 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "x\\circ y=xy+{a}x+{a}y+{a*a-a},\\qquad H=(-{a},\\infty)\\text{ is closed}:\\ (1-{a})\\circ(1-{a})",
+          "wolframQuery": "1-{a}",
+          "hint": "x o y + a = (x + a)(y + a) > 0; 1 - a is the identity.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=\\frac{x+y}{1+xy},\\qquad H=(-1,1)\\text{ is closed}:\\ \\frac{1}{2}\\circ\\frac{1}{2}",
+          "wolframQuery": "4/5",
+          "hint": "1/(1 + 1/4).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x\\circ y=x+y+{a},\\qquad H=[m,\\infty)\\text{ is closed}:\\ \\text{the smallest }m",
+          "wolframQuery": "-{a}",
+          "hint": "m + m + a >= m gives m >= -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{A subset } H \\text{ of } M \\text{ is said to be closed} \\\\\n\t\t\t\t\t\\text{under } ''\\circ'' \\text{ if } \\forall x, y \\in H \\Rightarrow x \\circ y \\in H\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_copositionlaws_f6"
+          "latexTemplate": "x\\circ y=xy-{a}x-{a}y+{a*a+a},\\qquad H=[m,\\infty)\\text{ with }m\\ge {a}\\text{ is closed}:\\ \\text{the smallest }m",
+          "wolframQuery": "{a}",
+          "hint": "(x - a)(y - a) + a >= a for x, y >= a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The law of composition is defined on the given set. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "x\\circ y=\\frac{x+y}{1+xy},\\qquad H=(-1,1):\\ \\frac{1}{2}\\circ\\frac{1}{3}\\circ\\frac{1}{4}",
+          "wolframQuery": "9/11",
+          "hint": "First 1/2 o 1/3 = 5/7.",
+          "solutionIpfs": null
         }
       ]
     }

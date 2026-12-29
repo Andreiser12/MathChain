@@ -30,9 +30,10 @@ namespace MathChain.API.IntegrationTests
         public FakeCurriculumRegistry CurriculumRegistry { get; } = new();
         public FakeChainIndexGateway ChainIndex { get; } = new();
         public InMemoryTestGateway Tests { get; } = new();
-        public InMemorySubmissionGateway Submissions { get; } = new();
+        public InMemorySubmissionGateway Submissions { get; }
         public InMemoryGradeGateway Grades { get; } = new();
         public InMemorySubmissionFileGateway SubmissionFiles { get; } = new();
+        public InMemoryTestAnswerAttemptGateway AnswerAttempts { get; } = new();
 
         public ApiFactory()
         {
@@ -42,6 +43,7 @@ namespace MathChain.API.IntegrationTests
             Environment.SetEnvironmentVariable("Custody__MasterSecret", "integration-tests-master-secret-with-32-bytes");
             Environment.SetEnvironmentVariable("Indexer__Enabled", "false");
             ExternalLogins = new InMemoryExternalLoginGateway(Users);
+            Submissions = new InMemorySubmissionGateway(SubmissionFiles);
         }
 
         public HttpClient CreateClientAs(string walletAddress, UserRole role)
@@ -74,6 +76,7 @@ namespace MathChain.API.IntegrationTests
                 services.AddSingleton<ISubmissionGateway>(Submissions);
                 services.AddSingleton<IGradeGateway>(Grades);
                 services.AddSingleton<ISubmissionFileGateway>(SubmissionFiles);
+                services.AddSingleton<ITestAnswerAttemptGateway>(AnswerAttempts);
                 services.AddSingleton<IConfigurationManager<OpenIdConnectConfiguration>>(
                     new StaticConfigurationManager<OpenIdConnectConfiguration>(Google.CreateConfiguration()));
             });

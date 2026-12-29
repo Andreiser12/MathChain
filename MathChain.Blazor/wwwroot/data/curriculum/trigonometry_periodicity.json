@@ -16,52 +16,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{(2k\\pi +a)}=\\sin{a}",
-          "wolframQuery": "simplify \\sin{(2k\\pi +a)}=\\sin{a}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\sin\\left({2*a}\\pi+\\frac{\\pi}{4}\\right)",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "sin(2k pi + t) = sin t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\left({2*a}\\pi+\\frac{\\pi}{2}\\right)",
+          "wolframQuery": "1",
+          "hint": "sin(2k pi + t) = sin t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\frac{{8*a+1}\\pi}{4}",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "(8a+1)pi/4 = 2a pi + pi/4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\sin{(2k\\pi +a)}=\\sin{a}",
-          "wolframQuery": "simplify \\sin{(2k\\pi +a)}=\\sin{a}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\sin\\frac{{6*a+1}\\pi}{3}",
+          "wolframQuery": "sqrt(3)/2",
+          "hint": "(6a+1)pi/3 = 2a pi + pi/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin {360*a+30}^\\circ",
+          "wolframQuery": "1/2",
+          "hint": "Remove full turns of 360 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\frac{{12*a+7}\\pi}{6}",
+          "wolframQuery": "-1/2",
+          "hint": "Remove 2a pi: sin(7pi/6).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\sin\\frac{{12*a+11}\\pi}{6}",
+          "wolframQuery": "-1/2",
+          "hint": "Remove 2a pi: sin(11pi/6).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\sin{(2k\\pi +a)}=\\sin{a}",
-          "wolframQuery": "simplify \\sin{(2k\\pi +a)}=\\sin{a}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_periodicity_f1"
+          "latexTemplate": "f(x)=\\sin({a}x)",
+          "wolframQuery": "2*pi/{a}",
+          "hint": "sin(ax) has period 2pi/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sin\\frac{x}{{a}}",
+          "wolframQuery": "2*{a}*pi",
+          "hint": "sin(x/a) has period 2a pi.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +170,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\cos{(2k\\pi +a)}=\\cos{a}",
-          "wolframQuery": "simplify \\cos{(2k\\pi +a)}=\\cos{a}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\cos\\left({2*a}\\pi+\\frac{\\pi}{4}\\right)",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "cos(2k pi + t) = cos t.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos({2*a}\\pi)",
+          "wolframQuery": "1",
+          "hint": "cos(2k pi) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos\\frac{{6*a+1}\\pi}{3}",
+          "wolframQuery": "1/2",
+          "hint": "(6a+1)pi/3 = 2a pi + pi/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\cos{(2k\\pi +a)}=\\cos{a}",
-          "wolframQuery": "simplify \\cos{(2k\\pi +a)}=\\cos{a}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\cos {360*a+60}^\\circ",
+          "wolframQuery": "1/2",
+          "hint": "Remove full turns of 360 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos\\frac{{4*a+3}\\pi}{2}",
+          "wolframQuery": "0",
+          "hint": "Remove 2a pi: cos(3pi/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos\\frac{{12*a+5}\\pi}{6}",
+          "wolframQuery": "-sqrt(3)/2",
+          "hint": "Remove 2a pi: cos(5pi/6).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cos\\frac{{8*a+7}\\pi}{4}",
+          "wolframQuery": "sqrt(2)/2",
+          "hint": "Remove 2a pi: cos(7pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\cos{(2k\\pi +a)}=\\cos{a}",
-          "wolframQuery": "simplify \\cos{(2k\\pi +a)}=\\cos{a}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_periodicity_f2"
+          "latexTemplate": "f(x)=\\cos({a}x)",
+          "wolframQuery": "2*pi/{a}",
+          "hint": "cos(ax) has period 2pi/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\cos^2({a}x)",
+          "wolframQuery": "pi/{a}",
+          "hint": "cos^2 t = (1 + cos 2t)/2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +324,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\tan{(k\\pi +a)}=\\tan{a}",
-          "wolframQuery": "simplify \\tan{(k\\pi +a)}=\\tan{a}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\tan {180*a+45}^\\circ",
+          "wolframQuery": "1",
+          "hint": "tan has period 180 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{{4*a+1}\\pi}{4}",
+          "wolframQuery": "1",
+          "hint": "(4a+1)pi/4 = a pi + pi/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{{6*a+1}\\pi}{6}",
+          "wolframQuery": "sqrt(3)/3",
+          "hint": "(6a+1)pi/6 = a pi + pi/6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\tan{(k\\pi +a)}=\\tan{a}",
-          "wolframQuery": "simplify \\tan{(k\\pi +a)}=\\tan{a}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\tan {180*a+60}^\\circ",
+          "wolframQuery": "sqrt(3)",
+          "hint": "tan has period 180 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{{3*a+2}\\pi}{3}",
+          "wolframQuery": "-sqrt(3)",
+          "hint": "Remove a pi: tan(2pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{{4*a+3}\\pi}{4}",
+          "wolframQuery": "-1",
+          "hint": "Remove a pi: tan(3pi/4).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\tan{(k\\pi +a)}=\\tan{a}",
-          "wolframQuery": "simplify \\tan{(k\\pi +a)}=\\tan{a}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_periodicity_f3"
+          "latexTemplate": "f(x)=\\tan({a}x)",
+          "wolframQuery": "pi/{a}",
+          "hint": "tan(ax) has period pi/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\tan\\frac{x}{{a}}",
+          "wolframQuery": "{a}*pi",
+          "hint": "tan(x/a) has period a pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{{12*a+5}\\pi}{12}",
+          "wolframQuery": "2+sqrt(3)",
+          "hint": "Remove a pi: tan(5pi/12) = tan 75 degrees.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +478,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\cot{(k\\pi +a)}=\\cot{a}",
-          "wolframQuery": "simplify \\cot{(k\\pi +a)}=\\cot{a}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\cot {180*a+45}^\\circ",
+          "wolframQuery": "1",
+          "hint": "cot has period 180 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot\\frac{{4*a+3}\\pi}{4}",
+          "wolframQuery": "-1",
+          "hint": "Remove a pi: cot(3pi/4).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot\\frac{{6*a+1}\\pi}{6}",
+          "wolframQuery": "sqrt(3)",
+          "hint": "Remove a pi: cot(pi/6).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\cot{(k\\pi +a)}=\\cot{a}",
-          "wolframQuery": "simplify \\cot{(k\\pi +a)}=\\cot{a}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\cot {180*a+30}^\\circ",
+          "wolframQuery": "sqrt(3)",
+          "hint": "cot has period 180 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot\\frac{{3*a+2}\\pi}{3}",
+          "wolframQuery": "-sqrt(3)/3",
+          "hint": "Remove a pi: cot(2pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot\\frac{{2*a+1}\\pi}{2}",
+          "wolframQuery": "0",
+          "hint": "cot(pi/2) = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\cot{(k\\pi +a)}=\\cot{a}",
-          "wolframQuery": "simplify \\cot{(k\\pi +a)}=\\cot{a}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_periodicity_f4"
+          "latexTemplate": "f(x)=\\cot({a}x)",
+          "wolframQuery": "pi/{a}",
+          "hint": "cot(ax) has period pi/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the smallest positive period of the function. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\cot\\frac{x}{{a}}",
+          "wolframQuery": "{a}*pi",
+          "hint": "cot(x/a) has period a pi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\cot\\frac{{12*a+1}\\pi}{12}",
+          "wolframQuery": "2+sqrt(3)",
+          "hint": "Remove a pi: cot(pi/12) = cot 15 degrees.",
+          "solutionIpfs": null
         }
       ]
     }

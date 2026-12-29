@@ -16,52 +16,154 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "F(x)=x^3+{a}x,\\qquad f(1)=\\,?",
+          "wolframQuery": "3+{a}",
+          "hint": "f = F'.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=x\\ln x-x,\\qquad f\\left(e^{{a}}\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "f(x) = F'(x) = ln x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=e^{{a}x},\\qquad f(0)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "f(x) = a e^(ax).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "F(x)=mx^2+\\sin x,\\quad f(x)={a}x+\\cos x,\\qquad m=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "F'(x) = 2mx + cos x must equal f(x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=(x+m)e^x,\\quad f(x)=(x+{a})e^x,\\qquad m=\\,?",
+          "wolframQuery": "{a}-1",
+          "hint": "F'(x) = (x + m + 1)e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=\\sqrt{x^2+{a*a-1}},\\qquad f(1)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "f(x) = x/sqrt(x^2 + a^2 - 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t& f(x):I\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f(x)\\text{ admites primitives it it exists }\\\\\n\t\t\t\t\t&F(x):I\\to \\mathbb{R} \\text{ differentiable and }F'(x)=f(x).\\\\\n\t\t\t\t\t&\\int f(x)\\,dx=F(x)+C\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f1"
+          "latexTemplate": "F(x)=(mx+n)e^x,\\quad f(x)=({a}x+{b})e^x,\\qquad n=\\,?",
+          "wolframQuery": "{b}-{a}",
+          "hint": "F'(x) = (mx + m + n)e^x, so m = a and m + n = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=m\\ln\\left(x^2+1\\right)+n\\arctan x,\\quad f(x)=\\frac{{a}x+{b}}{x^2+1},\\qquad m+n=\\,?",
+          "wolframQuery": "{a}/2+{b}",
+          "hint": "F'(x) = (2mx + n)/(x^2 + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "F is a primitive of f. Answer the question. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=x\\sin {a}x+m\\cos {a}x,\\quad f(x)={a}x\\cos {a}x,\\qquad m=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "F'(x) = sin(ax) + a x cos(ax) - m a sin(ax).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +178,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "wolframQuery": "simplify F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "F,G \\text{ primitives of } f,\\quad F(0)={a},\\ G(0)={b},\\qquad F(5)-G(5)=\\,?",
+          "wolframQuery": "{a}-{b}",
+          "hint": "Two primitives of the same function differ by a constant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F(x)=x^2+{a},\\ G(x)=x^2-{b},\\qquad F(x)-G(x)=\\,?",
+          "wolframQuery": "{a}+{b}",
+          "hint": "The difference of two primitives is constant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F'(x)=2x,\\ F(1)={a},\\qquad F(2)=\\,?",
+          "wolframQuery": "{a}+3",
+          "hint": "F(x) = x^2 + C; find C from F(1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "wolframQuery": "simplify F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "F'(x)=3x^2+{a},\\ F(0)={b},\\qquad F(1)=\\,?",
+          "wolframQuery": "1+{a}+{b}",
+          "hint": "F(x) = x^3 + ax + C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F'(x)=e^x,\\ F(0)={a},\\qquad F(\\ln 2)=\\,?",
+          "wolframQuery": "{a}+1",
+          "hint": "F(x) = e^x + C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              5
+            ]
+          },
+          "latexTemplate": "F'(x)=\\frac{1}{x}\\ (x>0),\\ F(1)={a},\\qquad F\\left(e^{{b}}\\right)=\\,?",
+          "wolframQuery": "{a}+{b}",
+          "hint": "F(x) = ln x + C.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "wolframQuery": "simplify F_1,\\,F_2\\text{ primitives for }f\\Rightarrow F_1(x)-F_2(x)=C",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f2"
+          "latexTemplate": "F'(x)=\\cos x,\\ F(0)={a},\\qquad F\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "{a}+1",
+          "hint": "F(x) = sin x + C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F'(x)=\\frac{1}{1+x^2},\\ F(0)={a},\\qquad F(1)=\\,?",
+          "wolframQuery": "{a}+pi/4",
+          "hint": "F(x) = arctan x + C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "F'(x)=xe^{x^2},\\ F(0)={a},\\qquad F(1)=\\,?",
+          "wolframQuery": "{a}+(e-1)/2",
+          "hint": "F(x) = e^(x^2)/2 + C.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +348,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\int_{0}^{1} {a}x^2 \\,dx",
+          "wolframQuery": "{a}/3",
+          "hint": "Take the constant out: a * (1/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{1}^{2} \\frac{{a}}{x^2} \\,dx",
+          "wolframQuery": "{a}/2",
+          "hint": "Take the constant out: a * (1 - 1/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} {a}(x+1) \\,dx",
+          "wolframQuery": "3*{a}/2",
+          "hint": "Take the constant out: a * (1/2 + 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_0^1 f(x)\\,dx={a},\\qquad \\int_0^1 {b}f(x)\\,dx=\\,?",
+          "wolframQuery": "{a}*{b}",
+          "hint": "Constants come out of the integral.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\int_{0}^{1} \\frac{x^2}{{a}} \\,dx",
+          "wolframQuery": "1/(3*{a})",
+          "hint": "Take the constant 1/a out.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{1}^{4} {a}\\sqrt{x} \\,dx",
+          "wolframQuery": "14*{a}/3",
+          "hint": "Take the constant out; the integral of sqrt x from 1 to 4 is 14/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\int af(x)\\,dx=a\\int f(x)\\,dx,\\,a\\in \\mathbb{R}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f3"
+          "latexTemplate": "\\int_0^2 f(x)\\,dx={a},\\qquad \\int_0^2 \\left({b}f(x)+{c}\\right)dx=\\,?",
+          "wolframQuery": "{a}*{b}+2*{c}",
+          "hint": "Linearity: b * a + c * 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{\\ln {a}} {b}e^x \\,dx",
+          "wolframQuery": "{b}*({a}-1)",
+          "hint": "Take the constant out; e^(ln a) = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_0^1 f(x)\\,dx={a},\\ \\int_0^1 g(x)\\,dx={b},\\qquad \\int_0^1\\left(3f(x)-2g(x)\\right)dx=\\,?",
+          "wolframQuery": "3*{a}-2*{b}",
+          "hint": "Linearity of the integral.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +522,154 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} (x+{a}) \\,dx",
+          "wolframQuery": "1/2+{a}",
+          "hint": "Integrate each term separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "wolframQuery": "simplify \\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\int_{0}^{1} \\left(x^2-{a}x\\right) \\,dx",
+          "wolframQuery": "1/3-{a}/2",
+          "hint": "Integrate each term separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\left(e^x+{a}\\right) \\,dx",
+          "wolframQuery": "e-1+{a}",
+          "hint": "Integrate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "wolframQuery": "simplify \\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\int_{1}^{e} \\left(\\frac{1}{x}+{a}x\\right) \\,dx",
+          "wolframQuery": "1+{a}*(e^2-1)/2",
+          "hint": "Integrate each term separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{\\pi} \\left(\\sin x-{a}\\cos x\\right) \\,dx",
+          "wolframQuery": "2",
+          "hint": "The integral of cos x over [0, pi] is 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\left(\\sqrt{x}+x^{{a}}\\right) \\,dx",
+          "wolframQuery": "2/3+1/({a}+1)",
+          "hint": "Integrate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_0^1 f(x)\\,dx={a},\\ \\int_0^1 g(x)\\,dx={b},\\qquad \\int_0^1\\left(f(x)-g(x)+x\\right)dx=\\,?",
+          "wolframQuery": "{a}-{b}+1/2",
+          "hint": "Linearity of the integral.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "wolframQuery": "simplify \\int f_1(x)\\pm f_2(x)\\, dx=\\int f_1(x)\\,dx \\pm \\int f_2(x)\\, dx",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f4"
+          "latexTemplate": "\\int_{0}^{1} \\left({a}e^x-{b}e^{-x}\\right) \\,dx",
+          "wolframQuery": "{a}*(e-1)-{b}*(1-1/e)",
+          "hint": "Integrate each exponential separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{\\frac{\\pi}{2}} \\left(\\sin^2 x+\\cos^2 x+{a}\\right) \\,dx",
+          "wolframQuery": "(1+{a})*pi/2",
+          "hint": "sin^2 x + cos^2 x = 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +684,141 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{Any continous }f \\text{ admits primitives.}",
-          "wolframQuery": "simplify \\text{Any continous }f \\text{ admits primitives.}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\int_{0}^{{2*a}} |x-{a}| \\,dx",
+          "wolframQuery": "{a}^2",
+          "hint": "Split the interval at x = a.",
           "solutionIpfs": null
         },
         {
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "order": 2,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{-{a}}^{{a}} |x| \\,dx",
+          "wolframQuery": "{a}^2",
+          "hint": "|x| is even: twice the integral from 0 to a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\text{Any continous }f \\text{ admits primitives.}",
-          "wolframQuery": "simplify \\text{Any continous }f \\text{ admits primitives.}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\int_{0}^{{a}} \\max(1,x) \\,dx",
+          "wolframQuery": "1+({a}^2-1)/2",
+          "hint": "Split the interval at x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 4,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_0^2 f(x)\\,dx,\\qquad f(x)=\\begin{cases}x^2, & x\\leq 1\\\\ {a}x+1-{a}, & x>1\\end{cases}",
+          "wolframQuery": "4/3+{a}/2",
+          "hint": "f is continuous; split the integral at x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{-1}^{1} {a}e^{|x|} \\,dx",
+          "wolframQuery": "2*{a}*(e-1)",
+          "hint": "The integrand is even.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{{2*a}} \\left|x^2-{a*a}\\right| \\,dx",
+          "wolframQuery": "2*{a}^3",
+          "hint": "Split the interval at x = a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{{2*a}} \\min(x,{a}) \\,dx",
+          "wolframQuery": "3*{a}^2/2",
+          "hint": "Split the interval at x = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{-1}^{1} f(x)\\,dx,\\qquad f(x)=\\begin{cases}e^x, & x<0\\\\ 1+x, & x\\geq 0\\end{cases}",
+          "wolframQuery": "5/2-1/e",
+          "hint": "f is continuous at 0; split the integral there.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\text{Any continous }f \\text{ admits primitives.}",
-          "wolframQuery": "simplify \\text{Any continous }f \\text{ admits primitives.}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f5"
+          "latexTemplate": "\\int_{0}^{{a}} \\max\\left(x,x^2\\right) \\,dx",
+          "wolframQuery": "1/2+({a}^3-1)/3",
+          "hint": "On [0,1] the maximum is x; on [1,a] it is x^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +833,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}x+{a}, & x<0\\\\ x^2+m, & x\\geq 0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "A function with a jump has no Darboux property, so f must be continuous at 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\begin{cases}{a}x, & x\\leq 1\\\\ x+m, & x>1\\end{cases}",
+          "wolframQuery": "{a}-1",
+          "hint": "Continuity at 1: a = 1 + m.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}{a}e^x, & x<0\\\\ m, & x\\geq 0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "Continuity at 0: a e^0 = m.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{\\sin {a}x}{x}, & x\\neq 0\\\\ m, & x=0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "m must equal the limit at 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{\\ln(1+{a}x)}{x}, & x>0\\\\ m+x^2, & x\\leq 0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "The limit from the right at 0 is a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}x^2+mx, & x<1\\\\ {a}, & x\\geq 1\\end{cases}",
+          "wolframQuery": "{a}-1",
+          "hint": "Continuity at 1: 1 + m = a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f \\text{ does not have the Darboux property}\\Rightarrow\\\\\n\t\t\t\t\t& f \\text{ does not have primitives}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_propertiesintegrals_f6"
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{e^{{a}x}-1}{x}, & x<0\\\\ m\\cos x, & x\\geq 0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "The limit from the left at 0 is a, and m cos 0 = m.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{1-\\cos {a}x}{x^2}, & x\\neq 0\\\\ m, & x=0\\end{cases}",
+          "wolframQuery": "{a}^2/2",
+          "hint": "m must equal the limit at 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real number m for which the function f has primitives on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{\\sqrt{1+{a}x}-1}{x}, & x>0\\\\ m+\\sin x, & x\\leq 0\\end{cases}",
+          "wolframQuery": "{a}/2",
+          "hint": "The limit from the right at 0 is a/2.",
+          "solutionIpfs": null
         }
       ]
     }

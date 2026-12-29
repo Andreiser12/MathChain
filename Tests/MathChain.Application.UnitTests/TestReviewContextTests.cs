@@ -209,17 +209,17 @@ namespace MathChain.Application.UnitTests
         }
 
         [Fact]
-        public async Task GetAnswerOnlyReviewAsync_ShouldMarkAnItemCorrect_WhenAnyAttemptMatchesTheAnswer()
+        public async Task GetAnswerOnlyReviewAsync_ShouldJudgeTheLastAnswer_WhenTheStudentChangedItSeveralTimes()
         {
             var test = AddAnswerOnlyTest();
-            var submission = AddSubmission(test.Id, Student, "[[\"54\",\"55\",\"56\",\"57\"],[\"0,50\"],[]]", OpensAt.AddMinutes(30));
+            var submission = AddSubmission(test.Id, Student, "[[\"54\",\"55\",\"57\",\"56\"],[\"0,50\"],[]]", OpensAt.AddMinutes(30));
 
             var review = await _context.GetAnswerOnlyReviewAsync(submission.Id);
 
             Assert.Equal("0x3333...3333", review.StudentName);
             Assert.True(review.Items[0].IsCorrect);
             Assert.Equal("56", review.Items[0].StudentAnswer);
-            Assert.Equal(new[] { "54", "55", "56", "57" }, review.Items[0].Attempts);
+            Assert.Equal(new[] { "54", "55", "57", "56" }, review.Items[0].Attempts);
             Assert.Equal(1m, review.Items[0].ItemScore);
             Assert.True(review.Items[1].IsCorrect);
             Assert.Equal("0,50", review.Items[1].StudentAnswer);
@@ -234,10 +234,10 @@ namespace MathChain.Application.UnitTests
         }
 
         [Fact]
-        public async Task GetAnswerOnlyReviewAsync_ShouldShowTheLastAttempt_WhenNoAttemptIsCorrect()
+        public async Task GetAnswerOnlyReviewAsync_ShouldMarkTheItemWrong_WhenOnlyAnEarlierAnswerWasCorrect()
         {
             var test = AddAnswerOnlyTest();
-            var submission = AddSubmission(test.Id, Student, "[[\"1\",\"2\",\"3\"]]", OpensAt.AddMinutes(30));
+            var submission = AddSubmission(test.Id, Student, "[[\"1\",\"56\",\"3\"]]", OpensAt.AddMinutes(30));
 
             var item = (await _context.GetAnswerOnlyReviewAsync(submission.Id)).Items[0];
 

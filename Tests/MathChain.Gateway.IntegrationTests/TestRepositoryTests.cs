@@ -66,7 +66,7 @@ namespace MathChain.Gateway.IntegrationTests
         }
 
         [Fact]
-        public async Task DeleteAsync_ShouldRemoveTheSubmissionsWithTheirGradesAndFiles_WhenTheTestIsDeleted()
+        public async Task DeleteAsync_ShouldRemoveTheSubmissionsWithTheirGradesFilesAndAttempts_WhenTheTestIsDeleted()
         {
             var test = NewTest(Guid.NewGuid(), "Test", DateTime.UtcNow);
             var submission = new Submission { Id = Guid.NewGuid(), AssignmentId = test.Id, StudentWallet = "0xstudent", Content = "[]", SubmittedAt = DateTime.UtcNow };
@@ -79,6 +79,8 @@ namespace MathChain.Gateway.IntegrationTests
                 dbContext.Grades.Add(new Grade { Id = Guid.NewGuid(), SubmissionId = submission.Id, Score = 80, GradedAt = DateTime.UtcNow });
                 dbContext.SubmissionFiles.Add(new SubmissionFile { Id = Guid.NewGuid(), SubmissionId = submission.Id, FileName = "page1.pdf", IpfsHash = "bafy-page1" });
                 dbContext.SubmissionFiles.Add(new SubmissionFile { Id = Guid.NewGuid(), SubmissionId = otherSubmission.Id, FileName = "other.pdf", IpfsHash = "bafy-other" });
+                dbContext.TestAnswerAttempts.Add(new TestAnswerAttempt { Id = Guid.NewGuid(), TestId = test.Id, StudentWallet = "0xstudent", ItemIndex = 0, Number = 1, Answer = "56", CreatedAt = DateTime.UtcNow });
+                dbContext.TestAnswerAttempts.Add(new TestAnswerAttempt { Id = Guid.NewGuid(), TestId = otherSubmission.AssignmentId, StudentWallet = "0xstudent", ItemIndex = 0, Number = 1, Answer = "7", CreatedAt = DateTime.UtcNow });
                 await dbContext.SaveChangesAsync();
             }
 
@@ -93,6 +95,7 @@ namespace MathChain.Gateway.IntegrationTests
                 Assert.Equal(otherSubmission.Id, Assert.Single(dbContext.Submissions).Id);
                 Assert.Empty(dbContext.Grades);
                 Assert.Equal(otherSubmission.Id, Assert.Single(dbContext.SubmissionFiles).SubmissionId);
+                Assert.Equal("7", Assert.Single(dbContext.TestAnswerAttempts).Answer);
             }
         }
     }

@@ -2,6 +2,7 @@
 using MathChain.Domain.Gateways;
 using MathChain.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace MathChain.Gateway.Repositories
 {
@@ -56,6 +57,30 @@ namespace MathChain.Gateway.Repositories
             return await _context.Submissions
                 .AsNoTracking()
                 .FirstOrDefaultAsync(s => s.AssignmentId == assignmentId && s.StudentWallet == studentWallet);
+        }
+
+        public async Task<bool> CreateWithFilesAsync(Submission submission, IReadOnlyList<SubmissionFile> files)
+        {
+            if (await _context.Submissions.AnyAsync(s => s.AssignmentId == submission.AssignmentId && s.StudentWallet == submission.StudentWallet))
+            {
+                return false;
+            }
+
+            _context.Submissions.Add(submission);
+            _context.SubmissionFiles.AddRange(files);
+
+            try
+            {
+                await _context.SaveChangesAsync();
+
+                return true;
+            }
+            catch (DbUpdateException exception) when (exception.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+            {
+                _context.ChangeTracker.Clear();
+
+                return false;
+            }
         }
 
         public async Task<Submission> SaveAsync(Submission submission)

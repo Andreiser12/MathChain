@@ -1,0 +1,661 @@
+from exlib import F, X
+from helpers import I, NUM
+
+ACOT = r"\operatorname{ arccot}"
+REQ_VAL = "Calculate the exact value." + NUM
+REQ_SOL = "Find the solution of the equation in the given interval." + NUM
+REQ_CNT = "How many solutions does the equation have in the given interval?"
+REQ_SUM = "Calculate the sum of all solutions of the equation in the given interval." + NUM
+REQ_PER = "Find the smallest positive period of the function." + NUM
+REQ_TRI = "Calculate the requested element of the triangle ABC (standard notation: a = BC, b = CA, c = AB)." + NUM
+
+
+def V(latex, answer, hint, chk, req=REQ_VAL, **v):
+    return X(latex, answer, hint, chk=chk, req=req, **v)
+
+
+def T(latex, answer, hint, chk, **v):
+    return X(latex, answer, hint, chk=chk, req=REQ_TRI, **v)
+
+
+# ---------------------------------------------------------------- triangle geometry
+F("trigonometry_applicationstrigonometry-f1", REQ_TRI,
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\qquad p=\,?", "6*{k}", "p is half of the perimeter.", "(3*k+4*k+5*k)/Integer(2)", k=(1, 9)),
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\qquad r=\,?", "{k}", "r = S/p, with S = 6k^2 (right triangle) and p = 6k.", "heron(3*k,4*k,5*k)/(6*k)", k=(1, 9)),
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\qquad R=\,?", "5*{k}/2", "In a right triangle R is half of the hypotenuse.", "3*k*4*k*5*k/(4*heron(3*k,4*k,5*k))", k=(1, 9)),
+  T(r"a=b=c={k},\qquad h_a=\,?", "{k}*sqrt(3)/2", "The height of an equilateral triangle is a sqrt(3)/2.", "2*heron(k,k,k)/k", k=(1, 9)),
+  T(r"a={6*k},\ b=c={5*k},\qquad h_a=\,?", "4*{k}", "The height to the base splits it in halves: sqrt(25k^2 - 9k^2).", "2*heron(6*k,5*k,5*k)/(6*k)", k=(1, 9)),
+  T(r"a={6*k},\ b=c={5*k},\qquad R=\,?", "25*{k}/8", "R = abc/(4S) with S = 12k^2.", "6*k*5*k*5*k/(4*heron(6*k,5*k,5*k))", k=(1, 9)),
+  T(r"a={14*k},\ b={13*k},\ c={15*k},\qquad r=\,?", "4*{k}", "S = 84k^2 (Heron), p = 21k, r = S/p.", "heron(13*k,14*k,15*k)/(21*k)", k=(1, 5)),
+  T(r"a={14*k},\ b={13*k},\ c={15*k},\qquad R=\,?", "65*{k}/8", "R = abc/(4S) with S = 84k^2.", "13*k*14*k*15*k/(4*heron(13*k,14*k,15*k))", k=(1, 5)),
+  T(r"a={14*k},\ b={13*k},\ c={15*k},\qquad h_a=\,?", "12*{k}", "h_a = 2S/a with S = 84k^2.", "2*heron(13*k,14*k,15*k)/(14*k)", k=(1, 5)),
+)
+
+F("trigonometry_applicationstrigonometry-f2", REQ_TRI,
+  T(r"b={b},\ c={c},\ A=\frac{\pi}{3},\qquad a=\,?", "sqrt({b*b+c*c-b*c})", "a^2 = b^2 + c^2 - 2bc cos A and cos(pi/3) = 1/2.", "sqrt(b**2+c**2-2*b*c*cos(pi/3))", b=(1, 9), c=(1, 9)),
+  T(r"a={3*k},\ b={5*k},\ c={7*k},\qquad \cos C=\,?", "-1/2", "cos C = (a^2 + b^2 - c^2)/(2ab).", "(9+25-49)/Integer(30)", k=(1, 9)),
+  T(r"b={b},\ c={c},\ A=\frac{\pi}{2},\qquad a=\,?", "sqrt({b*b+c*c})", "cos(pi/2) = 0: Pythagoras.", "sqrt(b**2+c**2-2*b*c*cos(pi/2))", b=(1, 9), c=(1, 9)),
+  T(r"b={b},\ c={c},\ A=\frac{2\pi}{3},\qquad a=\,?", "sqrt({b*b+c*c+b*c})", "cos(2pi/3) = -1/2.", "sqrt(b**2+c**2-2*b*c*cos(2*pi/3))", b=(1, 9), c=(1, 9)),
+  T(r"a={2*k},\ b={3*k},\ c={4*k},\qquad \cos C=\,?", "-1/4", "cos C = (a^2 + b^2 - c^2)/(2ab).", "(4+9-16)/Integer(12)", k=(1, 9)),
+  T(r"a={7*k},\ b={8*k},\ c={13*k},\qquad C=\,?", "2*pi/3", "cos C = -1/2 and C is in (0, pi).", "acos((49+64-169)/Integer(112))", k=(1, 6)),
+  T(r"b={b},\ c={c},\ A=\frac{\pi}{4},\qquad a=\,?", "sqrt({b*b+c*c}-sqrt(2)*{b*c})", "cos(pi/4) = sqrt(2)/2.", "sqrt(b**2+c**2-2*b*c*cos(pi/4))", b=(1, 9), c=(1, 9)),
+  T(r"a^2=b^2+c^2+bc,\qquad A=\,?", "2*pi/3", "Compare with the law of cosines: cos A = -1/2.", "acos(-Rational(1,2))"),
+  T(r"a={4*k},\ b={5*k},\ c={6*k},\qquad \cos C=\,?", "1/8", "cos C = (16 + 25 - 36)/40.", "(16+25-36)/Integer(40)", k=(1, 9)),
+)
+
+F("trigonometry_applicationstrigonometry-f3", REQ_TRI,
+  T(r"a={a},\ A=\frac{\pi}{6},\qquad R=\,?", "{a}", "a/sin A = 2R.", "a/(2*sin(pi/6))", a=(1, 20)),
+  T(r"R={a},\ A=\frac{\pi}{3},\qquad a=\,?", "{a}*sqrt(3)", "a = 2R sin A.", "2*a*sin(pi/3)", a=(1, 20)),
+  T(r"a={a},\ A=\frac{\pi}{4},\ B=\frac{\pi}{6},\qquad b=\,?", "{a}*sqrt(2)/2", "b = a sin B / sin A.", "a*sin(pi/6)/sin(pi/4)", a=(1, 20)),
+  T(r"a={a},\ A=\frac{\pi}{6},\ B=\frac{\pi}{4},\qquad b=\,?", "{a}*sqrt(2)", "b = a sin B / sin A.", "a*sin(pi/4)/sin(pi/6)", a=(1, 20)),
+  T(r"a={a},\ A=\frac{\pi}{3},\ B=\frac{\pi}{4},\qquad b=\,?", "{a}*sqrt(6)/3", "b = a sin B / sin A.", "a*sin(pi/4)/sin(pi/3)", a=(1, 20)),
+  T(r"c={a},\ A=\frac{\pi}{6},\ B=\frac{\pi}{3},\qquad R=\,?", "{a}/2", "C = pi/2, so c = 2R.", "a/(2*sin(pi-pi/6-pi/3))", a=(1, 20)),
+  T(r"a={a}\sqrt{3},\ b={a},\ A=\frac{\pi}{3},\qquad B=\,?", "pi/6", "sin B = b sin A / a = 1/2, and B < A.", "asin(a*sin(pi/3)/(a*sqrt(3)))", a=(1, 9)),
+  T(r"R={a},\ A=\frac{\pi}{6},\ B=\frac{\pi}{4},\qquad c=\,?", "{a}*(sqrt(6)+sqrt(2))/2", "C = 7pi/12 and sin(7pi/12) = (sqrt 6 + sqrt 2)/4.", "2*a*sin(pi-pi/6-pi/4)", a=(1, 9)),
+  T(r"a={a},\ B=\frac{\pi}{4},\ C=\frac{5\pi}{12},\qquad R=\,?", "{a}/sqrt(3)", "A = pi/3, then R = a/(2 sin A).", "a/(2*sin(pi-pi/4-5*pi/12))", a=(1, 9)),
+)
+
+F("trigonometry_applicationstrigonometry-f4", REQ_TRI,
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\qquad m_a=\,?", "5*{k}/2", "m_a^2 = (b^2 + c^2)/2 - a^2/4.", "sqrt((16*k**2+9*k**2)/Integer(2)-25*k**2/Integer(4))", k=(1, 9)),
+  T(r"a=b=c={k},\qquad m_a=\,?", "{k}*sqrt(3)/2", "In an equilateral triangle the median equals the height.", "sqrt((k**2+k**2)/Integer(2)-k**2/Integer(4))", k=(1, 9)),
+  T(r"a={6*k},\ b=c={5*k},\qquad m_a=\,?", "4*{k}", "m_a^2 = (25k^2 + 25k^2)/2 - 9k^2.", "sqrt((50*k**2)/Integer(2)-36*k**2/Integer(4))", k=(1, 9)),
+  T(r"a={8*k},\ b={4*k},\ c={6*k},\qquad m_a=\,?", "{k}*sqrt(10)", "m_a^2 = (16k^2 + 36k^2)/2 - 16k^2.", "sqrt((16*k**2+36*k**2)/Integer(2)-64*k**2/Integer(4))", k=(1, 9)),
+  T(r"a={2*k},\ b={3*k},\ c={4*k},\qquad m_a=\,?", "{k}*sqrt(46)/2", "m_a^2 = (9k^2 + 16k^2)/2 - k^2.", "sqrt((9*k**2+16*k**2)/Integer(2)-4*k**2/Integer(4))", k=(1, 9)),
+  T(r"a={14*k},\ b={13*k},\ c={15*k},\qquad m_c=\,?", "{k}*sqrt(505)/2", "m_c^2 = (a^2 + b^2)/2 - c^2/4.", "sqrt((196*k**2+169*k**2)/Integer(2)-225*k**2/Integer(4))", k=(1, 5)),
+  T(r"b=c={5*k},\ m_a={4*k},\qquad a=\,?", "6*{k}", "a^2 = 2(b^2 + c^2) - 4 m_a^2.", "sqrt(2*(50*k**2)-4*16*k**2)", k=(1, 9)),
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\qquad m_a^2+m_b^2+m_c^2=\,?", "75*{k}^2/2", "The sum of the squares of the medians is (3/4)(a^2 + b^2 + c^2).", "Rational(3,4)*(25+16+9)*k**2", k=(1, 6)),
+  T(r"a={6*k},\ b=c={5*k},\ G=\text{centroid},\qquad AG=\,?", "8*{k}/3", "AG = (2/3) m_a and m_a = 4k.", "Rational(2,3)*sqrt(50*k**2/Integer(2)-9*k**2)", k=(1, 9)),
+)
+
+F("trigonometry_applicationstrigonometry-f5", REQ_TRI,
+  T(r"a={a},\ h_a={b},\qquad S=\,?", "{a}*{b}/2", "S = a h_a / 2.", "a*b/Integer(2)", a=(1, 20), b=(1, 20)),
+  T(r"a={a},\ b={b},\ C=\frac{\pi}{6},\qquad S=\,?", "{a}*{b}/4", "S = ab sin C / 2.", "a*b*sin(pi/6)/2", a=(1, 20), b=(1, 20)),
+  T(r"a={a},\ b={b},\ C=\frac{\pi}{3},\qquad S=\,?", "{a}*{b}*sqrt(3)/4", "S = ab sin C / 2.", "a*b*sin(pi/3)/2", a=(1, 20), b=(1, 20)),
+  T(r"a={a},\ b={b},\ C=\frac{5\pi}{6},\qquad S=\,?", "{a}*{b}/4", "sin(5pi/6) = 1/2.", "a*b*sin(5*pi/6)/2", a=(1, 20), b=(1, 20)),
+  T(r"p={a},\ r={b},\qquad S=\,?", "{a}*{b}", "S = p r.", "a*b", a=(1, 20), b=(1, 9)),
+  T(r"a={5*k},\ b={4*k},\ c={3*k},\ R=\frac{{5*k}}{2},\qquad r=\,?", "{k}", "S = abc/(4R) = 6k^2, then r = S/p.", "(3*k*4*k*5*k/(4*Rational(5*k,2)))/(6*k)", k=(1, 9)),
+  T(r"a={a},\ b={b},\ S=\frac{{a*b}}{4},\ C<\frac{\pi}{2},\qquad C=\,?", "pi/6", "ab sin C / 2 = ab/4 gives sin C = 1/2.", "asin(2*(a*b/Integer(4))/(a*b))", a=(1, 9), b=(1, 9)),
+  T(r"b={b},\ c={c},\ A=\frac{2\pi}{3},\qquad S=\,?", "{b}*{c}*sqrt(3)/4", "S = bc sin A / 2 and sin(2pi/3) = sqrt(3)/2.", "b*c*sin(2*pi/3)/2", b=(1, 9), c=(1, 9)),
+  T(r"a={7*k},\ b={8*k},\ c={13*k},\qquad r=\,?", "{k}*sqrt(3)", "C = 2pi/3, S = ab sin C / 2 = 14 sqrt(3) k^2, p = 14k.", "heron(7*k,8*k,13*k)/(14*k)", k=(1, 6)),
+)
+
+F("trigonometry_applicationstrigonometry-f6", "Calculate the area of the triangle with the given sides (Heron's formula)." + NUM,
+  X(r"{3*k},\ {4*k},\ {5*k}", "6*{k}^2", "p = 6k; S = sqrt(p(p-a)(p-b)(p-c)).", chk="heron(3*k,4*k,5*k)", k=(1, 9)),
+  X(r"{5*k},\ {5*k},\ {6*k}", "12*{k}^2", "p = 8k.", chk="heron(5*k,5*k,6*k)", k=(1, 9)),
+  X(r"{2*k},\ {2*k},\ {2*k}", "sqrt(3)*{k}^2", "p = 3k.", chk="heron(2*k,2*k,2*k)", k=(1, 9)),
+  X(r"{13*k},\ {14*k},\ {15*k}", "84*{k}^2", "p = 21k.", chk="heron(13*k,14*k,15*k)", k=(1, 5)),
+  X(r"{5*k},\ {5*k},\ {8*k}", "12*{k}^2", "p = 9k.", chk="heron(5*k,5*k,8*k)", k=(1, 9)),
+  X(r"{7*k},\ {8*k},\ {9*k}", "12*sqrt(5)*{k}^2", "p = 12k.", chk="heron(7*k,8*k,9*k)", k=(1, 6)),
+  X(r"{4*k},\ {13*k},\ {15*k}", "24*{k}^2", "p = 16k.", chk="heron(4*k,13*k,15*k)", k=(1, 6)),
+  X(r"{9*k},\ {10*k},\ {17*k}", "36*{k}^2", "p = 18k.", chk="heron(9*k,10*k,17*k)", k=(1, 5)),
+  X(r"{2*k},\ {3*k},\ {4*k}", "3*sqrt(15)*{k}^2/4", "p = 9k/2.", chk="heron(2*k,3*k,4*k)", k=(1, 9)),
+)
+
+F("trigonometry_applicationstrigonometry-f7", "In the right triangle ABC (A = 90 degrees, a = BC the hypotenuse) calculate the requested element." + NUM,
+  X(r"b={3*k},\ c={4*k},\qquad S=\,?", "6*{k}^2", "S = bc/2 for the legs b and c.", chk="3*k*4*k/Integer(2)", k=(1, 9)),
+  X(r"b={3*k},\ c={4*k},\qquad h_a=\,?", "12*{k}/5", "h_a = bc/a and a = 5k.", chk="3*k*4*k/sqrt(9*k**2+16*k**2)", k=(1, 9)),
+  X(r"b={3*k},\ c={4*k},\qquad m_a=\,?", "5*{k}/2", "The median to the hypotenuse is half of it.", chk="sqrt(9*k**2+16*k**2)/2", k=(1, 9)),
+  X(r"b={5*k},\ c={12*k},\qquad h_a=\,?", "60*{k}/13", "a = 13k and h_a = bc/a.", chk="5*k*12*k/sqrt(25*k**2+144*k**2)", k=(1, 6)),
+  X(r"b={6*k},\ c={8*k},\qquad R=\,?", "5*{k}", "R is half of the hypotenuse a = 10k.", chk="sqrt(36*k**2+64*k**2)/2", k=(1, 9)),
+  X(r"b={b},\ c={c},\qquad S=\,?", "{b}*{c}/2", "S = bc/2.", chk="b*c/Integer(2)", b=(1, 20), c=(1, 20)),
+  X(r"b={5*k},\ c={12*k},\qquad r=\,?", "2*{k}", "In a right triangle r = (b + c - a)/2.", chk="heron(5*k,12*k,13*k)/((5*k+12*k+13*k)/Integer(2))", k=(1, 6)),
+  X(r"b={8*k},\ c={15*k},\qquad h_a=\,?", "120*{k}/17", "a = 17k and h_a = bc/a.", chk="8*k*15*k/sqrt(64*k**2+225*k**2)", k=(1, 5)),
+  X(r"c={3*k},\ b={4*k},\ D=\text{foot of the height from }A,\qquad BD=\,?", "9*{k}/5", "Leg theorem: c^2 = BD * a.", chk="(3*k)**2/sqrt(9*k**2+16*k**2)", k=(1, 9)),
+)
+
+F("trigonometry_applicationstrigonometry-f8", "In the equilateral triangle with side a, calculate the requested element." + NUM,
+  X(r"a={a},\qquad S=\,?", "{a}^2*sqrt(3)/4", "S = a^2 sqrt(3)/4.", chk="heron(a,a,a)", a=(1, 20)),
+  X(r"a={a},\qquad h=\,?", "{a}*sqrt(3)/2", "h = a sqrt(3)/2.", chk="2*heron(a,a,a)/a", a=(1, 20)),
+  X(r"a={a},\qquad R=\,?", "{a}*sqrt(3)/3", "R = (2/3) h = a/sqrt(3).", chk="a**3/(4*heron(a,a,a))", a=(1, 20)),
+  X(r"a={a},\qquad r=\,?", "{a}*sqrt(3)/6", "r = (1/3) h.", chk="heron(a,a,a)/(3*a/Integer(2))", a=(1, 20)),
+  X(r"h={a},\qquad a=\,?", "2*{a}/sqrt(3)", "a = 2h/sqrt(3).", chk="2*a/sqrt(3)", a=(1, 20)),
+  X(r"S={a*a}\sqrt{3},\qquad a=\,?", "2*{a}", "a^2 sqrt(3)/4 = S.", chk="sqrt(4*a**2*sqrt(3)/sqrt(3))", a=(1, 9)),
+  X(r"R={a},\qquad a=\,?", "{a}*sqrt(3)", "R = a/sqrt(3).", chk="a*sqrt(3)", a=(1, 20)),
+  X(r"a={2*k}\sqrt{3},\qquad R+r=\,?", "3*{k}", "R = 2k and r = k.", chk="(2*k*sqrt(3))**3/(4*heron(2*k*sqrt(3),2*k*sqrt(3),2*k*sqrt(3)))+heron(2*k*sqrt(3),2*k*sqrt(3),2*k*sqrt(3))/(3*k*sqrt(3))", k=(1, 9)),
+  X(r"P={3*a},\qquad S=\,?", "{a}^2*sqrt(3)/4", "The side is P/3.", chk="heron(a,a,a)", a=(1, 20)),
+)
+
+# ---------------------------------------------------------------- equations
+F("trigonometry_fundamentalequations-f1", REQ_SOL,
+  X(r"\sin x=\frac{1}{2},\quad x\in\left[0,\frac{\pi}{2}\right]", "pi/6", "arcsin(1/2) = pi/6.", chk="only_in(sin(x)-Rational(1,2),0,pi/2,False,False)"),
+  X(r"\sin x=\frac{\sqrt{2}}{2},\quad x\in\left(\frac{\pi}{2},\pi\right)", "3*pi/4", "x = pi - pi/4.", chk="only_in(sin(x)-sqrt(2)/2,pi/2,pi,True,True)"),
+  X(r"\sin x=-\frac{1}{2},\quad x\in\left(-\frac{\pi}{2},0\right)", "-pi/6", "arcsin(-1/2) = -pi/6.", chk="only_in(sin(x)+Rational(1,2),-pi/2,0,True,True)"),
+  X(r"\sin x=\frac{1}{{a}},\quad x\in[0,{2*k}\pi)", "2*{k}", "Two solutions in every period of length 2pi.", chk="count_in(sin(x)-1/Integer(a),0,2*k*pi)", req=REQ_CNT, a=(2, 9), k=(1, 4)),
+  X(r"\sin 2x=\frac{1}{2},\quad x\in\left(0,\frac{\pi}{2}\right)", "pi/2", "2x = pi/6 or 2x = 5pi/6.", chk="sum_in(sin(2*x)-Rational(1,2),0,pi/2,True,True)", req=REQ_SUM),
+  X(r"\sin x=\frac{1}{2},\quad x\in[0,2\pi)", "pi", "The solutions are pi/6 and 5pi/6.", chk="sum_in(sin(x)-Rational(1,2),0,2*pi)", req=REQ_SUM),
+  X(r"2\sin^2 x-\sin x-1=0,\quad x\in[0,2\pi)", "3", "sin x = 1 or sin x = -1/2.", chk="count_in(2*sin(x)**2-sin(x)-1,0,2*pi)", req=REQ_CNT),
+  X(r"\sin({a}x)=0,\quad x\in[0,\pi]", "{a}+1", "x = k pi/a with k = 0, 1, ..., a.", chk="count_in(sin(a*x),0,pi,False,False)", req=REQ_CNT, a=(2, 9)),
+  X(r"\sin\left(x+\frac{\pi}{6}\right)=1,\quad x\in[0,2\pi)", "pi/3", "x + pi/6 = pi/2.", chk="only_in(sin(x+pi/6)-1,0,2*pi)"),
+)
+
+F("trigonometry_fundamentalequations-f2", REQ_SOL,
+  X(r"\cos x=\frac{1}{2},\quad x\in[0,\pi]", "pi/3", "arccos(1/2) = pi/3.", chk="only_in(cos(x)-Rational(1,2),0,pi,False,False)"),
+  X(r"\cos x=-\frac{\sqrt{2}}{2},\quad x\in[0,\pi]", "3*pi/4", "arccos(-a) = pi - arccos a.", chk="only_in(cos(x)+sqrt(2)/2,0,pi,False,False)"),
+  X(r"\cos x=-\frac{1}{2},\quad x\in[0,\pi]", "2*pi/3", "arccos(-1/2) = 2pi/3.", chk="only_in(cos(x)+Rational(1,2),0,pi,False,False)"),
+  X(r"\cos x=\frac{1}{{a}},\quad x\in[0,{2*k}\pi)", "2*{k}", "Two solutions in every period of length 2pi.", chk="count_in(cos(x)-1/Integer(a),0,2*k*pi)", req=REQ_CNT, a=(2, 9), k=(1, 4)),
+  X(r"\cos x=\frac{1}{2},\quad x\in[0,2\pi)", "2*pi", "The solutions are pi/3 and 5pi/3.", chk="sum_in(cos(x)-Rational(1,2),0,2*pi)", req=REQ_SUM),
+  X(r"\cos({a}x)=0,\quad x\in[0,\pi)", "{a}", "x = (pi/2 + k pi)/a with k = 0, ..., a-1.", chk="count_in(cos(a*x),0,pi)", req=REQ_CNT, a=(1, 9)),
+  X(r"2\cos^2 x-3\cos x+1=0,\quad x\in[0,2\pi)", "3", "cos x = 1 or cos x = 1/2.", chk="count_in(2*cos(x)**2-3*cos(x)+1,0,2*pi)", req=REQ_CNT),
+  X(r"\cos\left(2x-\frac{\pi}{3}\right)=1,\quad x\in[0,\pi)", "pi/6", "2x - pi/3 = 0 (mod 2pi).", chk="only_in(cos(2*x-pi/3)-1,0,pi)"),
+  X(r"\cos^2 x=\frac{1}{4},\quad x\in[0,2\pi)", "4", "cos x = 1/2 or cos x = -1/2.", chk="count_in(cos(x)**2-Rational(1,4),0,2*pi)", req=REQ_CNT),
+)
+
+F("trigonometry_fundamentalequations-f3", REQ_SOL,
+  X(r"\tan x=1,\quad x\in\left(0,\frac{\pi}{2}\right)", "pi/4", "arctan 1 = pi/4.", chk="only_in(tan(x)-1,0,pi/2,True,True)"),
+  X(r"\tan x=\sqrt{3},\quad x\in\left(0,\frac{\pi}{2}\right)", "pi/3", "arctan(sqrt 3) = pi/3.", chk="only_in(tan(x)-sqrt(3),0,pi/2,True,True)"),
+  X(r"\tan x=-1,\quad x\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)", "-pi/4", "arctan(-1) = -pi/4.", chk="only_in(tan(x)+1,-pi/2,pi/2,True,True)"),
+  X(r"\tan x={a},\quad x\in[0,{k}\pi)", "{k}", "One solution in every period of length pi.", chk="count_in(sin(x)-a*cos(x),0,k*pi)", req=REQ_CNT, a=(1, 9), k=(1, 5)),
+  X(r"\tan 2x=1,\quad x\in\left(0,\frac{\pi}{2}\right)", "pi/8", "2x is in (0, pi), so 2x = pi/4.", chk="only_in(sin(2*x)-cos(2*x),0,pi/2,True,True)"),
+  X(r"\tan x=\frac{\sqrt{3}}{3},\quad x\in[0,2\pi)", "4*pi/3", "The solutions are pi/6 and 7pi/6.", chk="sum_in(sin(x)-cos(x)/sqrt(3),0,2*pi)", req=REQ_SUM),
+  X(r"\tan^2 x=3,\quad x\in[0,{k}\pi)", "2*{k}", "tan x = sqrt 3 or tan x = -sqrt 3: two solutions per period.", chk="count_in(sin(x)**2-3*cos(x)**2,0,k*pi)", req=REQ_CNT, k=(1, 4)),
+  X(r"\tan\left(x-\frac{\pi}{4}\right)=\sqrt{3},\quad x\in(0,\pi)", "7*pi/12", "x - pi/4 = pi/3.", chk="only_in(sin(x-pi/4)-sqrt(3)*cos(x-pi/4),0,pi,True,True)"),
+  X(r"\tan x=2\sin x,\quad x\in[0,2\pi)", "4", "sin x (1/cos x - 2) = 0: sin x = 0 or cos x = 1/2.", chk="count_in(sin(x)-2*sin(x)*cos(x),0,2*pi)", req=REQ_CNT),
+)
+
+F("trigonometry_fundamentalequations-f4", REQ_SOL,
+  X(r"\cot x=1,\quad x\in(0,\pi)", "pi/4", "arccot 1 = pi/4.", chk="only_in(cos(x)-sin(x),0,pi,True,True)"),
+  X(r"\cot x=\sqrt{3},\quad x\in(0,\pi)", "pi/6", "arccot(sqrt 3) = pi/6.", chk="only_in(cos(x)-sqrt(3)*sin(x),0,pi,True,True)"),
+  X(r"\cot x=-1,\quad x\in(0,\pi)", "3*pi/4", "arccot(-1) = pi - pi/4.", chk="only_in(cos(x)+sin(x),0,pi,True,True)"),
+  X(r"\cot x=-\sqrt{3},\quad x\in(0,\pi)", "5*pi/6", "arccot(-sqrt 3) = pi - pi/6.", chk="only_in(cos(x)+sqrt(3)*sin(x),0,pi,True,True)"),
+  X(r"\cot x={a},\quad x\in(0,{k}\pi)", "{k}", "One solution in every period of length pi.", chk="count_in(cos(x)-a*sin(x),0,k*pi,True,True)", req=REQ_CNT, a=(1, 9), k=(1, 5)),
+  X(r"\cot({a}x)=0,\quad x\in(0,\pi)", "{a}", "a x = pi/2 + k pi.", chk="count_in(cos(a*x),0,pi,True,True)", req=REQ_CNT, a=(1, 9)),
+  X(r"\cot^2 x=3,\quad x\in(0,\pi)", "pi", "The solutions are pi/6 and 5pi/6.", chk="sum_in(cos(x)**2-3*sin(x)**2,0,pi,True,True)", req=REQ_SUM),
+  X(r"\cot\left(x+\frac{\pi}{6}\right)=0,\quad x\in(0,\pi)", "pi/3", "x + pi/6 = pi/2.", chk="only_in(cos(x+pi/6),0,pi,True,True)"),
+  X(r"\tan x=\cot x,\quad x\in(0,2\pi)", "4", "tan^2 x = 1.", chk="count_in(sin(x)**2-cos(x)**2,0,2*pi,True,True)", req=REQ_CNT),
+)
+
+F("trigonometry_fundamentalformula-f1", REQ_VAL,
+  V(r"\sin x=\frac{3}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "4/5", "cos x = sqrt(1 - sin^2 x), positive in the first quadrant.", "cos(asin(Rational(3,5)))"),
+  V(r"\cos x=\frac{5}{13},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin x=\,?", "12/13", "sin x = sqrt(1 - cos^2 x).", "sin(acos(Rational(5,13)))"),
+  V(r"\sin x=\frac{{a}}{{a+1}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "sqrt(2*{a}+1)/({a}+1)", "1 - a^2/(a+1)^2 = (2a+1)/(a+1)^2.", "cos(asin(Rational(a,a+1)))", a=(1, 9)),
+  V(r"\sin x=\frac{4}{5},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \cos x=\,?", "-3/5", "cos x is negative in the second quadrant.", "cos(pi-asin(Rational(4,5)))"),
+  V(r"\sin x+\cos x=\frac{1}{{a}},\qquad \sin x\cos x=\,?", "(1/{a}^2-1)/2", "Square: 1 + 2 sin x cos x = 1/a^2.", "(sin((asin(1/(a*sqrt(2)))-pi/4))*cos((asin(1/(a*sqrt(2)))-pi/4)))", a=(2, 9)),
+  V(r"\tan x={a},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "1/sqrt(1+{a}^2)", "1 + tan^2 x = 1/cos^2 x.", "cos(atan(a))", a=(1, 9)),
+  V(r"\sin x\cos x=\frac{1}{{a}},\qquad \sin^4 x+\cos^4 x=\,?", "1-2/{a}^2", "sin^4 + cos^4 = (sin^2 + cos^2)^2 - 2 sin^2 cos^2.", "(sin((asin(2/Integer(a))/2))**4+cos((asin(2/Integer(a))/2))**4)", a=(2, 9)),
+  V(r"\sin x-\cos x=\frac{1}{{a}},\qquad \sin x\cos x=\,?", "(1-1/{a}^2)/2", "Square: 1 - 2 sin x cos x = 1/a^2.", "(sin((asin(1/(a*sqrt(2)))+pi/4))*cos((asin(1/(a*sqrt(2)))+pi/4)))", a=(2, 9)),
+  V(r"\sin x\cos x=\frac{1}{{a}},\qquad \sin^6 x+\cos^6 x=\,?", "1-3/{a}^2", "u^3 + v^3 = (u+v)^3 - 3uv(u+v) with u = sin^2 x, v = cos^2 x.", "(sin((asin(2/Integer(a))/2))**6+cos((asin(2/Integer(a))/2))**6)", a=(2, 9)),
+)
+
+# ---------------------------------------------------------------- inverse functions
+F("trigonometry_inversetrigonometricfunctions-f1", REQ_VAL,
+  V(r"\arcsin\frac{1}{2}", "pi/6", "sin(pi/6) = 1/2 and pi/6 is in [-pi/2, pi/2].", "asin(Rational(1,2))"),
+  V(r"\arcsin\left(-\frac{\sqrt{2}}{2}\right)", "-pi/4", "arcsin is odd.", "asin(-sqrt(2)/2)"),
+  V(r"{a}\arcsin 1", "{a}*pi/2", "arcsin 1 = pi/2.", "a*asin(1)", a=(1, 9)),
+  V(r"\arcsin\left(\sin\frac{{a}\pi}{7}\right)", "{a}*pi/7", "a pi/7 is in [-pi/2, pi/2].", "asin(sin(a*pi/7))", a=(1, 3)),
+  V(r"\arcsin\left(\sin\frac{{a}\pi}{{a+1}}\right)", "pi/({a}+1)", "sin(pi - t) = sin t, and pi/(a+1) is in [-pi/2, pi/2].", "asin(sin(a*pi/(a+1)))", a=(1, 9)),
+  V(r"\sin\left(\arcsin\frac{1}{{a}}\right)", "1/{a}", "sin(arcsin y) = y for y in [-1, 1].", "sin(asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos\left(\arcsin\frac{1}{{a}}\right)", "sqrt({a}^2-1)/{a}", "cos(arcsin y) = sqrt(1 - y^2).", "cos(asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\arcsin\frac{1}{2}+\arcsin\left(-\frac{1}{2}\right)+\arcsin 1", "pi/2", "The first two cancel (arcsin is odd).", "asin(Rational(1,2))+asin(-Rational(1,2))+asin(1)"),
+  V(r"\tan\left(\arcsin\frac{1}{{a}}\right)", "1/sqrt({a}^2-1)", "tan = sin / cos with cos(arcsin y) = sqrt(1 - y^2).", "tan(asin(1/Integer(a)))", a=(2, 9)),
+)
+
+F("trigonometry_inversetrigonometricfunctions-f2", REQ_VAL,
+  V(r"\arccos\frac{1}{2}", "pi/3", "cos(pi/3) = 1/2 and pi/3 is in [0, pi].", "acos(Rational(1,2))"),
+  V(r"\arccos\left(-\frac{\sqrt{3}}{2}\right)", "5*pi/6", "arccos(-y) = pi - arccos y.", "acos(-sqrt(3)/2)"),
+  V(r"{a}\arccos(-1)", "{a}*pi", "arccos(-1) = pi.", "a*acos(-1)", a=(1, 9)),
+  V(r"\arccos\left(\cos\frac{{a}\pi}{7}\right)", "{a}*pi/7", "a pi/7 is in [0, pi].", "acos(cos(a*pi/7))", a=(1, 6)),
+  V(r"\arccos\left(\cos\left(-\frac{\pi}{{a}}\right)\right)", "pi/{a}", "cos is even, and pi/a is in [0, pi].", "acos(cos(-pi/a))", a=(2, 9)),
+  V(r"\arccos\left(-\frac{1}{2}\right)-\arccos\frac{1}{2}", "pi/3", "2pi/3 - pi/3.", "acos(-Rational(1,2))-acos(Rational(1,2))"),
+  V(r"\sin\left(\arccos\frac{1}{{a}}\right)", "sqrt({a}^2-1)/{a}", "sin(arccos y) = sqrt(1 - y^2).", "sin(acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\arccos\left(\cos\frac{{a+7}\pi}{7}\right)", "(7-{a})*pi/7", "For t in (pi, 2pi), arccos(cos t) = 2pi - t.", "acos(cos((a+7)*pi/7))", a=(1, 6)),
+  V(r"\arccos\frac{1}{{a}}+\arccos\left(-\frac{1}{{a}}\right)", "pi", "arccos y + arccos(-y) = pi.", "acos(1/Integer(a))+acos(-1/Integer(a))", a=(2, 9)),
+)
+
+F("trigonometry_inversetrigonometricfunctions-f3", REQ_VAL,
+  V(r"\arctan 1", "pi/4", "tan(pi/4) = 1.", "atan(1)"),
+  V(r"\arctan\left(-\sqrt{3}\right)", "-pi/3", "arctan is odd.", "atan(-sqrt(3))"),
+  V(r"{a}\arctan\frac{\sqrt{3}}{3}", "{a}*pi/6", "arctan(sqrt(3)/3) = pi/6.", "a*atan(sqrt(3)/3)", a=(1, 9)),
+  V(r"\arctan\left(\tan\frac{{a}\pi}{7}\right)", "{a}*pi/7", "a pi/7 is in (-pi/2, pi/2).", "atan(tan(a*pi/7))", a=(1, 3)),
+  V(r"\arctan\left(\tan\frac{{a+7}\pi}{7}\right)", "{a}*pi/7", "tan has period pi.", "atan(tan((a+7)*pi/7))", a=(1, 3)),
+  V(r"\tan(\arctan {a})", "{a}", "tan(arctan y) = y.", "tan(atan(a))", a=(1, 20)),
+  V(r"\arctan 1+\arctan 2+\arctan 3", "pi", "tan(arctan 2 + arctan 3) = -1.", "atan(1)+atan(2)+atan(3)"),
+  V(r"\arctan\frac{1}{2}+\arctan\frac{1}{3}", "pi/4", "tan of the sum is (1/2 + 1/3)/(1 - 1/6) = 1.", "atan(Rational(1,2))+atan(Rational(1,3))"),
+  V(r"\cos(\arctan {a})", "1/sqrt(1+{a}^2)", "1 + tan^2 = 1/cos^2.", "cos(atan(a))", a=(1, 9)),
+)
+
+F("trigonometry_inversetrigonometricfunctions-f4", REQ_VAL,
+  V(ACOT + " 1", "pi/4", "cot(pi/4) = 1.", "(pi/2-atan(1))"),
+  V(ACOT + r"(-1)", "3*pi/4", "arccot(-y) = pi - arccot y.", "(pi/2-atan(-1))"),
+  V("{a}" + ACOT + r"\sqrt{3}", "{a}*pi/6", "arccot(sqrt 3) = pi/6.", "a*(pi/2-atan(sqrt(3)))", a=(1, 9)),
+  V(ACOT + r"\left(\cot\frac{{a}\pi}{7}\right)", "{a}*pi/7", "a pi/7 is in (0, pi).", "(pi/2-atan(cot(a*pi/7)))", a=(1, 6)),
+  V(ACOT + r"\left(-\sqrt{3}\right)", "5*pi/6", "pi - pi/6.", "(pi/2-atan(-sqrt(3)))"),
+  V(r"\cot\left(" + ACOT + r" {a}\right)", "{a}", "cot(arccot y) = y.", "cot(pi/2-atan(a))", a=(1, 20)),
+  V(ACOT + "(-{a})+" + ACOT + " {a}", "pi", "arccot(-y) + arccot y = pi.", "(pi/2-atan(-a))+(pi/2-atan(a))", a=(1, 9)),
+  V(ACOT + " 2+" + ACOT + " 3", "pi/4", "arccot 2 + arccot 3 = arctan(1/2) + arctan(1/3).", "(pi/2-atan(2))+(pi/2-atan(3))"),
+  V(r"\sin\left(" + ACOT + r" {a}\right)", "1/sqrt(1+{a}^2)", "1 + cot^2 = 1/sin^2, and sin > 0 on (0, pi).", "sin(pi/2-atan(a))", a=(1, 9)),
+)
+
+F("trigonometry_inversetrigonometricfunctions-f5", REQ_VAL,
+  V(r"\arcsin\frac{1}{{a}}+\arccos\frac{1}{{a}}", "pi/2", "arcsin y + arccos y = pi/2.", "asin(1/Integer(a))+acos(1/Integer(a))", a=(2, 9)),
+  V(r"\arcsin x=\frac{\pi}{{a}},\qquad \arccos x=\,?", "pi/2-pi/{a}", "arccos x = pi/2 - arcsin x.", "acos(sin(pi/a))", a=(3, 9)),
+  V(r"{a}\left(\arcsin\frac{1}{{b}}+\arccos\frac{1}{{b}}\right)", "{a}*pi/2", "The bracket is pi/2.", "a*(asin(1/Integer(b))+acos(1/Integer(b)))", a=(1, 9), b=(2, 9)),
+  V(r"\arcsin x=2\arccos x,\qquad x=\,?", "sqrt(3)/2", "With arcsin x = pi/2 - arccos x: arccos x = pi/6.", "only_in(asin(x)-2*acos(x),-1,1,False,False)", req="Solve the equation." + NUM),
+  V(r"\arcsin x-\arccos x=\frac{\pi}{6},\qquad x=\,?", "sqrt(3)/2", "Add arcsin x + arccos x = pi/2: arcsin x = pi/3.", "only_in(asin(x)-acos(x)-pi/6,-1,1,False,False)", req="Solve the equation." + NUM),
+  V(r"\sin\left(\arcsin\frac{1}{{a}}+\arccos\frac{1}{{a}}\right)", "1", "The argument is pi/2.", "sin(asin(1/Integer(a))+acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\arcsin x={a}\arccos x,\qquad x=\,?", "cos(pi/(2*{a}+2))", "arccos x (a + 1) = pi/2.", "only_in(asin(x)-a*acos(x),-1,1,False,False)", req="Solve the equation." + NUM, a=(1, 6)),
+  V(r"\arcsin x+\arccos\frac{1}{{a}}=\frac{\pi}{2},\qquad x=\,?", "1/{a}", "arcsin x = pi/2 - arccos(1/a) = arcsin(1/a).", "only_in(asin(x)+acos(1/Integer(a))-pi/2,-1,1,False,False)", req="Solve the equation." + NUM, a=(2, 9)),
+  V(r"\arcsin\frac{{a}}{{a+1}}+\arccos\frac{{a}}{{a+1}}+\arctan 1", "3*pi/4", "pi/2 + pi/4.", "asin(Rational(a,a+1))+acos(Rational(a,a+1))+atan(1)", a=(1, 9)),
+)
+
+F("trigonometry_inversetrigonometricfunctions-f6", REQ_VAL,
+  V(r"\arctan {a}+" + ACOT + " {a}", "pi/2", "arctan y + arccot y = pi/2.", "atan(a)+(pi/2-atan(a))", a=(1, 20)),
+  V(r"\arctan x=\frac{\pi}{{a}},\qquad " + ACOT + r" x=\,?", "pi/2-pi/{a}", "arccot x = pi/2 - arctan x.", "pi/2-atan(tan(pi/a))", a=(3, 9)),
+  V(r"{a}\left(\arctan {b}+" + ACOT + r" {b}\right)", "{a}*pi/2", "The bracket is pi/2.", "a*(atan(b)+(pi/2-atan(b)))", a=(1, 9), b=(1, 9)),
+  V(r"\arctan x=2" + ACOT + r" x,\qquad x=\,?", "sqrt(3)", "arccot x = pi/6.", "only_in(atan(x)-2*(pi/2-atan(x)),-50,50,False,False)", req="Solve the equation." + NUM),
+  V(r"\arctan x-" + ACOT + r" x=0,\qquad x=\,?", "1", "arctan x = pi/4.", "only_in(atan(x)-(pi/2-atan(x)),-50,50,False,False)", req="Solve the equation." + NUM),
+  V(r"\sin\left(\arctan {a}+" + ACOT + r" {a}\right)", "1", "The argument is pi/2.", "sin(atan(a)+(pi/2-atan(a)))", a=(1, 9)),
+  V(r"\arctan x={a}" + ACOT + r" x,\qquad x=\,?", "1/tan(pi/(2*{a}+2))", "arccot x (a + 1) = pi/2.", "only_in(atan(x)-a*(pi/2-atan(x)),-200,200,False,False)", req="Solve the equation." + NUM, a=(1, 6)),
+  V(ACOT + r"(-{a})-\arctan {a}", "pi/2", "arccot(-a) = pi - arccot a = pi/2 + arctan a.", "(pi/2-atan(-a))-atan(a)", a=(1, 9)),
+  V(r"\arctan\frac{1}{{a}}+" + ACOT + r"\frac{1}{{a}}+\arcsin 1", "pi", "pi/2 + pi/2.", "atan(1/Integer(a))+(pi/2-atan(1/Integer(a)))+asin(1)", a=(1, 9)),
+)
+
+# ---------------------------------------------------------------- multiple angles
+F("trigonometry_multiangle-f1", REQ_VAL,
+  V(r"\cos x=\frac{4}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin x=\,?", "3/5", "sin x = sqrt(1 - cos^2 x) in the first quadrant.", "sin(acos(Rational(4,5)))"),
+  V(r"\cos x=\frac{12}{13},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin x=\,?", "5/13", "sin x = sqrt(1 - cos^2 x).", "sin(acos(Rational(12,13)))"),
+  V(r"\cos x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin x=\,?", "sqrt({a}^2-1)/{a}", "sin x = sqrt(1 - 1/a^2).", "sin(acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos x=-\frac{3}{5},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \sin x=\,?", "4/5", "sin x is positive in the second quadrant.", "sin(acos(-Rational(3,5)))"),
+  V(r"\tan x={a},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin x=\,?", "{a}/sqrt(1+{a}^2)", "sin x = tan x / sqrt(1 + tan^2 x).", "sin(atan(a))", a=(1, 9)),
+  V(r"\tan x=\frac{3}{4},\ x\in\left(\pi,\frac{3\pi}{2}\right),\qquad \sin x=\,?", "-3/5", "sin x is negative in the third quadrant.", "sin(pi+atan(Rational(3,4)))"),
+  V(r"\cos x=-\frac{1}{{a}},\ x\in\left(\pi,\frac{3\pi}{2}\right),\qquad \sin x=\,?", "-sqrt({a}^2-1)/{a}", "sin x is negative in the third quadrant.", "sin(2*pi-acos(-1/Integer(a)))", a=(2, 9)),
+  V(r"\tan x=-{a},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \sin x=\,?", "{a}/sqrt(1+{a}^2)", "sin x is positive in the second quadrant.", "sin(pi-atan(a))", a=(1, 9)),
+  V(r"\cos x=\frac{1}{3},\ x\in\left(\frac{3\pi}{2},2\pi\right),\qquad \sin x=\,?", "-2*sqrt(2)/3", "sin x is negative in the fourth quadrant.", "sin(2*pi-acos(Rational(1,3)))"),
+)
+
+F("trigonometry_multiangle-f2", REQ_VAL,
+  V(r"\sin x=\frac{3}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin 2x=\,?", "24/25", "sin 2x = 2 sin x cos x with cos x = 4/5.", "sin(2*asin(Rational(3,5)))"),
+  V(r"{a}\sin\frac{\pi}{12}\cos\frac{\pi}{12}", "{a}/4", "sin t cos t = sin(2t)/2 and sin(pi/6) = 1/2.", "a*sin(pi/12)*cos(pi/12)", a=(1, 9)),
+  V(r"\tan x={a},\qquad \sin 2x=\,?", "2*{a}/(1+{a}^2)", "sin 2x = 2 tan x/(1 + tan^2 x).", "sin(2*atan(a))", a=(1, 9)),
+  V(r"\sin x=\frac{1}{{a}},\qquad \sin 3x=\,?", "3/{a}-4/{a}^3", "sin 3x = 3 sin x - 4 sin^3 x.", "sin(3*asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos x=\frac{5}{13},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin 2x=\,?", "120/169", "sin x = 12/13, then sin 2x = 2 sin x cos x.", "sin(2*acos(Rational(5,13)))"),
+  V(r"\sin\frac{\pi}{8}\cos\frac{\pi}{8}", "sqrt(2)/4", "It equals sin(pi/4)/2.", "sin(pi/8)*cos(pi/8)"),
+  V(r"\sin x+\cos x=\frac{1}{{a}},\qquad \sin 2x=\,?", "1/{a}^2-1", "Square the equality.", "sin(2*(asin(1/(a*sqrt(2)))-pi/4))", a=(2, 9)),
+  V(r"\tan x=\frac{1}{{a}},\qquad \sin 2x=\,?", "2*{a}/({a}^2+1)", "sin 2x = 2 tan x/(1 + tan^2 x).", "sin(2*atan(1/Integer(a)))", a=(1, 9)),
+  V(r"\sin x=\frac{1}{3},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \sin 2x=\,?", "-4*sqrt(2)/9", "cos x = -2 sqrt(2)/3 in the second quadrant.", "sin(2*(pi-asin(Rational(1,3))))"),
+)
+
+F("trigonometry_multiangle-f3", REQ_VAL,
+  V(r"\sin x=\frac{3}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "4/5", "cos x = sqrt(1 - sin^2 x) in the first quadrant.", "cos(asin(Rational(3,5)))"),
+  V(r"\sin x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "sqrt({a}^2-1)/{a}", "cos x = sqrt(1 - 1/a^2).", "cos(asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\sin x=\frac{5}{13},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \cos x=\,?", "-12/13", "cos x is negative in the second quadrant.", "cos(pi-asin(Rational(5,13)))"),
+  V(r"\tan x={a},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "1/sqrt(1+{a}^2)", "cos x = 1/sqrt(1 + tan^2 x).", "cos(atan(a))", a=(1, 9)),
+  V(r"\tan x=-{a},\ x\in\left(\frac{\pi}{2},\pi\right),\qquad \cos x=\,?", "-1/sqrt(1+{a}^2)", "cos x is negative in the second quadrant.", "cos(pi-atan(a))", a=(1, 9)),
+  V(r"\sin x=-\frac{4}{5},\ x\in\left(\pi,\frac{3\pi}{2}\right),\qquad \cos x=\,?", "-3/5", "cos x is negative in the third quadrant.", "cos(pi+asin(Rational(4,5)))"),
+  V(r"\tan x=\frac{3}{4},\ x\in\left(\pi,\frac{3\pi}{2}\right),\qquad \cos x=\,?", "-4/5", "cos x is negative in the third quadrant.", "cos(pi+atan(Rational(3,4)))"),
+  V(r"\sin x=-\frac{1}{{a}},\ x\in\left(\frac{3\pi}{2},2\pi\right),\qquad \cos x=\,?", "sqrt({a}^2-1)/{a}", "cos x is positive in the fourth quadrant.", "cos(2*pi-asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cot x={a},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "{a}/sqrt(1+{a}^2)", "cos x = cot x * sin x and 1/sin^2 x = 1 + cot^2 x.", "cos(pi/2-atan(a))", a=(1, 9)),
+)
+
+F("trigonometry_multiangle-f4", REQ_VAL,
+  V(r"\sin x=\frac{1}{{a}},\qquad \cos 2x=\,?", "1-2/{a}^2", "cos 2x = 1 - 2 sin^2 x.", "cos(2*asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos x=\frac{1}{{a}},\qquad \cos 2x=\,?", "2/{a}^2-1", "cos 2x = 2 cos^2 x - 1.", "cos(2*acos(1/Integer(a)))", a=(2, 9)),
+  V(r"{a}\left(\cos^2\frac{\pi}{8}-\sin^2\frac{\pi}{8}\right)", "{a}*sqrt(2)/2", "The bracket is cos(pi/4).", "a*(cos(pi/8)**2-sin(pi/8)**2)", a=(1, 9)),
+  V(r"\tan x={a},\qquad \cos 2x=\,?", "(1-{a}^2)/(1+{a}^2)", "cos 2x = (1 - tan^2 x)/(1 + tan^2 x).", "cos(2*atan(a))", a=(1, 9)),
+  V(r"\cos x=\frac{1}{{a}},\qquad \cos 3x=\,?", "4/{a}^3-3/{a}", "cos 3x = 4 cos^3 x - 3 cos x.", "cos(3*acos(1/Integer(a)))", a=(2, 9)),
+  V(r"2\cos^2\frac{\pi}{12}-1", "sqrt(3)/2", "It equals cos(pi/6).", "2*cos(pi/12)**2-1"),
+  V(r"\tan x=\frac{1}{{a}},\qquad \cos 2x=\,?", "({a}^2-1)/({a}^2+1)", "cos 2x = (1 - tan^2 x)/(1 + tan^2 x).", "cos(2*atan(1/Integer(a)))", a=(1, 9)),
+  V(r"\cos 2x=\frac{1}{{a}},\qquad \sin^2 x=\,?", "({a}-1)/(2*{a})", "sin^2 x = (1 - cos 2x)/2.", "sin(acos(1/Integer(a))/2)**2", a=(2, 9)),
+  V(r"\cos 2x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos x=\,?", "sqrt(({a}+1)/(2*{a}))", "cos^2 x = (1 + cos 2x)/2.", "cos(acos(1/Integer(a))/2)", a=(2, 9)),
+)
+
+F("trigonometry_multiangle-f5", REQ_VAL,
+  V(r"\tan x=\frac{1}{{a}},\qquad \tan 2x=\,?", "2*{a}/({a}^2-1)", "tan 2x = 2 tan x/(1 - tan^2 x).", "tan(2*atan(1/Integer(a)))", a=(2, 9)),
+  V(r"\tan x={a},\qquad \tan 2x=\,?", "2*{a}/(1-{a}^2)", "tan 2x = 2 tan x/(1 - tan^2 x).", "tan(2*atan(a))", a=(2, 9)),
+  V(r"\frac{2\tan\frac{\pi}{8}}{1-\tan^2\frac{\pi}{8}}", "1", "It equals tan(pi/4).", "2*tan(pi/8)/(1-tan(pi/8)**2)"),
+  V(r"\tan 2x=\frac{4}{3},\ x\in\left(0,\frac{\pi}{4}\right),\qquad \tan x=\,?", "1/2", "Solve 2t/(1 - t^2) = 4/3 for t in (0, 1).", "tan(atan(Rational(4,3))/2)"),
+  V(r"\sin x=\frac{3}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \tan 2x=\,?", "24/7", "tan x = 3/4.", "tan(2*asin(Rational(3,5)))"),
+  V(r"\cos x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \tan 2x=\,?", "2*sqrt({a}^2-1)/(2-{a}^2)", "tan x = sqrt(a^2 - 1).", "tan(2*acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\tan\left(2\arctan\frac{1}{{a}}\right)", "2*{a}/({a}^2-1)", "Use tan 2t with tan t = 1/a.", "tan(2*atan(1/Integer(a)))", a=(2, 9)),
+  V(r"\tan x=\frac{1}{2},\qquad \tan 4x=\,?", "-24/7", "Apply the formula twice: tan 2x = 4/3.", "tan(4*atan(Rational(1,2)))"),
+  V(r"\tan\frac{\pi}{12}", "2-sqrt(3)", "Solve 2t/(1 - t^2) = tan(pi/6) = 1/sqrt(3) for t in (0, 1).", "tan(pi/12)"),
+)
+
+F("trigonometry_multiangle-f6", REQ_VAL,
+  V(r"\cot x={a},\qquad \cot 2x=\,?", "({a}^2-1)/(2*{a})", "cot 2x = (cot^2 x - 1)/(2 cot x).", "cot(2*(pi/2-atan(a)))", a=(2, 9)),
+  V(r"\cot x=\frac{1}{{a}},\qquad \cot 2x=\,?", "(1-{a}^2)/(2*{a})", "cot 2x = (cot^2 x - 1)/(2 cot x).", "cot(2*(pi/2-atan(1/Integer(a))))", a=(2, 9)),
+  V(r"\frac{\cot^2\frac{\pi}{8}-1}{2\cot\frac{\pi}{8}}", "1", "It equals cot(pi/4).", "(cot(pi/8)**2-1)/(2*cot(pi/8))"),
+  V(r"\tan x={a},\qquad \cot 2x=\,?", "(1-{a}^2)/(2*{a})", "cot x = 1/a.", "cot(2*atan(a))", a=(2, 9)),
+  V(r"\sin x=\frac{3}{5},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cot 2x=\,?", "7/24", "cot x = 4/3.", "cot(2*asin(Rational(3,5)))"),
+  V(r"\cot x=\sqrt{3},\qquad \cot 2x=\,?", "sqrt(3)/3", "2x = pi/3 (mod pi).", "cot(2*(pi/2-atan(sqrt(3))))"),
+  V(r"\cot 2x={a},\ x\in\left(0,\frac{\pi}{4}\right),\qquad \cot x=\,?", "{a}+sqrt({a}^2+1)", "Solve c^2 - 2a c - 1 = 0 for c > 1.", "cot((pi/2-atan(a))/2)", a=(1, 9)),
+  V(r"\cot\frac{\pi}{8}-\tan\frac{\pi}{8}", "2", "cot t - tan t = 2 cot 2t.", "cot(pi/8)-tan(pi/8)"),
+  V(r"\cot x={a},\qquad \cot 4x=\,?", "(((({a}^2-1)/(2*{a}))^2-1)/(2*(({a}^2-1)/(2*{a}))))", "Apply the formula twice.", "cot(4*(pi/2-atan(a)))", a=(2, 9)),
+)
+
+# ---------------------------------------------------------------- parity, periodicity, reduction
+F("trigonometry_parity-f1", REQ_VAL,
+  V(r"{a}\sin\left(-\frac{\pi}{6}\right)", "-{a}/2", "sin is odd.", "a*sin(-pi/6)", a=(1, 9)),
+  V(r"{a}\sin\left(-\frac{\pi}{2}\right)", "-{a}", "sin(-pi/2) = -1.", "a*sin(-pi/2)", a=(1, 9)),
+  V(r"\sin\left(\frac{\pi}{6}+{2*a}\pi\right)", "1/2", "sin has period 2pi.", "sin(pi/6+2*a*pi)", a=(1, 9)),
+  V(r"\sin\left(-\frac{{a}\pi}{2}\right)", "-sin({a}*pi/2)", "sin is odd; sin(a pi/2) is 0, 1 or -1.", "sin(-a*pi/2)", a=(1, 9)),
+  V(r"f(x)=\sin x+x^3,\qquad f(-{a})+f({a})=\,?", "0", "f is odd.", "sin(-a)+(-a)**3+sin(a)+a**3", a=(1, 9)),
+  V(r"\sin\frac{{4*a+1}\pi}{2}", "1", "Remove the multiples of 2pi.", "sin((4*a+1)*pi/2)", a=(1, 9)),
+  V(r"\sin\left(-\frac{{12*a+1}\pi}{6}\right)", "-1/2", "sin is odd and 2pi-periodic.", "sin(-(12*a+1)*pi/6)", a=(1, 9)),
+  V(r"f(x)=\sin {a}x+x,\qquad f\left(-\frac{\pi}{{2*a}}\right)=\,?", "-1-pi/(2*{a})", "f is odd: f(-t) = -f(t).", "sin(-pi/2)-pi/(2*a)", a=(1, 9)),
+  V(r"\sum_{j=-{a}}^{{a}}\sin j", "0", "The terms for j and -j cancel.", "summation(sin(t),(t,-a,a))", a=(1, 9)),
+)
+
+F("trigonometry_parity-f2", REQ_VAL,
+  V(r"{a}\cos\left(-\frac{\pi}{3}\right)", "{a}/2", "cos is even: cos(-t) = cos t.", "a*cos(-pi/3)", a=(1, 9)),
+  V(r"{a}\cos(-\pi)", "-{a}", "cos(-pi) = cos(pi) = -1.", "a*cos(-pi)", a=(1, 9)),
+  V(r"\cos\left(\frac{\pi}{3}+{2*a}\pi\right)", "1/2", "cos has period 2pi.", "cos(pi/3+2*a*pi)", a=(1, 9)),
+  V(r"\cos\left(-\frac{\pi}{4}\right)+\cos\frac{\pi}{4}", "sqrt(2)", "cos is even.", "cos(-pi/4)+cos(pi/4)"),
+  V(r"f(x)=\cos x+x^2,\qquad f(-{a})-f({a})=\,?", "0", "f is even.", "cos(-a)+a**2-cos(a)-a**2", a=(1, 9)),
+  V(r"\cos({2*a}\pi)+\cos({2*a+1}\pi)", "0", "cos(2a pi) = 1 and cos((2a+1) pi) = -1.", "cos(2*a*pi)+cos((2*a+1)*pi)", a=(1, 9)),
+  V(r"\cos\left(-\frac{{6*a+1}\pi}{3}\right)", "1/2", "cos is even and 2pi-periodic.", "cos(-(6*a+1)*pi/3)", a=(1, 9)),
+  V(r"\sum_{j=1}^{{a}}\cos(2j\pi)", "{a}", "Each term equals 1.", "summation(cos(2*t*pi),(t,1,a))", a=(1, 20)),
+  V(r"\cos\left(-\frac{{12*a+11}\pi}{6}\right)", "sqrt(3)/2", "cos is even; remove the multiples of 2pi: cos(11pi/6).", "cos(-(12*a+11)*pi/6)", a=(1, 9)),
+)
+
+F("trigonometry_parity-f3", REQ_VAL,
+  V(r"{a}\tan\left(-\frac{\pi}{4}\right)", "-{a}", "tan is odd.", "a*tan(-pi/4)", a=(1, 9)),
+  V(r"\tan\left(\frac{\pi}{4}+{a}\pi\right)", "1", "tan has period pi.", "tan(pi/4+a*pi)", a=(1, 9)),
+  V(r"\tan\left(-\frac{\pi}{3}\right)", "-sqrt(3)", "tan is odd.", "tan(-pi/3)"),
+  V(r"\tan\left(\frac{\pi}{6}+{a}\pi\right)", "sqrt(3)/3", "tan has period pi.", "tan(pi/6+a*pi)", a=(1, 9)),
+  V(r"\tan\left(-\frac{{4*a+1}\pi}{4}\right)", "-1", "tan is odd and pi-periodic.", "tan(-(4*a+1)*pi/4)", a=(1, 9)),
+  V(r"\tan\frac{{3*a+1}\pi}{3}", "sqrt(3)", "Remove the multiples of pi.", "tan((3*a+1)*pi/3)", a=(1, 9)),
+  V(r"\sum_{j=-{a}}^{{a}}\tan\frac{j\pi}{8}", "0", "The terms for j and -j cancel.", "summation(tan(t*pi/8),(t,-a,a))", a=(1, 3)),
+  V(r"\tan\frac{{6*a-1}\pi}{6}", "-sqrt(3)/3", "Remove the multiples of pi: tan(-pi/6).", "tan((6*a-1)*pi/6)", a=(1, 9)),
+  V(r"\tan\left(-\frac{\pi}{12}\right)", "sqrt(3)-2", "tan(pi/12) = 2 - sqrt(3) and tan is odd.", "tan(-pi/12)"),
+)
+
+F("trigonometry_parity-f4", REQ_VAL,
+  V(r"{a}\cot\left(-\frac{\pi}{4}\right)", "-{a}", "cot is odd.", "a*cot(-pi/4)", a=(1, 9)),
+  V(r"\cot\left(\frac{\pi}{4}+{a}\pi\right)", "1", "cot has period pi.", "cot(pi/4+a*pi)", a=(1, 9)),
+  V(r"\cot\left(-\frac{\pi}{6}\right)", "-sqrt(3)", "cot is odd.", "cot(-pi/6)"),
+  V(r"\cot\left(\frac{\pi}{3}+{a}\pi\right)", "sqrt(3)/3", "cot has period pi.", "cot(pi/3+a*pi)", a=(1, 9)),
+  V(r"\cot\left(-\frac{{4*a+1}\pi}{4}\right)", "-1", "cot is odd and pi-periodic.", "cot(-(4*a+1)*pi/4)", a=(1, 9)),
+  V(r"\cot\frac{{2*a+1}\pi}{2}", "0", "cot(pi/2 + k pi) = 0.", "cos((2*a+1)*pi/2)/sin((2*a+1)*pi/2)", a=(1, 9)),
+  V(r"\cot\frac{{6*a-1}\pi}{6}", "-sqrt(3)", "Remove the multiples of pi: cot(-pi/6).", "cot((6*a-1)*pi/6)", a=(1, 9)),
+  V(r"\sum_{j=1}^{{a}}\left(\cot\frac{j\pi}{7}+\cot\left(-\frac{j\pi}{7}\right)\right)", "0", "Each bracket is 0 because cot is odd.", "summation(cot(t*pi/7)+cot(-t*pi/7),(t,1,a))", a=(1, 6)),
+  V(r"\cot\left(-\frac{\pi}{12}\right)", "-2-sqrt(3)", "cot(pi/12) = 2 + sqrt(3) and cot is odd.", "cot(-pi/12)"),
+)
+
+F("trigonometry_periodicity-f1", REQ_VAL,
+  V(r"\sin\left({2*a}\pi+\frac{\pi}{4}\right)", "sqrt(2)/2", "sin(2k pi + t) = sin t.", "sin(2*a*pi+pi/4)", a=(1, 9)),
+  V(r"\sin\left({2*a}\pi+\frac{\pi}{2}\right)", "1", "sin(2k pi + t) = sin t.", "sin(2*a*pi+pi/2)", a=(1, 9)),
+  V(r"\sin\frac{{8*a+1}\pi}{4}", "sqrt(2)/2", "(8a+1)pi/4 = 2a pi + pi/4.", "sin((8*a+1)*pi/4)", a=(1, 9)),
+  V(r"\sin\frac{{6*a+1}\pi}{3}", "sqrt(3)/2", "(6a+1)pi/3 = 2a pi + pi/3.", "sin((6*a+1)*pi/3)", a=(1, 9)),
+  V(r"\sin {360*a+30}^\circ", "1/2", "Remove full turns of 360 degrees.", "sin(deg(360*a+30))", a=(1, 9)),
+  V(r"\sin\frac{{12*a+7}\pi}{6}", "-1/2", "Remove 2a pi: sin(7pi/6).", "sin((12*a+7)*pi/6)", a=(1, 9)),
+  V(r"\sin\frac{{12*a+11}\pi}{6}", "-1/2", "Remove 2a pi: sin(11pi/6).", "sin((12*a+11)*pi/6)", a=(1, 9)),
+  V(r"f(x)=\sin({a}x)", "2*pi/{a}", "sin(ax) has period 2pi/a.", "periodicity(sin(a*x),x)", req=REQ_PER, a=(1, 9)),
+  V(r"f(x)=\sin\frac{x}{{a}}", "2*{a}*pi", "sin(x/a) has period 2a pi.", "periodicity(sin(x/a),x)", req=REQ_PER, a=(1, 9)),
+)
+
+F("trigonometry_periodicity-f2", REQ_VAL,
+  V(r"\cos\left({2*a}\pi+\frac{\pi}{4}\right)", "sqrt(2)/2", "cos(2k pi + t) = cos t.", "cos(2*a*pi+pi/4)", a=(1, 9)),
+  V(r"\cos({2*a}\pi)", "1", "cos(2k pi) = 1.", "cos(2*a*pi)", a=(1, 9)),
+  V(r"\cos\frac{{6*a+1}\pi}{3}", "1/2", "(6a+1)pi/3 = 2a pi + pi/3.", "cos((6*a+1)*pi/3)", a=(1, 9)),
+  V(r"\cos {360*a+60}^\circ", "1/2", "Remove full turns of 360 degrees.", "cos(deg(360*a+60))", a=(1, 9)),
+  V(r"\cos\frac{{4*a+3}\pi}{2}", "0", "Remove 2a pi: cos(3pi/2).", "cos((4*a+3)*pi/2)", a=(1, 9)),
+  V(r"\cos\frac{{12*a+5}\pi}{6}", "-sqrt(3)/2", "Remove 2a pi: cos(5pi/6).", "cos((12*a+5)*pi/6)", a=(1, 9)),
+  V(r"\cos\frac{{8*a+7}\pi}{4}", "sqrt(2)/2", "Remove 2a pi: cos(7pi/4).", "cos((8*a+7)*pi/4)", a=(1, 9)),
+  V(r"f(x)=\cos({a}x)", "2*pi/{a}", "cos(ax) has period 2pi/a.", "periodicity(cos(a*x),x)", req=REQ_PER, a=(1, 9)),
+  V(r"f(x)=\cos^2({a}x)", "pi/{a}", "cos^2 t = (1 + cos 2t)/2.", "periodicity(cos(2*a*x),x)", req=REQ_PER, a=(1, 9)),
+)
+
+F("trigonometry_periodicity-f3", REQ_VAL,
+  V(r"\tan {180*a+45}^\circ", "1", "tan has period 180 degrees.", "tan(deg(180*a+45))", a=(1, 9)),
+  V(r"\tan\frac{{4*a+1}\pi}{4}", "1", "(4a+1)pi/4 = a pi + pi/4.", "tan((4*a+1)*pi/4)", a=(1, 9)),
+  V(r"\tan\frac{{6*a+1}\pi}{6}", "sqrt(3)/3", "(6a+1)pi/6 = a pi + pi/6.", "tan((6*a+1)*pi/6)", a=(1, 9)),
+  V(r"\tan {180*a+60}^\circ", "sqrt(3)", "tan has period 180 degrees.", "tan(deg(180*a+60))", a=(1, 9)),
+  V(r"\tan\frac{{3*a+2}\pi}{3}", "-sqrt(3)", "Remove a pi: tan(2pi/3).", "tan((3*a+2)*pi/3)", a=(1, 9)),
+  V(r"\tan\frac{{4*a+3}\pi}{4}", "-1", "Remove a pi: tan(3pi/4).", "tan((4*a+3)*pi/4)", a=(1, 9)),
+  V(r"f(x)=\tan({a}x)", "pi/{a}", "tan(ax) has period pi/a.", "periodicity(tan(a*x),x)", req=REQ_PER, a=(1, 9)),
+  V(r"f(x)=\tan\frac{x}{{a}}", "{a}*pi", "tan(x/a) has period a pi.", "periodicity(tan(x/a),x)", req=REQ_PER, a=(1, 9)),
+  V(r"\tan\frac{{12*a+5}\pi}{12}", "2+sqrt(3)", "Remove a pi: tan(5pi/12) = tan 75 degrees.", "tan((12*a+5)*pi/12)", a=(1, 9)),
+)
+
+F("trigonometry_periodicity-f4", REQ_VAL,
+  V(r"\cot {180*a+45}^\circ", "1", "cot has period 180 degrees.", "cot(deg(180*a+45))", a=(1, 9)),
+  V(r"\cot\frac{{4*a+3}\pi}{4}", "-1", "Remove a pi: cot(3pi/4).", "cot((4*a+3)*pi/4)", a=(1, 9)),
+  V(r"\cot\frac{{6*a+1}\pi}{6}", "sqrt(3)", "Remove a pi: cot(pi/6).", "cot((6*a+1)*pi/6)", a=(1, 9)),
+  V(r"\cot {180*a+30}^\circ", "sqrt(3)", "cot has period 180 degrees.", "cot(deg(180*a+30))", a=(1, 9)),
+  V(r"\cot\frac{{3*a+2}\pi}{3}", "-sqrt(3)/3", "Remove a pi: cot(2pi/3).", "cot((3*a+2)*pi/3)", a=(1, 9)),
+  V(r"\cot\frac{{2*a+1}\pi}{2}", "0", "cot(pi/2) = 0.", "cos((2*a+1)*pi/2)/sin((2*a+1)*pi/2)", a=(1, 9)),
+  V(r"f(x)=\cot({a}x)", "pi/{a}", "cot(ax) has period pi/a.", "periodicity(cot(a*x),x)", req=REQ_PER, a=(1, 9)),
+  V(r"f(x)=\cot\frac{x}{{a}}", "{a}*pi", "cot(x/a) has period a pi.", "periodicity(cot(x/a),x)", req=REQ_PER, a=(1, 9)),
+  V(r"\cot\frac{{12*a+1}\pi}{12}", "2+sqrt(3)", "Remove a pi: cot(pi/12) = cot 15 degrees.", "cot((12*a+1)*pi/12)", a=(1, 9)),
+)
+
+F("trigonometry_referenceangle-f1", REQ_VAL,
+  V(r"\sin\frac{5\pi}{6}", "1/2", "sin(pi - t) = sin t.", "sin(5*pi/6)"),
+  V(r"\sin\frac{7\pi}{6}", "-1/2", "sin(pi + t) = -sin t.", "sin(7*pi/6)"),
+  V(r"\sin\frac{5\pi}{3}", "-sqrt(3)/2", "sin(2pi - t) = -sin t.", "sin(5*pi/3)"),
+  V(r"\sin x=\frac{1}{{a}},\qquad \sin(\pi-x)=\,?", "1/{a}", "sin(pi - x) = sin x.", "sin(pi-asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos x=\frac{1}{{a}},\qquad \sin\left(\frac{\pi}{2}-x\right)=\,?", "1/{a}", "sin(pi/2 - x) = cos x.", "sin(pi/2-acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\sin 120^\circ\cdot\sin 240^\circ", "-3/4", "sin 120 = sin 60 and sin 240 = -sin 60.", "sin(deg(120))*sin(deg(240))"),
+  V(r"\sin\frac{11\pi}{6}+\sin\frac{2\pi}{3}", "(sqrt(3)-1)/2", "-sin(pi/6) + sin(pi/3).", "sin(11*pi/6)+sin(2*pi/3)"),
+  V(r"\sin x=\frac{1}{{a}},\qquad \sin(\pi+x)+\sin(2\pi-x)=\,?", "-2/{a}", "Both terms equal -sin x.", "sin(pi+asin(1/Integer(a)))+sin(2*pi-asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\sin^2 100^\circ+\sin^2 10^\circ", "1", "sin 100 = cos 10.", "sin(deg(100))**2+sin(deg(10))**2"),
+)
+
+F("trigonometry_referenceangle-f2", REQ_VAL,
+  V(r"\cos\frac{5\pi}{6}", "-sqrt(3)/2", "cos(pi - t) = -cos t.", "cos(5*pi/6)"),
+  V(r"\cos\frac{4\pi}{3}", "-1/2", "cos(pi + t) = -cos t.", "cos(4*pi/3)"),
+  V(r"\cos\frac{7\pi}{4}", "sqrt(2)/2", "cos(2pi - t) = cos t.", "cos(7*pi/4)"),
+  V(r"\cos x=\frac{1}{{a}},\qquad \cos(\pi-x)=\,?", "-1/{a}", "cos(pi - x) = -cos x.", "cos(pi-acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\sin x=\frac{1}{{a}},\qquad \cos\left(\frac{\pi}{2}-x\right)=\,?", "1/{a}", "cos(pi/2 - x) = sin x.", "cos(pi/2-asin(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos 120^\circ\cdot\cos 300^\circ", "-1/4", "cos 120 = -1/2 and cos 300 = 1/2.", "cos(deg(120))*cos(deg(300))"),
+  V(r"\cos\frac{5\pi}{4}+\cos\frac{\pi}{4}+\cos\frac{2\pi}{3}", "-1/2", "The first two cancel.", "cos(5*pi/4)+cos(pi/4)+cos(2*pi/3)"),
+  V(r"\cos x=\frac{1}{{a}},\qquad \cos(\pi+x)-\cos(2\pi-x)=\,?", "-2/{a}", "cos(pi + x) = -cos x and cos(2pi - x) = cos x.", "cos(pi+acos(1/Integer(a)))-cos(2*pi-acos(1/Integer(a)))", a=(2, 9)),
+  V(r"\cos^2 20^\circ+\cos^2 70^\circ", "1", "cos 70 = sin 20.", "cos(deg(20))**2+cos(deg(70))**2"),
+)
+
+F("trigonometry_referenceangle-f3", REQ_VAL,
+  V(r"\tan\frac{3\pi}{4}", "-1", "tan(pi - t) = -tan t.", "tan(3*pi/4)"),
+  V(r"\tan\frac{5\pi}{4}", "1", "tan(pi + t) = tan t.", "tan(5*pi/4)"),
+  V(r"\tan\frac{2\pi}{3}", "-sqrt(3)", "tan(pi - pi/3) = -tan(pi/3).", "tan(2*pi/3)"),
+  V(r"\tan x={a},\qquad \tan(\pi-x)=\,?", "-{a}", "tan(pi - x) = -tan x.", "tan(pi-atan(a))", a=(1, 9)),
+  V(r"\tan x={a},\qquad \tan\left(\frac{\pi}{2}-x\right)=\,?", "1/{a}", "tan(pi/2 - x) = cot x.", "tan(pi/2-atan(a))", a=(1, 9)),
+  V(r"\tan 150^\circ\cdot\tan 300^\circ", "1", "tan 150 = -1/sqrt(3) and tan 300 = -sqrt(3).", "tan(deg(150))*tan(deg(300))"),
+  V(r"\tan\frac{7\pi}{6}+\tan\frac{5\pi}{3}", "-2/sqrt(3)", "tan(pi/6) - tan(pi/3).", "tan(7*pi/6)+tan(5*pi/3)"),
+  V(r"\tan x={a},\qquad \tan(\pi+x)\cdot\tan(2\pi-x)=\,?", "-{a}^2", "tan(pi + x) = tan x and tan(2pi - x) = -tan x.", "tan(pi+atan(a))*tan(2*pi-atan(a))", a=(1, 9)),
+  V(r"{a}\tan 1^\circ\cdot\tan 89^\circ", "{a}", "tan 89 = cot 1.", "a*tan(deg(1))*tan(deg(89))", a=(1, 9)),
+)
+
+F("trigonometry_referenceangle-f4", REQ_VAL,
+  V(r"\cot\frac{3\pi}{4}", "-1", "cot(pi - t) = -cot t.", "cot(3*pi/4)"),
+  V(r"\cot\frac{7\pi}{6}", "sqrt(3)", "cot(pi + t) = cot t.", "cot(7*pi/6)"),
+  V(r"\cot\frac{5\pi}{3}", "-sqrt(3)/3", "cot(2pi - t) = -cot t.", "cot(5*pi/3)"),
+  V(r"\cot x={a},\qquad \cot(\pi-x)=\,?", "-{a}", "cot(pi - x) = -cot x.", "cot(pi-(pi/2-atan(a)))", a=(1, 9)),
+  V(r"\tan x={a},\qquad \cot\left(\frac{\pi}{2}-x\right)=\,?", "{a}", "cot(pi/2 - x) = tan x.", "cot(pi/2-atan(a))", a=(1, 9)),
+  V(r"\cot 135^\circ\cdot\cot 225^\circ", "-1", "cot 135 = -1 and cot 225 = 1.", "cot(deg(135))*cot(deg(225))"),
+  V(r"\cot\frac{5\pi}{6}+\cot\frac{4\pi}{3}", "-2/sqrt(3)", "-cot(pi/6) + cot(pi/3).", "cot(5*pi/6)+cot(4*pi/3)"),
+  V(r"\cot x={a},\qquad \cot(\pi+x)\cdot\cot(2\pi-x)=\,?", "-{a}^2", "cot(pi + x) = cot x and cot(2pi - x) = -cot x.", "(cot(pi+(pi/2-atan(a)))*cot(2*pi-(pi/2-atan(a))))", a=(1, 9)),
+  V(r"{a}\cot 10^\circ\cdot\cot 80^\circ", "{a}", "cot 80 = tan 10.", "a*cot(deg(10))*cot(deg(80))", a=(1, 9)),
+)
+
+# ---------------------------------------------------------------- sums and products
+F("trigonometry_sums-f1", REQ_VAL,
+  V(r"\sin 75^\circ", "(sqrt(6)+sqrt(2))/4", "75 = 45 + 30.", "sin(deg(75))"),
+  V(r"\sin 15^\circ", "(sqrt(6)-sqrt(2))/4", "15 = 45 - 30.", "sin(deg(15))"),
+  V(r"\sin 20^\circ\cos 10^\circ+\cos 20^\circ\sin 10^\circ", "1/2", "It equals sin(20 + 10).", "sin(deg(20))*cos(deg(10))+cos(deg(20))*sin(deg(10))"),
+  V(r"\sin x=\frac{3}{5},\ \cos y=\frac{5}{13},\ x,y\in\left(0,\frac{\pi}{2}\right),\qquad \sin(x+y)=\,?", "63/65", "cos x = 4/5, sin y = 12/13.", "sin(asin(Rational(3,5))+acos(Rational(5,13)))"),
+  V(r"\sin 50^\circ\cos 20^\circ-\cos 50^\circ\sin 20^\circ", "1/2", "It equals sin(50 - 20).", "sin(deg(50))*cos(deg(20))-cos(deg(50))*sin(deg(20))"),
+  V(r"\sin x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \sin\left(x+\frac{\pi}{6}\right)=\,?", "sqrt(3)/(2*{a})+sqrt(1-1/{a}^2)/2", "sin x cos(pi/6) + cos x sin(pi/6).", "sin(asin(1/Integer(a))+pi/6)", a=(2, 9)),
+  V(r"\sin x=\frac{4}{5},\ \sin y=\frac{12}{13},\ x,y\in\left(0,\frac{\pi}{2}\right),\qquad \sin(x-y)=\,?", "-16/65", "cos x = 3/5, cos y = 5/13.", "sin(asin(Rational(4,5))-asin(Rational(12,13)))"),
+  V(r"\sin\left(\arcsin\frac{3}{5}+\arcsin\frac{5}{13}\right)", "56/65", "cos(arcsin(3/5)) = 4/5 and cos(arcsin(5/13)) = 12/13.", "sin(asin(Rational(3,5))+asin(Rational(5,13)))"),
+  V(r"\sin 105^\circ-\sin 15^\circ", "sqrt(2)/2", "Write 105 = 60 + 45 and 15 = 60 - 45.", "sin(deg(105))-sin(deg(15))"),
+)
+
+F("trigonometry_sums-f2", REQ_VAL,
+  V(r"\cos 75^\circ", "(sqrt(6)-sqrt(2))/4", "75 = 45 + 30.", "cos(deg(75))"),
+  V(r"\cos 15^\circ", "(sqrt(6)+sqrt(2))/4", "15 = 45 - 30.", "cos(deg(15))"),
+  V(r"\cos 50^\circ\cos 10^\circ-\sin 50^\circ\sin 10^\circ", "1/2", "It equals cos(50 + 10).", "cos(deg(50))*cos(deg(10))-sin(deg(50))*sin(deg(10))"),
+  V(r"\sin x=\frac{3}{5},\ \cos y=\frac{5}{13},\ x,y\in\left(0,\frac{\pi}{2}\right),\qquad \cos(x+y)=\,?", "-16/65", "cos x = 4/5, sin y = 12/13.", "cos(asin(Rational(3,5))+acos(Rational(5,13)))"),
+  V(r"\cos\frac{5\pi}{12}\cos\frac{\pi}{12}+\sin\frac{5\pi}{12}\sin\frac{\pi}{12}", "1/2", "It equals cos(5pi/12 - pi/12).", "cos(5*pi/12)*cos(pi/12)+sin(5*pi/12)*sin(pi/12)"),
+  V(r"\cos x=\frac{1}{{a}},\ x\in\left(0,\frac{\pi}{2}\right),\qquad \cos\left(x-\frac{\pi}{3}\right)=\,?", "1/(2*{a})+sqrt(3)*sqrt(1-1/{a}^2)/2", "cos x cos(pi/3) + sin x sin(pi/3).", "cos(acos(1/Integer(a))-pi/3)", a=(2, 9)),
+  V(r"\cos\left(\arccos\frac{4}{5}-\arcsin\frac{5}{13}\right)", "63/65", "cos(a - b) = cos a cos b + sin a sin b.", "cos(acos(Rational(4,5))-asin(Rational(5,13)))"),
+  V(r"\cos^2 75^\circ-\sin^2 15^\circ", "0", "cos 75 = sin 15.", "cos(deg(75))**2-sin(deg(15))**2"),
+  V(r"\cos 105^\circ+\cos 15^\circ", "sqrt(2)/2", "Write 105 = 60 + 45 and 15 = 60 - 45.", "cos(deg(105))+cos(deg(15))"),
+)
+
+F("trigonometry_sums-f3", REQ_VAL,
+  V(r"\tan 75^\circ", "2+sqrt(3)", "tan(45 + 30).", "tan(deg(75))"),
+  V(r"\tan 15^\circ", "2-sqrt(3)", "tan(45 - 30).", "tan(deg(15))"),
+  V(r"\frac{\tan 20^\circ+\tan 25^\circ}{1-\tan 20^\circ\tan 25^\circ}", "1", "It equals tan 45.", "(tan(deg(20))+tan(deg(25)))/(1-tan(deg(20))*tan(deg(25)))"),
+  V(r"\tan x={a},\ \tan y={b},\qquad \tan(x+y)=\,?", "({a}+{b})/(1-{a}*{b})", "tan(x + y) = (tan x + tan y)/(1 - tan x tan y).", "tan(atan(a)+atan(b))", a=(2, 9), b=(2, 9)),
+  V(r"\tan x={a},\ \tan y={b},\qquad \tan(x-y)=\,?", "({a}-{b})/(1+{a}*{b})", "tan(x - y) = (tan x - tan y)/(1 + tan x tan y).", "tan(atan(a)-atan(b))", a=(1, 9), b=(1, 9)),
+  V(r"\left(1+\tan 20^\circ\right)\left(1+\tan 25^\circ\right)", "2", "Since 20 + 25 = 45: tan 20 + tan 25 = 1 - tan 20 tan 25.", "(1+tan(deg(20)))*(1+tan(deg(25)))"),
+  V(r"\tan x=\frac{1}{{a}},\qquad \tan\left(x+\frac{\pi}{4}\right)=\,?", "({a}+1)/({a}-1)", "tan(pi/4) = 1.", "tan(atan(1/Integer(a))+pi/4)", a=(2, 9)),
+  V(r"\tan 70^\circ-\tan 20^\circ-2\tan 50^\circ", "0", "tan 70 - tan 20 = 2 tan 50 (use tan(a - b) or sin/cos).", "tan(deg(70))-tan(deg(20))-2*tan(deg(50))"),
+  V(r"\left(1+\tan {a}^\circ\right)\left(1+\tan {45-a}^\circ\right)", "2", "The angles add up to 45 degrees.", "(1+tan(deg(a)))*(1+tan(deg(45-a)))", a=(1, 44)),
+)
+
+F("trigonometry_productstosums-f1", REQ_VAL,
+  V(r"{a}\sin 75^\circ\sin 15^\circ", "{a}/4", "sin a sin b = (cos(a-b) - cos(a+b))/2 = (cos 60 - cos 90)/2.", "a*sin(deg(75))*sin(deg(15))", a=(1, 9)),
+  V(r"2\sin\frac{5\pi}{12}\sin\frac{\pi}{12}", "1/2", "2 sin a sin b = cos(a-b) - cos(a+b).", "2*sin(5*pi/12)*sin(pi/12)"),
+  V(r"\sin\frac{\pi}{8}\sin\frac{3\pi}{8}", "sqrt(2)/4", "(cos(pi/4) - cos(pi/2))/2.", "sin(pi/8)*sin(3*pi/8)"),
+  V(r"\sin x\sin 3x=A\cos 2x+B\cos 4x,\qquad A=\,?", "1/2", "sin x sin 3x = (cos 2x - cos 4x)/2.", "Rational(1,2)", req="Find the requested coefficient." + NUM),
+  V(r"{a}\sin\frac{5\pi}{12}\sin\frac{\pi}{12}", "{a}/4", "(cos(pi/3) - cos(pi/2))/2 = 1/4.", "a*sin(5*pi/12)*sin(pi/12)", a=(1, 9)),
+  V(r"{a}\sin 10^\circ\sin 50^\circ\sin 70^\circ", "{a}/8", "Use sin x sin(60 - x) sin(60 + x) = sin(3x)/4.", "a*sin(deg(10))*sin(deg(50))*sin(deg(70))", a=(1, 9)),
+  I(r"\sin {a}x\sin {b}x", "0", r"\pi", "0", "Transform the product into (cos(b-a)x - cos(b+a)x)/2.", "sin(a*x)*sin(b*x)", 0, "pi", a=(1, 3), b=(4, 6)),
+  I(r"\sin^2({a}x)", "0", r"\pi", "pi/2", "sin^2 t = (1 - cos 2t)/2.", "sin(a*x)**2", 0, "pi", a=(1, 9)),
+  V(r"\sin 20^\circ\sin 40^\circ\sin 80^\circ", "sqrt(3)/8", "Use sin x sin(60 - x) sin(60 + x) = sin(3x)/4 with x = 20.", "sin(deg(20))*sin(deg(40))*sin(deg(80))"),
+)
+
+F("trigonometry_productstosums-f2", REQ_VAL,
+  V(r"{a}\cos 75^\circ\cos 15^\circ", "{a}/4", "cos a cos b = (cos(a+b) + cos(a-b))/2 = (0 + 1/2)/2.", "a*cos(deg(75))*cos(deg(15))", a=(1, 9)),
+  V(r"2\cos\frac{\pi}{8}\cos\frac{3\pi}{8}", "sqrt(2)/2", "cos(pi/2) + cos(pi/4).", "2*cos(pi/8)*cos(3*pi/8)"),
+  V(r"\cos\frac{5\pi}{12}\cos\frac{\pi}{12}", "1/4", "(cos(pi/2) + cos(pi/3))/2.", "cos(5*pi/12)*cos(pi/12)"),
+  V(r"{a}\cos 20^\circ\cos 40^\circ\cos 80^\circ", "{a}/8", "Multiply and divide by sin 20, then use sin 2t repeatedly.", "a*cos(deg(20))*cos(deg(40))*cos(deg(80))", a=(1, 9)),
+  I(r"\cos {a}x\cos {b}x", "0", r"\pi", "0", "Transform the product into (cos(a+b)x + cos(a-b)x)/2.", "cos(a*x)*cos(b*x)", 0, "pi", a=(1, 3), b=(4, 6)),
+  V(r"\cos\frac{\pi}{5}\cos\frac{2\pi}{5}", "1/4", "Multiply and divide by sin(pi/5).", "cos(pi/5)*cos(2*pi/5)"),
+  V(r"\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}", "-1/8", "Multiply and divide by sin(pi/7) and use sin 2t three times.", "cos(pi/7)*cos(2*pi/7)*cos(4*pi/7)"),
+  I(r"\cos^2({a}x)", "0", r"\pi", "pi/2", "cos^2 t = (1 + cos 2t)/2.", "cos(a*x)**2", 0, "pi", a=(1, 9)),
+  I(r"\cos x\cos({a}x)", "0", r"\frac{\pi}{2}", "(sin(({a}-1)*pi/2)/({a}-1)+sin(({a}+1)*pi/2)/({a}+1))/2", "Transform the product into (cos(a-1)x + cos(a+1)x)/2.", "cos(x)*cos(a*x)", 0, "pi/2", a=(2, 6)),
+)
+
+F("trigonometry_productstosums-f3", REQ_VAL,
+  V(r"\sin 75^\circ\cos 15^\circ", "(2+sqrt(3))/4", "sin a cos b = (sin(a+b) + sin(a-b))/2.", "sin(deg(75))*cos(deg(15))"),
+  V(r"\sin 15^\circ\cos 75^\circ", "(2-sqrt(3))/4", "(sin 90 + sin(-60))/2.", "sin(deg(15))*cos(deg(75))"),
+  V(r"2\sin\frac{3\pi}{8}\cos\frac{\pi}{8}", "1+sqrt(2)/2", "sin(pi/2) + sin(pi/4).", "2*sin(3*pi/8)*cos(pi/8)"),
+  I(r"\sin {a}x\cos {b}x", "0", r"\pi", "((1-cos(({a}+{b})*pi))/({a}+{b})+(1-cos(({a}-{b})*pi))/({a}-{b}))/2", "Transform the product into (sin(a+b)x + sin(a-b)x)/2.", "sin(a*x)*cos(b*x)", 0, "pi", a=(4, 7), b=(1, 3)),
+  V(r"\sin\frac{\pi}{12}\cos\frac{\pi}{4}", "(sqrt(3)-1)/4", "(sin(pi/3) + sin(-pi/6))/2.", "sin(pi/12)*cos(pi/4)"),
+  V(r"\sin 3x\cos x=A\sin 4x+B\sin 2x,\qquad A+B=\,?", "1", "sin 3x cos x = (sin 4x + sin 2x)/2.", "Rational(1,2)+Rational(1,2)", req="Find the requested value." + NUM),
+  I(r"\sin x\cos 2x", "0", r"\pi", "-2/3", "sin x cos 2x = (sin 3x - sin x)/2.", "sin(x)*cos(2*x)", 0, "pi"),
+  I(r"{a}\sin 3x\cos x", "0", r"\frac{\pi}{2}", "{a}/2", "sin 3x cos x = (sin 4x + sin 2x)/2.", "a*sin(3*x)*cos(x)", 0, "pi/2", a=(1, 9)),
+  V(r"{a}\sin 18^\circ\cos 36^\circ", "{a}/4", "Multiply and divide by cos 18; use 2 sin t cos t = sin 2t twice.", "a*sin(deg(18))*cos(deg(36))", a=(1, 9)),
+)
+
+F("trigonometry_productstosums-f4", REQ_VAL,
+  V(r"\tan x={a},\ \tan y={b},\qquad \frac{\tan x+\tan y}{\cot x+\cot y}=\,?", "{a}*{b}", "The ratio equals tan x tan y.", "(a+b)/(1/Integer(a)+1/Integer(b))", a=(1, 9), b=(1, 9)),
+  V(r"\tan\frac{\pi}{12}\tan\frac{5\pi}{12}", "1", "tan(pi/2 - t) = cot t.", "tan(pi/12)*tan(5*pi/12)"),
+  V(r"{a}\tan 20^\circ\tan 70^\circ", "{a}", "tan 70 = cot 20.", "a*tan(deg(20))*tan(deg(70))", a=(1, 9)),
+  V(r"\tan x+\tan y={a},\ \cot x+\cot y={b},\qquad \tan x\tan y=\,?", "{a}/{b}", "cot x + cot y = (tan x + tan y)/(tan x tan y).", "Rational(a,b)", a=(1, 9), b=(1, 9)),
+  V(r"\tan 10^\circ\tan 50^\circ\tan 70^\circ", "sqrt(3)/3", "tan x tan(60 - x) tan(60 + x) = tan 3x.", "tan(deg(10))*tan(deg(50))*tan(deg(70))"),
+  V(r"\tan\frac{\pi}{8}\tan\frac{3\pi}{8}", "1", "tan(3pi/8) = cot(pi/8).", "tan(pi/8)*tan(3*pi/8)"),
+  V(r"\tan 20^\circ\tan 40^\circ\tan 80^\circ", "sqrt(3)", "tan x tan(60 - x) tan(60 + x) = tan 3x with x = 20.", "tan(deg(20))*tan(deg(40))*tan(deg(80))"),
+  V(r"\tan 1^\circ\cdot\tan 2^\circ\cdots\tan 89^\circ", "1", "Pair tan k with tan(90 - k) = cot k.", "product(tan(deg(t)),(t,1,89))"),
+  V(r"x+y=\frac{\pi}{4},\ \tan x=\frac{1}{{a}},\qquad \tan x\tan y=\,?", "({a}-1)/({a}*({a}+1))", "tan y = tan(pi/4 - x) = (a - 1)/(a + 1).", "tan(atan(1/Integer(a)))*tan(pi/4-atan(1/Integer(a)))", a=(2, 9)),
+)
+
+F("trigonometry_sumstoproducts-f1", REQ_VAL,
+  V(r"\sin 75^\circ+\sin 15^\circ", "sqrt(6)/2", "2 sin 45 cos 30.", "sin(deg(75))+sin(deg(15))"),
+  V(r"\sin 105^\circ+\sin 75^\circ", "(sqrt(6)+sqrt(2))/2", "2 sin 90 cos 15.", "sin(deg(105))+sin(deg(75))"),
+  V(r"\frac{\sin 3x+\sin x}{\sin 2x},\quad x=\frac{\pi}{{a}}", "2*cos(pi/{a})", "sin 3x + sin x = 2 sin 2x cos x.", "(sin(3*pi/a)+sin(pi/a))/sin(2*pi/a)", a=(3, 9)),
+  V(r"\sin 10^\circ+\sin 50^\circ-\sin 70^\circ", "0", "sin 50 + sin 10 = 2 sin 30 cos 20 = sin 70.", "sin(deg(10))+sin(deg(50))-sin(deg(70))"),
+  V(r"\frac{\sin 5x+\sin 3x}{\cos x},\quad x=\frac{\pi}{24}", "1", "The fraction simplifies to 2 sin 4x.", "(sin(5*pi/24)+sin(3*pi/24))/cos(pi/24)"),
+  X(r"\sin x+\sin 3x=0,\quad x\in[0,\pi)", "2", "2 sin 2x cos x = 0.", chk="count_in(sin(x)+sin(3*x),0,pi)", req=REQ_CNT),
+  X(r"\sin x+\sin 2x+\sin 3x=0,\quad x\in(0,\pi)", "2", "sin x + sin 3x = 2 sin 2x cos x, so sin 2x (2 cos x + 1) = 0.", chk="count_in(sin(x)+sin(2*x)+sin(3*x),0,pi,True,True)", req=REQ_CNT),
+  V(r"\frac{\sin 70^\circ+\sin 50^\circ}{\cos 10^\circ}", "sqrt(3)", "sin 70 + sin 50 = 2 sin 60 cos 10.", "(sin(deg(70))+sin(deg(50)))/cos(deg(10))"),
+  V(r"\frac{\sin x+\sin 5x}{\sin 3x},\quad x=\frac{\pi}{{a}}", "2*cos(2*pi/{a})", "sin x + sin 5x = 2 sin 3x cos 2x.", "(sin(pi/a)+sin(5*pi/a))/sin(3*pi/a)", a=(5, 9)),
+)
+
+F("trigonometry_sumstoproducts-f2", REQ_VAL,
+  V(r"\sin 75^\circ-\sin 15^\circ", "sqrt(2)/2", "2 sin 30 cos 45.", "sin(deg(75))-sin(deg(15))"),
+  V(r"\sin 165^\circ-\sin 105^\circ", "-sqrt(2)/2", "2 sin 30 cos 135.", "sin(deg(165))-sin(deg(105))"),
+  V(r"\frac{\sin 3x-\sin x}{\cos 2x},\quad x=\frac{\pi}{{a}}", "2*sin(pi/{a})", "sin 3x - sin x = 2 sin x cos 2x.", "(sin(3*pi/a)-sin(pi/a))/cos(2*pi/a)", a=(5, 9)),
+  V(r"\frac{\sin 80^\circ-\sin 20^\circ}{\sin 40^\circ}", "1", "sin 80 - sin 20 = 2 sin 30 cos 50 = sin 40.", "(sin(deg(80))-sin(deg(20)))/sin(deg(40))"),
+  X(r"\sin 3x-\sin x=0,\quad x\in[0,\pi)", "3", "2 sin x cos 2x = 0.", chk="count_in(sin(3*x)-sin(x),0,pi)", req=REQ_CNT),
+  V(r"\frac{\sin 5x-\sin 3x}{\sin x},\quad x=\frac{\pi}{12}", "1", "The fraction simplifies to 2 cos 4x.", "(sin(5*pi/12)-sin(3*pi/12))/sin(pi/12)"),
+  V(r"\frac{\sin 4x-\sin 2x}{\cos 3x},\quad x=\frac{\pi}{{a}}", "2*sin(pi/{a})", "sin 4x - sin 2x = 2 sin x cos 3x.", "(sin(4*pi/a)-sin(2*pi/a))/cos(3*pi/a)", a=(7, 11)),
+  V(r"\cos x=\frac{1}{{a}},\qquad \sin\left(x+\frac{\pi}{3}\right)-\sin\left(x-\frac{\pi}{3}\right)=\,?", "sqrt(3)/{a}", "The difference is 2 cos x sin(pi/3).", "sin(acos(1/Integer(a))+pi/3)-sin(acos(1/Integer(a))-pi/3)", a=(2, 9)),
+  V(r"\frac{\sin 40^\circ-\sin 20^\circ}{\sin 10^\circ}", "sqrt(3)", "sin 40 - sin 20 = 2 cos 30 sin 10.", "(sin(deg(40))-sin(deg(20)))/sin(deg(10))"),
+)
+
+F("trigonometry_sumstoproducts-f3", REQ_VAL,
+  V(r"\cos 75^\circ+\cos 15^\circ", "sqrt(6)/2", "2 cos 45 cos 30.", "cos(deg(75))+cos(deg(15))"),
+  V(r"\cos 20^\circ+\cos 100^\circ+\cos 140^\circ", "0", "cos 100 + cos 140 = 2 cos 120 cos 20 = -cos 20.", "cos(deg(20))+cos(deg(100))+cos(deg(140))"),
+  V(r"\frac{\cos 3x+\cos x}{\cos x},\quad x=\frac{\pi}{{a}}", "2*cos(2*pi/{a})", "cos 3x + cos x = 2 cos 2x cos x.", "(cos(3*pi/a)+cos(pi/a))/cos(pi/a)", a=(3, 9)),
+  V(r"\cos\frac{\pi}{5}+\cos\frac{3\pi}{5}", "1/2", "Multiply and divide by sin(pi/5).", "cos(pi/5)+cos(3*pi/5)"),
+  X(r"\cos x+\cos 3x=0,\quad x\in[0,\pi)", "3", "2 cos 2x cos x = 0.", chk="count_in(cos(x)+cos(3*x),0,pi)", req=REQ_CNT),
+  V(r"\frac{\cos 50^\circ+\cos 10^\circ}{\cos 20^\circ}", "sqrt(3)", "cos 50 + cos 10 = 2 cos 30 cos 20.", "(cos(deg(50))+cos(deg(10)))/cos(deg(20))"),
+  V(r"\cos\frac{2\pi}{7}+\cos\frac{4\pi}{7}+\cos\frac{6\pi}{7}", "-1/2", "Multiply by 2 sin(pi/7) and telescope.", "cos(2*pi/7)+cos(4*pi/7)+cos(6*pi/7)"),
+  V(r"\cos 80^\circ+\cos 40^\circ-\cos 20^\circ", "0", "cos 80 + cos 40 = 2 cos 60 cos 20 = cos 20.", "cos(deg(80))+cos(deg(40))-cos(deg(20))"),
+  V(r"\cos {a}+\cos\left({a}+\frac{2\pi}{3}\right)+\cos\left({a}+\frac{4\pi}{3}\right)", "0", "Group the last two terms: 2 cos(a + pi) cos(pi/3) = -cos a.", "cos(a)+cos(a+2*pi/3)+cos(a+4*pi/3)", a=(1, 9)),
+)
+
+F("trigonometry_sumstoproducts-f4", REQ_VAL,
+  V(r"\cos 15^\circ-\cos 75^\circ", "sqrt(2)/2", "-2 sin 45 sin(-30).", "cos(deg(15))-cos(deg(75))"),
+  V(r"\cos 75^\circ-\cos 15^\circ", "-sqrt(2)/2", "-2 sin 45 sin 30.", "cos(deg(75))-cos(deg(15))"),
+  V(r"\frac{\cos x-\cos 3x}{\sin x},\quad x=\frac{\pi}{{a}}", "2*sin(2*pi/{a})", "cos x - cos 3x = 2 sin 2x sin x.", "(cos(pi/a)-cos(3*pi/a))/sin(pi/a)", a=(3, 9)),
+  V(r"\cos 20^\circ-\cos 40^\circ-\cos 80^\circ", "0", "cos 20 - cos 40 = 2 sin 30 sin 10 = cos 80.", "cos(deg(20))-cos(deg(40))-cos(deg(80))"),
+  X(r"\cos x-\cos 3x=0,\quad x\in[0,\pi)", "2", "2 sin 2x sin x = 0.", chk="count_in(cos(x)-cos(3*x),0,pi)", req=REQ_CNT),
+  V(r"\frac{\cos 10^\circ-\cos 70^\circ}{\sin 40^\circ}", "1", "cos 10 - cos 70 = 2 sin 40 sin 30.", "(cos(deg(10))-cos(deg(70)))/sin(deg(40))"),
+  V(r"\frac{\cos 2x-\cos 4x}{\sin 3x},\quad x=\frac{\pi}{{a}}", "2*sin(pi/{a})", "cos 2x - cos 4x = 2 sin 3x sin x.", "(cos(2*pi/a)-cos(4*pi/a))/sin(3*pi/a)", a=(4, 9)),
+  V(r"\sin x=\frac{1}{{a}},\qquad \cos\left(x-\frac{\pi}{3}\right)-\cos\left(x+\frac{\pi}{3}\right)=\,?", "sqrt(3)/{a}", "The difference is 2 sin x sin(pi/3).", "cos(asin(1/Integer(a))-pi/3)-cos(asin(1/Integer(a))+pi/3)", a=(2, 9)),
+  V(r"\cos 36^\circ-\cos 72^\circ", "1/2", "Write the difference as a product and use sin 18 cos 36 = 1/4.", "cos(deg(36))-cos(deg(72))"),
+)
+
+F("trigonometry_sumstoproducts-f5", REQ_VAL,
+  V(r"\sin\frac{\pi}{12}+\cos\frac{\pi}{12}", "sqrt(6)/2", "sin t + cos t = sqrt(2) sin(t + pi/4).", "sin(pi/12)+cos(pi/12)"),
+  V(r"\max_{x\in\mathbb{R}}\ {a}(\sin x+\cos x)", "{a}*sqrt(2)", "sin x + cos x = sqrt(2) sin(x + pi/4).", "a*maximum(sin(x)+cos(x),x,Interval(0,2*pi))", req="Calculate the maximum value." + NUM, a=(1, 9)),
+  V(r"\min_{x\in\mathbb{R}}\ (\sin x+\cos x+{a})", "{a}-sqrt(2)", "The minimum of sqrt(2) sin(x + pi/4) is -sqrt(2).", "minimum(sin(x)+cos(x)+a,x,Interval(0,2*pi))", req="Calculate the minimum value." + NUM, a=(1, 9)),
+  X(r"\sin x+\cos x=1,\quad x\in[0,2\pi)", "2", "sin(x + pi/4) = sqrt(2)/2.", chk="count_in(sin(x)+cos(x)-1,0,2*pi)", req=REQ_CNT),
+  X(r"\sin x+\cos x=\sqrt{2},\quad x\in[0,2\pi)", "pi/4", "sin(x + pi/4) = 1.", chk="only_in(sin(x)+cos(x)-sqrt(2),0,2*pi)", req=REQ_SOL),
+  X(r"\sin x+\cos x=\frac{\sqrt{6}}{2},\quad x\in\left(0,\frac{\pi}{4}\right)", "pi/12", "sin(x + pi/4) = sqrt(3)/2 and x + pi/4 is in (pi/4, pi/2).", chk="only_in(sin(x)+cos(x)-sqrt(6)/2,0,pi/4,True,True)", req=REQ_SOL),
+  I(r"\frac{1}{(\sin x+\cos x)^2}", "0", r"\frac{\pi}{2}", "1", "(sin x + cos x)^2 = 2 sin^2(x + pi/4).", "1/(sin(x)+cos(x))**2", 0, "pi/2"),
+  V(r"\max_{x\in\mathbb{R}}\ ({a}\sin x+{b}\cos x)", "sqrt({a*a+b*b})", "a sin x + b cos x = sqrt(a^2 + b^2) sin(x + phi).", "maximum(a*sin(x)+b*cos(x),x,Interval(0,2*pi))", req="Calculate the maximum value." + NUM, a=(1, 9), b=(1, 9)),
+  X(r"\sin x+\cos x=\frac{{a}}{{a+1}},\quad x\in[0,2\pi)", "2", "sqrt(2) sin(x + pi/4) takes the value a/(a+1) (in (0, 1)) twice per period.", chk="count_in(sin(x)+cos(x)-Rational(a,a+1),0,2*pi)", req=REQ_CNT, a=(1, 9)),
+)
+
+F("trigonometry_sumstoproducts-f6", REQ_VAL,
+  V(r"\sin\frac{5\pi}{12}-\cos\frac{5\pi}{12}", "sqrt(2)/2", "sin t - cos t = sqrt(2) sin(t - pi/4).", "sin(5*pi/12)-cos(5*pi/12)"),
+  V(r"\max_{x\in\mathbb{R}}\ {a}(\sin x-\cos x)", "{a}*sqrt(2)", "sin x - cos x = sqrt(2) sin(x - pi/4).", "a*maximum(sin(x)-cos(x),x,Interval(0,2*pi))", req="Calculate the maximum value." + NUM, a=(1, 9)),
+  V(r"\sin\frac{\pi}{12}-\cos\frac{\pi}{12}", "-sqrt(2)/2", "sqrt(2) sin(pi/12 - pi/4) = sqrt(2) sin(-pi/6).", "sin(pi/12)-cos(pi/12)"),
+  X(r"\sin x-\cos x=1,\quad x\in[0,2\pi)", "2", "sin(x - pi/4) = sqrt(2)/2.", chk="count_in(sin(x)-cos(x)-1,0,2*pi)", req=REQ_CNT),
+  X(r"\sin x-\cos x=\sqrt{2},\quad x\in[0,2\pi)", "3*pi/4", "sin(x - pi/4) = 1.", chk="only_in(sin(x)-cos(x)-sqrt(2),0,2*pi)", req=REQ_SOL),
+  X(r"\sin x-\cos x=\frac{\sqrt{6}}{2},\quad x\in\left(\frac{\pi}{2},\frac{3\pi}{4}\right)", "7*pi/12", "sin(x - pi/4) = sqrt(3)/2 with x - pi/4 in (pi/4, pi/2).", chk="only_in(sin(x)-cos(x)-sqrt(6)/2,pi/2,3*pi/4,True,True)", req=REQ_SOL),
+  V(r"\min_{x\in\mathbb{R}}\ ({a}\sin x-{b}\cos x)", "-sqrt({a*a+b*b})", "a sin x - b cos x = sqrt(a^2 + b^2) sin(x - phi).", "minimum(a*sin(x)-b*cos(x),x,Interval(0,2*pi))", req="Calculate the minimum value." + NUM, a=(1, 9), b=(1, 9)),
+  I(r"\frac{1}{(\sin x-\cos x)^2}", r"\frac{\pi}{2}", r"\pi", "1", "(sin x - cos x)^2 = 2 sin^2(x - pi/4).", "1/(sin(x)-cos(x))**2", "pi/2", "pi"),
+  V(r"\left(\sin\frac{\pi}{{a}}-\cos\frac{\pi}{{a}}\right)^2", "1-sin(2*pi/{a})", "(sin t - cos t)^2 = 1 - sin 2t.", "(sin(pi/a)-cos(pi/a))**2", a=(3, 9)),
+)
+
+F("trigonometry_sumstoproducts-f7", REQ_VAL,
+  V(r"\tan 15^\circ+\tan 75^\circ", "4", "sin 90/(cos 15 cos 75) and cos 15 cos 75 = 1/4.", "tan(deg(15))+tan(deg(75))"),
+  V(r"\tan\frac{\pi}{8}+\tan\frac{3\pi}{8}", "2*sqrt(2)", "sin(pi/2)/(cos(pi/8) cos(3pi/8)).", "tan(pi/8)+tan(3*pi/8)"),
+  V(r"\tan 30^\circ+\tan 60^\circ", "4*sqrt(3)/3", "sin 90/(cos 30 cos 60).", "tan(deg(30))+tan(deg(60))"),
+  V(r"\tan x={a},\ \tan y={b},\qquad \frac{\sin(x+y)}{\cos x\cos y}=\,?", "{a}+{b}", "The fraction equals tan x + tan y.", "(sin((atan(a))+(atan(b)))/(cos((atan(a)))*cos((atan(b)))))", a=(1, 9), b=(1, 9)),
+  V(r"x+y=\frac{\pi}{6},\ \cos x\cos y=\frac{1}{{a}},\qquad \tan x+\tan y=\,?", "{a}/2", "tan x + tan y = sin(x+y)/(cos x cos y).", "sin(pi/6)*a", a=(1, 9)),
+  V(r"\tan 20^\circ+\tan 40^\circ+\sqrt{3}\tan 20^\circ\tan 40^\circ", "sqrt(3)", "tan 60 = (tan 20 + tan 40)/(1 - tan 20 tan 40).", "tan(deg(20))+tan(deg(40))+sqrt(3)*tan(deg(20))*tan(deg(40))"),
+  V(r"x+y=\frac{\pi}{4},\ \tan x+\tan y={a},\qquad \tan x\tan y=\,?", "1-{a}", "tan(x + y) = 1 gives tan x + tan y = 1 - tan x tan y.", "solve((a)/(1-t)-1,t)[0]", a=(2, 9)),
+  V(r"\tan x\tan y=\frac{1}{{a}},\qquad \frac{\tan x+\tan y}{\tan(x+y)}=\,?", "1-1/{a}", "The ratio equals 1 - tan x tan y.", "1-1/Integer(a)", a=(2, 9)),
+  V(r"\tan 9^\circ+\tan 81^\circ-\tan 27^\circ-\tan 63^\circ", "4", "tan t + tan(90 - t) = 2/sin 2t, then sin 54 - sin 18 = 1/2.", "tan(deg(9))+tan(deg(81))-tan(deg(27))-tan(deg(63))"),
+)
+
+F("trigonometry_sumstoproducts-f8", REQ_VAL,
+  V(r"\tan 75^\circ-\tan 15^\circ", "2*sqrt(3)", "sin 60/(cos 75 cos 15) and cos 75 cos 15 = 1/4.", "tan(deg(75))-tan(deg(15))"),
+  V(r"\tan\frac{3\pi}{8}-\tan\frac{\pi}{8}", "2", "sin(pi/4)/(cos(3pi/8) cos(pi/8)).", "tan(3*pi/8)-tan(pi/8)"),
+  V(r"\tan 60^\circ-\tan 30^\circ", "2*sqrt(3)/3", "sin 30/(cos 60 cos 30).", "tan(deg(60))-tan(deg(30))"),
+  V(r"\tan x={a},\ \tan y={b},\qquad \frac{\sin(x-y)}{\cos x\cos y}=\,?", "{a}-{b}", "The fraction equals tan x - tan y.", "(sin((atan(a))-(atan(b)))/(cos((atan(a)))*cos((atan(b)))))", a=(1, 9), b=(1, 9)),
+  V(r"x-y=\frac{\pi}{6},\ \cos x\cos y=\frac{1}{{a}},\qquad \tan x-\tan y=\,?", "{a}/2", "tan x - tan y = sin(x-y)/(cos x cos y).", "sin(pi/6)*a", a=(1, 9)),
+  V(r"\frac{\tan 70^\circ-\tan 20^\circ}{\tan 50^\circ}", "2", "tan 70 - tan 20 = sin 50/(cos 70 cos 20) = 2 tan 50.", "(tan(deg(70))-tan(deg(20)))/tan(deg(50))"),
+  V(r"x-y=\frac{\pi}{4},\ \tan x-\tan y={a},\qquad \tan x\tan y=\,?", "{a}-1", "tan(x - y) = 1 gives tan x - tan y = 1 + tan x tan y.", "solve(a/(1+t)-1,t)[0]", a=(2, 9)),
+  V(r"\tan x\tan y={a},\qquad \frac{\tan x-\tan y}{\tan(x-y)}=\,?", "1+{a}", "The ratio equals 1 + tan x tan y.", "1+a", a=(1, 9)),
+  V(r"\frac{\tan 50^\circ-\tan 40^\circ}{\tan 10^\circ}", "2", "tan 50 - tan 40 = sin 10/(cos 50 cos 40) = 2 tan 10.", "(tan(deg(50))-tan(deg(40)))/tan(deg(10))"),
+)
+
+F("trigonometry_weierstrasssubstitution-f1", REQ_VAL,
+  V(r"\tan\frac{x}{2}=\frac{1}{2},\qquad \sin x=\,?", "4/5", "sin x = 2t/(1 + t^2).", "sin(2*atan(Rational(1,2)))"),
+  V(r"\tan\frac{x}{2}=\frac{1}{{a}},\qquad \cos x=\,?", "({a}^2-1)/({a}^2+1)", "cos x = (1 - t^2)/(1 + t^2).", "cos(2*atan(1/Integer(a)))", a=(1, 9)),
+  V(r"\tan\frac{x}{2}={a},\qquad \sin x=\,?", "2*{a}/(1+{a}^2)", "sin x = 2t/(1 + t^2).", "sin(2*atan(a))", a=(1, 9)),
+  V(r"\tan\frac{x}{2}={a},\qquad \tan x=\,?", "2*{a}/(1-{a}^2)", "tan x = 2t/(1 - t^2).", "tan(2*atan(a))", a=(2, 9)),
+  V(r"\tan\frac{x}{2}=\frac{1}{3},\qquad \cot x=\,?", "4/3", "cot x = (1 - t^2)/(2t).", "cot(2*atan(Rational(1,3)))"),
+  V(r"\tan\frac{x}{2}=\frac{1}{{a}},\qquad \sin x+\cos x=\,?", "(2*{a}+{a}^2-1)/({a}^2+1)", "Add the two Weierstrass formulas with t = 1/a.", "sin(2*atan(1/Integer(a)))+cos(2*atan(1/Integer(a)))", a=(1, 9)),
+  I(r"\frac{1}{1+\sin x+\cos x}", "0", r"\frac{\pi}{2}", "ln(2)", "With t = tan(x/2) the integral becomes the integral of 1/(1+t) from 0 to 1.", "1/(1+sin(x)+cos(x))", 0, "pi/2"),
+  I(r"\frac{1}{2+\cos x}", "0", r"\frac{\pi}{2}", "pi/(3*sqrt(3))", "With t = tan(x/2): the integral of 2/(3 + t^2) from 0 to 1.", "1/(2+cos(x))", 0, "pi/2"),
+  V(r"3\sin x+4\cos x=5,\qquad \tan\frac{x}{2}=\,?", "1/3", "With t = tan(x/2): 9t^2 - 6t + 1 = 0.", "solve(3*2*t/(1+t**2)+4*(1-t**2)/(1+t**2)-5,t)[0]", req="Solve for tan(x/2)." + NUM),
+)

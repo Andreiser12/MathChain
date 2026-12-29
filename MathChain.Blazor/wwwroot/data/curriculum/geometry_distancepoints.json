@@ -16,52 +16,178 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
-              2,
-              5
+            "k": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B({3*k},{4*k}),\\qquad AB=\\,?",
+          "wolframQuery": "5*{k}",
+          "hint": "AB = sqrt(9k^2 + 16k^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({a+5},{b+12}),\\qquad AB=\\,?",
+          "wolframQuery": "13",
+          "hint": "The differences are 5 and 12.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\qquad AB=\\,?",
+          "wolframQuery": "sqrt(({c}-{a})^2+({d}-{b})^2)",
+          "hint": "AB = sqrt((x_B - x_A)^2 + (y_B - y_A)^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(0,0),\\ B({2*a},0),\\ C({a},{a}),\\qquad AC+BC=\\,?",
+          "wolframQuery": "2*{a}*sqrt(2)",
+          "hint": "AC = BC = a sqrt(2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ B(m,{a+2}),\\ m>0,\\qquad AB=\\sqrt{{a*a+1}},\\qquad m=\\,?",
+          "wolframQuery": "2",
+          "hint": "(m - 1)^2 + a^2 = a^2 + 1, so m - 1 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({6*a},0),\\ C({3*a},{4*a}),\\qquad \\text{the perimeter of }ABC",
+          "wolframQuery": "16*{a}",
+          "hint": "AC = BC = 5a and AB = 6a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is}\\\\\n\t\t\t\t\t&AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_distancepoints_f1"
+          "latexTemplate": "P(x,0)\\text{ with }PA=PB,\\ A(0,{a}),\\ B({b},{c}),\\qquad x=\\,?",
+          "wolframQuery": "({b}^2+{c}^2-{a}^2)/(2*{b})",
+          "hint": "x^2 + a^2 = (x - b)^2 + c^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},0),\\ B(0,{b}),\\ O(0,0),\\qquad \\text{circumradius of }OAB",
+          "wolframQuery": "sqrt({a}^2+{b}^2)/2",
+          "hint": "The triangle is right-angled at O, so R = AB/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({2*a},0),\\ C(0,{2*b}),\\ G\\text{ centroid},\\qquad AG=\\,?",
+          "wolframQuery": "2*sqrt({a}^2+{b}^2)/3",
+          "hint": "G = (2a/3, 2b/3).",
+          "solutionIpfs": null
         }
       ]
     }

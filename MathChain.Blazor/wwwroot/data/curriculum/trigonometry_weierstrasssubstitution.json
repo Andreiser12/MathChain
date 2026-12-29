@@ -16,52 +16,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{x}{2}=\\frac{1}{2},\\qquad \\sin x=\\,?",
+          "wolframQuery": "4/5",
+          "hint": "sin x = 2t/(1 + t^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\tan\\frac{x}{2}=\\frac{1}{{a}},\\qquad \\cos x=\\,?",
+          "wolframQuery": "({a}^2-1)/({a}^2+1)",
+          "hint": "cos x = (1 - t^2)/(1 + t^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{x}{2}={a},\\qquad \\sin x=\\,?",
+          "wolframQuery": "2*{a}/(1+{a}^2)",
+          "hint": "sin x = 2t/(1 + t^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\tan\\frac{x}{2}={a},\\qquad \\tan x=\\,?",
+          "wolframQuery": "2*{a}/(1-{a}^2)",
+          "hint": "tan x = 2t/(1 - t^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\tan\\frac{x}{2}=\\frac{1}{3},\\qquad \\cot x=\\,?",
+          "wolframQuery": "4/3",
+          "hint": "cot x = (1 - t^2)/(2t).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the exact value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\tan\\frac{x}{2}=\\frac{1}{{a}},\\qquad \\sin x+\\cos x=\\,?",
+          "wolframQuery": "(2*{a}+{a}^2-1)/({a}^2+1)",
+          "hint": "Add the two Weierstrass formulas with t = 1/a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\tan{\\frac{a}{2}}=t\\\\\n\t\t\t\t\t&\\sin{a}=\\frac{2t}{1+t^2},\\,\\cos{a}=\\frac{1-t^2}{1+t^2}\\\\\n\t\t\t\t\t&\\tan{a}=\\frac{2t}{1-t^2},\\,\\cot{a}=\\frac{1-t^2}{2t}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_trigonometry_weierstrasssubstitution_f1"
+          "order": 7,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{\\frac{\\pi}{2}} \\frac{1}{1+\\sin x+\\cos x} \\,dx",
+          "wolframQuery": "ln(2)",
+          "hint": "With t = tan(x/2) the integral becomes the integral of 1/(1+t) from 0 to 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{\\frac{\\pi}{2}} \\frac{1}{2+\\cos x} \\,dx",
+          "wolframQuery": "pi/(3*sqrt(3))",
+          "hint": "With t = tan(x/2): the integral of 2/(3 + t^2) from 0 to 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Solve for tan(x/2). You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "3\\sin x+4\\cos x=5,\\qquad \\tan\\frac{x}{2}=\\,?",
+          "wolframQuery": "1/3",
+          "hint": "With t = tan(x/2): 9t^2 - 6t + 1 = 0.",
+          "solutionIpfs": null
         }
       ]
     }

@@ -16,52 +16,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is constant if } f(x)=c",
-          "wolframQuery": "simplify f \\text{ is constant if } f(x)=c",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=(m-{a})x+{b}\\text{ is constant},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The slope must be 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\qquad f({b})-f(-{b})",
+          "wolframQuery": "0",
+          "hint": "A constant function takes the same value everywhere.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\sin^2 x+\\cos^2 x+{a},\\qquad f(x)",
+          "wolframQuery": "{a}+1",
+          "hint": "sin^2 x + cos^2 x = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is constant if } f(x)=c",
-          "wolframQuery": "simplify f \\text{ is constant if } f(x)=c",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=(m^2-{a*a})x+{b}\\text{ is constant},\\ m>0,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "m^2 = a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}x+{a*b}}{x+{b}},\\ x\\neq-{b},\\qquad f(x)",
+          "wolframQuery": "{a}",
+          "hint": "a(x + b)/(x + b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(m-1)x^2+(m-1)x+{a}\\text{ is constant},\\qquad m",
+          "wolframQuery": "1",
+          "hint": "Both coefficients must vanish.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{mx+{a}}{x+1}\\text{ is constant on }\\mathbb{R}\\setminus\\{-1\\},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "m x + a must be a multiple of x + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is constant if } f(x)=c",
-          "wolframQuery": "simplify f \\text{ is constant if } f(x)=c",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_monotonyfunctions_f1"
+          "latexTemplate": "f(x)=\\log_2(x^{{a}})-{a}\\log_2 x,\\ x>0,\\qquad f(x)",
+          "wolframQuery": "0",
+          "hint": "log of a power.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arcsin x+\\arccos x,\\qquad f({a}/10)",
+          "wolframQuery": "pi/2",
+          "hint": "arcsin x + arccos x is constant on [-1, 1].",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +186,165 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(m-{a})x+{b}\\text{ is strictly increasing}:\\ \\text{the smallest integer }m",
+          "wolframQuery": "{a}+1",
+          "hint": "The slope m - a must be positive.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "wolframQuery": "simplify f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f:[1,{a}]\\to\\mathbb{R},\\ f(x)=2x+{b}\\text{ (increasing)},\\qquad \\max f",
+          "wolframQuery": "2*{a}+{b}",
+          "hint": "An increasing function reaches its maximum at the right end.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2-{2*a}x\\text{ is increasing on }[m,\\infty),\\qquad \\text{the smallest }m",
+          "wolframQuery": "{a}",
+          "hint": "The vertex is at x = a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "wolframQuery": "simplify f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f:[0,{a}]\\to\\mathbb{R},\\ f(x)=x^2+{b},\\qquad \\max f-\\min f",
+          "wolframQuery": "{a}^2",
+          "hint": "f is increasing on [0, a].",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=-x^2+{2*a}x\\text{ is increasing on }(-\\infty,M],\\qquad \\text{the largest }M",
+          "wolframQuery": "{a}",
+          "hint": "The vertex of the downward parabola.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)={a}^x\\ (\\text{increasing}),\\ f(2x-1)<f(x+{b}),\\qquad \\text{the largest integer }x",
+          "wolframQuery": "{b}",
+          "hint": "Increasing: 2x - 1 < x + b, so x < b + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=x^3+mx\\text{ is increasing on }\\mathbb{R}:\\ \\text{the smallest value of }m",
+          "wolframQuery": "0",
+          "hint": "f'(x) = 3x^2 + m >= 0 for all x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "wolframQuery": "simplify f \\text{ is ascending if } f(x_1)\\leq f(x_2), \\text{ where } x_1\\leq x_2",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_monotonyfunctions_f2"
+          "latexTemplate": "f(x)=\\ln x\\ (\\text{increasing}),\\ \\ln(x-{a})<\\ln {b},\\qquad \\text{the number of integers }x",
+          "wolframQuery": "{b}-1",
+          "hint": "a < x < a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x-{a}}{x+{b}},\\ x>-{b}\\ (\\text{increasing}),\\qquad \\lim_{x\\to\\infty}f(x)",
+          "wolframQuery": "1",
+          "hint": "f(x) = 1 - (a + b)/(x + b) increases to 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +359,161 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=(m-{a})x+{b}\\text{ is strictly decreasing}:\\ \\text{the largest integer }m",
+          "wolframQuery": "{a}-1",
+          "hint": "The slope m - a must be negative.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "wolframQuery": "simplify f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f:[1,{a}]\\to\\mathbb{R},\\ f(x)=-3x+{b},\\qquad \\min f",
+          "wolframQuery": "{b}-3*{a}",
+          "hint": "A decreasing function reaches its minimum at the right end.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x^2-{2*a}x\\text{ is decreasing on }(-\\infty,M],\\qquad \\text{the largest }M",
+          "wolframQuery": "{a}",
+          "hint": "Left of the vertex.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              6
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}}{x},\\ x>0,\\qquad f(1)-f({b})",
+          "wolframQuery": "{a}-{a}/{b}",
+          "hint": "f is decreasing.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\left(\\frac{1}{2}\\right)^x\\ (\\text{decreasing}),\\ f(x)>f({a}),\\qquad \\text{the largest integer }x",
+          "wolframQuery": "{a}-1",
+          "hint": "Decreasing reverses the inequality: x < a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "wolframQuery": "simplify f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f:[0,{a}]\\to\\mathbb{R},\\ f(x)={b}-x^2,\\qquad \\max f-\\min f",
+          "wolframQuery": "{a}^2",
+          "hint": "f is decreasing on [0, a].",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "wolframQuery": "simplify f \\text{ is descending if } f(x_1)\\geq f(x_2), \\text{ where } x_1\\geq x_2",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_monotonyfunctions_f3"
+          "latexTemplate": "f(x)=\\log_{1/2}x\\ (\\text{decreasing}),\\ \\log_{1/2}(x-{a})>\\log_{1/2}{b},\\qquad \\text{the number of integers }x",
+          "wolframQuery": "{b}-1",
+          "hint": "0 < x - a < b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "f(x)=-x^3+mx\\text{ is decreasing on }\\mathbb{R}:\\ \\text{the largest value of }m",
+          "wolframQuery": "0",
+          "hint": "f'(x) = -3x^2 + m <= 0 for all x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{mx+{a}}{x+1}\\text{ is strictly decreasing on }(-1,\\infty):\\ \\text{the largest integer }m",
+          "wolframQuery": "{a}-1",
+          "hint": "f'(x) = (m - a)/(x + 1)^2 must be negative.",
+          "solutionIpfs": null
         }
       ]
     }

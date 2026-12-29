@@ -1,0 +1,890 @@
+@page "/class/{ClassId:guid}/tests/{TestId:guid}/take"
+@using System.Globalization
+@implements IDisposable
+@inject ApiService Api
+@inject IpfsService IpfsService
+@inject AppSession Session
+@inject NavigationManager Nav
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<TestDialogStyles />
+
+<style>
+    .take-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 28px 0 30px;
+        color: #ffffff;
+    }
+
+    .take-back {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        background: none;
+        border: none;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    .take-back:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .take-title {
+        font-size: clamp(1.8rem, 3.4vw, 3.3rem);
+        line-height: 1.2;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .take-clock {
+        justify-self: end;
+        padding: 8px 16px;
+        background-color: #01579b;
+        font-size: clamp(1.1rem, 2vw, 1.7rem);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .take-clock.late {
+        background-color: #e53935;
+    }
+
+    .take-notice {
+        margin-bottom: 18px;
+        padding: 12px 18px;
+        background-color: #00447a;
+        border-left: 4px solid #f5a623;
+        color: #ffffff;
+        font-size: 1.15rem;
+        line-height: 1.4;
+    }
+
+    .take-notice.late {
+        border-left-color: #e53935;
+    }
+
+    .take-panel {
+        padding: 18px 0 8px;
+    }
+
+    .take-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px 14px;
+        border-bottom: 3px solid #ffffff;
+    }
+
+    .take-pill {
+        min-width: 44px;
+        height: 44px;
+        padding: 0 8px;
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        color: #ffffff;
+        font: inherit;
+        font-size: 1.15rem;
+        cursor: pointer;
+    }
+
+    .take-pill.answered {
+        background-color: #01579b;
+        border-color: #01579b;
+    }
+
+    .take-pill.current {
+        border-color: #f5a623;
+        box-shadow: inset 0 0 0 1px #f5a623;
+    }
+
+    .take-body {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr) 72px;
+        align-items: center;
+        min-height: 360px;
+        padding: 0 8px;
+    }
+
+    .take-item {
+        min-width: 0;
+        padding: 18px 0 8px;
+    }
+
+    .take-statement {
+        margin: 0 60px 22px;
+        padding: 0 20px 14px;
+        border-bottom: 2px solid #a7b4c3;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .take-hint {
+        margin: -10px 60px 14px;
+        padding: 0 20px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+    }
+
+    .take-answer {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 6px;
+        padding: 10px 28px;
+        border: 4px solid transparent;
+        border-radius: 22px !important;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    .take-answer:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .take-answer.selected {
+        border-color: #f5a623;
+        background-color: rgba(245, 166, 35, 0.12);
+    }
+
+    .take-answer input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .take-answer:has(input:focus-visible) {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .take-letter {
+        flex-shrink: 0;
+    }
+
+    .take-clear {
+        margin: 6px 28px 0;
+        padding: 4px 0;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        font: inherit;
+        font-size: 1.05rem;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .take-label {
+        display: block;
+        margin: 0 60px 8px;
+        padding: 0 20px;
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .take-answer-row {
+        display: flex;
+        gap: 16px;
+        margin: 0 60px;
+        padding: 0 20px;
+    }
+
+    .take-answer-input {
+        flex: 1;
+        height: 64px;
+    }
+
+    .take-save {
+        flex-shrink: 0;
+        min-width: 190px;
+        padding: 0 20px;
+        background-color: #ffbd59;
+        border: none;
+        color: #ffffff;
+        font: inherit;
+        font-size: clamp(1.2rem, 2vw, 1.7rem);
+        cursor: pointer;
+    }
+
+    .take-save:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .take-saved {
+        min-height: 1.6em;
+        margin: 12px 60px 0;
+        padding: 0 20px;
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .take-saved.unsaved {
+        color: #ffd54f;
+    }
+
+    .take-save-error {
+        margin: 6px 60px 0;
+        padding: 0 20px;
+        color: #ffd54f;
+        font-size: 1.1rem;
+    }
+
+    .take-section {
+        padding: 24px 32px;
+    }
+
+    .take-section-title {
+        margin-bottom: 14px;
+        font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+    }
+
+    .take-subject {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 128px;
+        height: 148px;
+        padding: 10px;
+        background-color: #ffbe5c;
+        color: #12345d;
+        text-align: center;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        font-size: 0.95rem;
+    }
+
+    .take-subject:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    .take-files {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .take-file {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+        padding: 8px 14px;
+        background-color: #01579b;
+        font-size: 1.15rem;
+    }
+
+    .take-file-name {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .take-file-remove {
+        display: inline-flex;
+        padding: 4px;
+        background: none;
+        border: none;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    .take-files-empty {
+        margin-top: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.1rem;
+    }
+
+    .take-footer {
+        margin-top: 28px;
+        margin-bottom: 40px;
+    }
+
+    .take-message {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.2rem;
+    }
+
+    .take-result {
+        background-color: #005ea6 !important;
+        color: #ffffff !important;
+        border-radius: 0 !important;
+    }
+
+    .take-back:focus-visible,
+    .take-pill:focus-visible,
+    .take-clear:focus-visible,
+    .take-save:focus-visible,
+    .take-file-remove:focus-visible,
+    .take-answer-input:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 2px;
+    }
+
+    @@media (max-width: 760px) {
+        .take-header {
+            grid-template-columns: auto minmax(0, 1fr);
+            padding: 16px 0 20px;
+        }
+
+        .take-clock {
+            grid-column: 1 / -1;
+            justify-self: stretch;
+            text-align: center;
+        }
+
+        .take-body {
+            grid-template-columns: 40px minmax(0, 1fr) 40px;
+            padding: 0;
+        }
+
+        .take-statement {
+            margin: 0 0 16px;
+            padding: 0 4px 12px;
+        }
+
+        .take-hint,
+        .take-label,
+        .take-saved,
+        .take-save-error {
+            margin-left: 0;
+            margin-right: 0;
+            padding: 0 4px;
+        }
+
+        .take-answer {
+            padding: 8px 12px;
+        }
+
+        .take-answer-row {
+            flex-direction: column;
+            margin: 0;
+            padding: 0 4px;
+        }
+
+        .take-save {
+            min-height: 56px;
+        }
+
+        .take-section {
+            padding: 20px 16px;
+        }
+    }
+</style>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-2 px-4 px-sm-6">
+    <div class="take-header">
+        <button type="button" class="take-back" aria-label="Back to the tests" @onclick="GoBack">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Large" />
+        </button>
+        <div class="take-title">@(_state?.Test.Title ?? string.Empty)</div>
+        @if (ClockText is { } clock)
+        {
+            <div class="take-clock @(IsPastDeadline ? "late" : null)" role="timer" aria-live="off">@clock</div>
+        }
+    </div>
+
+    @if (_error is not null)
+    {
+        <div class="test-dialog-error" role="alert" style="text-align: left;">@_error</div>
+    }
+    else if (_state is null)
+    {
+        <div class="take-message" role="status">Loading...</div>
+    }
+    else if (_state.Test.Status == StudentTestStatus.NotOpen)
+    {
+        <div class="take-notice" role="status">
+            This test opens at @FormatWhen(_state.Test.OpensAt). The page will open the test by itself when the time comes.
+        </div>
+    }
+    else if (_state.Test.Status is StudentTestStatus.Submitted or StudentTestStatus.Graded)
+    {
+        <MudPaper Elevation="0" Square="true" Class="take-result pa-6">
+            <MudText Style="font-size: 1.4rem; font-weight: 500; color: #ffffff;" Class="mb-4">
+                Your Submission
+            </MudText>
+            <MudStack Spacing="3">
+                <MudText Style="font-size: 1.1rem; color: rgba(255,255,255,0.85);">
+                    Submitted on: @FormatWhen(_state.Test.SubmittedAt ?? _state.Test.Now)
+                </MudText>
+                @if (_state.Test.IsLate)
+                {
+                    <MudText Style="font-size: 1.1rem; color: #ff8a80;" Class="take-late-label">
+                        Submitted after the deadline.
+                    </MudText>
+                }
+                @if (_state.Test.Grade is { } grade)
+                {
+                    <MudPaper Elevation="0" Square="true" Style="background-color: #00447a; border-left: 4px solid #f5a623;" Class="pa-4 mt-3">
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                            <MudText Style="font-size: 1.25rem; font-weight: 600; color: #ffffff;">
+                                Grade:
+                            </MudText>
+                            <MudText Style="font-size: 1.35rem; font-weight: bold; color: #f5a623;" Class="take-grade">
+                                @grade / 100
+                            </MudText>
+                        </MudStack>
+                    </MudPaper>
+                }
+                else
+                {
+                    <MudText Style="color: rgba(255,255,255,0.6); font-style: italic; font-size: 1.05rem;" Class="mt-2">
+                        Awaiting teacher review and grading.
+                    </MudText>
+                }
+            </MudStack>
+        </MudPaper>
+    }
+    else
+    {
+        var test = _state.Test;
+
+        @if (IsPastDeadline)
+        {
+            <div class="take-notice late" role="status">
+                The time is up. You can still submit, but your teacher will see that the test was submitted late.
+            </div>
+        }
+
+        @if (test.Type == TestType.AnswerOnly)
+        {
+            <div class="take-notice">
+                Press "Save answer" after each answer. Every answer you save is sent to your teacher, and the last saved answer counts.
+            </div>
+        }
+        else if (test.Type == TestType.MultipleChoice && test.SubtractsScore)
+        {
+            <div class="take-notice">
+                Wrong answers subtract points. Leave an item empty if you are not sure.
+            </div>
+        }
+
+        @if (test.Type == TestType.Classic)
+        {
+            <div class="test-dialog-panel take-section">
+                <div class="take-section-title">Subject</div>
+                @if (!string.IsNullOrEmpty(test.SubjectIpfsHash))
+                {
+                    var subjectName = test.SubjectFileName ?? "subject";
+                    <a class="take-subject" href="@Api.GetIpfsDownloadUrl(test.SubjectIpfsHash, subjectName)" download="@subjectName"
+                       aria-label="@($"Download the subject {subjectName}")">
+                        <MudIcon Icon="@Icons.Material.Filled.Description" Size="Size.Large" aria-hidden="true" />
+                        <span>@subjectName</span>
+                    </a>
+                }
+
+                <div class="take-section-title mt-8">Your solution</div>
+                <MudText Style="color: rgba(255,255,255,0.75); font-size: 1.1rem;" Class="mb-4">
+                    Add photos or scans of your work: up to @test.MaximumFiles files, at most 10 MB each.
+                </MudText>
+                <MudFileUpload T="IReadOnlyList<IBrowserFile>" FilesChanged="OnFilesChosen" Accept="@AcceptedFiles" MaximumFileCount="100">
+                    <SelectedTemplate></SelectedTemplate>
+                    <CustomContent>
+                        <button type="button" class="test-dialog-confirm take-add-files" style="background-color: #ffbd59;"
+                                disabled="@(_state.Files.Count >= test.MaximumFiles || _submitting)" @onclick="context.OpenFilePickerAsync">
+                            Add files
+                        </button>
+                    </CustomContent>
+                </MudFileUpload>
+                @if (_fileError is not null)
+                {
+                    <div class="test-dialog-error mt-3" role="alert" style="text-align: left;">@_fileError</div>
+                }
+                @if (_state.Files.Count == 0)
+                {
+                    <div class="take-files-empty">No file added yet.</div>
+                }
+                else
+                {
+                    <ul class="take-files" aria-label="Files to submit">
+                        @foreach (var file in _state.Files)
+                        {
+                            <li class="take-file">
+                                <MudIcon Icon="@Icons.Material.Filled.AttachFile" aria-hidden="true" />
+                                <span class="take-file-name">@file.Name (@FormatSize(file.Content.LongLength))</span>
+                                <button type="button" class="take-file-remove" aria-label="@($"Remove {file.Name}")" title="Remove file"
+                                        disabled="@_submitting" @onclick="() => _state.RemoveFile(file)">
+                                    <MudIcon Icon="@Icons.Material.Filled.Close" aria-hidden="true" />
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        }
+        else if (_state.ItemCount > 0)
+        {
+            <div class="test-dialog-panel take-panel">
+                <nav class="take-pills" aria-label="Items">
+                    @for (var i = 0; i < _state.ItemCount; i++)
+                    {
+                        var index = i;
+                        var answered = _state.IsAnswered(index);
+                        <button type="button" class="take-pill @(answered ? "answered" : null) @(index == _index ? "current" : null)"
+                                aria-label="@($"Item {index + 1}, {(answered ? "answered" : "not answered")}")"
+                                aria-current="@(index == _index ? "step" : null)"
+                                @onclick="() => _index = index">@(index + 1)</button>
+                    }
+                </nav>
+
+                <div class="take-body test-dialog-text">
+                    <button type="button" class="test-dialog-arrow" aria-label="Previous item" disabled="@(_index == 0)" @onclick="() => _index--">&lt;</button>
+
+                    @if (test.Type == TestType.MultipleChoice)
+                    {
+                        var item = test.MultipleChoiceItems[_index];
+                        var itemIndex = _index;
+
+                        <div class="take-item" role="@(test.AllowsSeveralCorrectAnswers ? "group" : "radiogroup")" aria-labelledby="take-statement" @key="itemIndex">
+                            <div class="take-statement" id="take-statement">@(itemIndex + 1). @item.Statement</div>
+                            @if (test.AllowsSeveralCorrectAnswers)
+                            {
+                                <div class="take-hint">Choose every correct answer.</div>
+                            }
+                            @for (var a = 0; a < item.Answers.Count; a++)
+                            {
+                                var answerIndex = a;
+                                var selected = _state.IsSelected(itemIndex, answerIndex);
+                                <label class="take-answer @(selected ? "selected" : null)">
+                                    <input type="@(test.AllowsSeveralCorrectAnswers ? "checkbox" : "radio")" name="@($"take-item-{itemIndex}")"
+                                           checked="@selected" @onchange="() => _state.Choose(itemIndex, answerIndex)" />
+                                    <span class="take-letter">@((char)('a' + answerIndex)))</span>
+                                    <span>@item.Answers[answerIndex]</span>
+                                </label>
+                            }
+                            @if (_state.IsAnswered(itemIndex))
+                            {
+                                <button type="button" class="take-clear" @onclick="() => _state.Clear(itemIndex)">Clear answer</button>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        var item = test.AnswerOnlyItems[_index];
+                        var itemIndex = _index;
+                        var unsaved = _state.HasUnsavedAnswer(itemIndex);
+
+                        <div class="take-item" @key="itemIndex">
+                            <div class="take-statement">@(itemIndex + 1). @item.Statement</div>
+                            <label class="take-label" for="take-answer-input">Your answer</label>
+                            <div class="take-answer-row">
+                                <input id="take-answer-input" class="test-dialog-input take-answer-input" autocomplete="off"
+                                       maxlength="@test.MaximumAnswerLength" value="@_state.Draft(itemIndex)"
+                                       @oninput="e => _state.SetDraft(itemIndex, e.Value?.ToString())"
+                                       @onkeydown="e => OnAnswerKeyDown(e, itemIndex)" />
+                                <button type="button" class="take-save" disabled="@(!unsaved || _saving)" @onclick="() => SaveAnswerAsync(itemIndex)">
+                                    @(_saving ? "Saving..." : "Save answer")
+                                </button>
+                            </div>
+                            <div class="take-saved @(unsaved ? "unsaved" : null)" aria-live="polite">
+                                @if (unsaved)
+                                {
+                                    <span>Not saved yet.</span>
+                                }
+                                else if (item.SavedAnswer is not null)
+                                {
+                                    <span>Saved: @item.SavedAnswer (@(item.AttemptCount == 1 ? "1 answer saved" : $"{item.AttemptCount} answers saved"))</span>
+                                }
+                            </div>
+                            @if (_saveError is not null)
+                            {
+                                <div class="take-save-error" role="alert">@_saveError</div>
+                            }
+                        </div>
+                    }
+
+                    <button type="button" class="test-dialog-arrow" aria-label="Next item" disabled="@(_index >= _state.ItemCount - 1)" @onclick="() => _index++">&gt;</button>
+                </div>
+            </div>
+        }
+
+        <div class="test-dialog-actions take-footer">
+            @if (_submitError is not null)
+            {
+                <div class="test-dialog-error" role="alert">@_submitError</div>
+            }
+            <button type="button" class="test-dialog-confirm take-submit" disabled="@(_submitting || (test.Type == TestType.Classic && _state.Files.Count == 0))"
+                    @onclick="SubmitAsync">
+                @(_submitting ? "Submitting..." : "Submit test")
+            </button>
+        </div>
+    }
+</MudContainer>
+
+@code {
+    private const string AcceptedFiles = ".pdf,.png,.jpg,.jpeg,.doc,.docx";
+
+    [Parameter]
+    public Guid ClassId { get; set; }
+
+    [Parameter]
+    public Guid TestId { get; set; }
+
+    private TakeTestState? _state;
+    private string? _error;
+    private string? _saveError;
+    private string? _fileError;
+    private string? _submitError;
+    private bool _saving;
+    private bool _submitting;
+    private bool _reloading;
+    private int _index;
+    private TimeSpan _clockOffset;
+    private Timer? _timer;
+
+    private DateTime ServerNow => DateTime.UtcNow + _clockOffset;
+
+    private bool IsPastDeadline => _state is { } state
+        && state.Test.Status is StudentTestStatus.Open or StudentTestStatus.Overdue
+        && ServerNow > state.Test.ClosesAt;
+
+    private string? ClockText
+    {
+        get
+        {
+            if (_state is not { } state)
+            {
+                return null;
+            }
+
+            return state.Test.Status switch
+            {
+                StudentTestStatus.NotOpen => $"Opens in {TakeTestState.FormatRemaining(state.Test.OpensAt - ServerNow)}",
+                StudentTestStatus.Open or StudentTestStatus.Overdue => IsPastDeadline
+                    ? "Late"
+                    : $"Time left {TakeTestState.FormatRemaining(state.Test.ClosesAt - ServerNow)}",
+                _ => null
+            };
+        }
+    }
+
+    private static string FormatWhen(DateTime value)
+    {
+        return value.ToLocalTime().ToString("HH:mm dd.MM.yyyy", CultureInfo.InvariantCulture);
+    }
+
+    private static string FormatSize(long bytes)
+    {
+        return bytes >= 1024 * 1024 ? $"{bytes / (1024.0 * 1024.0):0.0} MB" : $"{Math.Max(1, bytes / 1024)} KB";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Session.IsConnected)
+        {
+            await Session.RestoreSessionAsync();
+        }
+
+        await LoadAsync();
+        _timer = new Timer(_ => InvokeAsync(OnTickAsync), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    }
+
+    private async Task LoadAsync()
+    {
+        var result = await Api.GetTestToTakeAsync(TestId);
+        _error = result.Error;
+
+        if (result.Data is { } test)
+        {
+            Apply(test);
+        }
+    }
+
+    private void Apply(StudentTestDto test)
+    {
+        _clockOffset = test.Now - DateTime.UtcNow;
+        _state = new TakeTestState(test);
+        _index = Math.Min(_index, Math.Max(0, _state.ItemCount - 1));
+    }
+
+    private async Task OnTickAsync()
+    {
+        if (_state?.Test.Status == StudentTestStatus.NotOpen && ServerNow >= _state.Test.OpensAt && !_reloading)
+        {
+            _reloading = true;
+            await LoadAsync();
+            _reloading = false;
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task OnAnswerKeyDown(KeyboardEventArgs e, int itemIndex)
+    {
+        if (e.Key == "Enter" && _state?.HasUnsavedAnswer(itemIndex) == true)
+        {
+            await SaveAnswerAsync(itemIndex);
+        }
+    }
+
+    private async Task<bool> SaveAnswerAsync(int itemIndex)
+    {
+        if (_state is null || _saving)
+        {
+            return false;
+        }
+
+        _saving = true;
+        _saveError = null;
+
+        var result = await Api.SaveTestAnswerAsync(TestId, new SaveTestAnswerRequestDto
+        {
+            ItemIndex = itemIndex,
+            Answer = _state.Draft(itemIndex).Trim()
+        });
+
+        _saving = false;
+
+        if (result.Data is not { } saved)
+        {
+            _saveError = result.Error ?? "The answer could not be saved. Try again.";
+            return false;
+        }
+
+        _state.ApplySaved(itemIndex, saved);
+        return true;
+    }
+
+    private async Task OnFilesChosen(IReadOnlyList<IBrowserFile>? files)
+    {
+        if (_state is null || files is null)
+        {
+            return;
+        }
+
+        _fileError = null;
+
+        foreach (var file in files)
+        {
+            if (file.Size > IpfsService.MaximumFileSize)
+            {
+                _fileError = $"{file.Name} is larger than 10 MB.";
+                continue;
+            }
+
+            byte[] content;
+
+            try
+            {
+                await using var stream = file.OpenReadStream(IpfsService.MaximumFileSize);
+                using var buffer = new MemoryStream();
+                await stream.CopyToAsync(buffer);
+                content = buffer.ToArray();
+            }
+            catch (IOException)
+            {
+                _fileError = $"{file.Name} could not be read. Add it again.";
+                continue;
+            }
+
+            var error = _state.AddFile(new ChosenTestFile(file.Name, file.ContentType, content));
+
+            if (error is not null)
+            {
+                _fileError = error;
+            }
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_state is null || _submitting)
+        {
+            return;
+        }
+
+        _submitError = null;
+
+        var parameters = new DialogParameters<SubmitTestDialog>
+        {
+            { x => x.Unanswered, _state.UnansweredCount },
+            { x => x.IsLate, ServerNow > _state.Test.ClosesAt }
+        };
+        var dialog = await DialogService.ShowAsync<SubmitTestDialog>(string.Empty, parameters, new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
+
+        if (await dialog.Result is not { Canceled: false })
+        {
+            return;
+        }
+
+        _submitting = true;
+
+        try
+        {
+            var request = new SubmitTestRequestDto();
+
+            switch (_state.Test.Type)
+            {
+                case TestType.MultipleChoice:
+                    request.Selections = _state.SelectionsToSubmit();
+                    break;
+                case TestType.AnswerOnly:
+                    foreach (var itemIndex in _state.UnsavedItems)
+                    {
+                        if (!await SaveAnswerAsync(itemIndex))
+                        {
+                            _index = itemIndex;
+                            _submitError = $"The answer to item {itemIndex + 1} could not be saved, so the test was not submitted.";
+                            return;
+                        }
+                    }
+                    break;
+                case TestType.Classic:
+                    request.Files = new List<SubmittedFileDto>();
+
+                    foreach (var file in _state.Files)
+                    {
+                        file.UploadedHash ??= await IpfsService.UploadBytesToIpfsAsync(file.Content, file.Name, file.ContentType);
+
+                        if (string.IsNullOrEmpty(file.UploadedHash))
+                        {
+                            _submitError = $"{file.Name} could not be uploaded. Check your connection and submit again.";
+                            return;
+                        }
+
+                        request.Files.Add(new SubmittedFileDto { FileName = file.Name, IpfsHash = file.UploadedHash });
+                    }
+                    break;
+            }
+
+            var result = await Api.SubmitTestAsync(TestId, request);
+
+            if (result.Data is not { } submitted)
+            {
+                _submitError = result.Error ?? "The test could not be submitted. Try again.";
+                return;
+            }
+
+            Apply(submitted);
+            Snackbar.Add("Your test was submitted.", Severity.Success);
+        }
+        finally
+        {
+            _submitting = false;
+        }
+    }
+
+    private void GoBack()
+    {
+        Nav.NavigateTo($"/class/{ClassId}?tab=tests");
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+    }
+}

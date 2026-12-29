@@ -1,0 +1,47 @@
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="font-weight: 600;">Submit Test</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText Typo="Typo.body1">Submit your answers? You cannot change them after submitting.</MudText>
+        @if (Unanswered > 0)
+        {
+            <MudText Typo="Typo.body1" Style="padding-top: 12px; font-weight: 600;" Class="submit-test-unanswered">
+                @(Unanswered == 1 ? "1 item has no answer." : $"{Unanswered} items have no answer.")
+            </MudText>
+        }
+        @if (IsLate)
+        {
+            <MudText Typo="Typo.body1" Style="padding-top: 12px; color: #e53935; font-weight: 600;" Class="submit-test-late">
+                The time is up. Your teacher will see that you submitted late.
+            </MudText>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">Keep working</MudButton>
+        <MudButton OnClick="Confirm" Variant="Variant.Filled" Color="Color.Success" StartIcon="@Icons.Material.Filled.Send" id="confirm-submit-test">
+            Submit test
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = null!;
+
+    [Parameter]
+    public int Unanswered { get; set; }
+
+    [Parameter]
+    public bool IsLate { get; set; }
+
+    private void Cancel()
+    {
+        MudDialog.Cancel();
+    }
+
+    private void Confirm()
+    {
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

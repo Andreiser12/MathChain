@@ -16,52 +16,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x+{b}}{x-{a}}",
+          "wolframQuery": "{a}",
+          "hint": "The denominator vanishes at x = a and the numerator does not.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{b}x}{x+{a}}",
+          "wolframQuery": "-{a}",
+          "hint": "Solve x + a = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\frac{1}{{a}x-{a*b}}",
+          "wolframQuery": "{b}",
+          "hint": "a x - ab = 0 gives x = b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\frac{x^2+1}{x^2-{2*a}x+{a*a}}",
+          "wolframQuery": "{a}",
+          "hint": "The denominator is (x - a)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f:({a},\\infty)\\to\\mathbb{R},\\ f(x)=\\ln(x-{a})",
+          "wolframQuery": "{a}",
+          "hint": "ln(x - a) tends to -infinity when x tends to a from the right.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              4
+            ],
+            "b": [
+              5,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x^2-{a*a}}{(x-{a})(x-{b})}",
+          "wolframQuery": "{b}",
+          "hint": "At x = a the factor cancels (finite limit); only x = b remains.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the sum of all numbers c for which x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              4
             ],
             "b": [
-              2,
-              5
+              5,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }x=a\\text{ is a vertical asymptote if }a \\text{ is a point }\\\\\n\t\t\t\t\t&\\text{outside the domain of definition.}\\\\\n\t\t\t\t\t&\\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=\\pm \\infty\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_asymptotes_f1"
+          "latexTemplate": "f(x)=\\frac{x}{x^2-{a+b}x+{a*b}}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Factor the denominator: (x - a)(x - b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=e^{\\frac{1}{x-{a}}}",
+          "wolframQuery": "{a}",
+          "hint": "The limit from the right at x = a is +infinity.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the number c such that the line x = c is a vertical asymptote of the graph of f. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{\\sin(x-{a})}{x^2-{a*a}}",
+          "wolframQuery": "-{a}",
+          "hint": "At x = a the limit is finite (1/(2a)); at x = -a it is infinite.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +190,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\frac{{a}x+1}{x+{b}}",
+          "wolframQuery": "{a}",
+          "hint": "Same degree: ratio of the leading coefficients.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "c": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}x^2}{{c}x^2+1}",
+          "wolframQuery": "{a}/{c}",
+          "hint": "Same degree: ratio of the leading coefficients.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}}{x}+{b}",
+          "wolframQuery": "{b}",
+          "hint": "a/x tends to 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{\\sqrt{{a*a}x^2+1}}{x}",
+          "wolframQuery": "{a}",
+          "hint": "For x > 0, sqrt(a^2 x^2 + 1) behaves like a x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\frac{{a}e^x}{e^x+{b}}",
+          "wolframQuery": "{a}",
+          "hint": "Divide by e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}x+\\sin x}{x}",
+          "wolframQuery": "{a}",
+          "hint": "sin x / x tends to 0 at infinity (bounded over unbounded).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at -infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "wolframQuery": "simplify \\text{The line }x=b\\text{ is a horizontal asymptote if } \\lim_{x\\to \\pm \\infty}f(x)=b,\\text{ } b\\in \\mathbb{R}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_asymptotes_f2"
+          "latexTemplate": "f(x)=\\frac{\\sqrt{{a*a}x^2+1}}{x+1}",
+          "wolframQuery": "-{a}",
+          "hint": "For x < 0, sqrt(a^2 x^2) = -a x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x\\left(e^{\\frac{{a}}{x}}-1\\right)",
+          "wolframQuery": "{a}",
+          "hint": "Use (e^t - 1)/t -> 1 with t = a/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the number b such that the line y = b is the horizontal asymptote of the graph of f at +infinity. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{x^2+{2*a}x}-x",
+          "wolframQuery": "{a}",
+          "hint": "Multiply by the conjugate.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,20 +360,60 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\frac{{a}x^2+1}{x}",
+          "wolframQuery": "{a}",
+          "hint": "m = lim f(x)/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x^2+{a}x}{x+1}",
+          "wolframQuery": "{a}-1",
+          "hint": "n = lim (f(x) - x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Calculate m + n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}x^2+{b}x+1}{x}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Divide term by term: ax + b + 1/x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
@@ -157,31 +421,101 @@
             ],
             "b": [
               1,
-              4
+              6
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\frac{{a}x^2+1}{x-{b}}",
+          "wolframQuery": "{a}*{b}",
+          "hint": "n = lim (f(x) - a x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x^3+{a}x^2}{x^2+1}",
+          "wolframQuery": "{a}",
+          "hint": "m = 1; n = lim (f(x) - x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{x^2+{2*a}x}",
+          "wolframQuery": "{a}",
+          "hint": "m = 1; for n multiply sqrt(x^2 + 2ax) - x by its conjugate.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              5
+            ],
+            "b": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{{a*a}x^2+{2*a*b}x+1}",
+          "wolframQuery": "{b}",
+          "hint": "m = a; n = lim (f(x) - a x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=xe^{\\frac{{a}}{x}}",
+          "wolframQuery": "{a}",
+          "hint": "m = 1; n = lim x(e^(a/x) - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The graph of f has the oblique asymptote y = mx + n at +infinity. Find n. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line }y=mx+n\\text{ is an oblique asymptote, it exists only if}\\\\\n\t\t\t\t\t&\\text{ there is no horizontal asymptote.}\\\\\n\t\t\t\t\t&m=\\lim_{x\\to \\pm \\infty}\\frac{f(x)}{x}\\text{ (the slope of the asymptote)}\\\\\n\t\t\t\t\t&n=\\lim_{x\\to \\pm \\infty}(f(x)-mx)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_asymptotes_f3"
+          "latexTemplate": "f(x)=\\frac{{a}x^2+{b}x}{x+1}",
+          "wolframQuery": "{b}-{a}",
+          "hint": "m = a; n = lim (f(x) - a x).",
+          "solutionIpfs": null
         }
       ]
     }

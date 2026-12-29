@@ -7,6 +7,7 @@ namespace MathChain.Tests.Shared.Fakes
     {
         public List<string> SavedFiles { get; } = new();
         public bool ShouldFail { get; set; }
+        public HashSet<string> ExistingFiles { get; } = new();
 
         public string ComputeHash(byte[] content)
         {
@@ -31,7 +32,7 @@ namespace MathChain.Tests.Shared.Fakes
 
         public Task<bool> FileExistsAsync(string ipfsHash)
         {
-            return Task.FromResult(false);
+            return Task.FromResult(ExistingFiles.Contains(ipfsHash));
         }
 
         public byte[] ToBinaryCid(string cid)

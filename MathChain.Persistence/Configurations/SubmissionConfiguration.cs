@@ -15,6 +15,9 @@ namespace MathChain.Persistence.Configurations
             builder.Property(s => s.StudentWallet)
                 .IsRequired()
                 .HasMaxLength(100);
+
+            builder.HasIndex(s => new { s.AssignmentId, s.StudentWallet })
+                .IsUnique();
         }
     }
 }

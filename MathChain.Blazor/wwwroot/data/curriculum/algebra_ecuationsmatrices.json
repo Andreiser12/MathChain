@@ -16,52 +16,172 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{cases} x+y={a+b} \\\\ x-y={a-b} \\end{cases},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "Add the equations.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+2y=1 \\\\ 3x+4y=2 \\end{cases},\\qquad \\det A",
+          "wolframQuery": "-2",
+          "hint": "A is the matrix of the coefficients.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{cases} 2x+y={2*a+b} \\\\ y={b} \\end{cases},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "Substitute y.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{cases} x+y+z={a+b+c} \\\\ y+z={b+c} \\\\ z={c} \\end{cases},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "Back substitution.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y+z=1 \\\\ x+2y+3z=2 \\\\ x+4y+9z=3 \\end{cases},\\qquad \\det A",
+          "wolframQuery": "2",
+          "hint": "A Vandermonde determinant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{cases} x+y={a+b} \\\\ x+2y={a+2*b} \\end{cases},\\qquad y",
+          "wolframQuery": "{b}",
+          "hint": "Subtract the equations.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\begin{cases}\n\t\t\t\t\t\ta_1 x+b_1 y+c_1 z=d_1\\\\\n\t\t\t\t\t\ta_2 x+b_2 y+c_2 z=d_2\\\\\n\t\t\t\t\t\ta_3 x+b_3 y+c_3 z=d_3\\\\\n\t\t\t\t\t\\end{cases}\\\\\n\t\t\t\tA=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1\\\\\n\t\t\t\t\ta_2& b_2& c_2\\\\\n\t\t\t\t\ta_3& b_3& c_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\overline{A}=\\begin{pmatrix}\n\t\t\t\t\ta_1& b_1& c_1 & d_1\\\\\n\t\t\t\t\ta_2& b_2& c_2 & d_2\\\\\n\t\t\t\t\ta_3& b_3& c_3 & d_3\n\t\t\t\t\\end{pmatrix}\n\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_ecuationsmatrices_f1"
+          "latexTemplate": "\\begin{cases} x+y+z={3*a} \\\\ x-y=0 \\\\ y-z=0 \\end{cases},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "x = y = z.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{cases} x+y+z={a+b+c} \\\\ x+2y+3z={a+2*b+3*c} \\\\ x+4y+9z={a+4*b+9*c} \\end{cases},\\qquad z",
+          "wolframQuery": "{c}",
+          "hint": "x = a, y = b, z = c clearly works and det A = 2 is not 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Solve the system and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{cases} x+y={2*a} \\\\ y+z={2*b} \\\\ z+x={2*c} \\end{cases},\\qquad x+y+z",
+          "wolframQuery": "{a}+{b}+{c}",
+          "hint": "Add all three equations.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +196,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{If }\\det{A}\\neq0",
-          "wolframQuery": "simplify \\text{If }\\det{A}\\neq0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{cases} x+y={a} \\\\ x-y={b} \\end{cases},\\qquad x",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "x = Delta_x / Delta with Delta = -2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} 2x+3y=1 \\\\ x+2y=0 \\end{cases},\\qquad \\Delta",
+          "wolframQuery": "1",
+          "hint": "Delta = 2 * 2 - 3 * 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "\\begin{cases} x+y={a} \\\\ x-y={b} \\end{cases},\\qquad \\Delta_x",
+          "wolframQuery": "-{a}-{b}",
+          "hint": "Replace column 1 with the free terms.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} mx+y=1 \\\\ x+y=2 \\end{cases},\\ \\text{the value of }m\\text{ for which }\\Delta=0",
+          "wolframQuery": "1",
+          "hint": "Delta = m - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\text{If }\\det{A}\\neq0",
-          "wolframQuery": "simplify \\text{If }\\det{A}\\neq0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\begin{cases} x+2y={a} \\\\ 3x+4y={b} \\end{cases},\\qquad x",
+          "wolframQuery": "{b}-2*{a}",
+          "hint": "Delta = -2 and Delta_x = 4a - 2b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y+z=6 \\\\ x+2y+3z=14 \\\\ x+4y+9z=36 \\end{cases},\\qquad z",
+          "wolframQuery": "3",
+          "hint": "Cramer: Delta = 2, Delta_z = 6.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\text{If }\\det{A}\\neq0",
-          "wolframQuery": "simplify \\text{If }\\det{A}\\neq0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_ecuationsmatrices_f2"
+          "latexTemplate": "\\begin{cases} mx+y+z=1 \\\\ x+my+z=1 \\\\ x+y+mz=1 \\end{cases},\\ m={a},\\qquad x",
+          "wolframQuery": "1/({a}+2)",
+          "hint": "By symmetry x = y = z and (m + 2)x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} mx+y+z=1 \\\\ x+my+z=1 \\\\ x+y+mz=1 \\end{cases},\\ \\Delta=0:\\ \\text{the sum of the distinct values of }m",
+          "wolframQuery": "-1",
+          "hint": "Delta = (m - 1)^2 (m + 2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The system has a unique solution (Cramer's rule). Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\begin{cases} x+y={2*a} \\\\ y+z={2*b} \\\\ z+x={2*c} \\end{cases},\\qquad x",
+          "wolframQuery": "{a}-{b}+{c}",
+          "hint": "Add the equations, then subtract y + z.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +350,115 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y=1 \\\\ 2x+2y=2 \\end{cases},\\qquad \\Delta",
+          "wolframQuery": "0",
+          "hint": "The second equation is twice the first.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} mx+2y=1 \\\\ 2x+y=3 \\end{cases},\\ \\Delta=0,\\qquad m",
+          "wolframQuery": "4",
+          "hint": "Delta = m - 4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\text{If }\\det{A}=0",
-          "wolframQuery": "simplify \\text{If }\\det{A}=0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\begin{cases} x+my=1 \\\\ 2x+{2*a}y=3 \\end{cases},\\ \\Delta=0,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "Delta = 2a - 2m.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "\\text{If }\\det{A}=0",
-          "wolframQuery": "simplify \\text{If }\\det{A}=0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y=2 \\\\ 2x+my=4 \\end{cases}\\text{ has infinitely many solutions},\\qquad m",
+          "wolframQuery": "2",
+          "hint": "The second equation must be twice the first.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+2y=3 \\\\ 2x+4y=m \\end{cases}\\text{ is compatible},\\qquad m",
+          "wolframQuery": "6",
+          "hint": "Delta = 0, so the free terms must be proportional too.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y+z=1 \\\\ x+2y+3z=2 \\\\ 2x+3y+4z=5 \\end{cases},\\qquad \\Delta",
+          "wolframQuery": "0",
+          "hint": "Row 3 = row 1 + row 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} x+y+z=1 \\\\ x+2y+3z=2 \\\\ 2x+3y+4z=m \\end{cases}\\text{ is compatible},\\qquad m",
+          "wolframQuery": "3",
+          "hint": "Row 3 = row 1 + row 2 forces m = 1 + 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\begin{cases} mx+y+z=0 \\\\ x+my+z=0 \\\\ x+y+mz=0 \\end{cases}\\text{ has nonzero solutions},\\ m<0,\\qquad m",
+          "wolframQuery": "-2",
+          "hint": "Delta = (m - 1)^2 (m + 2) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Here det A = 0. Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{If }\\det{A}=0",
-          "wolframQuery": "simplify \\text{If }\\det{A}=0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_ecuationsmatrices_f3"
+          "latexTemplate": "\\begin{cases} x+y+z={a} \\\\ x-y+z={b} \\\\ 2x+2z=m \\end{cases}\\text{ is compatible},\\qquad m",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Equation 3 is the sum of the first two.",
+          "solutionIpfs": null
         }
       ]
     }

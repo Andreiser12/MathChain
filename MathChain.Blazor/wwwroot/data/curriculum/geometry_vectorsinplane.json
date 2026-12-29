@@ -16,52 +16,198 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\text{parallelogram }ABCD:\\ A(0,0),\\ B({a},0),\\ D(0,{b}),\\qquad AC",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "AC = AB + AD = (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{parallelogram }ABCD:\\ A(0,0),\\ B({a},{b}),\\ D({c},{d}),\\qquad x_C+y_C",
+          "wolframQuery": "{a}+{c}+{b}+{d}",
+          "hint": "AC = AB + AD.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{square }ABCD\\text{ with side }{a},\\qquad |\\overrightarrow{AB}+\\overrightarrow{AD}|",
+          "wolframQuery": "{a}*sqrt(2)",
+          "hint": "The sum is the diagonal AC.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{rhombus with }|\\overrightarrow{AB}|={a},\\ \\angle BAD=\\frac{\\pi}{3},\\qquad |\\overrightarrow{AB}+\\overrightarrow{AD}|",
+          "wolframQuery": "{a}*sqrt(3)",
+          "hint": "|AB + AD|^2 = a^2 + a^2 + 2a^2 cos(pi/3).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "|\\overrightarrow{AB}|={a},\\ |\\overrightarrow{AD}|={b},\\ \\angle BAD=\\frac{\\pi}{2},\\qquad |\\overrightarrow{AB}-\\overrightarrow{AD}|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "AB - AD = DB, the other diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "|\\overrightarrow{AB}|={a},\\ |\\overrightarrow{AD}|={b},\\ \\angle BAD=\\frac{2\\pi}{3},\\qquad AC^2",
+          "wolframQuery": "{a}^2+{b}^2-{a}*{b}",
+          "hint": "AC^2 = a^2 + b^2 + 2ab cos(2pi/3).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              4,
+              6
             ],
             "b": [
-              2,
-              5
+              4,
+              6
+            ],
+            "c": [
+              3,
+              7
             ]
           },
-          "latexTemplate": "\\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In parallelogram }ABCD\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_vectorsinplane_f1"
+          "latexTemplate": "AB={a},\\ AD={b},\\ AC={c},\\qquad BD^2",
+          "wolframQuery": "2*({a}^2+{b}^2)-{c}^2",
+          "hint": "Parallelogram law: AC^2 + BD^2 = 2(AB^2 + AD^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ],
+            "b": [
+              3,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "|\\overrightarrow{AB}|={a},\\ |\\overrightarrow{AD}|={b},\\ \\overrightarrow{AB}\\cdot\\overrightarrow{AD}={c},\\qquad AC^2-BD^2",
+          "wolframQuery": "4*{c}",
+          "hint": "AC^2 - BD^2 = 4 AB . AD.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{parallelogram }ABCD,\\ \\overrightarrow{AB}=({a},{b}),\\ \\overrightarrow{AD}=({c},{d}),\\qquad S_{ABCD}",
+          "wolframQuery": "Abs({a}*{d}-{b}*{c})",
+          "hint": "The area is |det(AB, AD)|.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +222,185 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{AB}=({a},{b}),\\ \\overrightarrow{BC}=({c},{d}),\\qquad x\\text{ of }\\overrightarrow{AC}",
+          "wolframQuery": "{a}+{c}",
+          "hint": "AC = AB + BC.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{AB}=({a},0),\\ \\overrightarrow{BC}=(0,{b}),\\qquad AC",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "AC = (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CA},\\ \\text{its length}",
+          "wolframQuery": "0",
+          "hint": "The sum closes the triangle.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{AB}=({a},{b}),\\ \\overrightarrow{AC}=({c},{d}),\\qquad y\\text{ of }\\overrightarrow{BC}",
+          "wolframQuery": "{d}-{b}",
+          "hint": "BC = AC - AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{equilateral triangle with side }{a},\\qquad |\\overrightarrow{AB}+\\overrightarrow{AC}|",
+          "wolframQuery": "{a}*sqrt(3)",
+          "hint": "It is twice the median from A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{equilateral triangle with side }{a},\\qquad \\overrightarrow{AB}\\cdot\\overrightarrow{BC}",
+          "wolframQuery": "-{a}^2/2",
+          "hint": "The angle between AB and BC is 120 degrees.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "wolframQuery": "simplify \\text{In triangle ABC}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_vectorsinplane_f2"
+          "latexTemplate": "|\\overrightarrow{AB}|={a},\\ |\\overrightarrow{BC}|={b},\\ \\overrightarrow{AB}\\perp\\overrightarrow{BC},\\qquad |\\overrightarrow{AC}|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "Pythagoras.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              7
+            ],
+            "b": [
+              5,
+              7
+            ],
+            "c": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "AB={a},\\ BC={b},\\ AC={c},\\qquad \\overrightarrow{AB}\\cdot\\overrightarrow{BC}",
+          "wolframQuery": "({c}^2-{a}^2-{b}^2)/2",
+          "hint": "Square AC = AB + BC.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{right triangle at }A,\\ AB={a},\\ AC={b},\\qquad \\overrightarrow{BA}\\cdot\\overrightarrow{BC}",
+          "wolframQuery": "{a}^2",
+          "hint": "BC = BA + AC and BA is perpendicular to AC.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +415,173 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "wolframQuery": "simplify \\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{AB}=({a},0),\\ \\overrightarrow{BC}=(0,{b}),\\ \\overrightarrow{CD}=(-{a},0),\\ \\overrightarrow{DE}=(0,{c}),\\qquad AE",
+          "wolframQuery": "{b}+{c}",
+          "hint": "AE is the sum of all four vectors.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}+\\overrightarrow{EA},\\ \\text{its length}",
+          "wolframQuery": "0",
+          "hint": "The polygon closes.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{AB}=({a},{b}),\\ \\overrightarrow{BC}=({c},{d}),\\ \\overrightarrow{CD}=(1,1),\\qquad x\\text{ of }\\overrightarrow{AD}",
+          "wolframQuery": "{a}+{c}+1",
+          "hint": "AD = AB + BC + CD.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "wolframQuery": "simplify \\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\text{square }ABCD\\text{ with side }{a},\\qquad |\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}|",
+          "wolframQuery": "{a}",
+          "hint": "The sum is AD.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{regular hexagon }ABCDEF\\text{ with side }{a},\\qquad |\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}|",
+          "wolframQuery": "2*{a}",
+          "hint": "The sum is AD, a long diagonal.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{regular hexagon }ABCDEF\\text{ with side }{a},\\qquad |\\overrightarrow{AB}+\\overrightarrow{BC}|",
+          "wolframQuery": "{a}*sqrt(3)",
+          "hint": "AC = 2a sin(60 degrees).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "wolframQuery": "simplify \\text{In polygon ABCDE}\\Rightarrow \\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}+\\overrightarrow{DE}=\\overrightarrow{AE}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_vectorsinplane_f3"
+          "latexTemplate": "\\overrightarrow{AB}=({a},{b}),\\ \\overrightarrow{BC}=({c},{d}),\\ \\overrightarrow{CD}=(-{a},-{b}),\\qquad |\\overrightarrow{AD}|",
+          "wolframQuery": "sqrt({c}^2+{d}^2)",
+          "hint": "AD = BC: ABCD is a parallelogram.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{regular hexagon }ABCDEF\\text{ with side }{a},\\qquad \\overrightarrow{AB}\\cdot\\overrightarrow{AD}",
+          "wolframQuery": "{a}^2",
+          "hint": "AD = 2a and the angle BAD is 60 degrees.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{regular hexagon with side }{a},\\ |\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}+\\overrightarrow{AE}+\\overrightarrow{AF}|",
+          "wolframQuery": "6*{a}",
+          "hint": "The sum equals 3 AD.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +596,210 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A({a},{b}),\\ B({c},{d}),\\ \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB}),\\qquad x_M",
+          "wolframQuery": "({a}+{c})/2",
+          "hint": "M is the midpoint of AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({2*a},{2*b}),\\ M\\text{ midpoint},\\qquad OM",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "M = (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{OA}=({a},{b}),\\ \\overrightarrow{OM}=({c},{d}),\\ M\\text{ midpoint of }AB,\\qquad x\\text{ of }\\overrightarrow{OB}",
+          "wolframQuery": "2*{c}-{a}",
+          "hint": "OB = 2 OM - OA.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "M\\text{ midpoint of }BC,\\ |\\overrightarrow{AB}|={a},\\ |\\overrightarrow{AC}|={a},\\ \\angle BAC=\\frac{\\pi}{3},\\qquad AM",
+          "wolframQuery": "{a}*sqrt(3)/2",
+          "hint": "AM = (AB + AC)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "M\\text{ midpoint of }BC,\\ AB={a},\\ AC={b},\\ \\angle A=\\frac{\\pi}{2},\\qquad AM",
+          "wolframQuery": "sqrt({a}^2+{b}^2)/2",
+          "hint": "AM = BC/2 in a right triangle.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              4,
+              6
+            ],
+            "b": [
+              4,
+              6
+            ],
+            "c": [
+              3,
+              7
+            ]
+          },
+          "latexTemplate": "M\\text{ midpoint of }BC,\\ AB={a},\\ AC={b},\\ BC={c},\\qquad AM^2",
+          "wolframQuery": "(2*{a}^2+2*{b}^2-{c}^2)/4",
+          "hint": "4 AM^2 = |AB + AC|^2 = 2AB^2 + 2AC^2 - BC^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The point }M\\text{ is the midpoint if the segment }AB \\Leftrightarrow\\\\\n\t\t\t\t\t&\\text{for any point }O\\Rightarrow \\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_vectorsinplane_f4"
+          "latexTemplate": "M\\text{ midpoint of }AB,\\ N\\text{ midpoint of }CD,\\ \\overrightarrow{AC}=({a},{b}),\\ \\overrightarrow{BD}=({c},{d}),\\qquad x\\text{ of }\\overrightarrow{MN}",
+          "wolframQuery": "({a}+{c})/2",
+          "hint": "MN = (AC + BD)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ],
+            "b": [
+              3,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "M\\text{ midpoint of }BC,\\ \\overrightarrow{AB}\\cdot\\overrightarrow{AC}={c},\\ AB={a},\\ AC={b},\\qquad AM^2",
+          "wolframQuery": "({a}^2+{b}^2+2*{c})/4",
+          "hint": "AM^2 = |AB + AC|^2/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "G\\text{ centroid},\\ A({a},0),\\ B(0,{b}),\\ C(0,0),\\qquad |\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}|",
+          "wolframQuery": "0",
+          "hint": "The sum of the vectors from the centroid is the zero vector.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +814,194 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\overrightarrow{MA}=-\\overrightarrow{MB},\\ A({a},0),\\ B({b},0),\\qquad x_M",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "k = -1: M is the midpoint.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{MA}=-2\\overrightarrow{MB},\\ A(0,0),\\ B({3*a},{3*b}),\\qquad x_M",
+          "wolframQuery": "2*{a}",
+          "hint": "OM = (OA + 2 OB)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{MA}=-2\\overrightarrow{MB},\\ A(0,0),\\ B({3*a},{3*b}),\\qquad y_M",
+          "wolframQuery": "2*{b}",
+          "hint": "OM = (OA + 2 OB)/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\overrightarrow{MA}=k\\overrightarrow{MB},\\ k=-{c},\\ A({a},0),\\ B({b},0),\\qquad x_M",
+          "wolframQuery": "({a}+{c}*{b})/(1+{c})",
+          "hint": "OM = (OA - k OB)/(1 - k).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{MA}=2\\overrightarrow{MB},\\ A(0,0),\\ B({a},{b}),\\qquad x_M",
+          "wolframQuery": "2*{a}",
+          "hint": "OM = (OA - 2 OB)/(1 - 2) = 2 OB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "M\\in AB,\\ \\frac{MA}{MB}=\\frac{1}{{c}},\\ A(0,0),\\ B({a},{b}),\\qquad x_M",
+          "wolframQuery": "{a}/({c}+1)",
+          "hint": "M divides AB internally: OM = (c OA + OB)/(c + 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{For a point }M\\in AB\\text{ such that } \\overrightarrow{MA}=k\\overrightarrow{MB}\\Rightarrow\\\\\n\t\t\t\t\t&\\overrightarrow{OM}=\\frac{1}{1-k}\\overrightarrow{OA}-\\frac{k}{1-k}\\overrightarrow{OB},\\,\\text{for any point }O\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_vectorsinplane_f5"
+          "latexTemplate": "\\text{the bisector from }A\\text{ meets }BC\\text{ at }D,\\ AB={a},\\ AC={b},\\ B(0,0),\\ C({a+b},0),\\qquad x_D",
+          "wolframQuery": "{a}",
+          "hint": "BD/DC = AB/AC = a/b, and BC = a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{MA}=-3\\overrightarrow{MB},\\ A({a},{b}),\\ B({c},{d}),\\qquad x_M+y_M",
+          "wolframQuery": "({a}+3*{c}+{b}+3*{d})/4",
+          "hint": "OM = (OA + 3 OB)/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find k. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\overrightarrow{MA}=k\\overrightarrow{MB},\\ A(0,0),\\ B({a},0),\\ M({2*a},0),\\qquad k=\\,?",
+          "wolframQuery": "2",
+          "hint": "MA = (-2a, 0) and MB = (-a, 0).",
+          "solutionIpfs": null
         }
       ]
     }

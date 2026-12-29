@@ -16,52 +16,185 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{The general equation of a line is }d:ax+by+c=0",
-          "wolframQuery": "simplify \\text{The general equation of a line is }d:ax+by+c=0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d:\\ {a}x+{b}y-{c}=0,\\qquad \\text{the }y\\text{-intercept}",
+          "wolframQuery": "{c}/{b}",
+          "hint": "Put x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "d:\\ {a}x+{b}y-{c}=0,\\qquad \\text{the }x\\text{-intercept}",
+          "wolframQuery": "{c}/{a}",
+          "hint": "Put y = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "P(1,m)\\in d:\\ {a}x+{b}y-{c}=0,\\qquad m=\\,?",
+          "wolframQuery": "({c}-{a})/{b}",
+          "hint": "Substitute x = 1, y = m.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ {a}x+{b}y-{a*b}=0,\\qquad \\text{the area between }d\\text{ and the axes}",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "The intercepts are b and a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "P(m,m)\\in d:\\ {a}x+{b}y-{c}=0,\\qquad m=\\,?",
+          "wolframQuery": "{c}/({a}+{b})",
+          "hint": "(a + b) m = c.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\text{The general equation of a line is }d:ax+by+c=0",
-          "wolframQuery": "simplify \\text{The general equation of a line is }d:ax+by+c=0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d_1:\\ x+y-{a}=0,\\ d_2:\\ x-y-{b}=0,\\qquad x\\text{ of }d_1\\cap d_2",
+          "wolframQuery": "({a}+{b})/2",
+          "hint": "Add the two equations.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
-            "b": [
-              2,
-              5
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\text{The general equation of a line is }d:ax+by+c=0",
-          "wolframQuery": "simplify \\text{The general equation of a line is }d:ax+by+c=0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f1"
+          "latexTemplate": "d_1:\\ {a}x+y-{c}=0,\\ d_2:\\ x-y=0,\\qquad y\\text{ of }d_1\\cap d_2",
+          "wolframQuery": "{c}/({a}+1)",
+          "hint": "On d_2: y = x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ (m-1)x+(m+1)y-{2*a}=0\\ \\text{passes through}\\ P(1,1),\\qquad m=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(m - 1) + (m + 1) = 2a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "d_m:\\ (m+1)x+(m-1)y-2m=0,\\qquad \\text{every line passes through }P(p,q);\\ p+q=\\,?",
+          "wolframQuery": "2",
+          "hint": "m(x + y - 2) + (x - y) = 0 for every m: x + y = 2 and x = y.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +209,193 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,{b}),\\ m={a}",
+          "wolframQuery": "simplify {a}*x+{b}",
+          "hint": "y - b = a(x - 0).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,{b}),\\ m={a}",
+          "wolframQuery": "simplify {a}*x+{b}-{a}",
+          "hint": "y - b = a(x - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({c},{b}),\\ m=-{a}",
+          "wolframQuery": "simplify -{a}*x+{a}*{c}+{b}",
+          "hint": "y - b = -a(x - c).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({c},{b}),\\ m=\\frac{1}{{a}}",
+          "wolframQuery": "simplify x/{a}-{c}/{a}+{b}",
+          "hint": "y - b = (x - c)/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({c},{d}),\\ \\text{parallel to }y={a}x-1",
+          "wolframQuery": "simplify {a}*x-{a}*{c}+{d}",
+          "hint": "Parallel lines have the same slope a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({c},{d}),\\ \\text{perpendicular to }y={a}x",
+          "wolframQuery": "simplify -x/{a}+{c}/{a}+{d}",
+          "hint": "m = -1/a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A(0,0),\\ \\text{slope angle }45^\\circ\\text{ with }Ox",
+          "wolframQuery": "simplify x",
+          "hint": "m = tan 45 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({c},0),\\ \\text{slope angle }60^\\circ\\text{ with }Ox",
+          "wolframQuery": "simplify sqrt(3)*(x-{c})",
+          "hint": "m = tan 60 = sqrt 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the point }A(x_A,y_A)\\\\\n\t\t\t\t\t&\\text{ and has the given slope }m \\text { has the equation }d:y-y_A=m(x-x_A)\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f2"
+          "latexTemplate": "A({c},{d}),\\ \\text{parallel to }{a}x+{b}y+1=0",
+          "wolframQuery": "simplify -{a}*(x-{c})/{b}+{d}",
+          "hint": "The slope of ax + by + c = 0 is -a/b.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +410,198 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B(1,{a})",
+          "wolframQuery": "simplify {a}*x",
+          "hint": "The line through the origin with slope a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,{b}),\\ B(1,{a+b})",
+          "wolframQuery": "simplify {a}*x+{b}",
+          "hint": "(x - 0)/1 = (y - b)/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},0),\\ B(0,{b})",
+          "wolframQuery": "simplify {b}-{b}*x/{a}",
+          "hint": "Intercept form: x/a + y/b = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(1,{a}),\\ B(3,{a+2*b})",
+          "wolframQuery": "simplify {b}*(x-1)+{a}",
+          "hint": "(x - 1)/2 = (y - a)/(2b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({c},{d}),\\ B({c+1},{d-a})",
+          "wolframQuery": "simplify -{a}*(x-{c})+{d}",
+          "hint": "The slope is -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(-{a},0),\\ B(0,{b})",
+          "wolframQuery": "simplify {b}*x/{a}+{b}",
+          "hint": "Intercept form: x/(-a) + y/b = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              4
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              5,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }A(x_A,y_A)\\text{ and }B(x_B,y_B)\\\\\n\t\t\t\t\t&\\text {has the equation }\\frac{x-x_A}{x_B-x_A}=\\frac{y-y_A}{y_B-y_A}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f3"
+          "latexTemplate": "A({a},{b}),\\ B({c},{d})",
+          "wolframQuery": "simplify ({d}-{b})/({c}-{a})*(x-{a})+{b}",
+          "hint": "(x - x_A)/(x_B - x_A) = (y - y_A)/(y_B - y_A).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the median from }A\\text{ in }A(0,0),\\ B({2*a},0),\\ C(0,{2*b})",
+          "wolframQuery": "simplify {b}*x/{a}",
+          "hint": "The midpoint of BC is (a, b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Write the line in the form y = mx + n and enter the right-hand side (an expression in x).",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{through }O\\text{ and the midpoint of }A({a},{b}),\\ B({c},{d})",
+          "wolframQuery": "simplify ({b}+{d})*x/({a}+{c})",
+          "hint": "The midpoint is ((a+c)/2, (b+d)/2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +616,182 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B({a},{b})",
+          "wolframQuery": "{b}/{a}",
+          "hint": "m = (y_B - y_A)/(x_B - x_A).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,{b}),\\ B(2,{b+a})",
+          "wolframQuery": "{a}",
+          "hint": "The differences are 1 and a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              4
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              5,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({c},{d})",
+          "wolframQuery": "({d}-{b})/({c}-{a})",
+          "hint": "m = (y_B - y_A)/(x_B - x_A).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(-{a},{b}),\\ B({c},-{d})",
+          "wolframQuery": "-({b}+{d})/({a}+{c})",
+          "hint": "Watch the signs.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ B(m,{a+2}),\\ m_{AB}=1,\\qquad m=\\,?",
+          "wolframQuery": "{a}+1",
+          "hint": "a/(m - 1) = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},0),\\ B(0,{b}),\\ \\text{the slope of the perpendicular to }AB",
+          "wolframQuery": "{a}/{b}",
+          "hint": "m_AB = -b/a; the perpendicular slope is -1/m_AB.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f4"
+          "latexTemplate": "A(1,1),\\ B(m,m^2),\\ m_{AB}={a},\\qquad m=\\,?",
+          "wolframQuery": "{a}-1",
+          "hint": "(m^2 - 1)/(m - 1) = m + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the angle of }AB\\text{ with }Ox:\\ A(0,0),\\ B({a},{a})",
+          "wolframQuery": "pi/4",
+          "hint": "m = 1 = tan(angle).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the slope of line AB. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the angle of }AB\\text{ with }Ox:\\ A({a},0),\\ B({a+1},\\sqrt{3})",
+          "wolframQuery": "pi/3",
+          "hint": "m = sqrt 3.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +806,173 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\ C({2*a},m)\\text{ with }m_{AB}=m_{BC},\\qquad m=\\,?",
+          "wolframQuery": "2*{b}",
+          "hint": "Equal slopes through B mean collinear points.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "A(1,1),\\ B(3,5),\\qquad m_{AB}+1",
+          "wolframQuery": "3",
+          "hint": "m = 4/2 = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ B({a+2},{b+2*c}),\\qquad m_{AB}=\\,?",
+          "wolframQuery": "{c}",
+          "hint": "The differences are 2 and 2c.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\ C(c,0),\\ m_{AB}\\cdot m_{BC}=-1,\\qquad c=\\,?",
+          "wolframQuery": "({a}^2+{b}^2)/{a}",
+          "hint": "The angle at B is right.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{trapezoid }ABCD,\\ AB\\parallel CD:\\ A(0,0),\\ B({a},{b}),\\ C({c},{d}),\\ D(0,m),\\qquad m=\\,?",
+          "wolframQuery": "{d}-{b}*{c}/{a}",
+          "hint": "m_CD = m_AB = b/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,0),\\ B(0,{a}),\\ \\text{the slope of the bisector of }AB",
+          "wolframQuery": "1/{a}",
+          "hint": "The bisector is perpendicular to AB, whose slope is -a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The line that passes through the points }\\\\\n\t\t\t\t\t&A(x_A,y_A)\\text{ and }B(x_B,y_B)\\text{ is }m_{AB}=\\frac{y_B-y_A}{x_B-x_A}\\\\\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f5"
+          "latexTemplate": "A(m,1),\\ B(2,m),\\ m_{AB}=-{a},\\ m\\neq 2,\\qquad m=\\,?",
+          "wolframQuery": "(2*{a}-1)/({a}-1)",
+          "hint": "(m - 1)/(2 - m) = -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(0,0),\\ B({a},{b}),\\ C(-{b},{a}),\\qquad m_{AB}\\cdot m_{AC}",
+          "wolframQuery": "-1",
+          "hint": "AB and AC are perpendicular.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{tangent of the angle between }AB\\text{ and }AC:\\ A(0,0),\\ B(1,1),\\ C(1,{a+1})",
+          "wolframQuery": "{a}/({a}+2)",
+          "hint": "tan(phi) = |(m_2 - m_1)/(1 + m_1 m_2)| with m_1 = 1, m_2 = a + 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +987,178 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d:\\ y={a}x+{b},\\qquad m=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "The coefficient of x is the slope.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ y=-{a}x+{b},\\qquad \\text{the }y\\text{-intercept}",
+          "wolframQuery": "{b}",
+          "hint": "Put x = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ y={a}x-{b},\\qquad \\text{the }x\\text{-intercept}",
+          "wolframQuery": "{b}/{a}",
+          "hint": "Put y = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d:\\ y=mx+{b}\\text{ passes through }P({a},{c}),\\qquad m=\\,?",
+          "wolframQuery": "({c}-{b})/{a}",
+          "hint": "c = m a + b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y={a}x+1,\\ d_2:\\ y=-{b}x+{a+b+1},\\qquad x\\text{ of }d_1\\cap d_2",
+          "wolframQuery": "1",
+          "hint": "a x + 1 = -b x + a + b + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ y=mx+{b}\\text{ and the axes bound an area }{a*b},\\ m>0,\\qquad m=\\,?",
+          "wolframQuery": "{b}/(2*{a})",
+          "hint": "The area is b * (b/m)/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:y=mx+n,\\\\\n\t\t\t\t\t&\\text{then }m \\text{ is the slope of the line }d\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f6"
+          "latexTemplate": "d:\\ y={a}x+{b},\\qquad \\tan\\text{ of the angle with }Ox",
+          "wolframQuery": "{a}",
+          "hint": "m = tan(alpha).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ y=mx+1\\text{ is tangent to }y=x^2+{a*a+1}\\text{, the tangency point having positive }x",
+          "wolframQuery": "2*{a}",
+          "hint": "x^2 - m x + a^2 = 0 must have a double root: m^2 = 4a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ y=mx\\text{ divides the triangle }O(0,0),\\,A({2*a},0),\\,B(0,{2*a})\\text{ into equal areas},\\qquad m=\\,?",
+          "wolframQuery": "1",
+          "hint": "The line must pass through the midpoint of AB.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +1173,182 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d:\\ {a}x+{b}y+{c}=0",
+          "wolframQuery": "-{a}/{b}",
+          "hint": "m = -a/b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ {a}x-{b}y+{c}=0",
+          "wolframQuery": "{a}/{b}",
+          "hint": "m = -a/(-b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ x+{b}y=0",
+          "wolframQuery": "-1/{b}",
+          "hint": "m = -1/b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d:\\ \\frac{x}{{a}}+\\frac{y}{{b}}=1",
+          "wolframQuery": "-{b}/{a}",
+          "hint": "Multiply by ab: bx + ay - ab = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ {a}(x-1)+{b}(y+2)=0",
+          "wolframQuery": "-{a}/{b}",
+          "hint": "Expand; the slope is -a/b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{the perpendicular to }d:\\ {a}x+{b}y+1=0",
+          "wolframQuery": "{b}/{a}",
+          "hint": "m_d = -a/b and m_perp = -1/m_d.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{If the line }d\\text{ has the equation }d:ax+by+c=0,\\\\\n\t\t\t\t\t&\\text{then the slope of the line }d \\text{ is equal to }m=-\\frac{a}{b}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f7"
+          "latexTemplate": "d:\\ mx+{b}y+1=0\\text{ is parallel to }y={a}x,\\qquad m=\\,?",
+          "wolframQuery": "-{a}*{b}",
+          "hint": "-m/b = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ (m+1)x+(m-1)y+3=0\\text{ has slope }{a},\\qquad m=\\,?",
+          "wolframQuery": "({a}-1)/({a}+1)",
+          "hint": "-(m + 1)/(m - 1) = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the slope of the line. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d:\\ {a}x+{b}y+1=0,\\qquad \\text{the angle with }Ox\\text{ in }(0,\\pi)",
+          "wolframQuery": "pi-arctan({a}/{b})",
+          "hint": "tan(alpha) = -a/b < 0, so alpha is obtuse.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1363,170 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "wolframQuery": "simplify \\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d_1:\\ y=mx+1\\parallel d_2:\\ y={a}x-{b}",
+          "wolframQuery": "{a}",
+          "hint": "Parallel lines have equal slopes.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=(m-{b})x+1\\parallel d_2:\\ y={a}x",
+          "wolframQuery": "{a}+{b}",
+          "hint": "m - b = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+{b}y+1=0\\parallel d_2:\\ {a}x+y-1=0",
+          "wolframQuery": "{a}*{b}",
+          "hint": "-m/b = -a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ {a}x+my+1=0\\parallel d_2:\\ x+{b}y+2=0",
+          "wolframQuery": "{a}*{b}",
+          "hint": "-a/m = -1/b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=m^2x+1\\parallel d_2:\\ y={a*a}x+{a},\\ m>0",
+          "wolframQuery": "{a}",
+          "hint": "m^2 = a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "wolframQuery": "simplify \\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d\\parallel AB,\\ A(0,0),\\ B({a},{b}),\\ d:\\ y=mx+5",
+          "wolframQuery": "{b}/{a}",
+          "hint": "m = m_AB.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "wolframQuery": "simplify \\text{Two lines are parallel}\\Leftrightarrow \\text{they have equal slopes}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f8"
+          "latexTemplate": "d_1:\\ (m+1)x+2y=0\\parallel d_2:\\ {a}x+y+1=0",
+          "wolframQuery": "2*{a}-1",
+          "hint": "-(m + 1)/2 = -a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+y+1=0\\parallel d_2:\\ x+my+{a+2}=0,\\ d_1\\neq d_2,\\ m<0",
+          "wolframQuery": "-1",
+          "hint": "-m = -1/m gives m^2 = 1; m = 1 makes the lines different too, but m < 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d\\parallel BC,\\ A(1,1)\\in d,\\ B(0,{a}),\\ C({b},0),\\ d\\text{ meets }Oy\\text{ at }(0,m)",
+          "wolframQuery": "1+{a}/{b}",
+          "hint": "The slope is -a/b, so d: y - 1 = -(a/b)(x - 1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1541,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "wolframQuery": "simplify \\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d_1:\\ y=mx+1\\perp d_2:\\ y={a}x",
+          "wolframQuery": "-1/{a}",
+          "hint": "m * a = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=mx\\perp d_2:\\ y=-\\frac{x}{{a}}+2",
+          "wolframQuery": "{a}",
+          "hint": "m * (-1/a) = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+y=0\\perp d_2:\\ {a}x-y+1=0",
+          "wolframQuery": "1/{a}",
+          "hint": "Slopes -m and a: -m a = -1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=(m+1)x\\perp d_2:\\ y={a}x+3",
+          "wolframQuery": "-1/{a}-1",
+          "hint": "(m + 1) a = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "wolframQuery": "simplify \\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d\\perp AB,\\ A(0,0),\\ B({a},{b}),\\ d:\\ y=mx+1",
+          "wolframQuery": "-{a}/{b}",
+          "hint": "m * (b/a) = -1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              5,
+              9
+            ],
+            "b": [
+              1,
+              2
+            ]
+          },
+          "latexTemplate": "\\text{triangle }A(0,0),\\ B({a},0),\\ C(m,{b})\\text{ with }\\angle C=90^\\circ,\\ m>\\frac{{a}}{2}",
+          "wolframQuery": "({a}+sqrt({a}^2-4*{b}^2))/2",
+          "hint": "CA . CB = 0: m(m - a) + b^2 = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
-              2,
-              5
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "wolframQuery": "simplify \\text{Two lines $d_1,\\, d_2$ are perpendicular}\\Leftrightarrow m_1\\cdot m_2=-1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f9"
+          "latexTemplate": "\\text{height from }C\\text{ in }A(0,0),\\ B({a},{b}),\\ C({c},0):\\ y=m(x-{c})",
+          "wolframQuery": "-{a}/{b}",
+          "hint": "The height is perpendicular to AB.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              3,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=mx+1\\perp d_2:\\ y=(m+{a})x;\\ \\text{the larger value of }m",
+          "wolframQuery": "(-{a}+sqrt({a}^2-4))/2",
+          "hint": "m (m + a) = -1, so m^2 + am + 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ y=m^2x\\perp d_2:\\ y=-\\frac{x}{{a*a}},\\ m>0",
+          "wolframQuery": "{a}",
+          "hint": "m^2 * (-1/a^2) = -1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1711,194 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
-            "a": [
+            "k": [
               2,
-              5
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "A(0,0),\\ d:\\ {3*k}x+{4*k}y-{5*c}=0",
+          "wolframQuery": "{c}/{k}",
+          "hint": "d = |0 + 0 - 5c|/sqrt(9k^2 + 16k^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ d:\\ x-{c}=0",
+          "wolframQuery": "Abs({a}-{c})",
+          "hint": "A vertical line: the distance is |x_A - c|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A({a},{b}),\\ d:\\ 3x+4y+{c}=0",
+          "wolframQuery": "(3*{a}+4*{b}+{c})/5",
+          "hint": "d = |3a + 4b + c|/5.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "A({a},{b}),\\ d:\\ x+y-{c}=0",
+          "wolframQuery": "Abs({a}+{b}-{c})/sqrt(2)",
+          "hint": "d = |a + b - c|/sqrt 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(1,2),\\ d:\\ y={a}x+{b}",
+          "wolframQuery": "Abs({a}+{b}-2)/sqrt({a}^2+1)",
+          "hint": "Write d as ax - y + b = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the distance between the parallel lines. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ 3x+4y+{a}=0,\\ d_2:\\ 3x+4y-{b}=0,\\qquad d(d_1,d_2)",
+          "wolframQuery": "({a}+{b})/5",
+          "hint": "Take a point of d_1 and measure to d_2: |c_1 - c_2|/5.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "A(m,0),\\ d:\\ 3x-4y=0,\\ d(A,d)={3*a},\\ m>0,\\qquad m=\\,?",
+          "wolframQuery": "5*{a}",
+          "hint": "|3m|/5 = 3a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              9
+            ],
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "\\text{height from }C\\text{ in }A(0,0),\\ B({3*k},{4*k}),\\ C({a},0)",
+          "wolframQuery": "4*{a}/5",
+          "hint": "AB: 4x - 3y = 0; distance from C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the distance from the point A to the line d. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
             ],
             "b": [
               2,
-              5
+              9
+            ],
+            "c": [
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The distance between the point }A(x_A,y_A)\\text{ and}\\\\\n\t\t\t\t\t&\\text{the line }d:ax+by+c=0 \\text{ is }d(A,d)=\\frac{|ax_A+by_A+c|}{\\sqrt{a^2+b^2}} \n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f10"
+          "latexTemplate": "\\text{radius of the circle centred at }O\\text{ tangent to }d:\\ {a}x+{b}y-{c}=0",
+          "wolframQuery": "{c}/sqrt({a}^2+{b}^2)",
+          "hint": "The radius is the distance from O to the tangent line.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -616,52 +1913,157 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d_1:\\ x+y+1=0\\text{ and }d_2:\\ {a}x+{a}y+m=0\\text{ coincide}",
+          "wolframQuery": "{a}",
+          "hint": "a/1 = a/1 = m/1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ],
+            "c": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ {a}x+{b}y+{c}=0\\text{ and }d_2:\\ {2*a}x+{2*b}y+m=0\\text{ coincide}",
+          "wolframQuery": "2*{c}",
+          "hint": "The ratio is 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "d_1:\\ mx+2y+{2*a}=0\\text{ and }d_2:\\ x+y+{a}=0\\text{ coincide}",
+          "wolframQuery": "2",
+          "hint": "m/1 = 2/1 = 2a/a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
             "b": [
               1,
-              4
-            ]
-          },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
-          "solutionIpfs": null
-        },
-        {
-          "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
+              9
             ],
-            "b": [
+            "k": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{coincide if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f11"
+          "latexTemplate": "d_1:\\ {a}x-y+m=0\\text{ and }d_2:\\ {k*a}x-{k}y+{k*b}=0\\text{ coincide}",
+          "wolframQuery": "{b}",
+          "hint": "Divide d_2 by k.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+y+m=0\\text{ and }d_2:\\ {a}x+y+{a}=0\\text{ coincide}",
+          "wolframQuery": "{a}",
+          "hint": "m/a = 1/1 = m/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ (m-1)x+y+2=0\\text{ and }d_2:\\ {2*a}x+2y+4=0\\text{ coincide}",
+          "wolframQuery": "{a}+1",
+          "hint": "(m - 1)/(2a) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ m^2x+y+1=0\\text{ and }d_2:\\ {a*a}x+y+1=0\\text{ coincide},\\ m<0",
+          "wolframQuery": "-{a}",
+          "hint": "m^2 = a^2 with m < 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ x+my+{a}=0\\text{ and }d_2:\\ mx+y+{a}=0\\text{ coincide}",
+          "wolframQuery": "1",
+          "hint": "1/m = m/1 = a/a, so m = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ x+(m+1)y+m=0\\text{ and }d_2:\\ x+{a+1}y+{a}=0\\text{ coincide}",
+          "wolframQuery": "{a}",
+          "hint": "m + 1 = a + 1 and m = a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -676,52 +2078,153 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d_1:\\ x+y+1=0\\parallel d_2:\\ {a}x+my+{a+1}=0\\ (d_1\\neq d_2)",
+          "wolframQuery": "{a}",
+          "hint": "a/1 = m/1 but (a+1)/1 differs from a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ {a}x+{b}y+1=0\\parallel d_2:\\ mx+{2*b}y+5=0",
+          "wolframQuery": "2*{a}",
+          "hint": "m/a = 2b/b = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "d_1:\\ mx+y+1=0\\parallel d_2:\\ x+my+1=0\\ (d_1\\neq d_2)",
+          "wolframQuery": "-1",
+          "hint": "m^2 = 1; m = 1 makes them coincide.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+2y+1=0\\parallel d_2:\\ {a}x+y+3=0",
+          "wolframQuery": "2*{a}",
+          "hint": "m/a = 2/1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d_1:\\ (m+{b})x+y=0\\parallel d_2:\\ {a}x+y+1=0",
+          "wolframQuery": "{a}-{b}",
+          "hint": "m + b = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ x+y+m=0\\parallel d_2:\\ x+y-{a}=0,\\ d(d_1,d_2)=\\sqrt{2},\\ m>-{a}",
+          "wolframQuery": "2-{a}",
+          "hint": "|m + a|/sqrt 2 = sqrt 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+(m+2)y+1=0\\parallel d_2:\\ x+{a+1}y=0",
+          "wolframQuery": "2/{a}",
+          "hint": "m/1 = (m + 2)/(a + 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ 3x+4y+m=0\\parallel d_2:\\ 3x+4y+{a}=0,\\ d(d_1,d_2)={b},\\ m>{a}",
+          "wolframQuery": "{a}+5*{b}",
+          "hint": "|m - a|/5 = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are parallel and unequal if }\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\neq\\frac{c_1}{c_2}\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f12"
+          "latexTemplate": "d_1:\\ m^2x+y+1=0\\parallel d_2:\\ {a*a}x+y+2=0,\\ m>0",
+          "wolframQuery": "{a}",
+          "hint": "m^2 = a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -736,52 +2239,148 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "d_1:\\ x+y+1=0\\perp d_2:\\ mx-y+2=0",
+          "wolframQuery": "1",
+          "hint": "a_1 a_2 + b_1 b_2 = m - 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
+            ],
+            "b": [
+              2,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "d_1:\\ {a}x+{b}y+1=0\\perp d_2:\\ mx+y=0",
+          "wolframQuery": "-{b}/{a}",
+          "hint": "a m + b = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ {a}x+y=0\\perp d_2:\\ x+my+1=0",
+          "wolframQuery": "-{a}",
+          "hint": "a + m = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
             "b": [
-              1,
-              4
+              2,
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "d_1:\\ mx+{b}y=0\\perp d_2:\\ {a}x-y+3=0",
+          "wolframQuery": "{b}/{a}",
+          "hint": "a m - b = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ (m+1)x+y=0\\perp d_2:\\ {a}x+{b}y=0",
+          "wolframQuery": "-{b}/{a}-1",
+          "hint": "(m + 1) a + b = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+y+1=0\\perp d_2:\\ mx-{a*a}y+1=0,\\ m>0",
+          "wolframQuery": "{a}",
+          "hint": "m^2 - a^2 = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "d_1:\\ mx+(m-1)y=0\\perp d_2:\\ x+y=0",
+          "wolframQuery": "1/2",
+          "hint": "m + m - 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&\\text{The lines }d_1:a_1x+b_1+c_1=0\\text{ and }d_2:a_2x+b_2+c_2=0\\\\\n\t\t\t\t\t&\\text{are perpendicular if }a_1a_2+b_1b_2=0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_geometry_lineinplane_f13"
+          "latexTemplate": "d_1:\\ (m-{a})x+y=0\\perp d_2:\\ (m+{a})x+y=0,\\ m>0",
+          "wolframQuery": "sqrt({a}^2-1)",
+          "hint": "(m - a)(m + a) + 1 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real parameter m. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "d_1:\\ mx+2y+1=0\\perp d_2:\\ mx-{2*a}y=0,\\ m<0",
+          "wolframQuery": "-2*sqrt({a})",
+          "hint": "m^2 - 4a = 0.",
+          "solutionIpfs": null
         }
       ]
     }

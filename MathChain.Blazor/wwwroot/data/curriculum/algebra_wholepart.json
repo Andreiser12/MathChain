@@ -16,52 +16,140 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              50
             ]
           },
-          "latexTemplate": "[x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "wolframQuery": "simplify [x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "[{a}.7]",
+          "wolframQuery": "{a}",
+          "hint": "The largest integer not exceeding the number.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[-{a}.3]",
+          "wolframQuery": "-{a}-1",
+          "hint": "For negative numbers go down: -a - 1 <= -a.3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              30
+            ]
+          },
+          "latexTemplate": "[\\sqrt{{a*a+1}}]",
+          "wolframQuery": "{a}",
+          "hint": "a <= sqrt(a^2 + 1) < a + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              30
             ]
           },
-          "latexTemplate": "[x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "wolframQuery": "simplify [x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "[\\sqrt{{a*a+2*a}}]",
+          "wolframQuery": "{a}",
+          "hint": "a^2 + 2a < (a + 1)^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{{a*b+1}}{{b}}\\right]",
+          "wolframQuery": "{a}",
+          "hint": "(ab + 1)/b = a + 1/b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "[\\pi]+[-\\pi]",
+          "wolframQuery": "-1",
+          "hint": "3 + (-4).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "[\\sqrt{1}]+[\\sqrt{2}]+\\dots+[\\sqrt{8}]",
+          "wolframQuery": "13",
+          "hint": "Three terms equal 1 and five terms equal 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "[x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "wolframQuery": "simplify [x]=\\max\\{a\\in \\mathbb{Z}| a\\leq x\\}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_wholepart_f1"
+          "latexTemplate": "\\left[\\frac{x}{2}\\right]={a},\\qquad \\text{number of integer solutions}",
+          "wolframQuery": "2",
+          "hint": "2a <= x < 2a + 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{{a}}{2}\\right]+\\left[\\frac{{a+1}}{2}\\right]",
+          "wolframQuery": "{a}",
+          "hint": "Check a even and a odd separately.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +164,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              50
             ]
           },
-          "latexTemplate": "[x] \\leq x \\leq x+1",
-          "wolframQuery": "simplify [x] \\leq x \\leq x+1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "[x]={a},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "{a}",
+          "hint": "[x] = a means a <= x < a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[x]=-{a},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "-{a}",
+          "hint": "-a <= x < -a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[x+0.5]={a},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "{a}-0.5",
+          "hint": "a <= x + 0.5 < a + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              50
             ]
           },
-          "latexTemplate": "[x] \\leq x \\leq x+1",
-          "wolframQuery": "simplify [x] \\leq x \\leq x+1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "[2x]={a},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "{a}/2",
+          "hint": "a <= 2x < a + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[x]={a},\\ x\\in\\mathbb{Z},\\qquad \\text{number of values of }x",
+          "wolframQuery": "1",
+          "hint": "For an integer, [x] = x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{x+1}{2}\\right]={a},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "2*{a}-1",
+          "hint": "a <= (x + 1)/2 < a + 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "[x] \\leq x \\leq x+1",
-          "wolframQuery": "simplify [x] \\leq x \\leq x+1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_wholepart_f2"
+          "latexTemplate": "[x]^2-{a+1}[x]+{a}=0,\\qquad \\text{total length of the solution set}",
+          "wolframQuery": "2",
+          "hint": "[x] = 1 or [x] = a: two intervals of length 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Solve the equation. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[x]=\\frac{x+{a}}{2}",
+          "wolframQuery": "{a}",
+          "hint": "x = 2k - a with k = [x]; k <= 2k - a < k + 1 gives k = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "x={a}.5,\\qquad [x]+[-x]",
+          "wolframQuery": "-1",
+          "hint": "a + (-a - 1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +318,150 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              50
             ]
           },
-          "latexTemplate": "x-1 < [x] \\leq x",
-          "wolframQuery": "simplify x-1 < [x] \\leq x",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "[{a}.99]",
+          "wolframQuery": "{a}",
+          "hint": "x - 1 < [x] <= x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "x=-{a}.5,\\qquad [x]",
+          "wolframQuery": "-{a}-1",
+          "hint": "x - 1 < [x] <= x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\left[{a}+\\frac{1}{{b}}\\right]",
+          "wolframQuery": "{a}",
+          "hint": "1/b is in (0, 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              50
             ]
           },
-          "latexTemplate": "x-1 < [x] \\leq x",
-          "wolframQuery": "simplify x-1 < [x] \\leq x",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\left[\\frac{{3*a+1}}{3}\\right]",
+          "wolframQuery": "{a}",
+          "hint": "(3a + 1)/3 = a + 1/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{x}{3}\\right]={a},\\qquad \\text{number of integer solutions}",
+          "wolframQuery": "3",
+          "hint": "3a <= x < 3a + 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[\\sqrt{x}]={a},\\qquad \\text{number of natural solutions}",
+          "wolframQuery": "2*{a}+1",
+          "hint": "a^2 <= x < (a + 1)^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "x-1 < [x] \\leq x",
-          "wolframQuery": "simplify x-1 < [x] \\leq x",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_wholepart_f3"
+          "latexTemplate": "[\\sqrt{x}]={a},\\qquad \\text{sum of the natural solutions}",
+          "wolframQuery": "(2*{a}+1)*({a}^2+{a})",
+          "hint": "x runs from a^2 to a^2 + 2a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "x={a}.6,\\qquad [2x]-[x]",
+          "wolframQuery": "{a}+1",
+          "hint": "2x = 2a + 1.2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "x={a}.7,\\qquad [x]+\\left[x+\\frac{1}{2}\\right]",
+          "wolframQuery": "2*{a}+1",
+          "hint": "[a.7] = a and [a.7 + 0.5] = a + 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +476,145 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              50
             ]
           },
-          "latexTemplate": "[x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "[x]=x,\\ x\\in[0,{a}],\\qquad \\text{number of solutions}",
+          "wolframQuery": "{a}+1",
+          "hint": "The solutions are the integers 0, 1, ..., a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[{a}]+[-{a}]",
+          "wolframQuery": "0",
+          "hint": "Integers are equal to their integer part.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[x]=x,\\ x^2={a*a},\\qquad \\text{product of the solutions}",
+          "wolframQuery": "-{a}^2",
+          "hint": "x = a and x = -a are both integers.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "[x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "[\\sqrt{x}]=\\sqrt{x},\\ x\\in[1,{a*a}]\\cap\\mathbb{Z},\\qquad \\text{number of solutions}",
+          "wolframQuery": "{a}",
+          "hint": "x must be a perfect square.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\left[\\frac{12}{x}\\right]=\\frac{12}{x},\\ x\\in\\mathbb{N}^*,\\qquad \\text{number of solutions}",
+          "wolframQuery": "6",
+          "hint": "x must divide 12.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{x}{2}\\right]=\\frac{x}{2},\\ x\\in\\{1,2,\\dots,{2*a}\\},\\qquad \\text{number of solutions}",
+          "wolframQuery": "{a}",
+          "hint": "x must be even.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "[x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x]=x \\Leftrightarrow x \\in \\mathbb{Z}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_wholepart_f4"
+          "latexTemplate": "[x^2]=x^2,\\ x\\in[0,{a}],\\qquad \\text{number of solutions}",
+          "wolframQuery": "{a}^2+1",
+          "hint": "x^2 must be an integer from 0 to a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "\\left[\\frac{x+1}{3}\\right]=\\frac{x+1}{3},\\ x\\in\\{1,2,\\dots,{3*a}\\},\\qquad \\text{number of solutions}",
+          "wolframQuery": "{a}",
+          "hint": "x + 1 must be a multiple of 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              10,
+              20
+            ]
+          },
+          "latexTemplate": "[x]=x,\\ x^2-{a+b}x+{a*b}=0,\\qquad \\text{sum of the solutions}",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Both roots a and b are integers.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +629,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "[x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "[{a}.4+{b}]",
+          "wolframQuery": "{a}+{b}",
+          "hint": "[x + n] = [x] + n for integer n.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[x]={a},\\qquad [x+{b}]",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Adding an integer shifts the integer part.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[\\sqrt{2}+{a}]",
+          "wolframQuery": "{a}+1",
+          "hint": "[sqrt 2] = 1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              50
+            ]
+          },
+          "latexTemplate": "[\\pi+{a}]",
+          "wolframQuery": "{a}+3",
+          "hint": "[pi] = 3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "[x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "[x]={a},\\qquad [x-{b}]+[x+{b}]",
+          "wolframQuery": "2*{a}",
+          "hint": "(a - b) + (a + b).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[x+{a}]={b},\\qquad \\text{the smallest value of }x",
+          "wolframQuery": "{b}-{a}",
+          "hint": "[x] + a = b.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Solve the equation and enter the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "[x+{a}]=2x,\\qquad \\text{sum of the solutions}",
+          "wolframQuery": "(4*{a}-1)/2",
+          "hint": "2x must be an integer k; then [k/2] + a = k gives k = 2a or k = 2a - 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x={a}.3,\\qquad [x+{b}]-[x-{b}]",
+          "wolframQuery": "2*{b}",
+          "hint": "The integer shifts add up.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              30
             ]
           },
-          "latexTemplate": "[x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "wolframQuery": "simplify [x+n]=[x]+n \\Leftrightarrow n\\in \\mathbb{Z}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_wholepart_f5"
+          "latexTemplate": "\\sum_{j=1}^{{a}}\\left[\\frac{1}{2}+j\\right]",
+          "wolframQuery": "{a}*({a}+1)/2",
+          "hint": "[1/2 + j] = j.",
+          "solutionIpfs": null
         }
       ]
     }

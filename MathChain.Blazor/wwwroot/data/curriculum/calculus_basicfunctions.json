@@ -16,20 +16,100 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "a'=0",
-          "wolframQuery": "simplify a'=0",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "0",
+          "hint": "The derivative of a constant is 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x+{b},\\qquad f'\\left(2\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(ax)' = a and the constant b has derivative 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\pi^2+\\ln {a},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "0",
+          "hint": "pi^2 and ln a are both constants.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)={a}x^2+{b},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "2*{a}",
+          "hint": "The constant term disappears; (ax^2)' = 2ax.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              5
+            ],
+            "b": [
+              2,
+              10
+            ]
+          },
+          "latexTemplate": "f(x)=e^{{a}}+\\sqrt{{b}}\\,x,\\qquad f'\\left(5\\right)=\\,?",
+          "wolframQuery": "sqrt({b})",
+          "hint": "e^a is a constant; sqrt(b) is just a coefficient of x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
@@ -37,31 +117,65 @@
             ],
             "b": [
               1,
-              4
+              5
             ]
           },
-          "latexTemplate": "a'=0",
-          "wolframQuery": "simplify a'=0",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=x\\sin\\frac{\\pi}{{a}}+\\cos {b},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "sin(pi/{a})",
+          "hint": "sin(pi/a) and cos b do not depend on x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x^2\\ln({a}e),\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "2*(ln({a})+1)",
+          "hint": "ln(ae) = ln a + 1 is a constant factor.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "a'=0",
-          "wolframQuery": "simplify a'=0",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f1"
+          "latexTemplate": "f(x)=x\\ln {a}+{b}^2,\\qquad f'\\left(3\\right)=\\,?",
+          "wolframQuery": "ln({a})",
+          "hint": "ln a is the coefficient of x; b^2 is a constant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=(x+{a})^2-x^2,\\qquad f'\\left(7\\right)=\\,?",
+          "wolframQuery": "2*{a}",
+          "hint": "Expand first: the x^2 terms cancel and 2ax + a^2 remains.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +190,170 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "f(x)=x+{a},\\qquad f'\\left(3\\right)=\\,?",
+          "wolframQuery": "1",
+          "hint": "x' = 1 and constants vanish.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "x'=1",
-          "wolframQuery": "simplify x'=1",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(ax)' = a * x' = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              15
+            ],
+            "b": [
+              1,
+              15
+            ]
+          },
+          "latexTemplate": "f(x)={a}x-{b},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "The constant term has derivative 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "x'=1",
-          "wolframQuery": "simplify x'=1",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\frac{x}{{a}}+{b},\\qquad f'\\left(2\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "x/a = (1/a) x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=({a}-x)+{b}x,\\qquad f'\\left(4\\right)=\\,?",
+          "wolframQuery": "{b}-1",
+          "hint": "Collect the x terms: (b-1)x + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              10
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{{a}}\\,x+\\pi,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "sqrt({a})",
+          "hint": "sqrt(a) is the coefficient of x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "c": [
+              2,
+              7
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}x+{b}}{{c}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}/{c}",
+          "hint": "Split: (a/c) x + b/c.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=(x+{a})^2-(x-{a})^2,\\qquad f'\\left(5\\right)=\\,?",
+          "wolframQuery": "4*{a}",
+          "hint": "The difference simplifies to 4ax.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "x'=1",
-          "wolframQuery": "simplify x'=1",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f2"
+          "latexTemplate": "f(x)=x\\log_{{a}}{{a}^{{b}}},\\qquad f'\\left(2\\right)=\\,?",
+          "wolframQuery": "{b}",
+          "hint": "log_a(a^b) = b, so f(x) = bx.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +368,162 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(x^n\\right)'=nx^{n-1}",
-          "wolframQuery": "simplify \\left(x^n\\right)'=nx^{n-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=x^{{a}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(x^n)' = n x^(n-1).",
           "solutionIpfs": null
         },
         {
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\left(x^n\\right)'=nx^{n-1}",
-          "wolframQuery": "simplify \\left(x^n\\right)'=nx^{n-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=x^{{a}},\\qquad f'\\left(2\\right)=\\,?",
+          "wolframQuery": "{a}*2^({a}-1)",
+          "hint": "(x^n)' = n x^(n-1), then substitute x = 2.",
           "solutionIpfs": null
         },
         {
-          "difficulty": "Hard",
+          "difficulty": "Easy",
           "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={b}x^{{a}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*{b}",
+          "hint": "The constant factor stays in front.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              5
+            ],
+            "b": [
+              6,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x^{{a}}+x^{{b}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Differentiate each power separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{x^{{a}}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "1/x^n = x^(-n), so the derivative is -n x^(-n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              7
             ],
             "b": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\left(x^n\\right)'=nx^{n-1}",
-          "wolframQuery": "simplify \\left(x^n\\right)'=nx^{n-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f3"
+          "latexTemplate": "f(x)=x^{\\frac{{a}}{{b}}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}/{b}",
+          "hint": "The power rule also works for rational exponents.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              5
+            ],
+            "b": [
+              1,
+              7
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt[{a}]{x^{{b}}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{b}/{a}",
+          "hint": "Write the root as a power: x^(b/a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=x^{{a}}-{a}x,\\qquad f'\\left(2\\right)=\\,?",
+          "wolframQuery": "{a}*2^({a}-1)-{a}",
+          "hint": "(x^a)' = a x^(a-1) and (ax)' = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=\\left(x^2\\right)^{{a}}\\cdot x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "2*{a}+1",
+          "hint": "Simplify first: (x^2)^a * x = x^(2a+1).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +538,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "wolframQuery": "simplify \\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\sqrt{x},\\qquad f'\\left({a*a}\\right)=\\,?",
+          "wolframQuery": "1/(2*{a})",
+          "hint": "(sqrt x)' = 1/(2 sqrt x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={b}\\sqrt{x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{b}/2",
+          "hint": "The constant factor stays in front of 1/(2 sqrt x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{x}+x,\\qquad f'\\left({a*a}\\right)=\\,?",
+          "wolframQuery": "1/(2*{a})+1",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
+              10
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{{a}x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "sqrt({a})/2",
+          "hint": "sqrt(ax) = sqrt(a) * sqrt(x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x\\sqrt{x},\\qquad f'\\left({a*a}\\right)=\\,?",
+          "wolframQuery": "3*{a}/2",
+          "hint": "x sqrt(x) = x^(3/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
               6
-            ],
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{\\sqrt{x}},\\qquad f'\\left({a*a}\\right)=\\,?",
+          "wolframQuery": "-1/(2*{a}^3)",
+          "hint": "1/sqrt(x) = x^(-1/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sqrt{x}\\left(\\sqrt{x}+{a}\\right),\\qquad f'\\left(4\\right)=\\,?",
+          "wolframQuery": "1+{a}/4",
+          "hint": "Expand first: x + a sqrt(x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x+{a}}{\\sqrt{x}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "1/2-{a}/2",
+          "hint": "Split: sqrt(x) + a x^(-1/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
             "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "\\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "wolframQuery": "simplify \\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\sqrt{x\\sqrt{x}},\\qquad f'\\left({b**4}\\right)=\\,?",
+          "wolframQuery": "3/(4*{b})",
+          "hint": "Simplify first: sqrt(x * x^(1/2)) = x^(3/4).",
           "solutionIpfs": null
-        },
-        {
-          "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "wolframQuery": "simplify \\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f4"
         }
       ]
     },
@@ -256,52 +692,154 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(a^x\\right)'=a^x\\ln{a}",
-          "wolframQuery": "simplify \\left(a^x\\right)'=a^x\\ln{a}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}^x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "ln({a})",
+          "hint": "(a^x)' = a^x ln a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}^x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*ln({a})",
+          "hint": "(a^x)' = a^x ln a, then substitute x = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={b}\\cdot 2^x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{b}*ln(2)",
+          "hint": "(2^x)' = 2^x ln 2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              5
             ],
             "b": [
-              1,
-              4
+              6,
+              9
             ]
           },
-          "latexTemplate": "\\left(a^x\\right)'=a^x\\ln{a}",
-          "wolframQuery": "simplify \\left(a^x\\right)'=a^x\\ln{a}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)={a}^x+{b}^x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "ln({a})+ln({b})",
+          "hint": "Differentiate each exponential separately.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}^{x+1},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}*ln({a})",
+          "hint": "a^(x+1) = a * a^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\left(\\frac{1}{{a}}\\right)^x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-ln({a})",
+          "hint": "ln(1/a) = -ln a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              4
             ],
             "b": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\left(a^x\\right)'=a^x\\ln{a}",
-          "wolframQuery": "simplify \\left(a^x\\right)'=a^x\\ln{a}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f5"
+          "latexTemplate": "f(x)={a}^x\\cdot{b}^x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*{b}*ln({a}*{b})",
+          "hint": "a^x b^x = (ab)^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}^{2x},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "2*ln({a})",
+          "hint": "a^(2x) = (a^2)^x and ln(a^2) = 2 ln a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x\\cdot{a}^x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}+{a}*ln({a})",
+          "hint": "Product rule: a^x + x a^x ln a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +854,150 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "wolframQuery": "simplify \\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\ln x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "(ln x)' = 1/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={b}\\ln x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{b}",
+          "hint": "(b ln x)' = b/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\ln x+x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "1/{a}+1",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
             ],
             "b": [
-              1,
-              4
+              2,
+              9
             ]
           },
-          "latexTemplate": "\\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "wolframQuery": "simplify \\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\ln({a}x),\\qquad f'\\left({b}\\right)=\\,?",
+          "wolframQuery": "1/{b}",
+          "hint": "ln(ax) = ln a + ln x, and ln a is a constant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\ln x^{{a}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "ln(x^a) = a ln x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\log_{{a}} x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "1/ln({a})",
+          "hint": "Change base: log_a x = ln x / ln a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
+              1,
               5
             ]
           },
-          "latexTemplate": "\\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "wolframQuery": "simplify \\left(\\ln{x}\\right)'=\\frac{1}{x}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f6"
+          "latexTemplate": "f(x)=x\\ln x,\\qquad f'\\left(e^{{a}}\\right)=\\,?",
+          "wolframQuery": "{a}+1",
+          "hint": "Product rule: ln x + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "latexTemplate": "f(x)=\\ln^2 x,\\qquad f'\\left(e^{{a}}\\right)=\\,?",
+          "wolframQuery": "2*{a}/e^{a}",
+          "hint": "Chain rule: 2 ln x * (1/x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{\\ln x}{x},\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "(1-ln({a}))/{a}^2",
+          "hint": "Quotient rule: (1 - ln x)/x^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +1012,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "wolframQuery": "simplify \\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\frac{1}{x},\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "-1/{a}^2",
+          "hint": "(1/x)' = -1/x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{b}}{x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{b}",
+          "hint": "(b/x)' = -b/x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=x+\\frac{1}{x},\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "1-1/{a}^2",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{{a}x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-1/{a}",
+          "hint": "1/(ax) = (1/a)(1/x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{x+{a}}{x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Split: 1 + a/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "wolframQuery": "simplify \\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\frac{{a}}{x}-\\frac{{b}}{x^2},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}+2*{b}",
+          "hint": "(1/x^2)' = -2/x^3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              9
             ],
             "b": [
               2,
               5
             ]
           },
-          "latexTemplate": "\\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "wolframQuery": "simplify \\left(\\frac{1}{x}\\right)'=-\\frac{1}{x^2}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f7"
+          "latexTemplate": "f(x)=\\frac{x^2+{a}}{x},\\qquad f'\\left({b}\\right)=\\,?",
+          "wolframQuery": "1-{a}/{b}^2",
+          "hint": "Split: x + a/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              8
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{1}{x}\\cdot\\frac{1}{x^{{a}}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-({a}+1)",
+          "hint": "The product is x^(-(a+1)).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              4
+            ],
+            "b": [
+              1,
+              5
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{(x+{a})^2}{x},\\qquad f'\\left({b}\\right)=\\,?",
+          "wolframQuery": "1-{a}^2/{b}^2",
+          "hint": "Expand and split: x + 2a + a^2/x.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1178,150 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              0,
+              4
+            ]
+          },
+          "latexTemplate": "f(x)=e^x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "e^{a}",
+          "hint": "(e^x)' = e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(e^x\\right)'=e^x",
-          "wolframQuery": "simplify \\left(e^x\\right)'=e^x",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}e^x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "e^0 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=e^x+x^{{a}},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "e+{a}",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
               4
             ]
           },
-          "latexTemplate": "\\left(e^x\\right)'=e^x",
-          "wolframQuery": "simplify \\left(e^x\\right)'=e^x",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=e^{x+{a}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "e^{a}",
+          "hint": "e^(x+a) = e^a * e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              0,
+              3
+            ]
+          },
+          "latexTemplate": "f(x)=xe^x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "e^{a}*({a}+1)",
+          "hint": "Product rule: e^x + x e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=e^x\\left(x^2+{a}\\right),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Product rule: e^x (x^2 + 2x + a).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              4
             ]
           },
-          "latexTemplate": "\\left(e^x\\right)'=e^x",
-          "wolframQuery": "simplify \\left(e^x\\right)'=e^x",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f8"
+          "latexTemplate": "f(x)=\\frac{e^x}{x},\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "e^{a}*({a}-1)/{a}^2",
+          "hint": "Quotient rule: e^x (x-1)/x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=e^x\\left({a}x+{b}\\right),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}+{b}",
+          "hint": "Product rule: e^x (ax + b) + a e^x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=e^x\\cdot e^{{a}x},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}+1",
+          "hint": "e^x e^(ax) = e^((a+1)x).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -496,52 +1336,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\sin{x}\\right)'=\\cos{x}",
-          "wolframQuery": "simplify \\left(\\sin{x}\\right)'=\\cos{x}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\sin x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(sin x)' = cos x and cos 0 = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\sin x,\\qquad f'\\left(\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "cos(pi/3) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\sin x+{a}x,\\qquad f'\\left(\\pi\\right)=\\,?",
+          "wolframQuery": "{a}-1",
+          "hint": "cos(pi) = -1.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\sin{x}\\right)'=\\cos{x}",
-          "wolframQuery": "simplify \\left(\\sin{x}\\right)'=\\cos{x}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\sin({a}x),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Chain rule: a cos(ax).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x\\sin x,\\qquad f'\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Product rule: a(sin x + x cos x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\sin^2 x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Chain rule: 2a sin x cos x = a sin 2x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              4
             ]
           },
-          "latexTemplate": "\\left(\\sin{x}\\right)'=\\cos{x}",
-          "wolframQuery": "simplify \\left(\\sin{x}\\right)'=\\cos{x}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f9"
+          "latexTemplate": "f(x)=\\frac{\\sin x}{x},\\qquad f'\\left({a}\\pi\\right)=\\,?",
+          "wolframQuery": "cos({a}*pi)/({a}*pi)",
+          "hint": "Quotient rule: (x cos x - sin x)/x^2; sin(a pi) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\sin x\\cos x,\\qquad f'\\left(\\frac{\\pi}{6}\\right)=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "sin x cos x = sin(2x)/2, so the derivative is a cos 2x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=\\sin\\left(x+\\frac{\\pi}{{a}}\\right),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "cos(pi/{a})",
+          "hint": "The derivative is cos(x + pi/a).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -556,52 +1490,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\cos{x}\\right)'=-\\sin{x}",
-          "wolframQuery": "simplify \\left(\\cos{x}\\right)'=-\\sin{x}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\cos x,\\qquad f'\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "(cos x)' = -sin x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\cos x,\\qquad f'\\left(\\frac{\\pi}{6}\\right)=\\,?",
+          "wolframQuery": "-{a}/2",
+          "hint": "sin(pi/6) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\cos x+{a}x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "sin 0 = 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\left(\\cos{x}\\right)'=-\\sin{x}",
-          "wolframQuery": "simplify \\left(\\cos{x}\\right)'=-\\sin{x}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\cos({a}x),\\qquad f'\\left(\\frac{\\pi}{{2*a}}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Chain rule: -a sin(ax).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x\\cos x,\\qquad f'\\left(\\pi\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Product rule: a(cos x - x sin x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\cos^2 x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Chain rule: -2a cos x sin x = -a sin 2x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\cos{x}\\right)'=-\\sin{x}",
-          "wolframQuery": "simplify \\left(\\cos{x}\\right)'=-\\sin{x}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f10"
+          "latexTemplate": "f(x)={a}\\left(\\cos^2 x-\\sin^2 x\\right),\\qquad f'\\left(\\frac{\\pi}{12}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "cos^2 x - sin^2 x = cos 2x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              4
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{\\cos x}{x},\\qquad f'\\left({a}\\pi\\right)=\\,?",
+          "wolframQuery": "-cos({a}*pi)/({a}*pi)^2",
+          "hint": "Quotient rule: (-x sin x - cos x)/x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}e^x\\cos x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Product rule: a e^x (cos x - sin x).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -616,52 +1644,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "wolframQuery": "simplify \\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\tan x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(tan x)' = 1/cos^2 x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\tan x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "2*{a}",
+          "hint": "cos^2(pi/4) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\tan x,\\qquad f'\\left(\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "4*{a}",
+          "hint": "cos^2(pi/3) = 1/4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}(\\tan x-x),\\qquad f'\\left(\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "3*{a}",
+          "hint": "(tan x - x)' = 1/cos^2 x - 1 = tan^2 x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "wolframQuery": "simplify \\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)={a}x\\tan x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "{a}*(1+pi/2)",
+          "hint": "Product rule: a(tan x + x/cos^2 x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\tan^2 x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "4*{a}",
+          "hint": "Chain rule: 2a tan x / cos^2 x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              6
             ]
           },
-          "latexTemplate": "\\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "wolframQuery": "simplify \\left(\\tan{x}\\right)'=\\frac{1}{cos^2{x}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f11"
+          "latexTemplate": "f(x)=\\frac{{a}\\tan x}{x},\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "16*{a}*(pi/2-1)/pi^2",
+          "hint": "Quotient rule: (x/cos^2 x - tan x)/x^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}(\\tan x+\\cot x),\\qquad f'\\left(\\frac{\\pi}{3}\\right)=\\,?",
+          "wolframQuery": "8*{a}/3",
+          "hint": "(cot x)' = -1/sin^2 x; sin^2(pi/3) = 3/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\tan({a}x),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Chain rule: a/cos^2(ax).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -676,52 +1798,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "wolframQuery": "simplify \\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\cot x,\\qquad f'\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "(cot x)' = -1/sin^2 x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\cot x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "-2*{a}",
+          "hint": "sin^2(pi/4) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\cot x,\\qquad f'\\left(\\frac{\\pi}{6}\\right)=\\,?",
+          "wolframQuery": "-4*{a}",
+          "hint": "sin^2(pi/6) = 1/4.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "wolframQuery": "simplify \\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)={a}(\\cot x+x),\\qquad f'\\left(\\frac{\\pi}{6}\\right)=\\,?",
+          "wolframQuery": "-3*{a}",
+          "hint": "(cot x + x)' = 1 - 1/sin^2 x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x\\cot x,\\qquad f'\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "-{a}*pi/2",
+          "hint": "Product rule: a(cot x - x/sin^2 x); cot(pi/2) = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\cot^2 x,\\qquad f'\\left(\\frac{\\pi}{4}\\right)=\\,?",
+          "wolframQuery": "-4*{a}",
+          "hint": "Chain rule: -2a cot x / sin^2 x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "wolframQuery": "simplify \\left(\\cot{x}\\right)'=-\\frac{1}{sin^2{x}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f12"
+          "latexTemplate": "f(x)={a}(\\cot x-\\tan x),\\qquad f'\\left(\\frac{\\pi}{6}\\right)=\\,?",
+          "wolframQuery": "-16*{a}/3",
+          "hint": "Both derivatives are negative here: -1/sin^2 x - 1/cos^2 x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)=\\cot({a}x),\\qquad f'\\left(\\frac{\\pi}{{2*a}}\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Chain rule: -a/sin^2(ax).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}\\cot x}{x},\\qquad f'\\left(\\frac{\\pi}{2}\\right)=\\,?",
+          "wolframQuery": "-2*{a}/pi",
+          "hint": "Quotient rule; cot(pi/2) = 0 and sin(pi/2) = 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -736,52 +1952,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arcsin x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(arcsin x)' = 1/sqrt(1-x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arcsin x,\\qquad f'\\left(\\frac{1}{2}\\right)=\\,?",
+          "wolframQuery": "2*{a}/sqrt(3)",
+          "hint": "sqrt(1 - 1/4) = sqrt(3)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\arcsin x+{a}x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "1+{a}",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\arcsin\\frac{x}{{a}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "Chain rule: (1/a)/sqrt(1 - x^2/a^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              1
+            ]
+          },
+          "latexTemplate": "f(x)=x\\arcsin x,\\qquad f'\\left(\\frac{1}{2}\\right)=\\,?",
+          "wolframQuery": "pi/6+1/sqrt(3)",
+          "hint": "Product rule: arcsin x + x/sqrt(1-x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arcsin^2 x,\\qquad f'\\left(\\frac{1}{2}\\right)=\\,?",
+          "wolframQuery": "2*{a}*pi/(3*sqrt(3))",
+          "hint": "Chain rule: 2a arcsin x / sqrt(1-x^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arcsin{x}\\right)'=\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f13"
+          "latexTemplate": "f(x)=\\arcsin x+\\arccos x,\\qquad f'\\left(\\frac{1}{{a}}\\right)=\\,?",
+          "wolframQuery": "0",
+          "hint": "arcsin x + arccos x = pi/2 is constant.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              1
+            ]
+          },
+          "latexTemplate": "f(x)=\\arcsin\\sqrt{x},\\qquad f'\\left(\\frac{1}{4}\\right)=\\,?",
+          "wolframQuery": "2/sqrt(3)",
+          "hint": "Chain rule: (1/(2 sqrt x)) / sqrt(1-x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}\\arcsin x}{\\sqrt{1-x^2}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "Product rule on a * arcsin x * (1-x^2)^(-1/2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -796,52 +2106,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arccos x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "(arccos x)' = -1/sqrt(1-x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arccos x,\\qquad f'\\left(\\frac{1}{2}\\right)=\\,?",
+          "wolframQuery": "-2*{a}/sqrt(3)",
+          "hint": "sqrt(1 - 1/4) = sqrt(3)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\arccos x+{a}x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}-1",
+          "hint": "Differentiate each term separately.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\arccos\\frac{x}{{a}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-1/{a}",
+          "hint": "Chain rule: -(1/a)/sqrt(1 - x^2/a^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x\\arccos x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}*pi/2",
+          "hint": "Product rule: a(arccos x - x/sqrt(1-x^2)); arccos 0 = pi/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arccos^2 x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-{a}*pi",
+          "hint": "Chain rule: -2a arccos x / sqrt(1-x^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "wolframQuery": "simplify \\left(\\arccos{x}\\right)'=-\\frac{1}{\\sqrt{1-x^2}}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f14"
+          "latexTemplate": "f(x)={a}(\\arccos x-\\arcsin x),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-2*{a}",
+          "hint": "The two derivatives have opposite signs, so they add up.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arccos({a}x),\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Chain rule: -a/sqrt(1 - a^2 x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arccos x\\cdot\\sqrt{1-x^2},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "Product rule: the first term is -1, the second has a factor x = 0.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -856,52 +2260,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\arctan x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "{a}",
+          "hint": "(arctan x)' = 1/(1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arctan x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}/2",
+          "hint": "1/(1+1) = 1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arctan x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "1/({a}^2+1)",
+          "hint": "(arctan x)' = 1/(1+x^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\arctan\\frac{x}{{a}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "1/{a}",
+          "hint": "Chain rule: (1/a)/(1 + x^2/a^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              1
+            ]
+          },
+          "latexTemplate": "f(x)=x\\arctan x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "pi/4+1/2",
+          "hint": "Product rule: arctan x + x/(1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arctan x+\\arctan\\frac{1}{x},\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "0",
+          "hint": "For x > 0 the sum is the constant pi/2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\arctan^2 x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*pi/4",
+          "hint": "Chain rule: 2a arctan x / (1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\arctan{x}\\right)'=\\frac{1}{x^2+1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f15"
+          "latexTemplate": "f(x)=\\arctan({a}x),\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}/(1+{a}^2)",
+          "hint": "Chain rule: a/(1 + a^2 x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\frac{{a}\\arctan x}{x},\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*(1/2-pi/4)",
+          "hint": "Quotient rule: (x/(1+x^2) - arctan x)/x^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -916,52 +2414,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              5
+              1,
+              9
             ]
           },
-          "latexTemplate": "\\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)={a}\\operatorname{ arccot} x,\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-{a}",
+          "hint": "(arccot x)' = -1/(1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\operatorname{ arccot} x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}/2",
+          "hint": "-1/(1+1) = -1/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\operatorname{ arccot} x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "-1/({a}^2+1)",
+          "hint": "(arccot x)' = -1/(1+x^2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\operatorname{ arccot}\\frac{x}{{a}},\\qquad f'\\left(0\\right)=\\,?",
+          "wolframQuery": "-1/{a}",
+          "hint": "Chain rule: -(1/a)/(1 + x^2/a^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              1
+            ]
+          },
+          "latexTemplate": "f(x)=x\\operatorname{ arccot} x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "pi/4-1/2",
+          "hint": "Product rule: arccot x - x/(1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\arctan x+\\operatorname{ arccot} x,\\qquad f'\\left({a}\\right)=\\,?",
+          "wolframQuery": "0",
+          "hint": "arctan x + arccot x = pi/2 is constant.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}\\operatorname{ arccot}^2 x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}*pi/4",
+          "hint": "Chain rule: -2a arccot x / (1+x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "wolframQuery": "simplify \\left(\\operatorname{arccot}{x}\\right)'=-\\frac{1}{x^2+1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicfunctions_f16"
+          "latexTemplate": "f(x)=\\operatorname{ arccot}({a}x),\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "-{a}/(1+{a}^2)",
+          "hint": "Chain rule: -a/(1 + a^2 x^2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate f'(x_0) for the given function and point. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)={a}x^2\\operatorname{ arccot} x,\\qquad f'\\left(1\\right)=\\,?",
+          "wolframQuery": "{a}*(pi/2-1/2)",
+          "hint": "Product rule: 2x arccot x - x^2/(1+x^2).",
+          "solutionIpfs": null
         }
       ]
     }

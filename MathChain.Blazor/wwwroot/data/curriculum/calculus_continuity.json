@@ -16,52 +16,146 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "f(x)=\\begin{cases}x+m, & x<1\\\\ {a}x, & x\\geq 1\\end{cases}",
+          "wolframQuery": "{a}-1",
+          "hint": "The side limits at x = 1 must be equal: 1 + m = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}mx, & x\\leq 2\\\\ x^2+{a}, & x>2\\end{cases}",
+          "wolframQuery": "(4+{a})/2",
+          "hint": "2m = 4 + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{\\sin {a}x}{x}, & x\\neq 0\\\\ m, & x=0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "m must equal the limit at 0.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{x^2-{a*a}}{x-{a}}, & x\\neq {a}\\\\ m, & x={a}\\end{cases}",
+          "wolframQuery": "2*{a}",
+          "hint": "Simplify the fraction to x + a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              9
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{e^{{a}x}-1}{x}, & x<0\\\\ x+m, & x\\geq 0\\end{cases}",
+          "wolframQuery": "{a}",
+          "hint": "The limit from the left at 0 is a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{\\sqrt{x+{a*a}}-{a}}{x}, & x>0\\\\ m, & x\\leq 0\\end{cases}",
+          "wolframQuery": "1/(2*{a})",
+          "hint": "Amplify with the conjugate.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              6
             ]
           },
-          "latexTemplate": "\\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "wolframQuery": "simplify \\begin{aligned}\n\t\t\t\t\t&f:[a,b]\\to \\mathbb{R}\\\\\n\t\t\t\t\t&f \\text{ is continuous in }a \\Leftrightarrow \\lim_{\\substack{x\\to a\\\\x<a}}f(x)=\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=f(a)\\\\\n\t\t\t\t\t&\\left.\\begin{matrix}\n\t\t\t\t\t\tf \\text{ is continuous on } [a, b] \\\\\n\t\t\t\t\t\tf(a) \\cdot f(b) < 0\n\t\t\t\t\t\\end{matrix}\n\t\t\t\t\t\\right\\} \\text{ there is at least a } c \\in (a, b) \\text{ such that } f(c) = 0\n\t\t\t\t\t\\end{aligned}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_continuity_f1"
+          "latexTemplate": "f(x)=\\begin{cases}\\frac{1-\\cos {a}x}{x^2}, & x\\neq 0\\\\ m, & x=0\\end{cases}",
+          "wolframQuery": "{a}^2/2",
+          "hint": "1 - cos(ax) = 2 sin^2(ax/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              4
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}(1+{a}x)^{\\frac{1}{x}}, & x>0\\\\ m+x, & x\\leq 0\\end{cases}",
+          "wolframQuery": "e^{a}",
+          "hint": "The limit from the right is e^a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Find the real number m for which the function f is continuous on R. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "f(x)=\\begin{cases}x^2+mx, & x\\leq 1\\\\ \\frac{{a}\\ln x}{x-1}, & x>1\\end{cases}",
+          "wolframQuery": "{a}-1",
+          "hint": "ln(x)/(x-1) -> 1 as x -> 1, so 1 + m = a.",
+          "solutionIpfs": null
         }
       ]
     }

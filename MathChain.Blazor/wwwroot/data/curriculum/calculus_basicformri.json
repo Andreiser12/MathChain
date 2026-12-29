@@ -16,52 +16,121 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{1} \\frac{x^2}{x^2+1} \\,dx",
+          "wolframQuery": "1-pi/4",
+          "hint": "x^2/(x^2+1) = 1 - 1/(x^2+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "\\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "wolframQuery": "simplify \\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "\\int_{1}^{2} \\frac{x^2+{a}x+1}{x} \\,dx",
+          "wolframQuery": "3/2+{a}+ln(2)",
+          "hint": "Divide term by term: x + a + 1/x.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\frac{{a}x+1}{x+1} \\,dx",
+          "wolframQuery": "{a}+(1-{a})*ln(2)",
+          "hint": "(ax+1)/(x+1) = a + (1-a)/(x+1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{1} \\frac{x^3}{x+1} \\,dx",
+          "wolframQuery": "5/6-ln(2)",
+          "hint": "Divide: x^3/(x+1) = x^2 - x + 1 - 1/(x+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "\\int_{0}^{1} \\frac{x^3+{a}x}{x^2+1} \\,dx",
+          "wolframQuery": "1/2+({a}-1)*ln(2)/2",
+          "hint": "(x^3+ax)/(x^2+1) = x + (a-1)x/(x^2+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
               6
-            ],
-            "b": [
-              1,
-              4
             ]
           },
-          "latexTemplate": "\\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "wolframQuery": "simplify \\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "\\int_{{a}}^{{a+1}} \\frac{1}{x(x-1)} \\,dx",
+          "wolframQuery": "ln({a}^2/(({a}-1)*({a}+1)))",
+          "hint": "1/(x(x-1)) = 1/(x-1) - 1/x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
-          "variables": {
-            "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
-            ]
-          },
-          "latexTemplate": "\\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "wolframQuery": "simplify \\int \\frac{P(x)}{Q(x)}\\,dx,\\, P(x),\\, Q(x)\\in \\mathbb{R}[x]",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_calculus_basicformri_f1"
+          "order": 7,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{1} \\frac{x^4}{x^2+1} \\,dx",
+          "wolframQuery": "pi/4-2/3",
+          "hint": "Divide: x^4/(x^2+1) = x^2 - 1 + 1/(x^2+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{0}^{1} \\frac{1}{x^3+1} \\,dx",
+          "wolframQuery": "ln(2)/3+pi/(3*sqrt(3))",
+          "hint": "x^3 + 1 = (x+1)(x^2-x+1); decompose into simple fractions.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the definite integral. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "\\int_{2}^{3} \\frac{x^2}{x^2-1} \\,dx",
+          "wolframQuery": "1+ln(3/2)/2",
+          "hint": "x^2/(x^2-1) = 1 + 1/(x^2-1).",
+          "solutionIpfs": null
         }
       ]
     }

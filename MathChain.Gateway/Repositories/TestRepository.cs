@@ -57,6 +57,7 @@ namespace MathChain.Gateway.Repositories
             _context.SubmissionFiles.RemoveRange(await _context.SubmissionFiles.Where(f => submissionIds.Contains(f.SubmissionId)).ToListAsync());
             _context.Grades.RemoveRange(await _context.Grades.Where(g => submissionIds.Contains(g.SubmissionId)).ToListAsync());
             _context.Submissions.RemoveRange(await _context.Submissions.Where(s => s.AssignmentId == id).ToListAsync());
+            _context.TestAnswerAttempts.RemoveRange(await _context.TestAnswerAttempts.Where(a => a.TestId == id).ToListAsync());
             _context.Assignments.Remove(test);
 
             await _context.SaveChangesAsync();

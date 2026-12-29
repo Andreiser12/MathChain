@@ -16,52 +16,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "b_{n+1}=b_nq",
-          "wolframQuery": "simplify b_{n+1}=b_nq",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "b_1={a},\\ q={b},\\qquad b_2",
+          "wolframQuery": "{a}*{b}",
+          "hint": "b_2 = b_1 q.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "b_3={a*b},\\ b_4={a*b*b},\\qquad q",
+          "wolframQuery": "{b}",
+          "hint": "q = b_4/b_3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=2,\\qquad b_4",
+          "wolframQuery": "8*{a}",
+          "hint": "Multiply by 2 three times.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
-              1,
-              4
+              2,
+              9
             ]
           },
-          "latexTemplate": "b_{n+1}=b_nq",
-          "wolframQuery": "simplify b_{n+1}=b_nq",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "{a},\\ x,\\ {a*b*b}\\ \\text{ (consecutive terms)},\\ x>0",
+          "wolframQuery": "{a}*{b}",
+          "hint": "x^2 = a * ab^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ b_{n+1}=-{b}\\,b_n,\\qquad b_3",
+          "wolframQuery": "{a}*{b}^2",
+          "hint": "q = -b and b_3 = b_1 q^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x,\\ x+{a},\\ x+{3*a}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{a}",
+          "hint": "(x + a)^2 = x(x + 3a).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_2={a},\\ b_5={8*a},\\qquad b_1",
+          "wolframQuery": "{a}/2",
+          "hint": "q^3 = 8.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x-{a},\\ x,\\ x+{2*a}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "2*{a}",
+          "hint": "x^2 = (x - a)(x + 2a).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "b_{n+1}=b_nq",
-          "wolframQuery": "simplify b_{n+1}=b_nq",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricprogressions_f1"
+          "latexTemplate": "b_1+b_2={a*(1+b)},\\ b_2+b_3={a*b*(1+b)},\\qquad q",
+          "wolframQuery": "{b}",
+          "hint": "Divide the two sums: q = (b_2 + b_3)/(b_1 + b_2).",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +190,166 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=2,\\qquad b_6",
+          "wolframQuery": "32*{a}",
+          "hint": "b_n = b_1 q^(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=-1,\\qquad b_{{2*k}}",
+          "wolframQuery": "-{a}",
+          "hint": "An even index gives the factor (-1)^(odd).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "b_n=b_1q^{n-1}",
-          "wolframQuery": "simplify b_n=b_1q^{n-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "b_1=1,\\ q={a},\\qquad b_4",
+          "wolframQuery": "{a}^3",
+          "hint": "b_4 = q^3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
-              1,
-              4
+              2,
+              9
             ]
           },
-          "latexTemplate": "b_n=b_1q^{n-1}",
-          "wolframQuery": "simplify b_n=b_1q^{n-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "b_2={a},\\ b_4={a*b*b},\\ q>0,\\qquad b_3",
+          "wolframQuery": "{a}*{b}",
+          "hint": "q^2 = b^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ b_4={a*b*b*b},\\qquad q",
+          "wolframQuery": "{b}",
+          "hint": "q^3 = b^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "b_n={a}\\cdot{b}^{n-1},\\qquad \\frac{b_3}{b_1}",
+          "wolframQuery": "{b}^2",
+          "hint": "b_3/b_1 = q^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_n>0,\\ b_1\\cdot b_5={a*a},\\qquad b_3",
+          "wolframQuery": "{a}",
+          "hint": "b_1 b_5 = b_1^2 q^4 = b_3^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
             ],
             "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "b_n=b_1q^{n-1}",
-          "wolframQuery": "simplify b_n=b_1q^{n-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricprogressions_f2"
+          "latexTemplate": "b_1+b_3={a*(1+b*b)},\\ b_2={a*b},\\ q>1,\\qquad q",
+          "wolframQuery": "{b}",
+          "hint": "b_1(1 + q^2) and b_1 q are given; divide them.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "b_n>0,\\ b_1=1,\\ b_3={a*a},\\qquad b_5",
+          "wolframQuery": "{a}^4",
+          "hint": "q^2 = a^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +364,154 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              9
+            ],
+            "b": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "b^2_n=b_{n-1}b_{n+1}",
-          "wolframQuery": "simplify b^2_n=b_{n-1}b_{n+1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "b_{n-1}={a},\\ b_{n+1}={a*b*b},\\ b_n>0,\\qquad b_n",
+          "wolframQuery": "{a}*{b}",
+          "hint": "b_n^2 = b_(n-1) b_(n+1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x>0\\text{ is the geometric mean of }{a}\\text{ and }{4*a}",
+          "wolframQuery": "2*{a}",
+          "hint": "x^2 = 4a^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_2={a},\\ b_4={9*a},\\ b_3>0,\\qquad b_3",
+          "wolframQuery": "3*{a}",
+          "hint": "b_3^2 = 9a^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              9
             ],
             "b": [
-              1,
-              4
+              2,
+              9
             ]
           },
-          "latexTemplate": "b^2_n=b_{n-1}b_{n+1}",
-          "wolframQuery": "simplify b^2_n=b_{n-1}b_{n+1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "{a},\\ x+1,\\ {a*b*b}\\ \\text{ (consecutive terms)},\\ x+1>0,\\qquad x",
+          "wolframQuery": "{a}*{b}-1",
+          "hint": "(x + 1)^2 = a^2 b^2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "2^{x},\\ 2^{{a}},\\ 2^{x+2}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "{a}-1",
+          "hint": "2^{2a} = 2^(2x+2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_n>0,\\ b_3\\cdot b_7={a*a},\\qquad b_5",
+          "wolframQuery": "{a}",
+          "hint": "b_3 b_7 = b_5^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "b^2_n=b_{n-1}b_{n+1}",
-          "wolframQuery": "simplify b^2_n=b_{n-1}b_{n+1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricprogressions_f3"
+          "latexTemplate": "3^{x},\\ 3^{{a}},\\ 9^{x}\\ \\text{ (consecutive terms)},\\qquad x",
+          "wolframQuery": "2*{a}/3",
+          "hint": "3^{2a} = 3^x * 3^(2x).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1 b_2 b_3={a*a*a},\\qquad b_2",
+          "wolframQuery": "{a}",
+          "hint": "b_1 b_3 = b_2^2, so the product is b_2^3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Use the geometric-mean property of a geometric progression. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "latexTemplate": "b_1 b_2 b_3 b_4 b_5={a*a*a*a*a},\\qquad b_3",
+          "wolframQuery": "{a}",
+          "hint": "The product equals b_3^5.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +526,150 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "wolframQuery": "simplify 1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "1+2+4+\\dots+2^{{a}}",
+          "wolframQuery": "2^({a}+1)-1",
+          "hint": "(x^(n+1) - 1)/(x - 1) with x = 2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              12
+            ]
+          },
+          "latexTemplate": "1+3+9+\\dots+3^{{a}}",
+          "wolframQuery": "(3^({a}+1)-1)/2",
+          "hint": "(3^{a+1} - 1)/(3 - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "x={a},\\qquad 1+x+x^2+x^3",
+          "wolframQuery": "({a}^4-1)/({a}-1)",
+          "hint": "(x^4 - 1)/(x - 1).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "wolframQuery": "simplify 1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "1+\\frac{1}{2}+\\frac{1}{4}+\\dots+\\frac{1}{2^{{a}}}",
+          "wolframQuery": "2-1/2^{a}",
+          "hint": "(1 - (1/2)^{a+1})/(1 - 1/2).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "x=-1,\\qquad 1+x+x^2+\\dots+x^{{2*a+1}}",
+          "wolframQuery": "0",
+          "hint": "The terms cancel in pairs.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "2+4+8+\\dots+2^{{a}}",
+          "wolframQuery": "2^({a}+1)-2",
+          "hint": "Factor 2 out, or subtract 1 from 1 + 2 + ... + 2^a.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Find the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "latexTemplate": "1+x+x^2+\\dots+x^{{2*a-1}}=0,\\qquad \\text{number of real solutions}",
+          "wolframQuery": "1",
+          "hint": "Multiply by x - 1: x^{2a} = 1 and x is not 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              5
             ],
-            "b": [
+            "k": [
+              2,
+              6
+            ]
+          },
+          "latexTemplate": "1+{a}+{a}^2+\\dots+{a}^{{k}}",
+          "wolframQuery": "({a}^({k}+1)-1)/({a}-1)",
+          "hint": "Geometric sum with ratio a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
               2,
               5
             ]
           },
-          "latexTemplate": "1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "wolframQuery": "simplify 1+x+x^2+\\dots+x^n=\\frac{x^{n+1}-1}{x-1}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricprogressions_f4"
+          "latexTemplate": "x={a},\\qquad (1+x)(1+x^2)(1+x^4)",
+          "wolframQuery": "({a}^8-1)/({a}-1)",
+          "hint": "Expand: it is 1 + x + x^2 + ... + x^7.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +684,154 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=2,\\qquad S_5",
+          "wolframQuery": "31*{a}",
+          "hint": "S_n = b_1 (q^n - 1)/(q - 1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=1,\\qquad S_{{k}}",
+          "wolframQuery": "{a}*{k}",
+          "hint": "For q = 1, S_n = n b_1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              9
             ]
           },
-          "latexTemplate": "S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "wolframQuery": "simplify S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "b_1=1,\\ q={a},\\qquad S_3",
+          "wolframQuery": "1+{a}+{a}^2",
+          "hint": "1 + q + q^2.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
+            ],
+            "k": [
+              1,
+              20
             ]
           },
-          "latexTemplate": "S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "wolframQuery": "simplify S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "b_1={a},\\ q=-1,\\qquad S_{{2*k+1}}",
+          "wolframQuery": "{a}",
+          "hint": "The terms cancel in pairs and one b_1 remains.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=3,\\qquad S_4",
+          "wolframQuery": "40*{a}",
+          "hint": "a(3^4 - 1)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "b_1={a},\\ q=\\frac{1}{2},\\qquad S_4",
+          "wolframQuery": "15*{a}/8",
+          "hint": "a(1 - 1/16)/(1/2).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "wolframQuery": "simplify S_n=b_1+b_2+\\dots+b_n= \\begin{cases}\n\t\t\t\t\t\tb_1\\frac{q^n-1}{n-1}, \\text{ if } q\\neq1 \\\\\n\t\t\t\t\t\tnb_1, \\text{ if } q=1\n\t\t\t\t\t\t\\end{cases}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricprogressions_f5"
+          "latexTemplate": "S_n={a}(2^n-1),\\qquad b_4",
+          "wolframQuery": "8*{a}",
+          "hint": "b_n = S_n - S_(n-1).",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              9
+            ]
+          },
+          "latexTemplate": "S_n={a}^n-1,\\qquad q",
+          "wolframQuery": "{a}",
+          "hint": "b_1 = a - 1 and b_2 = a^2 - a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "The sequence is a geometric progression. Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              12
+            ]
+          },
+          "latexTemplate": "q=2,\\qquad \\frac{S_{{2*k}}}{S_{{k}}}",
+          "wolframQuery": "2^{k}+1",
+          "hint": "S_{2k}/S_k = (q^{2k} - 1)/(q^k - 1) = q^k + 1.",
+          "solutionIpfs": null
         }
       ]
     }

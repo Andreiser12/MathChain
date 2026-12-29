@@ -16,52 +16,139 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "z=x+iy \\Rightarrow M(x,y)",
-          "wolframQuery": "simplify z=x+iy \\Rightarrow M(x,y)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z={a}-{b}i,\\qquad \\text{the ordinate of the image }M",
+          "wolframQuery": "-{b}",
+          "hint": "M(x, y) with y = Im z.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(1+i)^2,\\qquad \\text{the abscissa of the image }M",
+          "wolframQuery": "0",
+          "hint": "(1 + i)^2 = 2i lies on Oy.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z={3*k}+{4*k}i,\\qquad OM",
+          "wolframQuery": "5*{k}",
+          "hint": "OM = |z|.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z=(m-2)+(m+1)i\\text{ has its image on }Oy,\\qquad m",
+          "wolframQuery": "2",
+          "hint": "Re z = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z=(m+1)+(2m-{a})i\\text{ has its image on the line }y=x,\\qquad m",
+          "wolframQuery": "{a}+1",
+          "hint": "m + 1 = 2m - a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "z=x+iy \\Rightarrow M(x,y)",
-          "wolframQuery": "simplify z=x+iy \\Rightarrow M(x,y)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z={a}i(1+i),\\qquad \\text{the quadrant of the image }M",
+          "wolframQuery": "2",
+          "hint": "z = -a + ai.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "|z|=1,\\ \\mathrm{Re}\\,z=\\frac{1}{2},\\ \\mathrm{Im}\\,z>0,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "sqrt(3)/2",
+          "hint": "y^2 = 1 - 1/4.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "z=x+iy \\Rightarrow M(x,y)",
-          "wolframQuery": "simplify z=x+iy \\Rightarrow M(x,y)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f1"
+          "latexTemplate": "\\text{the area of the triangle with vertices }0,\\ {a},\\ {b}i",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "A right triangle with legs a and b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z\\text{ has its image on the circle }|z|={5*k}\\text{ and }\\mathrm{Re}\\,z={3*k},\\ \\mathrm{Im}\\,z<0;\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "-4*{k}",
+          "hint": "y^2 = 25k^2 - 9k^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -76,52 +163,157 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_M={a}+{b}i,\\ z_N=0,\\qquad MN",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "MN = |z_M - z_N|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_M=1+i,\\ z_N=4+5i,\\qquad MN",
+          "wolframQuery": "5",
+          "hint": "|3 + 4i|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
+            ],
+            "b": [
+              2,
+              20
             ]
           },
-          "latexTemplate": "MN=|z_M-z_N|",
-          "wolframQuery": "simplify MN=|z_M-z_N|",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_M={a}i,\\ z_N=-{b}i,\\qquad MN",
+          "wolframQuery": "{a}+{b}",
+          "hint": "|(a + b) i|.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "MN=|z_M-z_N|",
-          "wolframQuery": "simplify MN=|z_M-z_N|",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_M=1+{a}i,\\ z_N=1-{a}i,\\qquad MN",
+          "wolframQuery": "2*{a}",
+          "hint": "|2ai|.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "k": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{the perimeter of the triangle with vertices }0,\\ {3*k},\\ {4*k}i",
+          "wolframQuery": "12*{k}",
+          "hint": "3k + 4k + 5k.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "|z-1|=|z-i|,\\ \\mathrm{Re}\\,z={a},\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "{a}",
+          "hint": "The points equally far from 1 and i form the line y = x.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              9
+            ],
+            "b": [
+              10,
+              20
+            ]
+          },
+          "latexTemplate": "|z-{2*a}|=|z-{2*b}|=|z-{2*a}i|,\\qquad \\mathrm{Im}\\,z",
+          "wolframQuery": "{a}+{b}",
+          "hint": "x = a + b from the first equality, then x = y.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{the circumradius of the triangle with vertices }{a},\\ -{a},\\ {a}i",
+          "wolframQuery": "{a}",
+          "hint": "All three vertices are at distance a from 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "MN=|z_M-z_N|",
-          "wolframQuery": "simplify MN=|z_M-z_N|",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f2"
+          "latexTemplate": "z_A=0,\\ z_B={a},\\ z_C={a}+{b}i,\\qquad AC",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "|z_C - z_A|.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -136,52 +328,161 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=0,\\ z_B=1+i,\\ z_C=2,\\ z_D=3+i,\\qquad \\frac{z_B-z_A}{z_D-z_C}",
+          "wolframQuery": "1",
+          "hint": "The ratio is real, so AB and CD are parallel.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "wolframQuery": "simplify AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_A=0,\\ z_B={a}+{a}i,\\ z_C=0,\\ z_D=1+i,\\qquad \\frac{z_B-z_A}{z_D-z_C}",
+          "wolframQuery": "{a}",
+          "hint": "(a + ai)/(1 + i) = a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=1,\\ z_B={2*a+1}+{2*b}i,\\ z_C=i,\\ z_D={a}+{b+1}i,\\qquad \\frac{z_B-z_A}{z_D-z_C}",
+          "wolframQuery": "2",
+          "hint": "z_B - z_A = 2(z_D - z_C).",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B=1+{a}i,\\ z_C=1,\\ z_D=2+mi,\\ AB\\parallel CD,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "(1 + ai)/(1 + mi) must be real.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "wolframQuery": "simplify AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_A=0,\\ z_B={a}+i,\\ z_C=0,\\ z_D={b}+mi,\\ AB\\parallel CD,\\qquad m",
+          "wolframQuery": "{b}/{a}",
+          "hint": "(a + i)/(b + mi) real: am = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=i,\\ z_B=2+3i,\\ z_C=0,\\ z_D=m+{a}i,\\ AB\\parallel CD,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "AB has direction 2 + 2i, so CD must have equal coordinates.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=1,\\ z_B={a+1}+{a}i,\\ z_C=i,\\ z_D=m+{b+1}i,\\ AB\\parallel CD,\\qquad m",
+          "wolframQuery": "{b}",
+          "hint": "(a + ai)/(m + bi) real gives m = b.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "wolframQuery": "simplify AB \\text{ parallel to } CD \\Leftrightarrow \\frac{z_B-z_A}{z_D-z_C}\\in \\mathbb{R}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f3"
+          "latexTemplate": "z_A=0,\\ z_B={a}+{b}i,\\ z_C=1,\\ z_D=1+m+{2*b}i,\\ AB\\parallel CD,\\qquad m",
+          "wolframQuery": "2*{a}",
+          "hint": "CD must be a real multiple of a + bi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "\\text{trapezoid }ABCD\\text{ with }AB\\parallel CD:\\ z_A=0,\\ z_B={2*a},\\ z_C={a}+{b}i,\\ z_D=m+{b}i,\\ m<{a};\\ CD={a},\\qquad m",
+          "wolframQuery": "0",
+          "hint": "CD is horizontal of length a.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -196,52 +497,158 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "wolframQuery": "simplify AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_A=0,\\ z_B=1,\\ z_C=1+{a}i,\\qquad \\mathrm{Re}\\,\\frac{z_B-z_A}{z_C-z_B}",
+          "wolframQuery": "0",
+          "hint": "The ratio 1/(ai) is purely imaginary: AB is perpendicular to BC.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B=1,\\ z_C=1+{a}i,\\qquad \\mathrm{Im}\\,\\frac{z_B-z_A}{z_C-z_B}",
+          "wolframQuery": "-1/{a}",
+          "hint": "1/(ai) = -i/a.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B={a},\\ z_C={a}+{b}i,\\qquad \\angle ABC",
+          "wolframQuery": "pi/2",
+          "hint": "AB is horizontal and BC is vertical.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              6
-            ],
-            "b": [
-              1,
-              4
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "wolframQuery": "simplify AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_A=0,\\ z_B={a}+{a}i,\\ z_C=m,\\ AB\\perp BC,\\qquad m",
+          "wolframQuery": "2*{a}",
+          "hint": "(z_B - z_A)/(z_C - z_B) must be purely imaginary.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=-1,\\ z_B=0,\\ z_C=m+{a}i,\\ AB\\perp BC,\\qquad m",
+          "wolframQuery": "0",
+          "hint": "AB is on the real axis, so BC must be vertical.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B={a},\\ z_C=m+{b}i,\\ AB\\perp BC,\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "BC must be vertical.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=1+i,\\ z_B={a+1}+2i,\\ z_C=m+4i,\\ AB\\perp BC,\\qquad m",
+          "wolframQuery": "{a}+1-2/{a}",
+          "hint": "(a + i) . ((m - a - 1) + 2i) = 0 as vectors.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "wolframQuery": "simplify AB \\text{ perpendicular to } BC \\Leftrightarrow \\frac{z_B-z_A}{z_C-z_B}\\in \\mathbb{R^*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f4"
+          "latexTemplate": "z_A=0,\\ z_B={a},\\ z_C={a}+{b}i,\\qquad S_{ABC}",
+          "wolframQuery": "{a}*{b}/2",
+          "hint": "The triangle is right-angled at B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A={a}i,\\ z_B=0,\\ z_C=m,\\ m>0,\\ \\angle ABC=\\frac{\\pi}{2},\\ AC={a+1},\\qquad m",
+          "wolframQuery": "sqrt(2*{a}+1)",
+          "hint": "Pythagoras: m^2 + a^2 = (a + 1)^2.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -256,52 +663,139 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "wolframQuery": "simplify \\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_A=0,\\ z_B=1+i,\\ z_C={a}+{a}i,\\qquad \\frac{z_B-z_A}{z_C-z_A}",
+          "wolframQuery": "1/{a}",
+          "hint": "The ratio is real: the points are collinear.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=1,\\ z_B=2+i,\\ z_C=m+2i\\text{ collinear},\\qquad m",
+          "wolframQuery": "3",
+          "hint": "The direction 1 + i repeats.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B={a},\\ z_C={b},\\qquad \\frac{z_B-z_A}{z_C-z_A}",
+          "wolframQuery": "{a}/{b}",
+          "hint": "All three points are on the real axis.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
-            ],
-            "b": [
               1,
-              4
+              20
             ]
           },
-          "latexTemplate": "\\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "wolframQuery": "simplify \\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_A=i,\\ z_B=1+2i,\\ z_C=m+{a+1}i\\text{ collinear},\\qquad m",
+          "wolframQuery": "{a}",
+          "hint": "The line is y = x + 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B={a}+{b}i,\\ z_C=m+{2*b}i\\text{ collinear},\\qquad m",
+          "wolframQuery": "2*{a}",
+          "hint": "z_C = 2 z_B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=0,\\ z_B=1+3i,\\ z_C=m+(2m+1)i\\text{ collinear},\\qquad m",
+          "wolframQuery": "1",
+          "hint": "(2m + 1)/m = 3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=1,\\ z_B=i,\\ z_C=m+mi\\text{ collinear},\\qquad m",
+          "wolframQuery": "1/2",
+          "hint": "The line through 1 and i is x + y = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
               2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "wolframQuery": "simplify \\text{if } \\frac{z_B-z_A}{z_C-z_A}\\in \\mathbb{R}\\Rightarrow A,B,C\\text{ are collinear}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f5"
+          "latexTemplate": "z_A=2,\\ z_B={a}i,\\ z_C=m+mi\\text{ collinear},\\qquad m",
+          "wolframQuery": "2*{a}/({a}+2)",
+          "hint": "The line is x/2 + y/a = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=-1,\\ z_B=1+{a}i,\\ z_C=3+mi\\text{ collinear},\\qquad m",
+          "wolframQuery": "2*{a}",
+          "hint": "z_B is the midpoint of AC.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -316,52 +810,164 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=0,\\ z_B={a},\\ z_C={a}+{b}i,\\qquad \\mathrm{Im}\\,z_D",
+          "wolframQuery": "{b}",
+          "hint": "z_D = z_A + z_C - z_B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=1+i,\\ z_B={a}+i,\\ z_D=1+{b}i,\\qquad \\mathrm{Re}\\,z_C",
+          "wolframQuery": "{a}",
+          "hint": "z_C = z_B + z_D - z_A.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=1+i,\\ z_B={a}+i,\\ z_D=1+{b}i,\\qquad \\mathrm{Im}\\,z_C",
+          "wolframQuery": "{b}",
+          "hint": "z_C = z_B + z_D - z_A.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=1,\\ z_B=3+i,\\ z_C=4+3i,\\qquad |z_D|",
+          "wolframQuery": "2*sqrt(2)",
+          "hint": "z_D = z_A + z_C - z_B = 2 + 2i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=0,\\ z_C={2*a}+{2*b}i,\\qquad \\text{the real part of its centre}",
+          "wolframQuery": "{a}",
+          "hint": "The centre is the midpoint of AC.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=-{a},\\ z_B=0,\\ z_C={b}i,\\qquad |z_D|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "z_D = -a + bi.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=0,\\ z_B=2,\\ z_D=1+i,\\qquad AC",
+          "wolframQuery": "sqrt(10)",
+          "hint": "z_C = 3 + i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
-            ],
-            "b": [
-              2,
-              5
+              1,
+              20
             ]
           },
-          "latexTemplate": "\\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "wolframQuery": "simplify \\begin{gather*}\n\t\t\t\t\t\\text{The quadrilateral } ABCD \\text{ is}\\\\\n\t\t\t\t\t\\text{a parallelogram}\\Leftrightarrow z_A+z_C=z_B+z_D\n\t\t\t\t\t\\end{gather*}",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f6"
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=m,\\ z_B=1+i,\\ z_C=3+2i,\\ z_D={a}+i,\\qquad m",
+          "wolframQuery": "{a}-2",
+          "hint": "z_A = z_B + z_D - z_C.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "ABCD\\text{ parallelogram: }z_A=0,\\ z_B={a},\\ z_D={b}+{c}i,\\qquad S_{ABCD}",
+          "wolframQuery": "{a}*{c}",
+          "hint": "Base a and height c.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -376,52 +982,160 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "wolframQuery": "simplify P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_M={2*a},\\ z_N={2*b}i,\\qquad \\mathrm{Re}\\,z_P",
+          "wolframQuery": "{a}",
+          "hint": "z_P = (z_M + z_N)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_M={2*a},\\ z_N={2*b}i,\\qquad \\mathrm{Im}\\,z_P",
+          "wolframQuery": "{b}",
+          "hint": "z_P = (z_M + z_N)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_M=1+i,\\ z_N={a}+{b}i,\\qquad \\mathrm{Re}\\,z_P",
+          "wolframQuery": "(1+{a})/2",
+          "hint": "The average of the real parts.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              6
+              1,
+              20
             ],
             "b": [
-              1,
-              4
+              2,
+              20
             ]
           },
-          "latexTemplate": "P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "wolframQuery": "simplify P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "latexTemplate": "z_P={a}+{b}i\\text{ midpoint of }MN,\\ z_M=0,\\qquad |z_N|",
+          "wolframQuery": "2*sqrt({a}^2+{b}^2)",
+          "hint": "z_N = 2 z_P - z_M.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_M=1+i,\\ z_N=1-i,\\qquad |z_P|",
+          "wolframQuery": "1",
+          "hint": "z_P = 1.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_M={a}+{b}i,\\ z_N=\\overline{z_M},\\qquad z_P",
+          "wolframQuery": "{a}",
+          "hint": "z_P = (z + conj(z))/2 = Re z.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "wolframQuery": "simplify P=\\text{the middle of the side }MN \\Rightarrow P\\left( \\frac{z_M+z_N}{2} \\right)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f7"
+          "latexTemplate": "\\text{triangle }0,\\ {2*a},\\ {2*b}i:\\ \\text{the median from }0",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "The midpoint of the opposite side is a + bi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z={a},\\ P\\text{ midpoint of }z\\text{ and }iz,\\qquad |z_P|",
+          "wolframQuery": "{a}/sqrt(2)",
+          "hint": "z_P = a(1 + i)/2.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_M=1,\\ z_P=i\\text{ midpoint of }MN,\\qquad \\mathrm{Re}\\,z_N",
+          "wolframQuery": "-1",
+          "hint": "z_N = 2i - 1.",
+          "solutionIpfs": null
         }
       ]
     },
@@ -436,52 +1150,151 @@
         {
           "difficulty": "Easy",
           "order": 1,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
+              1,
+              20
+            ],
+            "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "wolframQuery": "simplify G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "hint": "Aplica direct formula fundamentala.",
+          "latexTemplate": "z_A=0,\\ z_B={3*a},\\ z_C={3*b}i,\\qquad \\mathrm{Re}\\,z_G",
+          "wolframQuery": "{a}",
+          "hint": "z_G = (z_A + z_B + z_C)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 2,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A=0,\\ z_B={3*a},\\ z_C={3*b}i,\\qquad \\mathrm{Im}\\,z_G",
+          "wolframQuery": "{b}",
+          "hint": "z_G = (z_A + z_B + z_C)/3.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Easy",
+          "order": 3,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ],
+            "b": [
+              1,
+              20
+            ],
+            "c": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z_A={a}+i,\\ z_B={b}-i,\\ z_C={c},\\qquad \\mathrm{Re}\\,z_G",
+          "wolframQuery": "({a}+{b}+{c})/3",
+          "hint": "Average of the real parts.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Medium",
-          "order": 2,
-          "variables": {
-            "a": [
-              2,
-              6
-            ],
-            "b": [
-              1,
-              4
-            ]
-          },
-          "latexTemplate": "G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "wolframQuery": "simplify G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "hint": "Fii atent la coeficienti si la ordinea operatiilor.",
+          "order": 4,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_G=0,\\ z_A=1+i,\\ z_B=2-3i,\\qquad |z_C|",
+          "wolframQuery": "sqrt(13)",
+          "hint": "z_C = -z_A - z_B = -3 + 2i.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 5,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=1,\\ z_B=\\omega,\\ z_C=\\omega^2,\\ \\omega^2+\\omega+1=0,\\qquad |z_G|",
+          "wolframQuery": "0",
+          "hint": "1 + omega + omega^2 = 0.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Medium",
+          "order": 6,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {},
+          "latexTemplate": "z_A=0,\\ z_B=2,\\ z_C=1+i\\sqrt{3},\\qquad \\mathrm{Im}\\,z_G",
+          "wolframQuery": "sqrt(3)/3",
+          "hint": "z_G = (3 + i sqrt 3)/3.",
           "solutionIpfs": null
         },
         {
           "difficulty": "Hard",
-          "order": 3,
+          "order": 7,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
           "variables": {
             "a": [
-              2,
-              8
+              1,
+              20
             ],
             "b": [
               2,
-              5
+              20
             ]
           },
-          "latexTemplate": "G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "wolframQuery": "simplify G=\\text{the centroid of the triangle }ABC \\Rightarrow G\\left( \\frac{z_A+z_B+z_C}{3} \\right)",
-          "hint": "Combina proprietatile specifice capitolului.",
-          "solutionIpfs": "QmHardSol_algebra_geometricinterpretationcomplex_f8"
+          "latexTemplate": "z_A=0,\\ z_B={3*a},\\ z_C={3*b}i,\\qquad |z_G|",
+          "wolframQuery": "sqrt({a}^2+{b}^2)",
+          "hint": "z_G = a + bi.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 8,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              2,
+              20
+            ]
+          },
+          "latexTemplate": "z_A={a},\\ z_B={a}i,\\ z_G=1+i,\\qquad \\mathrm{Re}\\,z_C",
+          "wolframQuery": "3-{a}",
+          "hint": "z_C = 3 z_G - z_A - z_B.",
+          "solutionIpfs": null
+        },
+        {
+          "difficulty": "Hard",
+          "order": 9,
+          "requirement": "Calculate the requested value. You can type e^2, ln(3), pi/4, sqrt(2), 3/4 or a decimal number.",
+          "isRandom": true,
+          "variables": {
+            "a": [
+              1,
+              20
+            ]
+          },
+          "latexTemplate": "z={a},\\ \\text{the centroid of }z,\\ iz,\\ -z;\\qquad \\mathrm{Im}\\,z_G",
+          "wolframQuery": "{a}/3",
+          "hint": "z_G = iz/3.",
+          "solutionIpfs": null
         }
       ]
     }

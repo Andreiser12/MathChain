@@ -1,58 +1,42 @@
 @using MathChain.Blazor.DTOs
 @using MudBlazor
-@inject ISnackbar Snackbar
 
-<MudDialog>
-    <TitleContent>
-        <MudText Typo="Typo.h6" Style="font-weight: 600;">
-            <MudIcon Icon="@(IsEdit ? Icons.Material.Filled.Edit : Icons.Material.Filled.AddCircle)" Class="mr-2" />
-            @DialogTitle
-        </MudText>
-    </TitleContent>
+<MudDialog Class="mc-dlg">
     <DialogContent>
-        <MudStack Spacing="3" Class="pt-2">
-            @if (ParentTitle != null)
-            {
-                <MudAlert Severity="Severity.Info" Dense="true" Class="mb-1">
-                    Parent: <strong>@ParentTitle</strong>
-                </MudAlert>
-            }
-
-            <MudTextField @bind-Value="_title"
-                          Label="Chapter Title"
-                          Variant="Variant.Outlined"
-                          Required="true"
-                          RequiredError="Title is required"
-                          Immediate="true"
-                          HelperText="Display title of the chapter (e.g. Linear Algebra, Integrals)" />
-
-            <MudTextField @bind-Value="_category"
-                          Label="Category"
-                          Variant="Variant.Outlined"
-                          HelperText="e.g. Calculus, Algebra, Geometry (optional)" />
-
-            <MudTextField @bind-Value="_description"
-                          Label="Description (optional)"
-                          Variant="Variant.Outlined"
-                          Lines="2" />
-
-            <MudTextField @bind-Value="_imageUrl"
-                          Label="Image Path or Custom URL"
-                          Variant="Variant.Outlined"
-                          HelperText="Image path (e.g. Assets/Images/Calculus_Image.png)" />
-
-            <MudNumericField @bind-Value="_order"
-                             Label="Display Order"
-                             Variant="Variant.Outlined"
-                             Min="0" />
-        </MudStack>
+        <h2>@DialogTitle</h2>
+        <p class="mc-dlg-sub">@DialogSub</p>
+        <form @onsubmit="Save" @onsubmit:preventDefault="true" novalidate>
+            <div class="mc-f">
+                <label class="mc-l" for="ch-title">Title</label>
+                <input id="ch-title" class="mc-input @(_titleError ? "invalid" : "")" maxlength="200" @bind="_title" @bind:event="oninput" @bind:after="() => _titleError = false"
+                       placeholder="For example, Integrals" aria-invalid="@(_titleError ? "true" : "false")" aria-describedby="ch-title-err" autofocus />
+                @if (_titleError)
+                {
+                    <p class="mc-err" id="ch-title-err">Give the chapter a title.</p>
+                }
+            </div>
+            <div class="mc-f">
+                <label class="mc-l" for="ch-desc">Description <small>Optional</small></label>
+                <textarea id="ch-desc" class="mc-input mc-ta" rows="3" maxlength="1000" @bind="_description" @bind:event="oninput"
+                          placeholder="One sentence shown under the title"></textarea>
+            </div>
+            <div class="mc-two">
+                <div class="mc-f">
+                    <label class="mc-l" for="ch-cat">Category <small>Optional</small></label>
+                    <input id="ch-cat" class="mc-input" maxlength="100" @bind="_category" @bind:event="oninput" placeholder="For example, Calculus" />
+                </div>
+                <div class="mc-f">
+                    <label class="mc-l" for="ch-order">Position</label>
+                    <input id="ch-order" class="mc-input" type="number" min="0" @bind="_order" />
+                </div>
+            </div>
+            <p class="mc-hint" style="margin-top:-6px">Lower positions come first in the list.</p>
+            <div class="mc-acts">
+                <MudButton Variant="Variant.Text" OnClick="Cancel">Cancel</MudButton>
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">@SaveLabel</MudButton>
+            </div>
+        </form>
     </DialogContent>
-    <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Cancel</MudButton>
-        <MudButton OnClick="Save" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save">
-            @(IsEdit ? "Save Changes" : "Create")
-        </MudButton>
-    </DialogActions>
 </MudDialog>
 
 @code {
@@ -72,12 +56,21 @@
     public CurriculumChapterDto? ExistingChapter { get; set; }
 
     private string DialogTitle => IsEdit
-        ? "Edit Chapter"
-        : (ParentId.HasValue ? "Add New Subchapter" : "Create New Chapter");
+        ? $"Edit {ExistingChapter?.Title}"
+        : (ParentId.HasValue ? "New subchapter" : "New chapter");
+
+    private string DialogSub => IsEdit
+        ? "Changes appear for everyone as soon as you save."
+        : ParentTitle != null ? $"It goes inside {ParentTitle}." : "It appears on the Chapters page.";
+
+    private string SaveLabel => IsEdit ? "Save changes" : ParentId.HasValue ? "Add subchapter" : "Create chapter";
+
+    private bool _titleError;
 
     private string _title = string.Empty;
     private string _category = string.Empty;
     private string _description = string.Empty;
+    // The cards draw a formula emblem now; the stored image path is kept as it is.
     private string _imageUrl = "Assets/Images/Calculus_Image.png";
     private int _order = 0;
 
@@ -118,7 +111,7 @@
     {
         if (string.IsNullOrWhiteSpace(_title))
         {
-            Snackbar.Add("Title is required!", Severity.Warning);
+            _titleError = true;
             return;
         }
 

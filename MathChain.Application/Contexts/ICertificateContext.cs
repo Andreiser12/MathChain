@@ -8,6 +8,7 @@ namespace MathChain.Application.Contexts
         Task<List<ClassCertificateDto>> GetClassCertificatesAsync(Guid classRoomId);
         Task RevokeAsync(Guid certificateId);
         Task<ChapterCertificateProgressDto> GetChapterProgressAsync(Guid chapterId);
+        Task<List<ChapterProgressSummaryDto>> GetChapterProgressSummariesAsync(Guid? parentId = null);
         Task<MyCertificateDto> ClaimChapterCertificateAsync(Guid chapterId);
         Task<List<MyCertificateDto>> GetMyCertificatesAsync();
         Task<CertificateVerificationDto> VerifyAsync(long tokenId, string? verificationKey);

@@ -1,8 +1,7 @@
 @page "/account"
+@using System.Globalization
 @using MathChain.Domain.Enums
-@using MathChain.Domain.Entities
 @using MathChain.Blazor.DTOs
-@using MudBlazor
 @inject AppSession Session
 @inject FeatureSettings Features
 @inject ApiService Api
@@ -12,314 +11,206 @@
 
 <PageTitle>Account - MathChain</PageTitle>
 
-<style>
-	.account-container {
-		padding-top: 16px !important;
-		padding-bottom: 20px !important;
-		min-height: calc(100vh - var(--mud-appbar-height, 64px));
-		box-sizing: border-box;
-		width: 100% !important;
-	}
-
-	.account-grid {
-		min-height: calc(100vh - var(--mud-appbar-height, 64px) - 36px);
-		width: 100% !important;
-		margin: 0 !important;
-	}
-
-	.account-card {
-		background-color: #005ea6 !important;
-		border-radius: 0px !important;
-		border: none !important;
-		box-shadow: none !important;
-		color: #ffffff !important;
-		width: 100% !important;
-	}
-
-	.account-info-box {
-		background-color: rgba(0, 0, 0, 0.18);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		padding: 12px 16px;
-	}
-
-	.chapter-badge-box {
-		background-color: rgba(0, 0, 0, 0.18);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 0px !important;
-		padding: 14px 16px;
-		transition: all 0.2s ease;
-	}
-
-	.chapter-badge-box:hover {
-		background-color: rgba(0, 0, 0, 0.26);
-		border-color: rgba(0, 229, 255, 0.35);
-	}
-
-	@@media (max-width: 959px) {
-		.account-container {
-			min-height: auto;
-			padding-bottom: 32px !important;
-		}
-
-		.account-grid {
-			min-height: auto;
-		}
-	}
-</style>
-
-<MudContainer MaxWidth="MaxWidth.False" Class="account-container px-6">
-	<MudGrid Spacing="4" Class="account-grid" Justify="Justify.Center">
-		<!-- LEFT COLUMN: Account Profile (50% Width) -->
-		<MudItem xs="12" md="6" lg="6" Class="d-flex pa-2">
-			<MudPaper Elevation="0"
-					  Square="true"
-					  Class="account-card pa-6 w-100 d-flex flex-column justify-space-between">
-
-				<div>
-					<!-- Card Header -->
-					<div class="card-header pb-3 mb-4 text-center" style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
-						<MudText Typo="Typo.h4" Style="font-weight: 500; color: #ffffff; letter-spacing: 0.5px;">
-							Account Profile
-						</MudText>
-					</div>
-
-					<!-- User Header with Avatar & Role -->
-					<div class="d-flex align-center gap-4 mb-6">
-						<MudAvatar Color="Color.Dark" Size="Size.Large" Style="width: 64px; height: 64px; background-color: rgba(0, 0, 0, 0.3); border: 2px solid #00e5ff;">
-							<MudIcon Icon="@(Session.Role == UserRole.Admin ? Icons.Material.Filled.AdminPanelSettings : Session.Role == UserRole.Teacher ? Icons.Material.Filled.School : Icons.Material.Filled.Person)"
-									 Size="Size.Large"
-									 Style="color: #00e5ff;" />
-						</MudAvatar>
-
-						<div class="d-flex flex-column">
-							<div class="d-flex align-center gap-2">
-								<MudText Typo="Typo.h5" Style="font-weight: 600; color: #ffffff;">
-									@GetRoleTitle()
-								</MudText>
-								<MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Style="background-color: #00e5ff; color: #002b4d; font-weight: 700; height: 22px;">
-									@Session.Role.ToString().ToUpper()
-								</MudChip>
-							</div>
-							<div class="d-flex align-center gap-2 mt-1">
-								<MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color: #69f0ae; font-size: 1rem;" />
-								<MudText Typo="Typo.caption" Style="color: #69f0ae; font-weight: 500;">
-									MetaMask Connected
-								</MudText>
-							</div>
-						</div>
-					</div>
-
-					<MudStack Spacing="4">
-						<!-- Wallet Address -->
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 600; letter-spacing: 0.5px;">
-								WALLET ADDRESS
-							</MudText>
-							<div class="account-info-box d-flex align-center justify-space-between mt-1">
-								<MudText Style="font-family: monospace; font-size: 1rem; color: #ffffff; word-break: break-all;">
-									@Session.WalletAddress
-								</MudText>
-								<MudTooltip Text="Copy address">
-									<MudIconButton Icon="@Icons.Material.Filled.ContentCopy"
-												   Size="Size.Medium"
-												   Style="color: #00e5ff;"
-												   OnClick="CopyAddress" />
-								</MudTooltip>
-							</div>
-						</div>
-
-						<!-- Wallet Balance -->
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 600; letter-spacing: 0.5px;">
-								WALLET BALANCE
-							</MudText>
-							<div class="account-info-box mt-1">
-								<MudText Typo="Typo.h5" Style="color: #00e5ff; font-weight: 700; font-family: monospace;">
-									@_walletBalance.ToString("0.0000") ETH
-								</MudText>
-							</div>
-						</div>
-
-						@if (_smartAccount is { Available: true })
-						{
-							<div id="smart-account">
-								<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 600; letter-spacing: 0.5px;">
-									SMART ACCOUNT
-								</MudText>
-								<div class="account-info-box mt-1">
-									<MudText Style="font-family: monospace; font-size: 1rem; color: #ffffff; word-break: break-all;">
-										@_smartAccount.Address
-									</MudText>
-									<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.7);">
-										@(_smartAccount.Deployed
-											? "Your certificates are kept here. The platform pays the network fees."
-											: "It is created on the blockchain when you claim your first certificate. The platform pays the network fees.")
-									</MudText>
-									@if (!string.IsNullOrEmpty(_smartAccount.ExplorerUrl) && _smartAccount.Deployed)
-									{
-										<div>
-											<a href="@_smartAccount.ExplorerUrl" target="_blank" rel="noopener noreferrer" style="color: #00e5ff; font-size: 0.75rem;">
-												View on the block explorer
-											</a>
-										</div>
-									}
-								</div>
-							</div>
-						}
-
-						<!-- Account Registration Info -->
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 600; letter-spacing: 0.5px;">
-								MEMBER SINCE
-							</MudText>
-							<div class="account-info-box mt-1">
-								<MudText Typo="Typo.body1" Style="color: #ffffff;">
-									@_createdAt.ToString("dd MMMM yyyy")
-								</MudText>
-							</div>
-						</div>
-
-						@if (Features.Certificates)
-						{
-						<!-- Chapter Badges Progress Overview -->
-						<div>
-							<div class="d-flex align-center justify-space-between">
-								<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 600; letter-spacing: 0.5px;">
-									CHAPTER BADGES
-								</MudText>
-								<MudText Typo="Typo.caption" Style="color: #00e5ff; font-weight: 600;">
-									@GetEarnedBadgesCount() / @_rootChapters.Count Earned
-								</MudText>
-							</div>
-							<MudProgressLinear Value="@GetEarnedBadgesCount()" Max="@Math.Max(1, _rootChapters.Count)" Color="Color.Info" Class="my-2" Style="height: 8px; border-radius: 0px;" />
-						</div>
-						}
-					</MudStack>
-				</div>
-
-				<!-- Footer Action: Disconnect Only -->
-				<div class="pt-4 mt-6 d-flex align-center justify-end" style="border-top: 1px solid rgba(255, 255, 255, 0.15);">
-					<MudButton Variant="Variant.Filled"
-							   Style="background-color: #b71c1c; color: #ffffff; text-transform: none; font-weight: 600; border-radius: 0px; padding: 8px 24px;"
-							   StartIcon="@Icons.Material.Filled.Logout"
-							   OnClick="Disconnect">
-						Disconnect Wallet
-					</MudButton>
-				</div>
-			</MudPaper>
-		</MudItem>
-
-		@if (Features.Certificates)
-		{
-		<!-- RIGHT COLUMN: Chapter Badges (50% Width) -->
-		<MudItem xs="12" md="6" lg="6" Class="d-flex pa-2">
-			<MudPaper Elevation="0"
-					  Square="true"
-					  Class="account-card pa-6 w-100 d-flex flex-column justify-start">
-
-				<!-- Card Header -->
-				<div class="card-header pb-3 mb-4 text-center" style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
-					<MudText Typo="Typo.h4" Style="font-weight: 500; color: #ffffff; letter-spacing: 0.5px;">
-						Chapter Badges
-					</MudText>
-				</div>
-
-				<!-- Badges Grid from Real DB Chapters -->
-				@if (_isLoadingChapters)
+@* Identity comes from the wallet, the network from the API setup, the balance from the chain and the
+   progress from the chapter progress endpoint. A value that cannot be read shows a dash, never a made-up one. *@
+<div class="mc-page mc-acc">
+	<div class="mc-acc-id">
+		<div class="mc-acc-ident" aria-hidden="true"></div>
+		<div class="mc-acc-who">
+			<h1 class="mc-title mc-num" title="@Session.WalletAddress">@ShortAddress(Session.WalletAddress)</h1>
+			<div class="mc-acc-meta">
+				<span class="mc-acc-tag role">@RoleLabel</span>
+				@if (!IsStudent && !string.IsNullOrEmpty(_networkName))
 				{
-					<div class="d-flex justify-center align-center py-12 flex-grow-1">
-						<MudProgressCircular Indeterminate="true" Color="Color.Info" Size="Size.Large" />
-					</div>
+					<span class="mc-acc-tag net">@_networkName</span>
+				}
+				@if (_memberSince is { } since)
+				{
+					<span class="mc-acc-tag plain">Member since @since.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+				}
+			</div>
+		</div>
+		<div class="mc-acc-acts">
+			<MudButton Variant="Variant.Outlined" Size="Size.Small" StartIcon="@Icons.Material.Outlined.ContentCopy" OnClick="CopyAddressAsync">Copy address</MudButton>
+			@if (AddressUrl != null)
+			{
+				<MudButton Variant="Variant.Outlined" Size="Size.Small" StartIcon="@Icons.Material.Outlined.OpenInNew" Href="@AddressUrl" Target="_blank" rel="noopener noreferrer">@ExplorerLabel</MudButton>
+			}
+		</div>
+	</div>
+
+	<div class="mc-acc-cards @(ThirdCard ? "" : "two")">
+		<div class="mc-panel mc-acc-card">
+			<div class="l">Wallet address</div>
+			<div class="v addr mc-num">@Session.WalletAddress</div>
+			<div class="s">Connected in this browser</div>
+		</div>
+		<div class="mc-panel mc-acc-card">
+			<div class="l">Balance</div>
+			<div class="v mc-num">
+				@if (!_balanceLoaded)
+				{
+					<MudSkeleton Width="120px" Height="34px" />
+				}
+				else if (_balance is { } balance)
+				{
+					@balance.ToString("0.00", CultureInfo.InvariantCulture)<small>@_tokenSymbol</small>
 				}
 				else
 				{
-					<MudGrid Spacing="3" Class="mt-1">
-						@foreach (var chapter in _rootChapters)
-						{
-							var totalSubs = GetTotalSubchapters(chapter);
-							var totalFormulas = GetTotalFormulas(chapter);
-							var completedSubs = GetCompletedSubchapters(chapter);
-							var completedFormulas = GetCompletedFormulas(chapter);
-							var isCompleted = totalSubs > 0 && completedSubs >= totalSubs && totalFormulas > 0 && completedFormulas >= totalFormulas;
-
-							<MudItem xs="12" sm="6">
-								<div class="chapter-badge-box d-flex flex-column justify-space-between h-100">
-									<!-- Title and Lock/Check Icon -->
-									<div class="d-flex align-center justify-space-between mb-3">
-										<MudText Typo="Typo.subtitle1" Style="font-weight: 600; color: #ffffff;">
-											@chapter.Title
-										</MudText>
-										@if (isCompleted)
-										{
-											<MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Style="color: #69f0ae;" />
-										}
-										else
-										{
-											<MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" Style="color: rgba(255, 255, 255, 0.4);" />
-										}
-									</div>
-
-									<!-- Real Progress Bars -->
-									<div class="d-flex flex-column gap-3 mb-3">
-										<!-- Subchapters Progress -->
-										<div>
-											<div class="d-flex align-center justify-space-between mb-1">
-												<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 500;">
-													Subchapters
-												</MudText>
-												<MudText Typo="Typo.caption" Style="color: #00e5ff; font-weight: 600; font-family: monospace;">
-													@completedSubs / @totalSubs
-												</MudText>
-											</div>
-											<MudProgressLinear Value="@completedSubs"
-															   Max="@Math.Max(1, totalSubs)"
-															   Color="Color.Info"
-															   Style="height: 6px; border-radius: 0px;" />
-										</div>
-
-										<!-- Formulas Progress -->
-										<div>
-											<div class="d-flex align-center justify-space-between mb-1">
-												<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.75); font-weight: 500;">
-													Formulas
-												</MudText>
-												<MudText Typo="Typo.caption" Style="color: #69f0ae; font-weight: 600; font-family: monospace;">
-													@completedFormulas / @totalFormulas
-												</MudText>
-											</div>
-											<MudProgressLinear Value="@completedFormulas"
-															   Max="@Math.Max(1, totalFormulas)"
-															   Color="Color.Success"
-															   Style="height: 6px; border-radius: 0px;" />
-										</div>
-									</div>
-
-									<!-- Status Footer -->
-									<div class="pt-2 d-flex align-center justify-space-between" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
-										<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.55);">
-											Status:
-										</MudText>
-										<MudText Typo="Typo.caption" Style="@(isCompleted ? "color: #69f0ae; font-weight: 600;" : (totalSubs == 0 && totalFormulas == 0) ? "color: rgba(255, 255, 255, 0.5);" : "color: rgba(255, 255, 255, 0.7); font-weight: 500;")">
-											@(isCompleted ? "Completed" : (totalSubs == 0 && totalFormulas == 0) ? "Coming Soon" : "Incomplete")
-										</MudText>
-									</div>
-								</div>
-							</MudItem>
-						}
-					</MudGrid>
+					<span title="The balance could not be read">–</span>
 				}
-			</MudPaper>
-		</MudItem>
+			</div>
+			<div class="s">@BalanceNote</div>
+		</div>
+		@if (IsStudent && _smartAccount is { Available: true })
+		{
+			<div class="mc-panel mc-acc-card">
+				<div class="l">Certificate account</div>
+				<div class="v sm mc-num" title="@_smartAccount.Address">@ShortAddress(_smartAccount.Address)</div>
+				<div class="s">
+					@if (_smartAccount.Deployed)
+					{
+						<span class="mc-pill done">Deployed</span>
+						@if (!string.IsNullOrEmpty(_smartAccount.ExplorerUrl))
+						{
+							<a class="mc-chain-link" href="@_smartAccount.ExplorerUrl" target="_blank" rel="noopener noreferrer">Explorer</a>
+						}
+					}
+					else
+					{
+						<span class="mc-pill quiet">Created with your first certificate</span>
+					}
+				</div>
+			</div>
 		}
-	</MudGrid>
-</MudContainer>
+		else if (IsTeacher)
+		{
+			<div class="mc-panel mc-acc-card">
+				<div class="l">Classes you teach</div>
+				<div class="v mc-num">@(_classCount?.ToString(CultureInfo.InvariantCulture) ?? "–")</div>
+				<div class="s">@StudentsText</div>
+			</div>
+		}
+	</div>
+
+	@if (IsStudent && Features.Certificates)
+	{
+		<section class="mc-panel mc-acc-prog" aria-labelledby="acc-prog">
+			<div class="mc-panel-h">
+				<h3 id="acc-prog">Progress by chapter</h3>
+				@if (_chaptersLoaded && _chapters.Count > 0)
+				{
+					<span>@EarnedCount of @CertifiableCount certificates earned</span>
+				}
+			</div>
+			@if (!_chaptersLoaded)
+			{
+				@for (var i = 0; i < 4; i++)
+				{
+					<div class="mc-acc-ch"><MudSkeleton Width="120px" /><MudSkeleton /><MudSkeleton Width="100px" /><MudSkeleton Width="90px" /></div>
+				}
+			}
+			else if (_chapters.Count == 0)
+			{
+				<p class="mc-acc-empty">The chapters could not be loaded. Open <a class="mc-chain-link" href="/chapters">Chapters</a> or reload this page.</p>
+			}
+			else
+			{
+				@foreach (var chapter in _chapters)
+				{
+					_progress.TryGetValue(chapter.Id, out var p);
+					var total = p?.TotalExercises ?? 0;
+					var solved = p?.SolvedExercises ?? 0;
+					var pct = total == 0 ? 0 : Math.Clamp(100.0 * solved / total, 0, 100);
+					<a class="mc-acc-ch" href="/chapters">
+						<b>@chapter.Title</b>
+						<div class="mc-bar" role="img" aria-label="@($"{solved} of {total} exercises solved")">
+							<i style="width:@pct.ToString("0.#", CultureInfo.InvariantCulture)%; background: var(--mc-primary-text)"></i>
+						</div>
+						<span class="n mc-num">
+							@(p == null ? "–" : total == 0 ? "No exercises yet" : $"{solved} of {total} exercises")
+							@if (p is { CertifiableChapters: > 0 })
+							{
+								<small>@p.CertificatesEarned of @p.CertifiableChapters certificates</small>
+							}
+						</span>
+						<span class="st">@StatusPill(chapter, p)</span>
+					</a>
+				}
+			}
+		</section>
+	}
+
+	<div class="mc-acc-foot">
+		<span class="mc-note">
+			@(IsTeacher ? "Your classes and the certificates you issue are tied to this wallet." : "Your progress and certificates are tied to this wallet.")
+			Keep its recovery phrase safe.
+		</span>
+		<MudButton Variant="Variant.Outlined" Class="mc-danger-btn" StartIcon="@Icons.Material.Outlined.Logout" OnClick="DisconnectAsync">Disconnect wallet</MudButton>
+	</div>
+</div>
 
 @code {
-	private decimal _walletBalance = 0.0000m;
+	private string? _networkName;
+	private string? _explorerUrl;
+	private string _tokenSymbol = "USDC";
+	private DateTime? _memberSince;
+	private decimal? _balance;
+	private bool _balanceLoaded;
 	private SmartAccountDto? _smartAccount;
-	private DateTime _createdAt = DateTime.UtcNow;
-	private List<CurriculumChapterDto> _rootChapters = new();
-	private bool _isLoadingChapters = true;
+	private int? _classCount;
+	private int? _studentCount;
+	private List<CurriculumChapterDto> _chapters = new();
+	private Dictionary<Guid, ChapterProgressSummaryDto> _progress = new();
+	private bool _chaptersLoaded;
+
+	private bool IsStudent => Session.Role == UserRole.Student;
+	private bool IsTeacher => Session.Role == UserRole.Teacher;
+	private bool ThirdCard => IsTeacher || (IsStudent && _smartAccount is { Available: true });
+
+	private string RoleLabel => Session.Role switch
+	{
+		UserRole.Admin => "Admin",
+		UserRole.Teacher => "Teacher",
+		_ => "Student"
+	};
+
+	private string? AddressUrl => string.IsNullOrEmpty(_explorerUrl) || string.IsNullOrEmpty(Session.WalletAddress)
+		? null
+		: $"{_explorerUrl.TrimEnd('/')}/address/{Session.WalletAddress}";
+
+	private string StudentsText => _studentCount switch
+	{
+		null => _classCount == 0 ? "Create a class from My classes" : "",
+		1 => "1 student in all",
+		var n => $"{n} students in all"
+	};
+
+	// Certificates are given per subchapter; the header adds them up over all chapters.
+	private int CertifiableCount => _progress.Values.Sum(p => p.CertifiableChapters);
+	private int EarnedCount => _progress.Values.Sum(p => p.CertificatesEarned);
+
+	// Students see no network names: the chain is an implementation detail for them.
+	private string BalanceNote => IsStudent || string.IsNullOrEmpty(_networkName)
+		? "Used to pay for solutions"
+		: $"On {_networkName}, used to pay for solutions";
+
+	// "Open Basescan" for basescan.org and sepolia.basescan.org; a generic label for any other explorer.
+	private string ExplorerLabel
+	{
+		get
+		{
+			if (Uri.TryCreate(_explorerUrl, UriKind.Absolute, out var uri)
+				&& uri.Host.Split('.') is { Length: >= 2 } parts
+				&& parts[^2].Equals("basescan", StringComparison.OrdinalIgnoreCase))
+			{
+				return "Open Basescan";
+			}
+
+			return "View on explorer";
+		}
+	}
 
 	protected override async Task OnInitializedAsync()
 	{
@@ -328,137 +219,149 @@
 			await Session.RestoreSessionAsync();
 		}
 
-		if (!Session.IsConnected)
+		if (!Session.IsConnected || string.IsNullOrWhiteSpace(Session.WalletAddress))
 		{
 			Nav.NavigateTo("/login");
 			return;
 		}
 
-		await LoadAccountDetailsAsync();
+		await Task.WhenAll(LoadBalanceAsync(), LoadMemberSinceAsync(), LoadRoleDataAsync());
 	}
 
-	private async Task LoadAccountDetailsAsync()
+	private async Task LoadMemberSinceAsync()
 	{
-		// 1. Fetch real wallet balance from blockchain via API
-		if (!string.IsNullOrWhiteSpace(Session.WalletAddress))
-		{
-			try
-			{
-				_walletBalance = await Api.GetWalletBalanceAsync(Session.WalletAddress);
-			}
-			catch
-			{
-				_walletBalance = 0.0000m;
-			}
-
-			// 2. Fetch real user registration date from DB
-			try
-			{
-				var user = await Api.GetUserByWalletAsync(Session.WalletAddress);
-				if (user != null && user.CreatedAt != default)
-				{
-					_createdAt = user.CreatedAt;
-				}
-			}
-			catch
-			{
-				_createdAt = DateTime.UtcNow;
-			}
-		}
-
-		if (!Features.Certificates)
-		{
-			return;
-		}
-
-		if (Session.Role == UserRole.Student)
-		{
-			_smartAccount = (await Api.GetMySmartAccountAsync()).Data;
-			StateHasChanged();
-		}
-
-		// 3. Fetch real root chapters dynamically from DB
-		_isLoadingChapters = true;
-		StateHasChanged();
 		try
 		{
-			_rootChapters = await Api.GetRootChaptersAsync();
+			var user = await Api.GetUserByWalletAsync(Session.WalletAddress);
+			_memberSince = user != null && user.CreatedAt != default ? user.CreatedAt : null;
 		}
 		catch
 		{
-			_rootChapters = new List<CurriculumChapterDto>();
+			_memberSince = null;
 		}
-		finally
+		StateHasChanged();
+	}
+
+	// USDC balance, network and explorer, all from one endpoint that works for every role.
+	private async Task LoadBalanceAsync()
+	{
+		try
 		{
-			_isLoadingChapters = false;
-			StateHasChanged();
-		}
-	}
-
-	private string GetRoleTitle()
-	{
-		return Session.Role switch
-		{
-			UserRole.Admin => "System Administrator",
-			UserRole.Teacher => "Certified Instructor",
-			_ => "Registered Student"
-		};
-	}
-
-	private int GetTotalSubchapters(CurriculumChapterDto chapter)
-	{
-		return chapter.TotalSubChaptersCount > 0 ? chapter.TotalSubChaptersCount : chapter.SubChaptersCount;
-	}
-
-	private int GetTotalFormulas(CurriculumChapterDto chapter)
-	{
-		return chapter.TotalFormulasCount > 0 ? chapter.TotalFormulasCount : chapter.FormulasCount;
-	}
-
-	private int GetCompletedSubchapters(CurriculumChapterDto chapter)
-	{
-		// Real calculation: count of completed subchapters for this user
-		return 0;
-	}
-
-	private int GetCompletedFormulas(CurriculumChapterDto chapter)
-	{
-		// Real calculation: count of completed formulas in this chapter for this user
-		if (Session.MarkedFormulas == null || Session.MarkedFormulas.Count == 0)
-		{
-			return 0;
-		}
-		return 0;
-	}
-
-	private int GetEarnedBadgesCount()
-	{
-		int earned = 0;
-		foreach (var chapter in _rootChapters)
-		{
-			var totalSubs = GetTotalSubchapters(chapter);
-			var totalFormulas = GetTotalFormulas(chapter);
-			var completedSubs = GetCompletedSubchapters(chapter);
-			var completedFormulas = GetCompletedFormulas(chapter);
-
-			if (totalSubs > 0 && completedSubs >= totalSubs && totalFormulas > 0 && completedFormulas >= totalFormulas)
+			var result = await Api.GetSolutionBalanceAsync();
+			if (result.Success && result.Data is { } info)
 			{
-				earned++;
+				_balance = info.Balance;
+				_tokenSymbol = string.IsNullOrWhiteSpace(info.TokenSymbol) ? _tokenSymbol : info.TokenSymbol;
+				_networkName = string.IsNullOrWhiteSpace(info.NetworkName) ? null : info.NetworkName;
+				_explorerUrl = string.IsNullOrWhiteSpace(info.ExplorerUrl) ? null : info.ExplorerUrl;
 			}
 		}
-		return earned;
+		catch
+		{
+			_balance = null;
+		}
+		_balanceLoaded = true;
+		StateHasChanged();
 	}
 
-	private async Task CopyAddress()
+	private async Task LoadRoleDataAsync()
 	{
-		if (!string.IsNullOrEmpty(Session.WalletAddress))
+		if (IsTeacher)
 		{
-			await JS.InvokeVoidAsync("navigator.clipboard.writeText", Session.WalletAddress);
-			Snackbar.Add("Wallet address copied to clipboard!", Severity.Success);
+			await LoadTeacherAsync();
+		}
+		else if (IsStudent && Features.Certificates)
+		{
+			await Task.WhenAll(LoadSmartAccountAsync(), LoadProgressAsync());
 		}
 	}
 
-	private async Task Disconnect()
+	private async Task LoadTeacherAsync()
+	{
+		try
+		{
+			var classes = await Api.GetClassRoomsByTeacherAsync(Session.WalletAddress);
+			_classCount = classes.Count;
+			StateHasChanged();
+			var stats = await Task.WhenAll(classes.Select(c => Api.GetClassStatisticsAsync(c.Id)));
+			// Only a full count is shown; a missing class would make the total wrong.
+			_studentCount = stats.All(s => s != null) ? stats.Sum(s => s!.TotalEnrolledStudents) : null;
+		}
+		catch
+		{
+			_studentCount = null;
+		}
+		StateHasChanged();
+	}
+
+	private async Task LoadSmartAccountAsync()
+	{
+		try
+		{
+			_smartAccount = (await Api.GetMySmartAccountAsync()).Data;
+		}
+		catch
+		{
+			_smartAccount = null;
+		}
+		StateHasChanged();
+	}
+
+	private async Task LoadProgressAsync()
+	{
+		try
+		{
+			var chaptersTask = Api.GetRootChaptersAsync();
+			var progressTask = Api.GetChapterProgressSummariesAsync();
+			_chapters = (await chaptersTask).OrderBy(c => c.Order).ToList();
+			var progress = await progressTask;
+			_progress = progress.Success && progress.Data != null
+				? progress.Data.ToDictionary(p => p.ChapterId)
+				: new();
+		}
+		catch
+		{
+			_chapters = new();
+		}
+		_chaptersLoaded = true;
+		StateHasChanged();
+	}
+
+	private static RenderFragment StatusPill(CurriculumChapterDto chapter, ChapterProgressSummaryDto? p) => builder =>
+	{
+		var (css, text) = p switch
+		{
+			null => ("quiet", "Not available"),
+			{ TotalExercises: 0 } => ("quiet", "Coming soon"),
+			{ CertifiableChapters: > 0 } when p.CertificatesEarned == p.CertifiableChapters => ("done", "All certificates earned"),
+			_ when p.SolvedExercises >= p.TotalExercises => ("done", "Completed"),
+			{ SolvedExercises: > 0 } => ("open", "In progress"),
+			_ when chapter.Locked => ("quiet", "Locked"),
+			_ => ("quiet", "Not started")
+		};
+		builder.OpenElement(0, "span");
+		builder.AddAttribute(1, "class", $"mc-pill {css}");
+		builder.AddContent(2, text);
+		builder.CloseElement();
+	};
+
+	private static string ShortAddress(string? address) =>
+		string.IsNullOrEmpty(address) || address.Length < 12 ? address ?? "–" : $"{address[..6]}…{address[^4..]}";
+
+	private async Task CopyAddressAsync()
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("navigator.clipboard.writeText", Session.WalletAddress);
+			Snackbar.Add("Wallet address copied.", Severity.Success);
+		}
+		catch
+		{
+			Snackbar.Add("The browser did not allow copying. Select the address and copy it.", Severity.Warning);
+		}
+	}
+
+	private async Task DisconnectAsync()
 	{
 		await Session.LogoutAsync();
 		Nav.NavigateTo("/login");

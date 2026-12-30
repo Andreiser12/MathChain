@@ -9,8 +9,6 @@
 <PageTitle>My classes</PageTitle>
 
 <style>
-	.mc-cl-layout { display: grid; grid-template-columns: minmax(320px, 2fr) 3fr; gap: 20px; align-items: start; }
-	.mc-cl-cards { display: grid; gap: 20px; }
 	.mc-cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 	.mc-cl-card { overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: center; }
 	.mc-cl-card:hover { border-color: var(--mc-rule); }
@@ -25,9 +23,6 @@
 	.mc-cl-stats span { color: var(--mc-muted); font-size: 0.8rem; }
 	.mc-cl-next { margin-top: 14px; font-size: 0.85rem; color: var(--mc-muted); }
 	.mc-cl-next b { color: var(--mc-chalk); font-weight: 600; }
-	.mc-cl-feed { display: flex; flex-direction: column; gap: 20px; }
-	.mc-cl-grade { font: 500 1.4rem/1 var(--mc-serif); color: var(--mc-chalk); white-space: nowrap; }
-	.mc-cl-grade small { font: 400 0.8rem var(--mc-sans); color: var(--mc-faint); }
 	.mc-cl-empty { max-width: 560px; margin: 48px auto 0; text-align: center; padding: 36px 40px; }
 	.mc-cl-empty h2 { font: 500 1.75rem/1.2 var(--mc-serif); margin: 0; color: var(--mc-chalk); }
 	.mc-cl-empty p { color: var(--mc-muted); margin: 8px 0 0; }
@@ -38,7 +33,6 @@
 	.mc-cl-hint { text-align: left; color: var(--mc-faint); font-size: 0.8rem; margin-top: 6px; }
 	.mc-cl-hint.err { color: var(--mc-hard); }
 	.mc-cl-paper { height: 110px; border-radius: var(--mc-r-md); border: 1px solid var(--mc-rule-soft); display: grid; place-items: center; margin-bottom: 24px; font: 600 2rem/1 var(--mc-sans); letter-spacing: .3em; color: var(--mc-muted); }
-	@@media (max-width: 960px) { .mc-cl-layout { grid-template-columns: 1fr; } }
 	@@media (max-width: 560px) { .mc-cl-stats { gap: 20px; } .mc-row { flex-wrap: wrap; } }
 </style>
 
@@ -120,97 +114,27 @@
 	}
 	else
 	{
-		<div class="mc-cl-layout">
-			<div class="mc-cl-cards" id="class-cards">
-				@foreach (var classRoom in _classRooms)
-				{
-					var work = _work.Where(w => w.ClassRoom.Id == classRoom.Id).ToList();
-					var next = work.Where(w => w.IsToDo && w.DueAt > DateTime.UtcNow).OrderBy(w => w.DueAt).FirstOrDefault();
-					var testsOpen = work.Count(w => w.Kind == ClassWorkKind.Test && w.TestStatus == StudentTestStatus.Open);
-					var homeworkDue = work.Count(w => w.Kind == ClassWorkKind.Homework && w.IsToDo && (w.DueAt == null || w.DueAt > DateTime.UtcNow));
-					<article class="mc-panel mc-cl-card" tabindex="0" @onclick="() => OpenClass(classRoom)" @onkeydown="e => OnCardKey(e, classRoom)">
-						<div class="mc-cl-cover mc-cover" style="background-color:@ClassCovers.Colour(classRoom.Id)"></div>
-						<div class="mc-cl-body">
-							<h2>@classRoom.Name</h2>
-							<p class="mc-cl-who">Teacher <b>@ClassFeed.ShortWallet(classRoom.TeacherWallet)</b></p>
-							@if (!string.IsNullOrEmpty(ClassFeed.Period(classRoom)))
-							{
-								<p class="mc-cl-who">@ClassFeed.Period(classRoom)</p>
-							}
-							@if (_workLoaded)
-							{
-								<div class="mc-cl-stats">
-									<div><b class="mc-num">@testsOpen</b><span>@(testsOpen == 1 ? "test open" : "tests open")</span></div>
-									<div><b class="mc-num">@homeworkDue</b><span>homework due</span></div>
-									<div><b class="mc-num">@work.Count(w => w.IsGraded)</b><span>graded</span></div>
-								</div>
-								@if (next != null)
-								{
-									<p class="mc-cl-next">Next: <b>@next.Title</b>, @(next.Kind == ClassWorkKind.Test ? "closes" : "due") @ClassFeed.When(next.DueAt!.Value)</p>
-								}
-							}
-							<span @onclick:stopPropagation="true" @onkeydown:stopPropagation="true"><MudButton Class="mt-4" Variant="Variant.Outlined" OnClick="() => OpenClass(classRoom)">Open class</MudButton></span>
-						</div>
-					</article>
-				}
-			</div>
-
-			<div class="mc-cl-feed">
-				<section class="mc-panel" id="due-next">
-					<div class="mc-panel-h"><h3>Due next</h3><span>All classes</span></div>
-					@if (!_workLoaded)
-					{
-						<div class="mc-empty" style="padding:28px"><MudProgressCircular Size="Size.Small" Indeterminate="true" /></div>
-					}
-					else if (!DueNext.Any())
-					{
-						<p class="mc-note" style="padding:6px 20px 20px">Nothing to do right now. New tests and homework from your teachers appear here.</p>
-					}
-					else
-					{
-						<div class="mc-list">
-							@foreach (var item in DueNext)
-							{
-								<div class="mc-row">
-									<div class="mc-kind"><MudIcon Icon="@KindIcon(item)" /></div>
-									<div class="grow"><div class="t">@item.Title</div><div class="s">@item.Detail, @item.ClassRoom.Name</div></div>
-									@StatusPill(item)
-									@if (item.Kind == ClassWorkKind.Test && item.TestStatus == StudentTestStatus.Open)
-									{
-										<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" OnClick="() => OpenWork(item)">Take test</MudButton>
-									}
-									else if (item.Kind == ClassWorkKind.Test && item.TestStatus == StudentTestStatus.Overdue)
-									{
-										<MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="() => OpenWork(item)">Submit late</MudButton>
-									}
-									else if (item.Kind == ClassWorkKind.Homework)
-									{
-										<MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="() => OpenWork(item)">Turn in</MudButton>
-									}
-								</div>
-							}
-						</div>
-					}
-				</section>
-
-				@if (_workLoaded && RecentlyGraded.Any())
-				{
-					<section class="mc-panel" id="recently-graded">
-						<div class="mc-panel-h"><h3>Recently graded</h3><span>Grades from your teachers</span></div>
-						<div class="mc-list">
-							@foreach (var item in RecentlyGraded)
-							{
-								<div class="mc-row clickable" @onclick="() => OpenWork(item)">
-									<div class="mc-kind"><MudIcon Icon="@KindIcon(item)" /></div>
-									<div class="grow"><div class="t">@item.Title</div>
-										<div class="s">@item.Detail, @(item.Kind == ClassWorkKind.Homework ? "turned in" : "submitted") @ClassFeed.Day(item.SubmittedAt ?? DateTime.UtcNow)@(item.Late ? ", late" : "")</div></div>
-									<div class="mc-cl-grade mc-num">@item.Grade!.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) <small>/ 100</small></div>
-								</div>
-							}
-						</div>
-					</section>
-				}
-			</div>
+		<div class="mc-cl-grid" id="class-cards">
+			@foreach (var classRoom in _classRooms)
+			{
+				var work = _work.Where(w => w.ClassRoom.Id == classRoom.Id).ToList();
+				var next = work.Where(w => w.IsToDo && w.DueAt > DateTime.UtcNow).OrderBy(w => w.DueAt).FirstOrDefault();
+				<article class="mc-panel mc-cl-card" tabindex="0" @onclick="() => OpenClass(classRoom)" @onkeydown="e => OnCardKey(e, classRoom)">
+					<div class="mc-cl-cover mc-cover" style="background-color:@ClassCovers.Colour(classRoom.Id)"></div>
+					<div class="mc-cl-body">
+						<h2>@classRoom.Name</h2>
+						<p class="mc-cl-who">Teacher <b>@ClassFeed.ShortWallet(classRoom.TeacherWallet)</b></p>
+						@if (!string.IsNullOrEmpty(ClassFeed.Period(classRoom)))
+						{
+							<p class="mc-cl-who">@ClassFeed.Period(classRoom)</p>
+						}
+						@if (next != null)
+						{
+							<p class="mc-cl-next">Next: <b>@next.Title</b>, @(next.Kind == ClassWorkKind.Test ? "closes" : "due") @ClassFeed.When(next.DueAt!.Value)</p>
+						}
+					</div>
+				</article>
+			}
 		</div>
 	}
 </div>
@@ -219,23 +143,11 @@
 	private List<ClassRoomDto>? _classRooms;
 	private readonly Dictionary<Guid, ClassStatisticsDto?> _stats = new();
 	private List<ClassWorkItem> _work = new();
-	private bool _workLoaded;
 	private string _inlineCode = string.Empty;
 	private string _joinError = string.Empty;
 	private bool _joining;
 
 	private bool IsTeacher => Session.Role == UserRole.Teacher;
-
-	private IEnumerable<ClassWorkItem> DueNext => _work
-		.Where(w => w.IsToDo || w.IsUpcoming)
-		.OrderBy(w => w.IsUpcoming)
-		.ThenBy(w => w.DueAt ?? DateTime.MaxValue)
-		.Take(6);
-
-	private IEnumerable<ClassWorkItem> RecentlyGraded => _work
-		.Where(w => w.IsGraded)
-		.OrderByDescending(w => w.GradedAt ?? DateTime.MinValue)
-		.Take(4);
 
 	protected override async Task OnInitializedAsync()
 	{
@@ -270,44 +182,9 @@
 		}
 		else
 		{
-			_workLoaded = false;
 			var lists = await Task.WhenAll(_classRooms.Select(c => ClassFeed.LoadAsync(Api, c, Session.WalletAddress)));
 			_work = lists.SelectMany(l => l).ToList();
-			_workLoaded = true;
 		}
-	}
-
-	private static string KindIcon(ClassWorkItem item) =>
-		item.Kind == ClassWorkKind.Test ? Icons.Material.Outlined.AssignmentTurnedIn : Icons.Material.Outlined.Description;
-
-	private static RenderFragment StatusPill(ClassWorkItem item) => builder =>
-	{
-		var (cls, text) = item switch
-		{
-			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.Open } => ("open", item.DueAt is { } d ? $"Open until {ClassFeed.When(d)}" : "Open"),
-			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.Overdue } => ("late", "Closed, not submitted"),
-			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.NotOpen } => ("quiet", item.OpensAt is { } o ? $"Opens {ClassFeed.When(o)}" : "Not open yet"),
-			{ Kind: ClassWorkKind.Homework, DueAt: { } due } when due < DateTime.UtcNow => ("late", $"Was due {ClassFeed.When(due)}"),
-			{ Kind: ClassWorkKind.Homework, DueAt: { } due } => ("due", $"Due {ClassFeed.When(due)}"),
-			_ => ("due", "No deadline")
-		};
-		builder.OpenElement(0, "span");
-		builder.AddAttribute(1, "class", $"mc-pill {cls}");
-		builder.AddContent(2, text);
-		builder.CloseElement();
-	};
-
-	private void OpenWork(ClassWorkItem item)
-	{
-		if (item.Kind == ClassWorkKind.Test && item.TestStatus is StudentTestStatus.Open or StudentTestStatus.Overdue)
-		{
-			Nav.NavigateTo($"/class/{item.ClassRoom.Id}/tests/{item.Id}/take");
-			return;
-		}
-
-		var tab = item.Kind == ClassWorkKind.Test ? "tests" : "assignments";
-		var select = item.Kind == ClassWorkKind.Homework ? $"&item={item.Id}" : string.Empty;
-		Nav.NavigateTo($"/class/{item.ClassRoom.Id}?tab={tab}{select}");
 	}
 
 	private void OnCardKey(KeyboardEventArgs e, ClassRoomDto classRoom)

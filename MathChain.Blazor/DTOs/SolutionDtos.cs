@@ -63,6 +63,19 @@ namespace MathChain.Blazor.DTOs
         public string? Latex { get; set; }
     }
 
+    // The payment token balance (USDC) of the signed-in wallet and its network (GET api/solutions/balance).
+    public class SolutionWalletBalanceDto
+    {
+        public bool CanRead { get; set; }
+        public string Address { get; set; } = string.Empty;
+        public decimal? Balance { get; set; }
+        public string TokenSymbol { get; set; } = string.Empty;
+        public string TokenAddress { get; set; } = string.Empty;
+        public string NetworkName { get; set; } = string.Empty;
+        public long ChainId { get; set; }
+        public string ExplorerUrl { get; set; } = string.Empty;
+    }
+
     public class SolutionPaymentSetupDto
     {
         public bool CanRead { get; set; }

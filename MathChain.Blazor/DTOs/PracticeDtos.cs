@@ -42,6 +42,20 @@ namespace MathChain.Blazor.DTOs
         public int TotalExercises { get; set; }
     }
 
+    // Progress of one chapter over all of its subchapters (GET api/certificates/chapters/progress?parentId=).
+    public class ChapterProgressSummaryDto
+    {
+        public Guid ChapterId { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public int Order { get; set; }
+        public int FormulasCount { get; set; }
+        public int TotalExercises { get; set; }
+        public int SolvedExercises { get; set; }
+        public int CertifiableChapters { get; set; }
+        public int CertificatesEarned { get; set; }
+        public long? CertificateTokenId { get; set; }
+    }
+
     public class ChapterCertificateProgressDto
     {
         public Guid ChapterId { get; set; }

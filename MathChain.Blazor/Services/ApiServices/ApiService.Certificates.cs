@@ -56,14 +56,6 @@ namespace MathChain.Blazor.Services
             return await SendForResultAsync<SmartAccountDto>(() => _httpClient.GetAsync($"{_baseUrl}/certificates/smart-account"));
         }
 
-        public async Task<decimal> GetWalletBalanceAsync(string walletAddress)
-        {
-            var result = await SendForResultAsync<decimal>(() =>
-                _httpClient.GetAsync($"{_baseUrl}/certificates/balance/{Uri.EscapeDataString(walletAddress)}"));
-
-            return result.Data;
-        }
-
         private async Task<ApiResult<T>> SendForResultAsync<T>(Func<Task<HttpResponseMessage>> send)
         {
             try

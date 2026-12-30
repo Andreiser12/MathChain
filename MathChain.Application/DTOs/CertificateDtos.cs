@@ -33,6 +33,22 @@ namespace MathChain.Application.DTOs
         public string? HolderAddress { get; set; }
     }
 
+    // Progress of one chapter, counted over the chapter and all of its subchapters.
+    public class ChapterProgressSummaryDto
+    {
+        public Guid ChapterId { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public int Order { get; set; }
+        public int FormulasCount { get; set; }
+        public int TotalExercises { get; set; }
+        public int SolvedExercises { get; set; }
+        public int CertifiableChapters { get; set; }
+        public int CertificatesEarned { get; set; }
+
+        // The token of the certificate for this chapter itself, when it has one on-chain.
+        public long? CertificateTokenId { get; set; }
+    }
+
     public class ChapterCertificateProgressDto
     {
         public Guid ChapterId { get; set; }

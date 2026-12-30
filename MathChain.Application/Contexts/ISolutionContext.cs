@@ -10,6 +10,7 @@ namespace MathChain.Application.Contexts
         Task<SolutionPurchaseDto> GetPurchaseAsync(Guid purchaseId);
         Task<ExerciseSolutionDto> GetSolutionAsync(Guid exerciseId);
         Task<SolutionPaymentSetupDto> GetPaymentSetupAsync();
+        Task<SolutionWalletBalanceDto> GetWalletBalanceAsync();
         SolutionPriceChangeDto BuildPriceChange(ChangeSolutionPriceRequest request);
     }
 }

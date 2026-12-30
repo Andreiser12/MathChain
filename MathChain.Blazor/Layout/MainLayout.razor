@@ -4,6 +4,7 @@
 @inject FeatureSettings Features
 @inject NavigationManager Nav
 @inject IJSRuntime JS
+@inject ISnackbar Snackbar
 
 <MudThemeProvider Theme="@AppTheme.Theme" IsDarkMode=true />
 <MudPopoverProvider />
@@ -118,10 +119,55 @@
 		}
 	}
 
+	// "Sign out when inactive" (Settings): js/idle.js watches activity while someone is signed in.
+	private DotNetObjectReference<MainLayout>? _idleRef;
+	private bool _idleWatching;
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (Session.IsConnected == _idleWatching)
+		{
+			return;
+		}
+
+		try
+		{
+			if (Session.IsConnected)
+			{
+				_idleRef ??= DotNetObjectReference.Create(this);
+				await JS.InvokeVoidAsync("mcIdle.start", _idleRef);
+			}
+			else
+			{
+				await JS.InvokeVoidAsync("mcIdle.stop");
+			}
+			_idleWatching = Session.IsConnected;
+		}
+		catch (JSException)
+		{
+			// Without the script the app still works; only the automatic sign-out is missing.
+		}
+	}
+
+	[JSInvokable]
+	public async Task OnIdleTimeout()
+	{
+		if (!Session.IsConnected)
+		{
+			return;
+		}
+
+		var minutes = await UserPreferences.GetAutoLogoutMinutesAsync(JS);
+		await Session.LogoutAsync();
+		Snackbar.Add($"You were signed out after {minutes} minutes without activity.", Severity.Info);
+		Nav.NavigateTo("/login");
+	}
+
 	public void Dispose()
 	{
 		Session.OnChange -= StateHasChanged;
 		Nav.LocationChanged -= OnLocationChanged;
+		_idleRef?.Dispose();
 	}
 
 	private void DrawerToggle()

@@ -55,6 +55,14 @@ namespace MathChain.API.Controllers
             return Success(solution);
         }
 
+        [HttpGet("balance")]
+        public async Task<IActionResult> GetWalletBalance()
+        {
+            var balance = await _solutionContext.GetWalletBalanceAsync();
+
+            return Success(balance);
+        }
+
         [HttpGet("setup")]
         public async Task<IActionResult> GetSetup()
         {

@@ -270,5 +270,107 @@ namespace MathChain.Application.UnitTests
             var renewed = await _context.ClaimChapterCertificateAsync(_chapter.Id);
             Assert.NotEqual(certificate.TokenId, renewed.TokenId);
         }
-    }
+    
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldCountTheExercisesOfEverySubchapter_WhenTheFormulasAreBelowTheTopLevelChapter()
+        {
+            var root = new CurriculumChapter { Id = Guid.NewGuid(), Title = "Calculus", ChapterSlug = "calculus", Order = 1 };
+            var limits = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = root.Id, Title = "Limits", ChapterSlug = "limits" };
+            var remarkable = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = limits.Id, Title = "Remarkable limits", ChapterSlug = "remarkable" };
+            _curriculum.Chapters.AddRange(new[] { root, limits, remarkable });
+            var limit = AddFormula("Limit", TwoExercises, limits.Id);
+            var euler = AddFormula("Euler", TwoExercises, remarkable.Id);
+            _practice.MarkSolved(Student, limit.Id, 0);
+            _practice.MarkSolved(Student, euler.Id, 0);
+            _practice.MarkSolved(Student, euler.Id, 1);
+            _practice.MarkSolved(OtherStudent, limit.Id, 1);
+
+            var progress = await _context.GetChapterProgressSummariesAsync();
+
+            var calculus = Assert.Single(progress, p => p.ChapterId == root.Id);
+            Assert.Equal(2, calculus.FormulasCount);
+            Assert.Equal(4, calculus.TotalExercises);
+            Assert.Equal(3, calculus.SolvedExercises);
+            Assert.Equal(2, calculus.CertifiableChapters);
+            Assert.Equal(0, calculus.CertificatesEarned);
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldListOnlyTopLevelChaptersInOrder_WhenThereAreSubchapters()
+        {
+            var second = new CurriculumChapter { Id = Guid.NewGuid(), Title = "Algebra", ChapterSlug = "algebra", Order = 2 };
+            var child = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = second.Id, Title = "Equations", ChapterSlug = "equations" };
+            _curriculum.Chapters.AddRange(new[] { second, child });
+
+            var progress = await _context.GetChapterProgressSummariesAsync();
+
+            Assert.Equal(new[] { _chapter.Id, second.Id }, progress.Select(p => p.ChapterId));
+            Assert.Equal(0, progress[1].TotalExercises);
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldCountAnEarnedCertificate_WhenTheStudentClaimedOne()
+        {
+            SolveEverything();
+            await _context.ClaimChapterCertificateAsync(_chapter.Id);
+
+            var progress = await _context.GetChapterProgressSummariesAsync();
+
+            var chapter = Assert.Single(progress);
+            Assert.Equal(4, chapter.SolvedExercises);
+            Assert.Equal(1, chapter.CertifiableChapters);
+            Assert.Equal(1, chapter.CertificatesEarned);
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldNotCountTheChapterAsCertifiable_WhenAFormulaUsesGenericExercises()
+        {
+            AddFormula("Teorie", null);
+
+            var progress = await _context.GetChapterProgressSummariesAsync();
+
+            var chapter = Assert.Single(progress);
+            Assert.Equal(3, chapter.FormulasCount);
+            Assert.Equal(0, chapter.CertifiableChapters);
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldListTheChildrenOfTheParentWithTheirOwnSubchapters_WhenAParentIsGiven()
+        {
+            var root = new CurriculumChapter { Id = Guid.NewGuid(), Title = "Calculus", ChapterSlug = "calculus", Order = 1 };
+            var limits = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = root.Id, Title = "Limits", ChapterSlug = "limits", Order = 1 };
+            var remarkable = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = limits.Id, Title = "Remarkable limits", ChapterSlug = "remarkable" };
+            var continuity = new CurriculumChapter { Id = Guid.NewGuid(), ParentId = root.Id, Title = "Continuity", ChapterSlug = "continuity", Order = 2 };
+            _curriculum.Chapters.AddRange(new[] { root, limits, remarkable, continuity });
+            var euler = AddFormula("Euler", TwoExercises, remarkable.Id);
+            AddFormula("Continuity", TwoExercises, continuity.Id);
+            _practice.MarkSolved(Student, euler.Id, 1);
+
+            var progress = await _context.GetChapterProgressSummariesAsync(root.Id);
+
+            Assert.Equal(new[] { limits.Id, continuity.Id }, progress.Select(p => p.ChapterId));
+            Assert.Equal((1, 2, 1), (progress[0].FormulasCount, progress[0].TotalExercises, progress[0].SolvedExercises));
+            Assert.Equal((1, 2, 0), (progress[1].FormulasCount, progress[1].TotalExercises, progress[1].SolvedExercises));
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldReturnTheCertificateToken_WhenTheChapterItselfHasACertificate()
+        {
+            SolveEverything();
+            var certificate = await _context.ClaimChapterCertificateAsync(_chapter.Id);
+
+            var progress = await _context.GetChapterProgressSummariesAsync();
+
+            Assert.NotNull(certificate.TokenId);
+            Assert.Equal(certificate.TokenId, Assert.Single(progress).CertificateTokenId);
+        }
+
+        [Fact]
+        public async Task GetChapterProgressSummariesAsync_ShouldThrowUnauthorizedException_WhenNoWalletIsSignedIn()
+        {
+            _currentUser.Anonymous();
+
+            await Assert.ThrowsAsync<UnauthorizedException>(() => _context.GetChapterProgressSummariesAsync());
+        }
+}
 }

@@ -77,6 +77,87 @@ namespace MathChain.Application.Contexts
             return await BuildChapterProgressAsync(chapterId, wallet);
         }
 
+        // The chapters directly under parentId (the top-level chapters when it is null), each counted with all of its subchapters.
+        public async Task<List<ChapterProgressSummaryDto>> GetChapterProgressSummariesAsync(Guid? parentId = null)
+        {
+            var wallet = _access.RequireWallet();
+            var chapters = await _curriculumGateway.GetAllAsync();
+            var children = chapters.Where(c => c.ParentId != null).ToLookup(c => c.ParentId!.Value);
+            var formulas = chapters.Count == 0
+                ? new List<CurriculumFormula>()
+                : await _curriculumGateway.GetFormulasByChapterIdsAsync(chapters.Select(c => c.Id).ToList());
+            var solved = formulas.Count == 0
+                ? new List<SolvedPracticeExercise>()
+                : await _practiceGateway.GetSolvedAsync(wallet, formulas.Select(f => f.Id).ToList());
+            var earned = (await _certificateGateway.GetByStudentAsync(wallet))
+                .Where(c => c.Kind == CertificateKind.Chapter && c.Status == CertificateStatus.Issued)
+                .GroupBy(c => c.SubjectId)
+                .ToDictionary(g => g.Key, g => g.First().TokenId);
+            var formulasByChapter = formulas.ToLookup(f => f.ChapterId);
+
+            return chapters
+                .Where(c => c.ParentId == parentId)
+                .OrderBy(c => c.Order)
+                .ThenBy(c => c.Title)
+                .Select(root =>
+                {
+                    var progress = new ChapterProgressSummaryDto
+                    {
+                        ChapterId = root.Id,
+                        Title = root.Title,
+                        Order = root.Order,
+                        CertificateTokenId = earned.GetValueOrDefault(root.Id)
+                    };
+
+                    foreach (var chapter in WithDescendants(root, children))
+                    {
+                        var items = BuildFormulaProgress(formulasByChapter[chapter.Id].ToList(), solved);
+
+                        progress.FormulasCount += items.Count;
+                        progress.TotalExercises += items.Sum(i => i.TotalExercises);
+                        progress.SolvedExercises += items.Sum(i => i.SolvedExercises);
+
+                        if (IsCertifiable(items))
+                        {
+                            progress.CertifiableChapters++;
+                            if (earned.ContainsKey(chapter.Id))
+                            {
+                                progress.CertificatesEarned++;
+                            }
+                        }
+                    }
+
+                    return progress;
+                })
+                .ToList();
+        }
+
+        // The chapter and every chapter below it. A visited set guards against a cycle in bad data.
+        private static List<CurriculumChapter> WithDescendants(CurriculumChapter root, ILookup<Guid, CurriculumChapter> children)
+        {
+            var result = new List<CurriculumChapter>();
+            var visited = new HashSet<Guid>();
+            var pending = new Stack<CurriculumChapter>();
+            pending.Push(root);
+
+            while (pending.Count > 0)
+            {
+                var chapter = pending.Pop();
+                if (!visited.Add(chapter.Id))
+                {
+                    continue;
+                }
+
+                result.Add(chapter);
+                foreach (var child in children[chapter.Id])
+                {
+                    pending.Push(child);
+                }
+            }
+
+            return result;
+        }
+
         public async Task<MyCertificateDto> ClaimChapterCertificateAsync(Guid chapterId)
         {
             var wallet = _access.RequireRole(UserRole.Student);
@@ -550,7 +631,27 @@ namespace MathChain.Application.Contexts
                 ? new List<SolvedPracticeExercise>()
                 : await _practiceGateway.GetSolvedAsync(wallet, formulas.Select(f => f.Id).ToList());
 
-            var items = formulas.Select(formula =>
+            var items = BuildFormulaProgress(formulas, solved);
+            var available = IsCertifiable(items);
+            var certificate = (await _certificateGateway.GetByStudentAsync(wallet))
+                .FirstOrDefault(c => c.Kind == CertificateKind.Chapter && c.SubjectId == chapterId && c.Status == CertificateStatus.Issued);
+
+            return new ChapterCertificateProgressDto
+            {
+                ChapterId = chapterId,
+                Title = chapter.Title,
+                CertificatesAvailable = available,
+                TotalExercises = items.Sum(i => i.TotalExercises),
+                SolvedExercises = items.Sum(i => i.SolvedExercises),
+                Completed = available && items.All(i => i.SolvedExercises >= i.TotalExercises),
+                Formulas = items,
+                Certificate = certificate == null ? null : ToMyDto(certificate)
+            };
+        }
+
+        private static List<ChapterFormulaProgressDto> BuildFormulaProgress(List<CurriculumFormula> formulas, List<SolvedPracticeExercise> solved)
+        {
+            return formulas.Select(formula =>
             {
                 var exercises = ExerciseCatalog.ForFormula(formula.ExercisesJson);
 
@@ -567,23 +668,10 @@ namespace MathChain.Application.Contexts
                         .Count()
                 };
             }).ToList();
-
-            var available = items.Count > 0 && items.All(i => !i.UsesGenericExercises);
-            var certificate = (await _certificateGateway.GetByStudentAsync(wallet))
-                .FirstOrDefault(c => c.Kind == CertificateKind.Chapter && c.SubjectId == chapterId && c.Status == CertificateStatus.Issued);
-
-            return new ChapterCertificateProgressDto
-            {
-                ChapterId = chapterId,
-                Title = chapter.Title,
-                CertificatesAvailable = available,
-                TotalExercises = items.Sum(i => i.TotalExercises),
-                SolvedExercises = items.Sum(i => i.SolvedExercises),
-                Completed = available && items.All(i => i.SolvedExercises >= i.TotalExercises),
-                Formulas = items,
-                Certificate = certificate == null ? null : ToMyDto(certificate)
-            };
         }
+
+        // A chapter gives a certificate when it has formulas and each has its own exercises.
+        private static bool IsCertifiable(List<ChapterFormulaProgressDto> items) => items.Count > 0 && items.All(i => !i.UsesGenericExercises);
 
         private static MyCertificateDto ToMyDto(Certificate certificate)
         {

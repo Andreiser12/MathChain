@@ -29,6 +29,14 @@ namespace MathChain.Blazor.Services
                 _httpClient.GetAsync($"{_baseUrl}/certificates/chapters/{chapterId}/progress"));
         }
 
+        // The chapters under parentId (the top-level chapters when null), each with the exercises of all its subchapters.
+        public async Task<ApiResult<List<ChapterProgressSummaryDto>>> GetChapterProgressSummariesAsync(Guid? parentId = null)
+        {
+            var query = parentId is { } id ? $"?parentId={id}" : string.Empty;
+            return await SendForResultAsync<List<ChapterProgressSummaryDto>>(() =>
+                _httpClient.GetAsync($"{_baseUrl}/certificates/chapters/progress{query}"));
+        }
+
         public async Task<ApiResult<MyCertificateDto>> ClaimChapterCertificateAsync(Guid chapterId)
         {
             return await SendForResultAsync<MyCertificateDto>(() =>

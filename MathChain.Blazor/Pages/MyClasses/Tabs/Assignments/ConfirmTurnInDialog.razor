@@ -1,0 +1,28 @@
+@* Shown before a homework file is uploaded, unless "Ask before turning in homework" is off in Settings. *@
+<MudDialog Class="mc-dlg">
+    <DialogContent>
+        <h2>Turn in @HomeworkTitle?</h2>
+        <p class="mc-dlg-sub">You can turn in this homework only once. Check that it is the right file.</p>
+        <div class="mc-fileitem">
+            <span class="th"><MudIcon Icon="@Icons.Material.Outlined.Description" Size="Size.Small" /></span>
+            <span class="g">@FileName<small>@SizeText</small></span>
+        </div>
+        <div class="mc-acts">
+            <MudButton Variant="Variant.Text" OnClick="() => Dialog.Cancel()">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => Dialog.Close(DialogResult.Ok(true))">Turn in</MudButton>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    public IMudDialogInstance Dialog { get; set; } = default!;
+
+    [Parameter] public string HomeworkTitle { get; set; } = string.Empty;
+    [Parameter] public string FileName { get; set; } = string.Empty;
+    [Parameter] public long FileSize { get; set; }
+
+    private string SizeText => FileSize >= 1024 * 1024
+        ? $"{FileSize / (1024d * 1024d):0.0} MB"
+        : $"{Math.Max(1, FileSize / 1024)} KB";
+}

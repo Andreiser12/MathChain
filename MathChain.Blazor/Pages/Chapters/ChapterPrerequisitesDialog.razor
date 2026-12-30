@@ -2,43 +2,44 @@
 @using MudBlazor
 @inject ApiService Api
 
-<MudDialog>
-    <TitleContent>
-        <MudText Typo="Typo.h6" Style="font-weight: 600;">
-            <MudIcon Icon="@Icons.Material.Filled.AccountTree" Class="mr-2" />
-            Prerequisites for @Chapter.Title
-        </MudText>
-    </TitleContent>
+<MudDialog Class="mc-dlg">
     <DialogContent>
-        <MudStack Spacing="2" Class="pt-2">
-            <MudText Typo="Typo.body2">
-                Students unlock this chapter after they finish every exercise in the chapters you select.
-            </MudText>
-
-            @if (!Siblings.Any())
-            {
-                <MudAlert Severity="Severity.Info" Dense="true">There are no other chapters at this level.</MudAlert>
-            }
-
-            @foreach (var sibling in Siblings)
-            {
-                <MudCheckBox T="bool" Value="@_selected.Contains(sibling.Id)" ValueChanged="@(value => Toggle(sibling.Id, value))"
-                             Label="@sibling.Title" Color="Color.Primary" Class="prerequisite-option" />
-            }
-
+        <h2>Prerequisites for @Chapter.Title</h2>
+        <p class="mc-dlg-sub">Students unlock this chapter after they finish every exercise in the chapters you select.</p>
+        @if (!Siblings.Any())
+        {
+            <p class="mc-hint">There are no other chapters at this level.</p>
+        }
+        else
+        {
+            <fieldset class="mc-opts">
+                <legend class="mc-l">Chapters to finish first <small>@_selected.Count selected</small></legend>
+                @foreach (var sibling in Siblings)
+                {
+                    var on = _selected.Contains(sibling.Id);
+                    <label class="mc-opt prerequisite-option @(on ? "on" : "")">
+                        <input type="checkbox" checked="@on" @onchange="@(e => Toggle(sibling.Id, e.Value is true))" />
+                        <span class="box" aria-hidden="true"><MudIcon Icon="@Icons.Material.Filled.Check" /></span>
+                        <span class="t">@sibling.Title</span>
+                        @if (sibling.TotalFormulasCount > 0)
+                        {
+                            <small>@sibling.TotalFormulasCount @(sibling.TotalFormulasCount == 1 ? "formula" : "formulas")</small>
+                        }
+                    </label>
+                }
+            </fieldset>
+        }
+        <div class="mc-acts">
             @if (!string.IsNullOrEmpty(_error))
             {
-                <MudAlert Severity="Severity.Error" Dense="true" id="prerequisites-error">@_error</MudAlert>
+                <div class="nt-error" role="alert" id="prerequisites-error">@_error</div>
             }
-        </MudStack>
+            <MudButton Variant="Variant.Text" OnClick="Cancel" Disabled="_saving">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync" Disabled="_saving" id="save-prerequisites">
+                @(_saving ? "Saving..." : "Save prerequisites")
+            </MudButton>
+        </div>
     </DialogContent>
-    <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text" Disabled="_saving">Cancel</MudButton>
-        <MudButton OnClick="SaveAsync" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save"
-                   Disabled="_saving" id="save-prerequisites">
-            Save prerequisites
-        </MudButton>
-    </DialogActions>
 </MudDialog>
 
 @code {

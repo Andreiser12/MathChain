@@ -35,6 +35,12 @@ namespace MathChain.Blazor.Services
                 _httpClient.GetAsync($"{_baseUrl}/solutions/exercises/{exerciseId}"));
         }
 
+        // Any signed-in role: the wallet's payment token balance and the network it is on.
+        public async Task<ApiResult<SolutionWalletBalanceDto>> GetSolutionBalanceAsync()
+        {
+            return await SendForResultAsync<SolutionWalletBalanceDto>(() => _httpClient.GetAsync($"{_baseUrl}/solutions/balance"));
+        }
+
         public async Task<ApiResult<SolutionPaymentSetupDto>> GetSolutionSetupAsync()
         {
             return await SendForResultAsync<SolutionPaymentSetupDto>(() =>

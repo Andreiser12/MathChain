@@ -29,6 +29,7 @@ namespace MathChain.Tests.Shared.Fakes
         public int OutcomeQueries { get; private set; }
         public Func<SolutionPaymentOrder, SolutionPaymentOutcome, SolutionPaymentOutcome>? ChangeOutcome { get; set; }
         public bool PricesUnavailable { get; set; }
+        public Exception? BalanceError { get; set; }
 
         public SolutionPaymentNetwork Network => new()
         {
@@ -82,6 +83,11 @@ namespace MathChain.Tests.Shared.Fakes
 
         public Task<long> GetTokenBalanceAsync(string address)
         {
+            if (BalanceError != null)
+            {
+                throw BalanceError;
+            }
+
             return Task.FromResult(Balances.TryGetValue(address, out var balance) ? balance : 0);
         }
 

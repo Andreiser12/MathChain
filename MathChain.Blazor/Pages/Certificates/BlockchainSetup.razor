@@ -1,4 +1,5 @@
 @page "/blockchain"
+@using System.Globalization
 @using MathChain.Domain.Enums
 @inject ApiService Api
 @inject FeatureSettings Features
@@ -7,394 +8,300 @@
 @inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
-<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-8">
-	<MudText Typo="Typo.h4" Style="color: #ffffff; font-weight: 600;" Class="mb-6">Blockchain setup</MudText>
+<PageTitle>Blockchain - MathChain</PageTitle>
 
-	@if (Features.Certificates)
-	{
-		@if (_loading)
-		{
-			<MudProgressCircular Indeterminate="true" Color="Color.Primary" />
-		}
-		else if (_setup == null)
-		{
-			<MudAlert Severity="Severity.Error">@_error</MudAlert>
-		}
-		else
-		{
-			<MudPaper Elevation="2" Class="pa-6" Style="background-color: #16213e; color: #ffffff;">
-				<MudStack Spacing="3">
-					<div>
-						<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Network</MudText>
-						<MudText Typo="Typo.body1">@_setup.NetworkName (chain @_setup.ChainId)</MudText>
-					</div>
-					<div>
-						<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Certificates contract</MudText>
-						<MudText Typo="Typo.body1" Style="word-break: break-all;">@_setup.ContractAddress</MudText>
-					</div>
-
-					@if (!_setup.CanIssue)
-					{
-						<MudAlert Severity="Severity.Warning" id="setup-status">
-							The issuer key is not configured. Set Blockchain:IssuerPrivateKey with dotnet user-secrets and restart the API.
-						</MudAlert>
-					}
-					else
-					{
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Platform issuer account</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;" id="issuer-address">@_setup.IssuerAddress</MudText>
-						</div>
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Issuer balance</MudText>
-							<MudText Typo="Typo.body1" id="issuer-balance">@_setup.IssuerBalance.ToString("0.000000") ETH</MudText>
-						</div>
-
-						@if (_setup.HasIssuerRole && _setup.IssuerBalance > 0)
-						{
-							<MudAlert Severity="Severity.Success" id="setup-status">The platform can issue certificates.</MudAlert>
-						}
-						else
-						{
-							<MudAlert Severity="Severity.Warning" id="setup-status">
-								@(_setup.HasIssuerRole
-									? "The issuer account has the issuer role but no funds to pay for transactions."
-									: "The issuer account does not have the issuer role yet.")
-							</MudAlert>
-						}
-
-						<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
-							Both actions below open your wallet. Sign them with the account that is the admin of the contract.
-						</MudText>
-
-						<MudStack Row="true" Spacing="3">
-							<MudButton Variant="Variant.Filled" Color="Color.Primary" Style="text-transform: none;"
-									   Disabled="@(_setup.HasIssuerRole || _busy)" OnClick="GrantIssuerRole">
-								Grant issuer role
-							</MudButton>
-							<MudButton Variant="Variant.Outlined" Color="Color.Primary" Style="text-transform: none;"
-									   Disabled="_busy" OnClick="FundIssuer">
-								Send @FundingAmountText ETH to the issuer
-							</MudButton>
-							<MudButton Variant="Variant.Text" Color="Color.Primary" Style="text-transform: none;"
-									   Disabled="_busy" OnClick="Reload">
-								Refresh
-							</MudButton>
-						</MudStack>
-					}
-
-					<MudDivider Class="my-2" Style="border-color: rgba(255, 255, 255, 0.15);" />
-					<MudText Typo="Typo.h6" Style="font-weight: 600;">Sponsored claims for Google accounts</MudText>
-
-					@if (!_setup.SmartAccountsConfigured)
-					{
-						<MudAlert Severity="Severity.Info" id="smart-account-status">
-							Smart accounts are not configured. Set Blockchain:AccountFactoryAddress, Blockchain:PaymasterAddress and Blockchain:CertificateClaimsAddress and restart the API. Google students then receive their certificates from the platform issuer.
-						</MudAlert>
-					}
-					else
-					{
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">EntryPoint</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;">@_setup.EntryPointAddress</MudText>
-						</div>
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Account factory</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;">@_setup.AccountFactoryAddress</MudText>
-						</div>
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Certificate claims contract</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;">@_setup.ClaimsAddress</MudText>
-						</div>
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Paymaster</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;">@_setup.PaymasterAddress</MudText>
-						</div>
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Paymaster deposit in the EntryPoint</MudText>
-							<MudText Typo="Typo.body1" id="paymaster-deposit">@_setup.PaymasterDeposit.ToString("0.000000") ETH</MudText>
-						</div>
-
-						@if (_setup.ClaimsCanIssue && _setup.PaymasterDeposit > 0)
-						{
-							<MudAlert Severity="Severity.Success" id="smart-account-status">Google students can claim chapter certificates from their smart accounts.</MudAlert>
-						}
-						else
-						{
-							<MudAlert Severity="Severity.Warning" id="smart-account-status">
-								@(_setup.ClaimsCanIssue
-									? "The paymaster has no deposit, so it cannot pay for the claims."
-									: "The certificate claims contract does not have the issuer role yet.")
-							</MudAlert>
-						}
-
-						<MudStack Row="true" Spacing="3">
-							<MudButton Variant="Variant.Filled" Color="Color.Primary" Style="text-transform: none;"
-									   Disabled="@(_setup.ClaimsCanIssue || _busy)" OnClick="GrantClaimsIssuerRole" id="grant-claims-role">
-								Grant issuer role to the claims contract
-							</MudButton>
-							<MudButton Variant="Variant.Outlined" Color="Color.Primary" Style="text-transform: none;"
-									   Disabled="_busy" OnClick="FundPaymaster" id="fund-paymaster">
-								Deposit @FundingAmountText ETH for the paymaster
-							</MudButton>
-						</MudStack>
-					}
-
-					@if (!string.IsNullOrEmpty(_lastTransaction))
-					{
-						<MudText Typo="Typo.body2" Style="word-break: break-all;" id="last-transaction">Transaction sent: @_lastTransaction</MudText>
-					}
-
-					@if (!string.IsNullOrEmpty(_actionError))
-					{
-						<MudAlert Severity="Severity.Error" id="action-error">@_actionError</MudAlert>
-					}
-				</MudStack>
-			</MudPaper>
-		}
+<style>
+	.mc-bc-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-bottom: 16px; }
+	.mc-bc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+	.mc-bc-pad { padding: 18px 20px; }
+	.mc-bc-pad .mc-panel-h { padding: 0 0 8px; }
+	.mc-bc-l { color: var(--mc-muted); font-size: 0.84rem; }
+	.mc-bc-id { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 2px; }
+	.mc-bc-addr { font-weight: 600; color: var(--mc-chalk); font-variant-numeric: tabular-nums; }
+	.mc-bc-link { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; color: var(--mc-chain); font-size: 0.84rem; font-weight: 500; }
+	.mc-bc-link:hover { text-decoration: underline; }
+	.mc-bc-link:focus-visible { outline: 2px solid var(--mc-primary-text); outline-offset: 2px; }
+	.mc-bc-link .mud-icon-root { font-size: 15px; }
+	.mc-bc-note { color: var(--mc-faint); font-size: 0.8rem; line-height: 1.45; }
+	.mc-bc-funds { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+	.mc-bc-big { font: 500 1.9rem/1.15 var(--mc-serif); color: var(--mc-chalk); margin: 4px 0; font-variant-numeric: tabular-nums; }
+	.mc-bc-big small { font: 500 0.88rem var(--mc-sans); color: var(--mc-muted); margin-left: 6px; }
+	.mc-bc-acts { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+	.mc-bc-st { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-top: 1px solid var(--mc-rule-soft); }
+	.mc-panel-h + .mc-bc-st { border-top: 0; }
+	.mc-bc-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+	.mc-bc-dot .mud-icon-root { font-size: 16px; }
+	.mc-bc-dot.ok { background: rgba(79,201,154,.14); color: var(--mc-easy); }
+	.mc-bc-dot.warn { background: rgba(242,184,75,.14); color: var(--mc-medium); }
+	.mc-bc-dot.off { background: rgba(149,164,198,.10); color: var(--mc-muted); }
+	.mc-bc-dot.err { background: rgba(240,119,107,.14); color: var(--mc-hard); }
+	.mc-bc-st .g { flex: 1; min-width: 0; }
+	.mc-bc-st .g b { display: block; font-weight: 600; color: var(--mc-chalk); font-size: 0.93rem; }
+	.mc-bc-st .g span { color: var(--mc-muted); font-size: 0.84rem; }
+	.mc-bc-msg { margin-bottom: 16px; padding: 12px 16px; border-radius: var(--mc-r-sm); font-size: 0.88rem; }
+	.mc-bc-msg.warn { background: rgba(242,184,75,.10); color: var(--mc-medium); }
+	.mc-bc-msg.err { background: rgba(240,119,107,.10); color: var(--mc-hard); }
+	.mc-bc-msg.ok { background: rgba(79,201,154,.10); color: var(--mc-easy); }
+	.mc-bc-kv { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--mc-rule-soft); font-size: 0.88rem; }
+	.mc-bc-kv:first-of-type { border-top: 0; }
+	.mc-bc-kv span { color: var(--mc-muted); }
+	.mc-bc-kv b { font-weight: 500; color: var(--mc-chalk); font-variant-numeric: tabular-nums; text-align: right; }
+	.mc-bc-price { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 4px 0; }
+	.mc-bc-price b { color: var(--mc-chalk); font-weight: 600; }
+	.mc-bc-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+	.mc-bc-figs b { display: block; font: 500 1.3rem/1.2 var(--mc-serif); color: var(--mc-chalk); font-variant-numeric: tabular-nums; }
+	.mc-bc-figs span { color: var(--mc-muted); font-size: 0.78rem; }
+	.mc-bc-ct { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) auto; gap: 14px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--mc-rule-soft); font-size: 0.88rem; }
+	.mc-panel-h + .mc-bc-ct { border-top: 0; }
+	.mc-bc-ct b { font-weight: 600; color: var(--mc-chalk); }
+	.mc-bc-ct .a { color: var(--mc-muted); font-variant-numeric: tabular-nums; }
+	@@media (max-width: 1100px) { .mc-bc-top, .mc-bc-two { grid-template-columns: 1fr; } }
+	@@media (max-width: 700px) {
+		.mc-bc-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.mc-bc-ct { grid-template-columns: 1fr auto; }
+		.mc-bc-ct .a { grid-row: 2; }
+		.mc-bc-st { flex-wrap: wrap; }
 	}
+</style>
 
-	@if (!_loading)
+@* Each fact appears once: the one platform key (certificates, curriculum, smart accounts, solution fees) at the top,
+   the state of every feature in Status, the actions next to what they change, and all addresses in Contracts. *@
+<div class="mc-page mc-bc">
+	<div class="mc-head">
+		<div>
+			<h1 class="mc-title">Blockchain</h1>
+			<p class="mc-lede">What the platform does on-chain, and what needs your attention. Actions open your wallet; sign them with the admin account of the contracts.</p>
+		</div>
+		<MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Refresh" Disabled="@(_busy || _loading)" OnClick="RefreshAsync">Refresh</MudButton>
+	</div>
+
+	@if (_loading)
 	{
-		<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 600;" Class="mt-8 mb-4">Curriculum anchoring</MudText>
+		<div class="mc-empty"><MudProgressCircular Indeterminate="true" Color="Color.Primary" /></div>
+	}
+	else
+	{
+		@if (KeyMissing)
+		{
+			<div class="mc-bc-msg warn" id="setup-status">The platform key is not configured, so nothing can be signed on-chain. Set Blockchain:IssuerPrivateKey with dotnet user-secrets and restart the API.</div>
+		}
+		@if (!string.IsNullOrEmpty(_actionError))
+		{
+			<div class="mc-bc-msg err" id="action-error">@_actionError</div>
+		}
+		else if (!string.IsNullOrEmpty(_lastTransaction))
+		{
+			<div class="mc-bc-msg ok" id="last-transaction">
+				Transaction sent.
+				@if (TxUrl(_lastTransaction) is { } url)
+				{
+					<a class="mc-chain-link" href="@url" target="_blank" rel="noopener noreferrer">View it on @ExplorerName</a>
+				}
+				else
+				{
+					<span class="mc-num">@_lastTransaction</span>
+				}
+			</div>
+		}
 
-		<MudPaper Elevation="2" Class="pa-6" Style="background-color: #16213e; color: #ffffff;" id="curriculum-publication">
-			@if (_publication == null)
-			{
-				<MudAlert Severity="Severity.Error">@_publicationError</MudAlert>
-			}
-			else
-			{
-				<MudStack Spacing="3">
-					<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
-						The curriculum (chapters, prerequisites and formulas) is stored as a content-addressed manifest. Publishing writes its CID to the blockchain, so anyone can check that the curriculum has not been changed since.
-					</MudText>
-					<div>
-						<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Current curriculum (@_publication.ChapterCount chapters, @_publication.FormulaCount formulas)</MudText>
-						<MudText Typo="Typo.body1" Style="word-break: break-all; font-family: monospace;" id="current-cid">@_publication.CurrentCid</MudText>
+		<div class="mc-bc-top">
+			<section class="mc-panel mc-bc-pad" aria-labelledby="bc-account">
+				<div class="mc-bc-l" id="bc-account">Platform account</div>
+				@if (PlatformAddress is { } address)
+				{
+					<div class="mc-bc-id">
+						<span class="mc-bc-addr" id="issuer-address" title="@address">@Short(address)</span>
+						<button type="button" class="mc-bc-link" @onclick="() => CopyAsync(address)"><MudIcon Icon="@Icons.Material.Outlined.ContentCopy" />Copy</button>
+						@if (AddressUrl(address) is { } url)
+						{
+							<a class="mc-bc-link" href="@url" target="_blank" rel="noopener noreferrer"><MudIcon Icon="@Icons.Material.Outlined.OpenInNew" />@ExplorerName</a>
+						}
 					</div>
-
-					@if (!_publication.Configured)
-					{
-						<MudAlert Severity="Severity.Info" id="publication-status">
-							Curriculum anchoring is not configured. Set Blockchain:CurriculumRegistryAddress and restart the API.
-						</MudAlert>
-					}
-					else
-					{
+					<div class="mc-bc-note">One key signs the certificates and the curriculum publications, and pays the network fees of solution payments.</div>
+					<div class="mc-bc-funds">
 						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Registry contract</MudText>
-							@if (!string.IsNullOrEmpty(_publication.ContractUrl))
-							{
-								<div>
-									<a href="@_publication.ContractUrl" target="_blank" rel="noopener noreferrer" style="color: #00e5ff; word-break: break-all;">@_publication.ContractAddress</a>
-								</div>
-							}
-							else
-							{
-								<MudText Typo="Typo.body1" Style="word-break: break-all;">@_publication.ContractAddress</MudText>
-							}
+							<div class="mc-bc-l">Balance</div>
+							<div class="mc-bc-big" id="issuer-balance">@(PlatformBalance is { } balance ? balance.ToString("0.0000", CultureInfo.InvariantCulture) : "–")<small>ETH</small></div>
+							<div class="mc-bc-note">Pays the network fees</div>
 						</div>
-
-						@if (_publication.Published != null)
+						@if (_setup is { SmartAccountsConfigured: true })
 						{
 							<div>
-								<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">
-									Published version @_publication.Published.Version, @_publication.Published.PublishedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
-								</MudText>
-								<MudText Typo="Typo.body1" Style="word-break: break-all; font-family: monospace;" id="published-cid">@_publication.Published.Cid</MudText>
-								<a href="@Api.GetIpfsDownloadUrl(_publication.Published.Cid, $"curriculum-v{_publication.Published.Version}.json")" target="_blank" rel="noopener noreferrer" style="color: #00e5ff; font-size: 0.85rem;">
-									Download the published manifest
-								</a>
+								<div class="mc-bc-l">Paymaster deposit</div>
+								<div class="mc-bc-big" id="paymaster-deposit">@_setup.PaymasterDeposit.ToString("0.0000", CultureInfo.InvariantCulture)<small>ETH</small></div>
+								<div class="mc-bc-note">In the EntryPoint, pays for Google students' claims</div>
 							</div>
 						}
+					</div>
+					@if (_setup is { CanIssue: true })
+					{
+						<div class="mc-bc-acts">
+							<MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_busy" OnClick="FundIssuer">Send @FundingAmountText ETH</MudButton>
+							@if (_setup.SmartAccountsConfigured)
+							{
+								<MudButton Variant="Variant.Outlined" Disabled="_busy" OnClick="FundPaymaster" id="fund-paymaster">Deposit @FundingAmountText ETH for the paymaster</MudButton>
+							}
+						</div>
+					}
+				}
+				else
+				{
+					<p class="mc-bc-note" style="margin-top:8px">No platform account yet. It appears here once the platform key is configured.</p>
+				}
+			</section>
 
-						@if (!string.IsNullOrEmpty(_publication.ChainError))
+			<section class="mc-panel" aria-labelledby="bc-status">
+				<div class="mc-panel-h"><h3 id="bc-status">Status</h3><span>Updated @_loadedAt.ToString("HH:mm", CultureInfo.InvariantCulture)</span></div>
+				@foreach (var item in StatusItems)
+				{
+					<div class="mc-bc-st" id="@item.Id">
+						<span class="mc-bc-dot @item.Level"><MudIcon Icon="@LevelIcon(item.Level)" /></span>
+						<div class="g"><b>@item.Title</b><span>@item.Text</span></div>
+						@if (item.Action != null)
 						{
-							<MudAlert Severity="Severity.Warning" id="publication-status">@_publication.ChainError</MudAlert>
+							<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" Disabled="_busy" OnClick="item.Action">@item.ActionLabel</MudButton>
 						}
-						else if (_publication.Published == null)
-						{
-							<MudAlert Severity="Severity.Info" id="publication-status">The curriculum has not been published yet.</MudAlert>
-						}
-						else if (_publication.MatchesPublished == true)
-						{
-							<MudAlert Severity="Severity.Success" id="publication-status">The curriculum matches version @_publication.Published.Version on the blockchain.</MudAlert>
-						}
-						else
-						{
-							<MudAlert Severity="Severity.Warning" id="publication-status">The curriculum has changed since version @_publication.Published.Version was published.</MudAlert>
-						}
+					</div>
+				}
+			</section>
+		</div>
 
-						@if (!_publication.CanPublish)
-						{
-							<MudAlert Severity="Severity.Info" Dense="true">The platform key is not configured, so the curriculum cannot be published from this server.</MudAlert>
-						}
-
-						<MudStack Row="true" Spacing="3" AlignItems="AlignItems.Center">
-							<MudButton Variant="Variant.Filled" Color="Color.Primary" Style="text-transform: none;" id="publish-curriculum"
+		<div class="mc-bc-two">
+			<section class="mc-panel mc-bc-pad" id="curriculum-publication" aria-labelledby="bc-curriculum">
+				<div class="mc-panel-h">
+					<h3 id="bc-curriculum">Curriculum</h3>
+					@if (_publication != null)
+					{
+						<span>@_publication.ChapterCount chapters, @_publication.FormulaCount formulas</span>
+					}
+				</div>
+				@if (_publication == null)
+				{
+					<p class="mc-bc-note">@_publicationError</p>
+				}
+				else
+				{
+					<p class="mc-bc-note" style="margin:0 0 6px">The curriculum is published as a content-addressed manifest; its CID on the blockchain lets anyone check that it has not changed.</p>
+					@if (_publication.Published is { } published)
+					{
+						<div class="mc-bc-kv"><span>Published</span><b>Version @published.Version, @published.PublishedAt.ToLocalTime().ToString("MMM d, HH:mm", CultureInfo.InvariantCulture)</b></div>
+						<div class="mc-bc-kv"><span>Published CID</span><b class="mc-num" id="published-cid" title="@published.Cid">@Short(published.Cid)</b></div>
+					}
+					<div class="mc-bc-kv"><span>Current CID</span><b class="mc-num" id="current-cid" title="@_publication.CurrentCid">@Short(_publication.CurrentCid)</b></div>
+					@if (_publication.Configured)
+					{
+						<div class="mc-bc-acts">
+							<MudButton Variant="Variant.Filled" Color="Color.Primary" id="publish-curriculum"
 									   Disabled="@(_publishing || !_publication.CanPublish || _publication.MatchesPublished == true)" OnClick="PublishCurriculumAsync">
-								@(_publication.Published == null ? "Publish curriculum" : "Publish new version")
+								@(_publishing ? "Publishing..." : _publication.Published == null ? "Publish curriculum" : _publication.MatchesPublished == true ? "Up to date" : $"Publish version {_publication.Published.Version + 1}")
 							</MudButton>
-							@if (_publishing)
+							@if (!string.IsNullOrEmpty(_publication.Published?.TransactionUrl))
 							{
-								<MudProgressCircular Indeterminate="true" Size="Size.Small" Color="Color.Primary" />
+								<a class="mc-bc-link" href="@_publication.Published!.TransactionUrl" target="_blank" rel="noopener noreferrer" id="publication-transaction"><MudIcon Icon="@Icons.Material.Outlined.OpenInNew" />Last transaction</a>
 							}
-						</MudStack>
-
-						@if (!string.IsNullOrEmpty(_publication.Published?.TransactionUrl))
-						{
-							<a href="@_publication.Published!.TransactionUrl" target="_blank" rel="noopener noreferrer" style="color: #00e5ff; font-size: 0.85rem;" id="publication-transaction">
-								View the publication transaction
-							</a>
-						}
-					}
-				</MudStack>
-			}
-		</MudPaper>
-
-		<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 600;" Class="mt-8 mb-4">Blockchain index</MudText>
-
-		<MudPaper Elevation="2" Class="pa-6" Style="background-color: #16213e; color: #ffffff;" id="chain-index">
-			@if (_chainIndex == null)
-			{
-				<MudAlert Severity="Severity.Error">@_chainIndexError</MudAlert>
-			}
-			else
-			{
-				<MudStack Spacing="3">
-					<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
-						The index is rebuilt only from the events of the MathChain contracts, so it can be checked against the blockchain at any time. It is available to everyone through GraphQL.
-					</MudText>
-
-					@if (!_chainIndex.IndexerStatus.Enabled)
-					{
-						<MudAlert Severity="Severity.Info" id="index-status">
-							The indexer is disabled. Set Indexer:StartBlock to the block of the first MathChain contract and restart the API.
-						</MudAlert>
-					}
-					else
-					{
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Indexed up to block</MudText>
-							<MudText Typo="Typo.body1" id="index-progress">
-								@(_chainIndex.IndexerStatus.LastIndexedBlock?.ToString("N0") ?? "not started") of @(_chainIndex.IndexerStatus.ConfirmedHead?.ToString("N0") ?? "?")
-								@if (IndexProgress.HasValue)
-								{
-									<span> (@IndexProgress.Value.ToString("0.0")%)</span>
-								}
-							</MudText>
-							@if (IndexProgress.HasValue)
+							@if (_publication.Published is { } p)
 							{
-								<MudProgressLinear Value="@IndexProgress.Value" Color="Color.Info" Class="mt-1" Style="height: 6px;" />
-							}
-							@if (_chainIndex.IndexerStatus.ChainHead.HasValue)
-							{
-								<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);" id="index-confirmations">
-									The chain is at block @_chainIndex.IndexerStatus.ChainHead.Value.ToString("N0"). A block is indexed after @_chainIndex.IndexerStatus.Confirmations confirmations, so a reorganisation cannot change what is already indexed.
-								</MudText>
+								<a class="mc-bc-link" href="@Api.GetIpfsDownloadUrl(p.Cid, $"curriculum-v{p.Version}.json")" target="_blank" rel="noopener noreferrer">Download manifest</a>
 							}
 						</div>
 					}
+				}
+			</section>
 
-					<MudGrid Spacing="2">
-						@foreach (var (label, value) in IndexFigures)
-						{
-							<MudItem xs="6" sm="3">
-								<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">@label</MudText>
-								<MudText Typo="Typo.h6" Class="index-figure">@value</MudText>
-							</MudItem>
-						}
-					</MudGrid>
-
-					<div>
-						<a href="@Api.GraphQlEndpoint" target="_blank" rel="noopener noreferrer" style="color: #00e5ff;">Open the GraphQL explorer</a>
-					</div>
-				</MudStack>
-			}
-		</MudPaper>
-
-		<MudText Typo="Typo.h5" Style="color: #ffffff; font-weight: 600;" Class="mt-8 mb-4">Paid solutions</MudText>
-
-		<MudPaper Elevation="2" Class="pa-6" Style="background-color: #16213e; color: #ffffff;" id="solution-setup">
-			@if (_solutionSetup == null)
-			{
-				<MudAlert Severity="Severity.Error">@_solutionError</MudAlert>
-			}
-			else if (!_solutionSetup.CanRead)
-			{
-				<MudAlert Severity="Severity.Warning" id="solution-setup-status">
-					Paid solutions are not configured. Set Blockchain:SolutionsAddress and Blockchain:PaymentTokenAddress and restart the API.
-				</MudAlert>
-			}
-			else
-			{
-				<MudStack Spacing="3">
-					<div>
-						<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Solutions contract</MudText>
-						<MudText Typo="Typo.body1" Style="word-break: break-all;">@_solutionSetup.ContractAddress</MudText>
-					</div>
-					<div>
-						<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Payment token</MudText>
-						<MudText Typo="Typo.body1" Style="word-break: break-all;">@_solutionSetup.TokenSymbol (@_solutionSetup.TokenAddress)</MudText>
-					</div>
-
-					@if (!_solutionSetup.CanRelay)
-					{
-						<MudAlert Severity="Severity.Warning" id="solution-setup-status">
-							The platform key is not configured, so payments cannot be sent. Set Blockchain:IssuerPrivateKey and restart the API.
-						</MudAlert>
-					}
-					else
-					{
-						<div>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">Platform account that pays the network fees</MudText>
-							<MudText Typo="Typo.body1" Style="word-break: break-all;">
-								@_solutionSetup.RelayerAddress (@(_solutionSetup.RelayerBalance?.ToString("0.000000")) ETH)
-							</MudText>
-						</div>
-					}
-
-					<MudText Typo="Typo.body2" Style="color: rgba(255, 255, 255, 0.7);">
-						Prices are stored in the contract. Saving a price opens your wallet; sign it with the admin account of the contract.
-					</MudText>
-
+			<section class="mc-panel mc-bc-pad" id="solution-setup" aria-labelledby="bc-prices">
+				<div class="mc-panel-h"><h3 id="bc-prices">Solution prices</h3><span>Saved in the contract</span></div>
+				@if (_solutionSetup == null)
+				{
+					<p class="mc-bc-note">@_solutionError</p>
+				}
+				else if (!_solutionSetup.CanRead)
+				{
+					<p class="mc-bc-note">Paid solutions are not configured. Set Blockchain:SolutionsAddress and Blockchain:PaymentTokenAddress and restart the API.</p>
+				}
+				else
+				{
 					@foreach (var difficulty in Difficulties)
 					{
 						var current = CurrentPrice(difficulty);
-						<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-							<MudText Typo="Typo.body1" Style="width: 90px;">@difficulty</MudText>
-							<div style="width: 200px; flex-shrink: 0;">
-								<MudNumericField T="decimal" Value="@_prices[difficulty]" ValueChanged="@(value => _prices[difficulty] = value)"
-												 Min="0" Step="0.5m" Format="0.######" Variant="Variant.Outlined" Margin="Margin.Dense"
-												 Adornment="Adornment.End" AdornmentText="@_solutionSetup.TokenSymbol"
-												 id="@($"price-{difficulty.ToLowerInvariant()}")" />
-							</div>
-							<MudButton Variant="Variant.Filled" Color="Color.Primary" Style="text-transform: none;"
+						<div class="mc-bc-price">
+							<b>@difficulty</b>
+							<MudNumericField T="decimal" Value="@_prices[difficulty]" ValueChanged="@(value => _prices[difficulty] = value)"
+											 Min="0" Step="0.5m" Format="0.######" Variant="Variant.Outlined" Margin="Margin.Dense"
+											 Adornment="Adornment.End" AdornmentText="@_solutionSetup.TokenSymbol" aria-label="@($"{difficulty} price")"
+											 id="@($"price-{difficulty.ToLowerInvariant()}")" />
+							<MudButton Variant="@(current == _prices[difficulty] ? Variant.Outlined : Variant.Filled)" Color="Color.Primary"
 									   Disabled="@(_busy || current == _prices[difficulty])" OnClick="@(() => SavePriceAsync(difficulty))"
-									   id="@($"save-price-{difficulty.ToLowerInvariant()}")">
-								Save
-							</MudButton>
-							<MudText Typo="Typo.caption" Style="color: rgba(255, 255, 255, 0.6);">
-								Current: @(current?.ToString("0.######")) @_solutionSetup.TokenSymbol
-							</MudText>
-						</MudStack>
+									   id="@($"save-price-{difficulty.ToLowerInvariant()}")">Save</MudButton>
+						</div>
 					}
-
-					@if (!string.IsNullOrEmpty(_priceTransaction))
-					{
-						<MudText Typo="Typo.body2" Style="word-break: break-all;" id="price-transaction">Transaction sent: @_priceTransaction</MudText>
-					}
-
 					@if (!string.IsNullOrEmpty(_priceError))
 					{
-						<MudAlert Severity="Severity.Error" id="price-error">@_priceError</MudAlert>
+						<p class="mc-bc-note" style="color: var(--mc-hard); margin-top: 8px" id="price-error">@_priceError</p>
 					}
-				</MudStack>
+					else if (!string.IsNullOrEmpty(_priceTransaction))
+					{
+						<p class="mc-bc-note" style="margin-top: 8px" id="price-transaction">
+							Price change sent.
+							@if (TxUrl(_priceTransaction) is { } url)
+							{
+								<a class="mc-chain-link" href="@url" target="_blank" rel="noopener noreferrer">View it on @ExplorerName</a>
+							}
+						</p>
+					}
+				}
+			</section>
+		</div>
+
+		<section class="mc-panel mc-bc-pad" id="chain-index" aria-labelledby="bc-index" style="margin-bottom:16px">
+			<div class="mc-panel-h">
+				<h3 id="bc-index">Blockchain index</h3>
+				<a class="mc-bc-link" href="@Api.GraphQlEndpoint" target="_blank" rel="noopener noreferrer"><MudIcon Icon="@Icons.Material.Outlined.OpenInNew" />GraphQL explorer</a>
+			</div>
+			@if (_chainIndex == null)
+			{
+				<p class="mc-bc-note">@_chainIndexError</p>
 			}
-		</MudPaper>
+			else
+			{
+				@if (_chainIndex.IndexerStatus.Enabled)
+				{
+					<div class="mc-bar" style="margin: 4px 0 8px"><i style="width:@((IndexProgress ?? 0).ToString("0.#", CultureInfo.InvariantCulture))%; background: var(--mc-primary)"></i></div>
+					<div class="mc-bc-note" id="index-progress">
+						Block @(_chainIndex.IndexerStatus.LastIndexedBlock?.ToString("N0", CultureInfo.InvariantCulture) ?? "not started") of @(_chainIndex.IndexerStatus.ConfirmedHead?.ToString("N0", CultureInfo.InvariantCulture) ?? "?").
+						A block is indexed after @_chainIndex.IndexerStatus.Confirmations confirmations, so a reorganisation cannot change the index.
+					</div>
+				}
+				<div class="mc-bc-figs">
+					@foreach (var (label, value) in IndexFigures)
+					{
+						<div><b class="index-figure">@value</b><span>@label</span></div>
+					}
+				</div>
+			}
+		</section>
+
+		@if (Contracts.Any())
+		{
+			<section class="mc-panel" aria-labelledby="bc-contracts">
+				<div class="mc-panel-h"><h3 id="bc-contracts">Contracts</h3>@if (NetworkLabel is { } network){<span>@network</span>}</div>
+				@foreach (var (name, contract) in Contracts)
+				{
+					<div class="mc-bc-ct">
+						<b>@name</b>
+						<span class="a" title="@contract">@Short(contract)</span>
+						<span style="display:flex; gap:14px; justify-content:flex-end">
+							<button type="button" class="mc-bc-link" aria-label="@($"Copy the {name} address")" @onclick="() => CopyAsync(contract)"><MudIcon Icon="@Icons.Material.Outlined.ContentCopy" /></button>
+							@if (AddressUrl(contract) is { } url)
+							{
+								<a class="mc-bc-link" href="@url" target="_blank" rel="noopener noreferrer"><MudIcon Icon="@Icons.Material.Outlined.OpenInNew" />@ExplorerName</a>
+							}
+						</span>
+					</div>
+				}
+			</section>
+		}
 	}
-</MudContainer>
+</div>
 
 @code {
 	private const string FundingAmountText = "0.005";
@@ -420,6 +327,161 @@
 	private string? _lastTransaction;
 	private bool _loading = true;
 	private bool _busy;
+	private DateTime _loadedAt = DateTime.Now;
+
+	private sealed record StatusItem(string Id, string Level, string Title, string Text, Func<Task>? Action = null, string? ActionLabel = null);
+
+	private string? Explorer => FirstNonEmpty(_setup?.ExplorerUrl, _solutionSetup?.ExplorerUrl)?.TrimEnd('/');
+
+	private string ExplorerName =>
+		Uri.TryCreate(Explorer, UriKind.Absolute, out var uri)
+		&& uri.Host.Split('.') is { Length: >= 2 } parts
+		&& parts[^2].Equals("basescan", StringComparison.OrdinalIgnoreCase)
+			? "Basescan" : "explorer";
+
+	private string? NetworkLabel
+	{
+		get
+		{
+			var name = FirstNonEmpty(_setup?.NetworkName, _solutionSetup?.NetworkName, _publication?.NetworkName);
+			var chainId = _setup?.ChainId ?? _solutionSetup?.ChainId ?? _publication?.ChainId ?? 0;
+			return name == null ? null : chainId > 0 ? $"{name}, chain {chainId}" : name;
+		}
+	}
+
+	// Certificates, curriculum, smart accounts and solution payments all sign with Blockchain:IssuerPrivateKey.
+	private string? PlatformAddress => FirstNonEmpty(_setup?.IssuerAddress, _solutionSetup?.RelayerAddress, _publication?.PublisherAddress);
+
+	private decimal? PlatformBalance => _setup is { CanIssue: true } ? _setup.IssuerBalance : _solutionSetup?.RelayerBalance;
+
+	private bool KeyMissing =>
+		(_setup != null && !_setup.CanIssue)
+		|| (_solutionSetup is { CanRead: true, CanRelay: false })
+		|| (_publication is { Configured: true, CanPublish: false });
+
+	private IEnumerable<StatusItem> StatusItems
+	{
+		get
+		{
+			if (Features.Certificates)
+			{
+				if (_setup == null)
+					yield return new("setup-certificates", "err", "Certificates", _error ?? "The setup could not be loaded.");
+				else if (!_setup.CanIssue)
+					yield return new("setup-certificates", "warn", "Certificates", "The platform key is not configured.");
+				else if (!_setup.HasIssuerRole)
+					yield return new("setup-certificates", "warn", "Certificates", "The platform account does not have the issuer role yet.", GrantIssuerRole, "Grant issuer role");
+				else if (_setup.IssuerBalance <= 0)
+					yield return new("setup-certificates", "warn", "Certificates", "The platform account has no ETH to pay for transactions. Send some from the card on the left.");
+				else
+					yield return new("setup-certificates", "ok", "Certificates", "The platform can issue certificates.");
+
+				if (_setup != null)
+				{
+					if (!_setup.SmartAccountsConfigured)
+						yield return new("smart-account-status", "off", "Google accounts", "Not configured. Set Blockchain:AccountFactoryAddress, PaymasterAddress and CertificateClaimsAddress, then restart the API.");
+					else if (!_setup.ClaimsCanIssue)
+						yield return new("smart-account-status", "warn", "Google accounts", "The claims contract does not have the issuer role yet.", GrantClaimsIssuerRole, "Grant issuer role");
+					else if (_setup.PaymasterDeposit <= 0)
+						yield return new("smart-account-status", "warn", "Google accounts", "The paymaster has no deposit, so it cannot pay for the claims.");
+					else
+						yield return new("smart-account-status", "ok", "Google accounts", "Students can claim certificates from their smart accounts.");
+				}
+			}
+
+			if (_publication == null)
+				yield return new("publication-status", "err", "Curriculum", _publicationError ?? "The status could not be loaded.");
+			else if (!_publication.Configured)
+				yield return new("publication-status", "off", "Curriculum", "Not configured. Set Blockchain:CurriculumRegistryAddress and restart the API.");
+			else if (!string.IsNullOrEmpty(_publication.ChainError))
+				yield return new("publication-status", "err", "Curriculum", _publication.ChainError);
+			else if (_publication.Published == null)
+				yield return new("publication-status", "warn", "Curriculum", "Not published yet.");
+			else if (_publication.MatchesPublished == true)
+				yield return new("publication-status", "ok", "Curriculum", $"Matches version {_publication.Published.Version} on the blockchain.");
+			else
+				yield return new("publication-status", "warn", "Curriculum", $"Changed since version {_publication.Published.Version} was published.");
+
+			if (_chainIndex == null)
+				yield return new("index-status", "err", "Blockchain index", _chainIndexError ?? "The index could not be loaded.");
+			else if (!_chainIndex.IndexerStatus.Enabled)
+				yield return new("index-status", "off", "Blockchain index", "Disabled. Set Indexer:StartBlock to the block of the first MathChain contract and restart the API.");
+			else if (IndexProgress is >= 99.95)
+				yield return new("index-status", "ok", "Blockchain index", $"Up to date, block {_chainIndex.IndexerStatus.LastIndexedBlock?.ToString("N0", CultureInfo.InvariantCulture)}.");
+			else
+				yield return new("index-status", "warn", "Blockchain index", IndexProgress is { } progress ? $"Catching up, {progress.ToString("0.0", CultureInfo.InvariantCulture)}% indexed." : "Not started yet.");
+
+			if (_solutionSetup == null)
+				yield return new("solution-setup-status", "err", "Paid solutions", _solutionError ?? "The setup could not be loaded.");
+			else if (!_solutionSetup.CanRead)
+				yield return new("solution-setup-status", "off", "Paid solutions", "Not configured. Set Blockchain:SolutionsAddress and PaymentTokenAddress, then restart the API.");
+			else if (!_solutionSetup.CanRelay)
+				yield return new("solution-setup-status", "warn", "Paid solutions", "The platform key is not configured, so payments cannot be sent.");
+			else if (Difficulties.Any(d => (CurrentPrice(d) ?? 0) <= 0))
+				yield return new("solution-setup-status", "warn", "Paid solutions", "Some prices are not set.");
+			else
+				yield return new("solution-setup-status", "ok", "Paid solutions",
+					$"Prices are set: {string.Join(", ", Difficulties.Select(d => CurrentPrice(d)!.Value.ToString("0.######", CultureInfo.InvariantCulture)))} {_solutionSetup.TokenSymbol}.");
+		}
+	}
+
+	private IEnumerable<(string Name, string Address)> Contracts
+	{
+		get
+		{
+			var list = new List<(string, string?)>
+			{
+				("Certificates", _setup?.ContractAddress),
+				("Certificate claims", _setup?.ClaimsAddress),
+				("Account factory", _setup?.AccountFactoryAddress),
+				("Paymaster", _setup?.PaymasterAddress),
+				("EntryPoint", _setup?.EntryPointAddress),
+				("Curriculum registry", _publication is { Configured: true } ? _publication.ContractAddress : null),
+				("Solutions", _solutionSetup is { CanRead: true } ? _solutionSetup.ContractAddress : null),
+				(_solutionSetup is { CanRead: true } ? $"Payment token, {_solutionSetup.TokenSymbol}" : "Payment token", _solutionSetup is { CanRead: true } ? _solutionSetup.TokenAddress : null),
+			};
+			return list.Where(c => !string.IsNullOrWhiteSpace(c.Item2)).Select(c => (c.Item1, c.Item2!));
+		}
+	}
+
+	private static string LevelIcon(string level) => level switch
+	{
+		"ok" => Icons.Material.Outlined.Check,
+		"off" => Icons.Material.Outlined.Remove,
+		"err" => Icons.Material.Outlined.Close,
+		_ => Icons.Material.Outlined.PriorityHigh
+	};
+
+	private static string? FirstNonEmpty(params string?[] values) => values.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+
+	private static string Short(string? value) =>
+		string.IsNullOrEmpty(value) ? "–" : value.Length <= 14 ? value : $"{value[..6]}…{value[^4..]}";
+
+	private string? AddressUrl(string address) => Explorer == null ? null : $"{Explorer}/address/{address}";
+
+	private string? TxUrl(string hash) => Explorer == null || !hash.StartsWith("0x") ? null : $"{Explorer}/tx/{hash}";
+
+	private async Task CopyAsync(string value)
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("navigator.clipboard.writeText", value);
+			Snackbar.Add("Address copied.", Severity.Success);
+		}
+		catch (JSException)
+		{
+			Snackbar.Add("The address could not be copied.", Severity.Error);
+		}
+	}
+
+	private async Task RefreshAsync()
+	{
+		_actionError = null;
+		_lastTransaction = null;
+		_priceError = null;
+		_priceTransaction = null;
+		await Reload();
+	}
 
 	protected override async Task OnInitializedAsync()
 	{
@@ -456,6 +518,7 @@
 		await ReloadSolutionSetupAsync();
 		await ReloadPublicationAsync();
 		await ReloadChainIndexAsync();
+		_loadedAt = DateTime.Now;
 		_loading = false;
 	}
 

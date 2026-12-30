@@ -662,5 +662,66 @@ namespace MathChain.Application.UnitTests
 
             Assert.Throws<ForbiddenException>(() => _context.BuildPriceChange(new ChangeSolutionPriceRequest { Difficulty = "Easy", Price = 1 }));
         }
-    }
+    
+        [Fact]
+        public async Task GetWalletBalanceAsync_ShouldReturnTheTokenBalanceOfTheSignedInWallet_WhenTheNetworkCanBeRead()
+        {
+            _registry.Balances[Student] = 12_345_678;
+
+            var balance = await _context.GetWalletBalanceAsync();
+
+            Assert.True(balance.CanRead);
+            Assert.Equal(Student, balance.Address);
+            Assert.Equal(12.345678m, balance.Balance);
+            Assert.Equal("USDC", balance.TokenSymbol);
+            Assert.Equal(FakeSolutionPaymentRegistry.TokenAddress, balance.TokenAddress);
+            Assert.Equal("Test Network", balance.NetworkName);
+            Assert.Equal(84532, balance.ChainId);
+            Assert.Equal("https://explorer.example", balance.ExplorerUrl);
+        }
+
+        [Fact]
+        public async Task GetWalletBalanceAsync_ShouldWorkForEveryRole_WhenATeacherIsSignedIn()
+        {
+            _currentUser.As(Teacher, UserRole.Teacher);
+
+            var balance = await _context.GetWalletBalanceAsync();
+
+            Assert.Equal(Teacher, balance.Address);
+            Assert.Equal(0m, balance.Balance);
+        }
+
+        [Fact]
+        public async Task GetWalletBalanceAsync_ShouldReturnNoBalanceOrNetwork_WhenTheNetworkIsNotConfigured()
+        {
+            _registry.CanRead = false;
+
+            var balance = await _context.GetWalletBalanceAsync();
+
+            Assert.False(balance.CanRead);
+            Assert.Null(balance.Balance);
+            Assert.Equal(string.Empty, balance.TokenSymbol);
+            Assert.Equal(string.Empty, balance.NetworkName);
+        }
+
+        [Fact]
+        public async Task GetWalletBalanceAsync_ShouldKeepTheNetworkAndLeaveTheBalanceUnknown_WhenTheNodeDoesNotAnswer()
+        {
+            _registry.BalanceError = new ServiceUnavailableException("The node did not answer.");
+
+            var balance = await _context.GetWalletBalanceAsync();
+
+            Assert.True(balance.CanRead);
+            Assert.Null(balance.Balance);
+            Assert.Equal("Test Network", balance.NetworkName);
+        }
+
+        [Fact]
+        public async Task GetWalletBalanceAsync_ShouldThrowUnauthorizedException_WhenNoWalletIsSignedIn()
+        {
+            _currentUser.Anonymous();
+
+            await Assert.ThrowsAsync<UnauthorizedException>(() => _context.GetWalletBalanceAsync());
+        }
+}
 }

@@ -295,6 +295,36 @@ namespace MathChain.Application.Contexts
             };
         }
 
+        public async Task<SolutionWalletBalanceDto> GetWalletBalanceAsync()
+        {
+            var wallet = _access.RequireWallet();
+            var result = new SolutionWalletBalanceDto { Address = wallet, CanRead = _registry.CanRead };
+
+            if (!_registry.CanRead)
+            {
+                return result;
+            }
+
+            var network = _registry.Network;
+            result.TokenSymbol = network.TokenSymbol;
+            result.TokenAddress = network.TokenAddress;
+            result.NetworkName = network.NetworkName;
+            result.ChainId = network.ChainId;
+            result.ExplorerUrl = network.ExplorerUrl;
+
+            try
+            {
+                result.Balance = ToTokenAmount(await _registry.GetTokenBalanceAsync(wallet));
+            }
+            catch (DomainException)
+            {
+                // The network is still worth showing when the node does not answer; the balance stays unknown.
+                result.Balance = null;
+            }
+
+            return result;
+        }
+
         public async Task<SolutionPaymentSetupDto> GetPaymentSetupAsync()
         {
             _access.RequireRole(UserRole.Admin);

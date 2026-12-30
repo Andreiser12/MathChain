@@ -40,6 +40,14 @@ namespace MathChain.API.Controllers
             return SuccessMessage("Certificate revoked successfully.");
         }
 
+        [HttpGet("certificates/chapters/progress")]
+        public async Task<IActionResult> GetChapterProgressSummaries([FromQuery] Guid? parentId)
+        {
+            var progress = await _certificateContext.GetChapterProgressSummariesAsync(parentId);
+
+            return Success(progress);
+        }
+
         [HttpGet("certificates/chapters/{chapterId:guid}/progress")]
         public async Task<IActionResult> GetChapterProgress(Guid chapterId)
         {

@@ -328,6 +328,21 @@ else
     private async Task SubmitHomeworkAsync()
     {
         if (_selectedHomework == null || _submissionFile == null) return;
+
+        if (await UserPreferences.GetConfirmSubmitAsync(JS))
+        {
+            var parameters = new DialogParameters<ConfirmTurnInDialog>
+            {
+                { x => x.HomeworkTitle, _selectedHomework.Title },
+                { x => x.FileName, _submissionFile.Name },
+                { x => x.FileSize, _submissionFile.Size }
+            };
+            var options = new DialogOptions { NoHeader = true, MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = false };
+            var confirm = await DialogService.ShowAsync<ConfirmTurnInDialog>("", parameters, options);
+            var answer = await confirm.Result;
+            if (answer == null || answer.Canceled) return;
+        }
+
         _isSubmitting = true;
         StateHasChanged();
 

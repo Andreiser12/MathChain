@@ -7,331 +7,173 @@
 @inject IJSRuntime JS
 @inject WolframService Wolfram
 
-<MudDialog Style="background-color: #1a1a1a; color: #ffffff; border-radius: 0px !important; min-width: 780px; max-width: 900px;">
-    <TitleContent>
-        <div class="d-flex align-center justify-space-between" style="width: 100%;">
-            <div class="d-flex align-center gap-2">
-                <MudIcon Icon="@Icons.Material.Filled.ViewCarousel" Color="Color.Primary" />
-                <MudText Typo="Typo.h6" Style="font-weight: 600; color: #ffffff;">
-                    Exercise Carousel: @FormulaTitle
-                </MudText>
-            </div>
-            <div class="d-flex align-center gap-2">
-                <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Filled" Style="border-radius: 0px;">
-                    Total: @_exercises.Count
-                </MudChip>
-                <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Outlined" Style="border-radius: 0px;">
-                    @(_exercises.Count(e => e.Difficulty == "Easy")) Easy
-                </MudChip>
-                <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Outlined" Style="border-radius: 0px;">
-                    @(_exercises.Count(e => e.Difficulty == "Medium")) Medium
-                </MudChip>
-                <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Style="border-radius: 0px;">
-                    @(_exercises.Count(e => e.Difficulty == "Hard")) Hard
-                </MudChip>
-            </div>
-        </div>
-    </TitleContent>
-
+<MudDialog Class="mc-dlg mc-ex-dlg">
     <DialogContent>
-        <!-- Calculation Engine Architecture Banner -->
-        <MudAlert Severity="Severity.Normal" Dense="true" Class="mb-3"
-                  Style="background-color: rgba(0, 94, 166, 0.15); border-left: 3px solid #005ea6; border-radius: 0px; color: #e0e0e0;">
-            <div class="d-flex align-center justify-space-between">
-                <div>
-                    <strong>Calculation Pipeline:</strong> Local Math Engine (mXparser & AngouriMath) executes first. Wolfram Alpha acts as fallback only if needed.
-                </div>
-                <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text" Style="font-weight: 500;">
-                    Zero Wolfram Syntax Required
-                </MudChip>
-            </div>
-        </MudAlert>
+        <h2>Exercises for @FormulaTitle</h2>
+        <p class="mc-dlg-sub">
+            @if (_exercises.Count == 0)
+            {
+                <span>No exercises yet.</span>
+            }
+            else
+            {
+                <span>@_exercises.Count @(_exercises.Count == 1 ? "exercise" : "exercises"): @CountOf("Easy") easy, @CountOf("Medium") medium, @CountOf("Hard") hard.</span>
+            }
+            Save the formula afterwards to keep the changes.
+        </p>
 
         @if (_exercises.Count == 0)
         {
-            <div class="text-center pa-8" style="background-color: #242424; border: 1px dashed #444;">
-                <MudText Typo="Typo.h6" Class="mb-2" Style="color: #aaa;">No exercises configured for this formula yet.</MudText>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
-                           OnClick="AddNewExercise" Style="border-radius: 0px;">
-                    Add First Exercise
-                </MudButton>
+            <div class="mc-ex-empty">
+                <b>Add the first exercise</b>
+                <span>Students practise this formula with the exercises you write here.</span>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="AddNewExercise">Add exercise</MudButton>
             </div>
         }
         else
         {
-            <!-- Carousel Top Navigation Strip -->
-            <div class="d-flex align-center justify-space-between pa-2 mb-3"
-                 style="background-color: #222222; border: 1px solid #333333; border-radius: 0px;">
-                <MudButton Variant="Variant.Outlined"
-                           Color="Color.Primary"
-                           Size="Size.Small"
-                           StartIcon="@Icons.Material.Filled.ArrowBack"
-                           Disabled="@(_currentIndex <= 0)"
-                           OnClick="PreviousExercise"
-                           Style="border-radius: 0px;">
-                    Previous
-                </MudButton>
-
-                <div class="d-flex align-center gap-1 overflow-x-auto px-2" style="max-width: 480px;">
-                    @for (int i = 0; i < _exercises.Count; i++)
-                    {
-                        var idx = i;
-                        var ex = _exercises[idx];
-                        var chipColor = ex.Difficulty == "Easy" ? Color.Success : (ex.Difficulty == "Medium" ? Color.Warning : Color.Error);
-                        var isCurrent = idx == _currentIndex;
-
-                        <MudChip T="string"
-                                 Size="Size.Small"
-                                 Variant="@(isCurrent ? Variant.Filled : Variant.Outlined)"
-                                 Color="@chipColor"
-                                 OnClick="() => GoToExercise(idx)"
-                                 Style="@($"cursor: pointer; border-radius: 0px; font-weight: {(isCurrent ? "bold" : "normal")}; border: {(isCurrent ? "2px solid #00e5ff" : "1px solid #555")};")">
-                            @(idx + 1)
-                        </MudChip>
-                    }
-                </div>
-
-                <div class="d-flex align-center gap-1">
-                    <MudButton Variant="Variant.Outlined"
-                               Color="Color.Primary"
-                               Size="Size.Small"
-                               EndIcon="@Icons.Material.Filled.ArrowForward"
-                               Disabled="@(_currentIndex >= _exercises.Count - 1)"
-                               OnClick="NextExercise"
-                               Style="border-radius: 0px;">
-                        Next
-                    </MudButton>
-                </div>
-            </div>
-
-            <!-- Carousel Action Controls -->
-            <div class="d-flex align-center justify-space-between mb-3">
-                <MudText Typo="Typo.subtitle1" Style="font-weight: 600; color: #00e5ff;">
-                    Exercise @(_currentIndex + 1) of @_exercises.Count
-                </MudText>
-                <div class="d-flex gap-2">
-                    <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Success"
-                               StartIcon="@Icons.Material.Filled.Add" OnClick="AddNewExercise" Style="border-radius: 0px;">
-                        + New
-                    </MudButton>
-                    <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Info"
-                               StartIcon="@Icons.Material.Filled.ContentCopy" OnClick="DuplicateCurrentExercise" Style="border-radius: 0px;">
-                        Duplicate
-                    </MudButton>
-                    <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Error"
-                               StartIcon="@Icons.Material.Filled.Delete" OnClick="DeleteCurrentExercise"
-                               Disabled="@(_exercises.Count <= 1)" Style="border-radius: 0px;">
-                        Delete
-                    </MudButton>
-                </div>
-            </div>
-
-            @if (CurrentExercise != null)
-            {
-                <div class="pa-4" style="background-color: #222222; border: 1px solid #333333; border-radius: 0px;">
-                    <MudGrid Spacing="2">
-                        <!-- Difficulty & Order -->
-                        <MudItem xs="12" sm="6">
-                            <MudSelect @bind-Value="CurrentExercise.Difficulty"
-                                       Label="Difficulty Level"
-                                       Variant="Variant.Outlined"
-                                       Dense="true"
-                                       Style="border-radius: 0px;">
-                                <MudSelectItem Value="@("Easy")">🟢 Easy</MudSelectItem>
-                                <MudSelectItem Value="@("Medium")">🟡 Medium</MudSelectItem>
-                                <MudSelectItem Value="@("Hard")">🔴 Hard</MudSelectItem>
-                            </MudSelect>
-                        </MudItem>
-
-                        <MudItem xs="12" sm="6" Class="d-flex align-center">
-                            <MudSwitch @bind-Value="CurrentExercise.IsRandom"
-                                       Color="Color.Primary"
-                                       Label="Randomize Coefficients (Generate variable values per practice)" />
-                        </MudItem>
-
-                        <!-- Custom Requirement Text -->
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="CurrentExercise.Requirement"
-                                          Label="Custom Requirement / Prompt"
-                                          Variant="Variant.Outlined"
-                                          Margin="Margin.Dense"
-                                          HelperText="e.g. Calculate the definite integral of the constant function on [0, 1]:"
-                                          Style="border-radius: 0px;" />
-                        </MudItem>
-
-                        <!-- LaTeX Formula Template -->
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="CurrentExercise.LatexTemplate"
-                                          Label="LaTeX Formula Template"
-                                          Variant="Variant.Outlined"
-                                          Margin="Margin.Dense"
-                                          TextChanged="OnLatexChanged"
-                                          HelperText="Use variable placeholders in braces (e.g. \int_{0}^{1} {a} \,dx or \int_{0}^{{b}} {a} \,dx)"
-                                          Style="border-radius: 0px;" />
-                        </MudItem>
-
-                        <!-- Variable Ranges (When IsRandom is true) -->
-                        @if (CurrentExercise.IsRandom)
+            <div class="mc-ex">
+                <nav class="mc-ex-list" aria-label="Exercises">
+                    <ol>
+                        @for (int i = 0; i < _exercises.Count; i++)
                         {
-                            <MudItem xs="12">
-                                <div class="pa-3 mt-1" style="background-color: #1a1a1a; border: 1px solid #333;">
-                                    <div class="d-flex align-center justify-space-between mb-2">
-                                        <MudText Typo="Typo.subtitle2" Style="color: #00e5ff; font-weight: 600;">
-                                            Variable Ranges [Min, Max]
-                                        </MudText>
-                                        <div class="d-flex gap-2">
-                                            <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
-                                                       StartIcon="@Icons.Material.Filled.Refresh" OnClick="RerollSamples">
-                                                🎲 Re-roll Sample
-                                            </MudButton>
-                                            <MudButton Variant="Variant.Outlined" Color="Color.Success" Size="Size.Small"
-                                                       StartIcon="@Icons.Material.Filled.Add" OnClick="AddVariableDialog"
-                                                       Style="border-radius: 0px;">
-                                                Add Variable
-                                            </MudButton>
-                                        </div>
-                                    </div>
-
-                                    @if (CurrentExercise.Variables.Count == 0)
+                            var idx = i;
+                            var ex = _exercises[idx];
+                            <li>
+                                <button type="button" class="@(idx == _currentIndex ? "on" : "")" aria-current="@(idx == _currentIndex ? "true" : null)" @onclick="() => GoToExercise(idx)">
+                                    <span class="n">@(idx + 1)</span>
+                                    <span class="g">
+                                        <b class="d-@ex.Difficulty.ToLowerInvariant()">@ex.Difficulty</b>
+                                        <small>@(string.IsNullOrWhiteSpace(ex.Requirement) ? "No statement" : ex.Requirement)</small>
+                                    </span>
+                                    @if (_invalid.Contains(idx))
                                     {
-                                        <MudText Typo="Typo.caption" Style="color: #888;">
-                                            No variables defined. Click 'Add Variable' (e.g. variable 'a' with min 2, max 10).
-                                        </MudText>
+                                        <span class="warn" title="Missing the answer"><MudIcon Icon="@Icons.Material.Outlined.ErrorOutline" /></span>
                                     }
-                                    else
-                                    {
-                                        <MudGrid Spacing="1">
-                                            @foreach (var vKey in CurrentExercise.Variables.Keys.ToList())
-                                            {
-                                                var range = CurrentExercise.Variables[vKey];
-                                                var curVal = _sampleValues.ContainsKey(vKey) ? _sampleValues[vKey] : range[0];
-
-                                                <MudItem xs="12" sm="6" md="4">
-                                                    <div class="pa-2 d-flex align-center justify-space-between"
-                                                         style="background-color: #292929; border: 1px solid #444;">
-                                                        <div>
-                                                            <strong style="color: #00e5ff;">@vKey</strong>
-                                                            <span class="ml-1" style="color: #bbb; font-size: 0.85rem;">
-                                                                [@range[0], @range[1]]
-                                                            </span>
-                                                            <span class="ml-2" style="color: #76FF03; font-size: 0.85rem;">
-                                                                (sample: @curVal)
-                                                            </span>
-                                                        </div>
-                                                        <MudIconButton Icon="@Icons.Material.Filled.Close"
-                                                                       Size="Size.Small"
-                                                                       Color="Color.Error"
-                                                                       OnClick="() => RemoveVariable(vKey)" />
-                                                    </div>
-                                                </MudItem>
-                                            }
-                                        </MudGrid>
-                                    }
-                                </div>
-                            </MudItem>
+                                </button>
+                            </li>
                         }
+                    </ol>
+                    <button type="button" class="mc-ex-add" @onclick="AddNewExercise"><MudIcon Icon="@Icons.Material.Filled.Add" />Add exercise</button>
+                </nav>
 
-                        <!-- Live KaTeX Preview -->
-                        <MudItem xs="12">
-                            <div class="pa-3 mt-1" style="background-color: #111111; border: 1px solid #005ea6; border-radius: 0px;">
-                                <div class="d-flex align-center justify-space-between mb-1">
-                                    <MudText Typo="Typo.caption" Style="color: #00e5ff; font-weight: 600;">
-                                        LIVE KATEX PREVIEW (STUDENT VIEW)
-                                    </MudText>
-                                    <MudText Typo="Typo.caption" Style="color: #777;">
-                                        Rendered with sample values
-                                    </MudText>
-                                </div>
-                                <div id="carousel-preview-latex" style="min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #ffffff;">
-                                    Loading preview...
-                                </div>
-                            </div>
-                        </MudItem>
-
-                        <!-- Local Calculation Engine Test Solver -->
-                        <MudItem xs="12">
-                            <div class="pa-3 mt-1" style="background-color: #16213e; border: 1px solid #0f3460; border-radius: 0px;">
-                                <div class="d-flex align-center justify-space-between">
-                                    <div>
-                                        <div class="d-flex align-center gap-2">
-                                            <MudIcon Icon="@Icons.Material.Filled.Calculate" Color="Color.Primary" Size="Size.Small" />
-                                            <strong style="color: #ffffff; font-size: 0.9rem;">Local Math Solver Verification</strong>
-                                        </div>
-                                        <MudText Typo="Typo.caption" Style="color: #aaa;">
-                                            Engine query auto-synthesized in background: <code>@_activeEngineQuery</code>
-                                        </MudText>
-                                    </div>
-                                    <MudButton Variant="Variant.Filled"
-                                               Color="Color.Primary"
-                                               Size="Size.Small"
-                                               StartIcon="@Icons.Material.Filled.PlayArrow"
-                                               OnClick="TestSolveCurrentExercise"
-                                               Disabled="_isSolving"
-                                               Style="border-radius: 0px;">
-                                        @(_isSolving ? "Solving..." : "Test Solve")
-                                    </MudButton>
-                                </div>
-
-                                @if (_testResult != null)
+                @if (CurrentExercise is { } current)
+                {
+                    <section class="mc-ex-edit" aria-labelledby="ex-head">
+                        <div class="mc-ex-head">
+                            <h3 id="ex-head">Exercise @(_currentIndex + 1)</h3>
+                            <div class="mc-seg" role="radiogroup" aria-label="Difficulty">
+                                @foreach (var level in Difficulties)
                                 {
-                                    <div class="mt-2 pa-2 d-flex align-center justify-space-between"
-                                         style="background-color: rgba(118, 255, 3, 0.1); border: 1px solid #76FF03;">
-                                        <div>
-                                            <span style="color: #76FF03; font-weight: bold;">Expected Solution:</span>
-                                            <strong class="ml-2" style="font-size: 1.1rem; color: #ffffff;">@_testResult</strong>
-                                        </div>
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">
-                                            Resolved by Local Engine
-                                        </MudChip>
-                                    </div>
+                                    <button type="button" role="radio" aria-checked="@(current.Difficulty == level ? "true" : "false")"
+                                            class="@(current.Difficulty == level ? "on" : "")" @onclick="() => current.Difficulty = level">@level</button>
                                 }
                             </div>
-                        </MudItem>
+                            <span class="sp"></span>
+                            <MudTooltip Text="Duplicate"><MudIconButton Icon="@Icons.Material.Outlined.ContentCopy" Size="Size.Small" aria-label="Duplicate exercise" OnClick="DuplicateCurrentExercise" /></MudTooltip>
+                            <MudTooltip Text="@(_exercises.Count <= 1 ? "A formula keeps at least one exercise" : "Delete")">
+                                <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small" Color="Color.Error" aria-label="Delete exercise" Disabled="@(_exercises.Count <= 1)" OnClick="DeleteCurrentExercise" />
+                            </MudTooltip>
+                        </div>
 
-                        <!-- Hint (Optional) -->
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="CurrentExercise.Hint"
-                                          Label="Student Hint (Optional)"
-                                          Variant="Variant.Outlined"
-                                          Margin="Margin.Dense"
-                                          HelperText="Helpful guidance displayed when student clicks 'Hint'"
-                                          Style="border-radius: 0px;" />
-                        </MudItem>
-                    </MudGrid>
-                </div>
-            }
+                        <div class="mc-f">
+                            <label class="mc-l" for="ex-req">Statement</label>
+                            <input id="ex-req" class="mc-input" maxlength="300" @bind="current.Requirement" @bind:event="oninput" placeholder="For example, Compute the integral" />
+                        </div>
+
+                        <div class="mc-f">
+                            <label class="mc-l" for="ex-latex">Expression <small>LaTeX, variables in braces such as {a}</small></label>
+                            <textarea id="ex-latex" class="mc-input mc-ta mc-code" rows="2" spellcheck="false" @bind="current.LatexTemplate" @bind:event="oninput" @bind:after="OnTemplateChanged"></textarea>
+                        </div>
+
+                        <div class="mc-f">
+                            <label class="mc-l" for="ex-answer">Answer <small>Same variables, for example 2*{a}+{b}</small></label>
+                            <input id="ex-answer" class="mc-input mc-code @(_invalid.Contains(_currentIndex) && string.IsNullOrWhiteSpace(current.WolframQuery) ? "invalid" : "")" maxlength="300" spellcheck="false"
+                                   @bind="current.WolframQuery" @bind:event="oninput" @bind:after="OnAnswerChanged" aria-describedby="ex-answer-h" />
+                            <p class="mc-hint" id="ex-answer-h">Start with expand, factor or simplify when the answer is an expression instead of a number.</p>
+                        </div>
+
+                        <div class="mc-ex-vars">
+                            <div class="mc-ex-varhead">
+                                <span class="mc-l" id="ex-rand-l" style="margin:0">Random values</span>
+                                <button type="button" role="switch" class="mc-switch @(current.IsRandom ? "on" : "")" aria-checked="@(current.IsRandom ? "true" : "false")"
+                                        aria-labelledby="ex-rand-l" @onclick="ToggleRandom"></button>
+                                <span class="mc-hint" style="margin:0">@(current.IsRandom ? "Each student gets new values for the variables." : "Every student sees the expression as written.")</span>
+                            </div>
+                            @if (current.IsRandom)
+                            {
+                                <table class="mc-ex-table">
+                                    <thead><tr><th scope="col">Variable</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Sample</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+                                    <tbody>
+                                        @foreach (var key in current.Variables.Keys.ToList())
+                                        {
+                                            var range = current.Variables[key];
+                                            <tr>
+                                                <td class="v">{@key}</td>
+                                                <td><input class="mc-input" type="number" aria-label="@($"{key} from")" value="@range[0]" @onchange="e => SetRange(key, 0, e.Value)" /></td>
+                                                <td><input class="mc-input" type="number" aria-label="@($"{key} to")" value="@range[1]" @onchange="e => SetRange(key, 1, e.Value)" /></td>
+                                                <td class="s">@(_sampleValues.TryGetValue(key, out var sample) ? sample.ToString() : "–")</td>
+                                                <td><MudIconButton Icon="@Icons.Material.Outlined.Close" Size="Size.Small" aria-label="@($"Remove {key}")" OnClick="() => RemoveVariable(key)" /></td>
+                                            </tr>
+                                        }
+                                        <tr class="new">
+                                            <td><input class="mc-input mc-code" maxlength="12" placeholder="Name" aria-label="New variable name" @bind="_newVarName" @bind:event="oninput" /></td>
+                                            <td><input class="mc-input" type="number" aria-label="New variable from" @bind="_newVarMin" /></td>
+                                            <td><input class="mc-input" type="number" aria-label="New variable to" @bind="_newVarMax" /></td>
+                                            <td colspan="2"><MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ConfirmAddVariable" Disabled="@string.IsNullOrWhiteSpace(_newVarName)">Add variable</MudButton></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                @if (MissingVariables(current) is { Count: > 0 } missing)
+                                {
+                                    <p class="mc-err">The answer uses @string.Join(", ", missing.Select(m => "{" + m + "}")) without a range. Add it above.</p>
+                                }
+                            }
+                        </div>
+
+                        <div class="mc-ex-prev">
+                            <div class="mc-ex-prevhead">
+                                <span class="mc-l" style="margin:0">What students see</span>
+                                <span class="sp"></span>
+                                @if (current.IsRandom && current.Variables.Count > 0)
+                                {
+                                    <MudButton Variant="Variant.Text" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Casino" OnClick="RerollSamples">New values</MudButton>
+                                }
+                                <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="TestSolveCurrentExercise" Disabled="@(_isSolving || string.IsNullOrWhiteSpace(current.WolframQuery))">
+                                    @(_isSolving ? "Checking..." : "Check answer")
+                                </MudButton>
+                            </div>
+                            <div class="mc-tex-prev mc-notebook">
+                                @if (!string.IsNullOrWhiteSpace(current.Requirement))
+                                {
+                                    <p class="req">@current.Requirement</p>
+                                }
+                                <div id="carousel-preview-latex"></div>
+                            </div>
+                            @if (_testResult != null)
+                            {
+                                <p class="mc-ex-answer">Answer for these values: <b>@_testResult</b> <span class="mc-hint">from @_activeEngineQuery</span></p>
+                            }
+                        </div>
+
+                        <div class="mc-f" style="margin-bottom:0">
+                            <label class="mc-l" for="ex-hint">Hint <small>Optional</small></label>
+                            <input id="ex-hint" class="mc-input" maxlength="500" @bind="current.Hint" @bind:event="oninput" placeholder="Shown when the student asks for a hint" />
+                        </div>
+                    </section>
+                }
+            </div>
         }
-    </DialogContent>
 
-    <DialogActions>
-        <div class="d-flex align-center justify-space-between pa-2" style="width: 100%;">
-            <MudButton OnClick="Cancel" Variant="Variant.Text" Style="border-radius: 0px;">
-                Cancel
-            </MudButton>
-            <MudButton OnClick="SaveAll" Variant="Variant.Filled" Color="Color.Primary"
-                       StartIcon="@Icons.Material.Filled.Save" Style="border-radius: 0px;">
-                Apply & Save Exercises (@_exercises.Count)
-            </MudButton>
+        <div class="mc-acts">
+            @if (_invalid.Count > 0)
+            {
+                <div class="nt-error" role="alert">@(_invalid.Count == 1 ? "One exercise has" : $"{_invalid.Count} exercises have") no answer. Fill it in before saving.</div>
+            }
+            <MudButton Variant="Variant.Text" OnClick="Cancel">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAll">Save exercises</MudButton>
         </div>
-    </DialogActions>
-</MudDialog>
-
-<!-- Sub-dialog for adding a variable range -->
-<MudDialog @bind-Visible="_showAddVarDialog" Style="background-color: #222222; border-radius: 0px !important;">
-    <TitleContent>
-        <MudText Typo="Typo.h6" Style="color: #ffffff;">Add Variable Range</MudText>
-    </TitleContent>
-    <DialogContent>
-        <MudStack Spacing="2">
-            <MudTextField @bind-Value="_newVarName" Label="Variable Name (e.g. a, b, c)" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudNumericField @bind-Value="_newVarMin" Label="Minimum Value" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudNumericField @bind-Value="_newVarMax" Label="Maximum Value" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        </MudStack>
     </DialogContent>
-    <DialogActions>
-        <MudButton OnClick="() => _showAddVarDialog = false" Variant="Variant.Text">Cancel</MudButton>
-        <MudButton OnClick="ConfirmAddVariable" Variant="Variant.Filled" Color="Color.Primary">Add</MudButton>
-    </DialogActions>
 </MudDialog>
 
 @code {
@@ -354,11 +196,61 @@
     private double? _testResult = null;
     private bool _isSolving = false;
 
-    // Add variable modal state
-    private bool _showAddVarDialog = false;
-    private string _newVarName = "a";
+    private static readonly string[] Difficulties = { "Easy", "Medium", "Hard" };
+    private static readonly Regex Placeholder = new(@"\{([A-Za-z][A-Za-z0-9]*)\}", RegexOptions.Compiled);
+
+    private string _newVarName = string.Empty;
     private int _newVarMin = 2;
     private int _newVarMax = 10;
+    private readonly HashSet<int> _invalid = new();
+    private string? _drawnPreview;
+
+    private int CountOf(string difficulty) => _exercises.Count(e => e.Difficulty == difficulty);
+
+    // Placeholders like {a} in the answer that have no range yet. The LaTeX expression is not checked,
+    // because braces there are also LaTeX syntax (x^{n}, \frac{1}{n}).
+    private static List<string> MissingVariables(ExerciseTemplateDto exercise) =>
+        Placeholder.Matches(exercise.WolframQuery ?? string.Empty)
+            .Select(m => m.Groups[1].Value)
+            .Distinct()
+            .Where(name => !exercise.Variables.ContainsKey(name))
+            .ToList();
+
+    private void ToggleRandom()
+    {
+        if (CurrentExercise == null) return;
+        CurrentExercise.IsRandom = !CurrentExercise.IsRandom;
+        RefreshSampleValues();
+    }
+
+    private void SetRange(string key, int index, object? value)
+    {
+        if (CurrentExercise == null || !CurrentExercise.Variables.TryGetValue(key, out var range)) return;
+        if (!int.TryParse(value?.ToString(), out var number)) return;
+        range[index] = number;
+        RefreshSampleValues();
+    }
+
+    private void OnTemplateChanged()
+    {
+        if (CurrentExercise != null)
+        {
+            _activeEngineQuery = BuildEngineQuery(CurrentExercise, _sampleValues);
+        }
+    }
+
+    private void OnAnswerChanged()
+    {
+        _invalid.Remove(_currentIndex);
+        _testResult = null;
+        OnTemplateChanged();
+    }
+
+    private string NextVariableName()
+    {
+        var used = CurrentExercise?.Variables.Keys.ToHashSet() ?? new HashSet<string>();
+        return "abcdefghkmnpqrstuvw".Select(ch => ch.ToString()).FirstOrDefault(n => !used.Contains(n)) ?? string.Empty;
+    }
 
     private ExerciseTemplateDto? CurrentExercise =>
         (_currentIndex >= 0 && _currentIndex < _exercises.Count) ? _exercises[_currentIndex] : null;
@@ -387,142 +279,9 @@
             }
         }
 
-        // If no exercises exist yet, provide defaults or create first
-        if (!_exercises.Any())
-        {
-            // Seed 9 exercises if it's the constant integral formula
-            if (DefaultFormulaLatex.Contains("a") || DefaultFormulaLatex.Contains("int"))
-            {
-                _exercises = CreateDefault9ExercisesForConstantIntegral();
-            }
-            else
-            {
-                _exercises.Add(new ExerciseTemplateDto
-                {
-                    Order = 1,
-                    Difficulty = "Easy",
-                    Requirement = "Calculate the value:",
-                    LatexTemplate = DefaultFormulaLatex,
-                    IsRandom = true,
-                    Variables = new Dictionary<string, int[]> { { "a", new[] { 2, 10 } } },
-                    WolframQuery = "integrate {a} from 0 to 1"
-                });
-            }
-        }
-
         _currentIndex = 0;
+        _newVarName = NextVariableName();
         RefreshSampleValues();
-    }
-
-    private List<ExerciseTemplateDto> CreateDefault9ExercisesForConstantIntegral()
-    {
-        return new List<ExerciseTemplateDto>
-        {
-            // 3 EASY
-            new ExerciseTemplateDto
-            {
-                Order = 1,
-                Difficulty = "Easy",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 2, 10 } } },
-                LatexTemplate = @"\int {a} \,dx",
-                WolframQuery = "{a}",
-                Hint = @"The primitive is F(x) = a*x + C. The coefficient of x is simply a."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 2,
-                Difficulty = "Easy",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 11, 30 } } },
-                LatexTemplate = @"\int {a} \,dx",
-                WolframQuery = "{a}",
-                Hint = @"The primitive is F(x) = a*x + C. The coefficient of x is a."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 3,
-                Difficulty = "Easy",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 31, 99 } } },
-                LatexTemplate = @"\int {a} \,dx",
-                WolframQuery = "{a}",
-                Hint = @"The coefficient of x in the primitive is the constant under the integral."
-            },
-
-            // 3 MEDIUM
-            new ExerciseTemplateDto
-            {
-                Order = 4,
-                Difficulty = "Medium",
-                Requirement = "Calculate the coefficient of x in the primitive of the negative constant:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 2, 25 } } },
-                LatexTemplate = @"\int (-{a}) \,dx",
-                WolframQuery = "-{a}",
-                Hint = @"The primitive is -a*x + C. Don't forget the negative sign."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 5,
-                Difficulty = "Medium",
-                Requirement = "Calculate the coefficient of x in the primitive function (enter decimal or integer):",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 6, 30 } }, { "b", new[] { 2, 5 } } },
-                LatexTemplate = @"\int \frac{{a}}{{b}} \,dx",
-                WolframQuery = "({a}/{b})",
-                Hint = @"The primitive is (a/b)*x + C. Compute the value of the fraction a/b."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 6,
-                Difficulty = "Medium",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 3, 20 } } },
-                LatexTemplate = @"\int -(-{a}) \,dx",
-                WolframQuery = "{a}",
-                Hint = @"-(-a) = a. The two minus signs simplify to positive a."
-            },
-
-            // 3 HARD
-            new ExerciseTemplateDto
-            {
-                Order = 7,
-                Difficulty = "Hard",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 10, 40 } }, { "b", new[] { 5, 30 } } },
-                LatexTemplate = @"\int ({a} + {b}) \,dx",
-                WolframQuery = "({a} + {b})",
-                Hint = @"First add the two constants (a + b). The coefficient of x will be their sum."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 8,
-                Difficulty = "Hard",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 5, 25 } }, { "b", new[] { 10, 35 } } },
-                LatexTemplate = @"\int ({a} - {b}) \,dx",
-                WolframQuery = "({a} - {b})",
-                Hint = @"Compute (a - b). The result may be a negative number."
-            },
-            new ExerciseTemplateDto
-            {
-                Order = 9,
-                Difficulty = "Hard",
-                Requirement = "Calculate the coefficient of x in the primitive function:",
-                IsRandom = true,
-                Variables = new Dictionary<string, int[]> { { "a", new[] { 3, 15 } }, { "b", new[] { 2, 20 } } },
-                LatexTemplate = @"\int (2 \cdot {a} + {b}) \,dx",
-                WolframQuery = "(2*{a} + {b})",
-                Hint = @"Calculate 2*a + b first. That is the constant term multiplied by x in the primitive."
-            }
-        };
     }
 
     private void RefreshSampleValues()
@@ -551,12 +310,7 @@
 
     private string BuildEngineQuery(ExerciseTemplateDto ex, Dictionary<string, int> sampleVals)
     {
-        string baseQuery = ex.WolframQuery;
-
-        if (string.IsNullOrWhiteSpace(baseQuery))
-        {
-            baseQuery = "{a}";
-        }
+        string baseQuery = ex.WolframQuery ?? string.Empty;
 
         // Replace variable tokens {var} with sample values
         string evaluated = baseQuery;
@@ -586,7 +340,16 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await RenderKaTeXPreviewAsync();
+        if (CurrentExercise == null)
+        {
+            _drawnPreview = null;
+            return;
+        }
+
+        if (GetRenderedLatex() != _drawnPreview)
+        {
+            await RenderKaTeXPreviewAsync();
+        }
     }
 
     private async Task RenderKaTeXPreviewAsync()
@@ -595,6 +358,7 @@
         {
             string latex = GetRenderedLatex();
             await JS.InvokeVoidAsync("renderFormula", "carousel-preview-latex", latex);
+            _drawnPreview = latex;
         }
         catch { }
     }
@@ -604,6 +368,7 @@
         if (_currentIndex > 0)
         {
             _currentIndex--;
+            _newVarName = NextVariableName();
             RefreshSampleValues();
             StateHasChanged();
             await RenderKaTeXPreviewAsync();
@@ -615,6 +380,7 @@
         if (_currentIndex < _exercises.Count - 1)
         {
             _currentIndex++;
+            _newVarName = NextVariableName();
             RefreshSampleValues();
             StateHasChanged();
             await RenderKaTeXPreviewAsync();
@@ -626,6 +392,7 @@
         if (index >= 0 && index < _exercises.Count)
         {
             _currentIndex = index;
+            _newVarName = NextVariableName();
             RefreshSampleValues();
             StateHasChanged();
             await RenderKaTeXPreviewAsync();
@@ -639,32 +406,21 @@
         await RenderKaTeXPreviewAsync();
     }
 
-    private async Task OnLatexChanged(string newLatex)
-    {
-        if (CurrentExercise != null)
-        {
-            CurrentExercise.LatexTemplate = newLatex;
-            _activeEngineQuery = BuildEngineQuery(CurrentExercise, _sampleValues);
-            await RenderKaTeXPreviewAsync();
-        }
-    }
-
     private void AddNewExercise()
     {
-        var newEx = new ExerciseTemplateDto
+        _exercises.Add(new ExerciseTemplateDto
         {
             Order = _exercises.Count + 1,
-            Difficulty = "Easy",
-            Requirement = "Compute the definite integral:",
-            LatexTemplate = @"\int_{0}^{1} {a} \,dx",
+            Difficulty = CurrentExercise?.Difficulty ?? "Easy",
+            Requirement = string.Empty,
+            LatexTemplate = DefaultFormulaLatex,
             IsRandom = true,
-            Variables = new Dictionary<string, int[]> { { "a", new[] { 2, 10 } } },
-            WolframQuery = "integrate {a} from 0 to 1"
-        };
-        _exercises.Add(newEx);
+            Variables = new Dictionary<string, int[]>(),
+            WolframQuery = string.Empty
+        });
         _currentIndex = _exercises.Count - 1;
+        _newVarName = NextVariableName();
         RefreshSampleValues();
-        Snackbar.Add($"Added Exercise {_exercises.Count}", Severity.Info);
     }
 
     private void DuplicateCurrentExercise()
@@ -690,14 +446,13 @@
         _exercises.Add(dup);
         _currentIndex = _exercises.Count - 1;
         RefreshSampleValues();
-        Snackbar.Add($"Exercise duplicated as #{_exercises.Count}", Severity.Success);
+        Snackbar.Add($"Copied as exercise {_exercises.Count}.", Severity.Success);
     }
 
     private void DeleteCurrentExercise()
     {
         if (_exercises.Count <= 1)
         {
-            Snackbar.Add("Cannot delete the last remaining exercise.", Severity.Warning);
             return;
         }
 
@@ -713,22 +468,20 @@
             _exercises[i].Order = i + 1;
         }
 
+        _invalid.Clear();
         RefreshSampleValues();
         Snackbar.Add("Exercise deleted.", Severity.Info);
-    }
-
-    private void AddVariableDialog()
-    {
-        _newVarName = "a";
-        _newVarMin = 2;
-        _newVarMax = 10;
-        _showAddVarDialog = true;
     }
 
     private void ConfirmAddVariable()
     {
         if (CurrentExercise == null || string.IsNullOrWhiteSpace(_newVarName)) return;
-        string key = _newVarName.Trim().ToLower();
+        string key = _newVarName.Trim().Trim('{', '}');
+        if (!Regex.IsMatch(key, "^[A-Za-z][A-Za-z0-9]*$"))
+        {
+            Snackbar.Add("A variable name starts with a letter and has only letters and digits.", Severity.Warning);
+            return;
+        }
 
         if (_newVarMax < _newVarMin)
         {
@@ -736,17 +489,16 @@
         }
 
         CurrentExercise.Variables[key] = new[] { _newVarMin, _newVarMax };
-        _showAddVarDialog = false;
+        _newVarName = NextVariableName();
         RefreshSampleValues();
-        Snackbar.Add($"Variable '{key}' [{_newVarMin}, {_newVarMax}] added.", Severity.Success);
     }
 
     private void RemoveVariable(string varKey)
     {
         if (CurrentExercise == null) return;
         CurrentExercise.Variables.Remove(varKey);
+        _newVarName = NextVariableName();
         RefreshSampleValues();
-        Snackbar.Add($"Variable '{varKey}' removed.", Severity.Info);
     }
 
     private async Task TestSolveCurrentExercise()
@@ -769,11 +521,11 @@
                 result = await Wolfram.GetExactSolutionAsync(_activeEngineQuery);
             }
             _testResult = result;
-            Snackbar.Add($"Solved successfully: {result}", Severity.Success);
+
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Evaluation failed: {ex.Message}", Severity.Error);
+            Snackbar.Add($"The answer could not be computed: {ex.Message}", Severity.Error);
         }
         finally
         {
@@ -865,14 +617,24 @@
 
     private void SaveAll()
     {
-        // Re-index order numbers
+        _invalid.Clear();
+
         for (int i = 0; i < _exercises.Count; i++)
         {
             _exercises[i].Order = i + 1;
+
             if (string.IsNullOrWhiteSpace(_exercises[i].WolframQuery))
             {
-                _exercises[i].WolframQuery = "integrate {a} from 0 to 1";
+                _invalid.Add(i);
             }
+        }
+
+        if (_invalid.Count > 0)
+        {
+            _currentIndex = _invalid.Min();
+            _newVarName = NextVariableName();
+            RefreshSampleValues();
+            return;
         }
 
         string serialized = JsonSerializer.Serialize(_exercises, new JsonSerializerOptions

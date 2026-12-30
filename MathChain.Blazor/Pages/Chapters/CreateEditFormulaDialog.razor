@@ -3,98 +3,81 @@
 @using System.Text.Json
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
+@inject IJSRuntime JS
 
-<MudDialog Style="border-radius: 0px !important;">
-    <TitleContent>
-        <MudText Typo="Typo.h6" Style="font-weight: 600;">
-            <MudIcon Icon="@(IsEdit ? Icons.Material.Filled.Edit : Icons.Material.Filled.AddCircle)" Class="mr-2" />
-            @DialogTitle
-        </MudText>
-    </TitleContent>
+<MudDialog Class="mc-dlg">
     <DialogContent>
-        <MudStack Spacing="3" Class="pt-2">
-            @if (ChapterTitle != null)
-            {
-                <MudAlert Severity="Severity.Info" Dense="true" Class="mb-1" Style="border-radius: 0px;">
-                    Chapter: <strong>@ChapterTitle</strong>
-                </MudAlert>
-            }
+        <h2>@DialogTitle</h2>
+        <p class="mc-dlg-sub">@(ChapterTitle != null ? $"In {ChapterTitle}." : "Students see it in 3D, with its exercises.")</p>
+        <form @onsubmit="Save" @onsubmit:preventDefault="true" novalidate>
+            <div class="mc-f">
+                <label class="mc-l" for="fo-title">Title</label>
+                <input id="fo-title" class="mc-input @(_titleError ? "invalid" : "")" maxlength="200" @bind="_title" @bind:event="oninput" @bind:after="() => _titleError = false"
+                       placeholder="For example, Integration by parts" aria-invalid="@(_titleError ? "true" : "false")" aria-describedby="fo-title-err" autofocus />
+                @if (_titleError)
+                {
+                    <p class="mc-err" id="fo-title-err">Give the formula a title.</p>
+                }
+            </div>
 
-            <MudTextField @bind-Value="_title"
-                          Label="Formula Title"
-                          Variant="Variant.Outlined"
-                          Required="true"
-                          RequiredError="Title is required"
-                          HelperText="e.g. Constant Rule, Power Rule, Integration by Parts"
-                          Style="border-radius: 0px;" />
-
-            <MudTextField @bind-Value="_latex"
-                          Label="LaTeX Formula"
-                          Variant="Variant.Outlined"
-                          Required="true"
-                          RequiredError="LaTeX code is required"
-                          HelperText="LaTeX math notation (e.g. \int a \, dx = ax + C or x^2 + y^2 = r^2)"
-                          Style="border-radius: 0px;" />
-
-            <!-- Exercises Carousel Launcher Button -->
-            <div class="pa-3" style="background-color: #1a1a1a; border: 1px solid #005ea6; border-radius: 0px;">
-                <div class="d-flex align-center justify-space-between">
-                    <div>
-                        <div class="d-flex align-center gap-2">
-                            <MudIcon Icon="@Icons.Material.Filled.ViewCarousel" Color="Color.Primary" Size="Size.Small" />
-                            <MudText Typo="Typo.subtitle2" Style="color: #00e5ff; font-weight: 600;">
-                                Practice Exercises Carousel
-                            </MudText>
-                        </div>
-                        <MudText Typo="Typo.caption" Style="color: #bbb;">
-                            @(_configuredExercisesCount > 0
-                                ? $"{_configuredExercisesCount} practice exercises configured (randomized/fixed coefficients)"
-                                : "No exercises configured yet. Click to configure practice exercises.")
-                        </MudText>
-                    </div>
-                    <MudButton Variant="Variant.Filled"
-                               Color="Color.Primary"
-                               Size="Size.Small"
-                               StartIcon="@Icons.Material.Filled.SettingsSuggest"
-                               OnClick="OpenExercisesCarousel"
-                               Style="border-radius: 0px; background-color: #005ea6;">
-                        Configure Exercises (@_configuredExercisesCount)
-                    </MudButton>
+            <div class="mc-f">
+                <label class="mc-l" for="fo-latex">Formula <small>LaTeX</small></label>
+                <textarea id="fo-latex" class="mc-input mc-ta mc-code @(_latexError ? "invalid" : "")" rows="2" spellcheck="false"
+                          @bind="_latex" @bind:event="oninput" @bind:after="() => _latexError = false"
+                          placeholder="\int u\,dv = uv - \int v\,du" aria-invalid="@(_latexError ? "true" : "false")" aria-describedby="fo-latex-err"></textarea>
+                @if (_latexError)
+                {
+                    <p class="mc-err" id="fo-latex-err">Write the formula in LaTeX.</p>
+                }
+                <div class="mc-tex-prev mc-notebook" aria-live="polite">
+                    @if (string.IsNullOrWhiteSpace(_latex))
+                    {
+                        <span class="mc-hint">The preview appears as you type.</span>
+                    }
+                    <div id="@_previewId"></div>
                 </div>
             </div>
 
-            <MudTextField @bind-Value="_description"
-                          Label="Description (optional)"
-                          Variant="Variant.Outlined"
-                          Lines="2"
-                          Style="border-radius: 0px;" />
+            <div class="mc-f">
+                <span class="mc-l">Exercises</span>
+                <div class="mc-fileitem">
+                    <span class="th"><MudIcon Icon="@Icons.Material.Outlined.Quiz" Size="Size.Small" /></span>
+                    <span class="g">
+                        @(_configuredExercisesCount == 0 ? "No exercises yet" : $"{_configuredExercisesCount} {(_configuredExercisesCount == 1 ? "exercise" : "exercises")}")
+                        <small>Students solve them on the formula page.</small>
+                    </span>
+                    <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="OpenExercisesCarousel">@(_configuredExercisesCount == 0 ? "Add exercises" : "Edit exercises")</MudButton>
+                </div>
+            </div>
 
-            <MudTextField @bind-Value="_requirement"
-                          Label="Requirement / Template (optional)"
-                          Variant="Variant.Outlined"
-                          HelperText="Exercise problem requirement or template prompt"
-                          Style="border-radius: 0px;" />
+            <div class="mc-f">
+                <label class="mc-l" for="fo-desc">Description <small>Optional</small></label>
+                <textarea id="fo-desc" class="mc-input mc-ta" rows="2" maxlength="1000" @bind="_description" @bind:event="oninput"
+                          placeholder="When to use it, in one or two sentences"></textarea>
+            </div>
 
-            <MudTextField @bind-Value="_model3D"
-                          Label="3D Model Path (optional)"
-                          Variant="Variant.Outlined"
-                          HelperText="Path to 3D .glb model (e.g. Assets/3DModels/inta.glb)"
-                          Style="border-radius: 0px;" />
+            <div class="mc-f">
+                <label class="mc-l" for="fo-req">Exercise statement <small>Optional</small></label>
+                <input id="fo-req" class="mc-input" maxlength="500" @bind="_requirement" @bind:event="oninput" placeholder="For example, Compute the integral" />
+            </div>
 
-            <MudNumericField @bind-Value="_order"
-                             Label="Display Order"
-                             Variant="Variant.Outlined"
-                             Min="1"
-                             Style="border-radius: 0px;" />
-        </MudStack>
+            <div class="mc-two mc-two-wide">
+                <div class="mc-f">
+                    <label class="mc-l" for="fo-model">3D model <small>Optional</small></label>
+                    <input id="fo-model" class="mc-input mc-code" maxlength="300" @bind="_model3D" @bind:event="oninput" placeholder="Assets/3DModels/inta.glb" spellcheck="false" />
+                </div>
+                <div class="mc-f">
+                    <label class="mc-l" for="fo-order">Position</label>
+                    <input id="fo-order" class="mc-input" type="number" min="1" @bind="_order" />
+                </div>
+            </div>
+
+            <div class="mc-acts">
+                <MudButton Variant="Variant.Text" OnClick="Cancel">Cancel</MudButton>
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">@(IsEdit ? "Save changes" : "Create formula")</MudButton>
+            </div>
+        </form>
     </DialogContent>
-    <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text" Style="border-radius: 0px;">Cancel</MudButton>
-        <MudButton OnClick="Save" Variant="Variant.Filled" Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Save" Style="border-radius: 0px;">
-            Save
-        </MudButton>
-    </DialogActions>
 </MudDialog>
 
 @code {
@@ -110,7 +93,38 @@
     [Parameter]
     public CurriculumFormulaDto? ExistingFormula { get; set; }
 
-    private string DialogTitle => IsEdit ? "Edit Formula" : "New Formula";
+    private string DialogTitle => IsEdit ? $"Edit {ExistingFormula?.Title}" : "New formula";
+
+    private readonly string _previewId = $"formula-preview-{Guid.NewGuid():N}";
+    private string? _drawnLatex;
+    private bool _titleError;
+    private bool _latexError;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var latex = CleanLatex(_latex);
+
+        if (latex == _drawnLatex)
+        {
+            return;
+        }
+
+        _drawnLatex = latex;
+
+        try
+        {
+            await JS.InvokeVoidAsync("renderFormula", _previewId, latex);
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    private static string CleanLatex(string latex)
+    {
+        var clean = latex.Trim();
+        return clean.StartsWith("$$") && clean.EndsWith("$$") && clean.Length > 4 ? clean[2..^2].Trim() : clean;
+    }
 
     private string _title = string.Empty;
     private string _latex = string.Empty;
@@ -170,7 +184,10 @@
         {
             CloseOnEscapeKey = true,
             MaxWidth = MaxWidth.Large,
-            FullWidth = true
+            FullWidth = true,
+            NoHeader = true,
+            CloseButton = false,
+            BackdropClick = false
         };
 
         var dialog = await DialogService.ShowAsync<FormulaExercisesCarouselDialog>("Practice Exercises Carousel", parameters, options);
@@ -180,7 +197,7 @@
         {
             _exercisesJson = updatedJson;
             UpdateConfiguredExercisesCount();
-            Snackbar.Add($"Saved {_configuredExercisesCount} practice exercises for formula!", Severity.Success);
+            Snackbar.Add($"{_configuredExercisesCount} {(_configuredExercisesCount == 1 ? "exercise" : "exercises")} ready. Save the formula to keep them.", Severity.Success);
         }
     }
 
@@ -191,23 +208,15 @@
 
     private void Save()
     {
-        if (string.IsNullOrWhiteSpace(_title))
+        _titleError = string.IsNullOrWhiteSpace(_title);
+        _latexError = string.IsNullOrWhiteSpace(_latex);
+
+        if (_titleError || _latexError)
         {
-            Snackbar.Add("Title is required!", Severity.Warning);
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(_latex))
-        {
-            Snackbar.Add("LaTeX formula code is required!", Severity.Warning);
-            return;
-        }
-
-        var cleanLatex = _latex.Trim();
-        if (cleanLatex.StartsWith("$$") && cleanLatex.EndsWith("$$") && cleanLatex.Length > 4)
-        {
-            cleanLatex = cleanLatex.Substring(2, cleanLatex.Length - 4).Trim();
-        }
+        var cleanLatex = CleanLatex(_latex);
 
         if (IsEdit && ExistingFormula != null)
         {

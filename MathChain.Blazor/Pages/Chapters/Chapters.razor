@@ -239,6 +239,12 @@
 		border-color: var(--mc-rule);
 	}
 
+	/* Every exercise of the formula is solved. */
+	.mc-formula-tile.done,
+	.mc-formula-tile.done:hover {
+		border-color: var(--mc-easy);
+	}
+
 	.mc-formula-open {
 		all: unset;
 		box-sizing: border-box;
@@ -472,17 +478,12 @@
 										}
 									</div>
 
-									@if (chapter.Locked)
+									@if (_progress.TryGetValue(chapter.Id, out var progress))
 									{
-										<span class="mc-chapter-note locked chapter-lock-reason">@LockReason(chapter)</span>
-									}
-									else if (_progress.TryGetValue(chapter.Id, out var progress) && progress.TotalExercises > 0)
-									{
-										var percent = (int)Math.Round(100.0 * progress.SolvedExercises / progress.TotalExercises);
-										var tokenId = progress.Certificate?.TokenId;
+										var percent = progress.TotalExercises == 0 ? 0 : (int)Math.Round(100.0 * progress.SolvedExercises / progress.TotalExercises);
 										<div class="mc-chapter-progress chapter-progress">
 											<div class="mc-chapter-progress-row">
-												@if (tokenId != null)
+												@if (progress.CertificateTokenId is { } tokenId)
 												{
 													<span>Certificate on-chain, <span class="mc-chain-link">token #@tokenId</span></span>
 												}
@@ -490,10 +491,15 @@
 												{
 													<span>Progress</span>
 												}
-												<b class="mc-num">@percent%</b>
+												<b class="mc-num">@(progress.TotalExercises == 0 ? "No exercises yet" : $"{percent}%")</b>
 											</div>
-											<div class="mc-bar"><i style="@($"width: {percent}%; background: {(percent >= 100 ? "var(--mc-easy)" : "var(--mc-primary)")};")"></i></div>
+											<div class="mc-bar" role="img" aria-label="@($"{progress.SolvedExercises} of {progress.TotalExercises} exercises solved")"><i style="@($"width: {percent}%; background: {(percent >= 100 ? "var(--mc-easy)" : "var(--mc-primary)")};")"></i></div>
 										</div>
+									}
+
+									@if (chapter.Locked)
+									{
+										<span class="mc-chapter-note locked chapter-lock-reason">@LockReason(chapter)</span>
 									}
 									else if (chapter.PrerequisiteIds.Any())
 									{
@@ -521,7 +527,8 @@
 				<div class="mc-formula-grid" id="chapter-formulas">
 					@foreach (var formula in _formulas)
 					{
-						<div @key="@($"{formula.Id}|{formula.Latex}")" class="mc-formula-tile">
+						var formulaDone = _solvedFormulas.Contains(formula.Id);
+						<div @key="@($"{formula.Id}|{formula.Latex}")" class="@($"mc-formula-tile{(formulaDone ? " done" : "")}")">
 							@if (Session.Role == UserRole.Admin)
 							{
 								<div class="card-admin-actions" @onclick:stopPropagation="true">
@@ -538,7 +545,7 @@
 								</div>
 							}
 
-							<button type="button" class="mc-formula-open" aria-label="@($"Open {(string.IsNullOrWhiteSpace(formula.Title) ? "formula" : formula.Title)}")" @onclick="(() => OpenFormulaDialog(formula))">
+							<button type="button" class="mc-formula-open" aria-label="@($"Open {(string.IsNullOrWhiteSpace(formula.Title) ? "formula" : formula.Title)}{(formulaDone ? ", all exercises solved" : "")}")" @onclick="(() => OpenFormulaDialog(formula))">
 								<div class="formula-card mc-notebook">
 									<div class="formula-2d">
 										<span>
@@ -628,14 +635,18 @@
 	private ChapterDetailDto? _currentDetail;
 	private List<Formula> _formulas = new();
 	private List<BreadcrumbItem> _breadcrumbItems = new();
-	private Dictionary<Guid, ChapterCertificateProgressDto> _progress = new();
+	private Dictionary<Guid, ChapterProgressSummaryDto> _progress = new();
+	// Formulas of the open chapter whose exercises are all solved (green border).
+	private HashSet<Guid> _solvedFormulas = new();
 	private bool _emblemsDirty;
 
 	private readonly DialogOptions _dialogOptions = new DialogOptions
 	{
 		CloseOnEscapeKey = true,
 		MaxWidth = MaxWidth.Small,
-		FullWidth = true
+		FullWidth = true,
+		NoHeader = true,
+		CloseButton = false
 	};
 
 	private string PageTitle => IsRootLevel
@@ -764,37 +775,61 @@
 		await LoadProgressAsync();
 	}
 
-	// A student's progress for the chapters that hold formulas themselves: the API counts exercises per chapter
-	// of formulas, so a subject card (Algebra, Calculus) has no total of its own and shows no bar.
+	private async Task LoadFormulaProgressAsync()
+	{
+		if (!HasFormulas || _currentDetail == null)
+		{
+			return;
+		}
+
+		try
+		{
+			var result = await Api.GetChapterCertificateProgressAsync(_currentDetail.Chapter.Id);
+			if (result.Success && result.Data != null)
+			{
+				_solvedFormulas = result.Data.Formulas
+					.Where(f => f.TotalExercises > 0 && f.SolvedExercises >= f.TotalExercises)
+					.Select(f => f.FormulaId)
+					.ToHashSet();
+				StateHasChanged();
+			}
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"[Chapters] Formula progress failed: {ex.Message}");
+		}
+	}
+
+	// A student's progress for every card shown, in one request: the API counts each card's chapter with all of its subchapters.
 	private async Task LoadProgressAsync()
 	{
 		_progress = new();
+		_solvedFormulas = new();
 		if (Session.Role != UserRole.Student)
 		{
 			return;
 		}
 
-		var chapters = DisplayedChapters.Where(c => c.FormulasCount > 0 && !c.Locked).ToList();
-		if (!chapters.Any())
+		await LoadFormulaProgressAsync();
+		if (!DisplayedChapters.Any())
 		{
 			return;
 		}
 
-		var results = await Task.WhenAll(chapters.Select(async c =>
+		try
 		{
-			try
+			var parentId = IsRootLevel ? (Guid?)null : _currentDetail?.Chapter.Id;
+			var result = await Api.GetChapterProgressSummariesAsync(parentId);
+			if (result.Success && result.Data != null)
 			{
-				var result = await Api.GetChapterCertificateProgressAsync(c.Id);
-				return result.Success && result.Data != null ? result.Data : null;
+				_progress = result.Data.ToDictionary(p => p.ChapterId);
 			}
-			catch (Exception ex)
-			{
-				Console.WriteLine($"[Chapters] Progress for {c.ChapterSlug} failed: {ex.Message}");
-				return null;
-			}
-		}));
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"[Chapters] Progress failed: {ex.Message}");
+		}
 
-		_progress = results.Where(r => r != null).ToDictionary(r => r!.ChapterId, r => r!);
 		StateHasChanged();
 	}
 

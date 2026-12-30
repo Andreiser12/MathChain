@@ -2,10 +2,11 @@
 @inject ApiService Api
 @inject IJSRuntime JS
 
-@* Wallet and network, always visible in the sidebar footer. Only real data: the network comes from the API setup,
-   the address from the session. No balance is shown because the API does not expose the payment token balance. *@
+@* Wallet and network, always visible in the sidebar footer. Only real data: the network comes from the wallet balance endpoint,
+   the address from the session. The balance is on the Account page. *@
 <div class="mc-wallet" id="wallet-chip">
-	@if (!string.IsNullOrEmpty(_networkName))
+	@* Students do not see the network name. *@
+	@if (Session.Role != UserRole.Student && !string.IsNullOrEmpty(_networkName))
 	{
 		<span class="mc-net" title="@($"Chain {_chainId}")">@_networkName</span>
 	}
@@ -44,11 +45,11 @@
 	{
 		try
 		{
-			var setup = await Api.GetSolutionSetupAsync();
-			if (setup.Success && setup.Data != null && !string.IsNullOrWhiteSpace(setup.Data.NetworkName))
+			var info = await Api.GetSolutionBalanceAsync();
+			if (info.Success && info.Data != null && !string.IsNullOrWhiteSpace(info.Data.NetworkName))
 			{
-				_networkName = setup.Data.NetworkName;
-				_chainId = setup.Data.ChainId;
+				_networkName = info.Data.NetworkName;
+				_chainId = info.Data.ChainId;
 			}
 		}
 		catch

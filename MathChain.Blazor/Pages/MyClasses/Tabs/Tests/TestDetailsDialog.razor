@@ -1,66 +1,33 @@
 @using System.Globalization
 
-<TestDialogStyles />
-
-<style>
-    .details-body {
-        display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        align-items: center;
-        gap: 28px 32px;
-        padding: 48px 56px 0;
-    }
-
-    .details-label {
-        font-size: clamp(1.15rem, 2vw, 1.9rem);
-    }
-
-    .details-input {
-        height: 64px;
-        font-size: clamp(1rem, 1.6vw, 1.5rem);
-    }
-
-    .details-actions {
-        padding: 40px 56px 24px;
-    }
-
-    @@media (max-width: 760px) {
-        .details-body {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 8px;
-            padding: 24px 20px 0;
-        }
-
-        .details-actions {
-            padding: 24px 20px 20px;
-        }
-    }
-</style>
-
-<MudDialog Class="test-dialog" Gutters="false">
+<MudDialog Class="mc-dlg nt-dlg">
     <DialogContent>
-        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="GoBack">
-            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
-        </button>
-        <div class="test-dialog-title">Test details</div>
-
-        <div class="details-body">
-            <label class="details-label" for="test-title">Title:</label>
-            <input id="test-title" class="test-dialog-input details-input" maxlength="200" @bind="State.Title" />
-
-            <label class="details-label" for="test-opens-at">Opens at:</label>
-            <input id="test-opens-at" class="test-dialog-input details-input" type="datetime-local" value="@_opensAt" @onchange="OnOpensAtChanged" />
-
-            <label class="details-label" for="test-closes-at">Closes at:</label>
-            <input id="test-closes-at" class="test-dialog-input details-input" type="datetime-local" value="@_closesAt" @onchange="OnClosesAtChanged" />
+        <TestDialogHeader Title="Test details" Step="3" Subtitle="Students can open the test only between these two times." />
+        <div class="mc-f">
+            <label class="mc-l" for="test-title">Title</label>
+            <input id="test-title" class="mc-input" maxlength="200" @bind="State.Title" @bind:event="oninput" />
         </div>
-
-        <div class="test-dialog-actions details-actions">
+        <div class="mc-two">
+            <div class="mc-f">
+                <label class="mc-l" for="test-opens-at">Opens</label>
+                <input id="test-opens-at" class="mc-input" type="datetime-local" value="@_opensAt" @onchange="OnOpensAtChanged" />
+            </div>
+            <div class="mc-f">
+                <label class="mc-l" for="test-closes-at">Closes</label>
+                <input id="test-closes-at" class="mc-input" type="datetime-local" value="@_closesAt" @onchange="OnClosesAtChanged" />
+            </div>
+        </div>
+        @if (State.ClosesAt > State.OpensAt)
+        {
+            <div class="nt-note"><MudIcon Icon="@Icons.Material.Outlined.Schedule" /><span>Open for <b>@Duration(State.ClosesAt - State.OpensAt)</b>. After it closes, students can still submit, marked late.</span></div>
+        }
+        <div class="mc-acts">
             @if (_error is not null)
             {
-                <div class="test-dialog-error" role="alert">@_error</div>
+                <div class="nt-error" role="alert">@_error</div>
             }
-            <button type="button" class="test-dialog-confirm" disabled="@_saving" @onclick="Confirm">@(_saving ? "Saving..." : "Confirm")</button>
+            <MudButton Variant="Variant.Outlined" Disabled="@_saving" OnClick="GoBack">Back</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@_saving" OnClick="Confirm">@(_saving ? "Saving..." : "Save test")</MudButton>
         </div>
     </DialogContent>
 </MudDialog>
@@ -86,6 +53,15 @@
     {
         _opensAt = State.OpensAt.ToString(InputFormats[0], CultureInfo.InvariantCulture);
         _closesAt = State.ClosesAt.ToString(InputFormats[0], CultureInfo.InvariantCulture);
+    }
+
+    private static string Duration(TimeSpan span)
+    {
+        var parts = new List<string>();
+        if (span.Days > 0) parts.Add($"{span.Days} {(span.Days == 1 ? "day" : "days")}");
+        if (span.Hours > 0) parts.Add($"{span.Hours} h");
+        if (span.Minutes > 0 || parts.Count == 0) parts.Add($"{span.Minutes} min");
+        return string.Join(" ", parts);
     }
 
     private static bool TryParse(string text, out DateTime value)

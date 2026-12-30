@@ -6,190 +6,196 @@
 @inject ISnackbar Snackbar
 @inject IJSRuntime JS
 
+<PageTitle>@(_classRoom?.Name ?? "Class")</PageTitle>
+
 <style>
-    /* Square corners for this page only; the app sidebar keeps its own radii. */
-    .mud-main-content * {
-        border-radius: 0px !important;
-    }
-
-    /* Tab bar full width */
-    .full-width-tabs,
-    .mud-tabs-tabbar {
-        background-color: #232238 !important;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-        width: 100% !important;
-    }
-
-    .mud-tabs-tabbar-content {
-        width: 100% !important;
-        display: block !important;
-    }
-
-    .mud-tabs-tabbar-content .mud-tabs-tabbar-wrapper,
-    .mud-tabs-tabbar-wrapper {
-        width: 100% !important;
-        display: flex !important;
-    }
-
-    .mud-tabs-tabbar-wrapper > :not(.mud-tab-slider) {
-        flex: 1 1 0px !important;
-        max-width: none !important;
-        min-width: 0 !important;
-        width: 100% !important;
-        display: flex !important;
-    }
-
-    .mud-tab {
-        flex: 1 1 0px !important;
-        max-width: none !important;
-        min-width: 0 !important;
-        width: 100% !important;
-        color: #b0b0c0 !important;
-        font-size: 1.05rem !important;
-        font-weight: 500 !important;
-        text-transform: uppercase !important;
-        min-height: 48px !important;
-        justify-content: center !important;
-    }
-
-    .mud-tab-active {
-        color: #9c88ff !important;
-    }
+	.mc-cd-meta { display: flex; flex-wrap: wrap; gap: 22px; color: var(--mc-muted); font-size: 0.9rem; margin-top: 8px; }
+	.mc-cd-meta b { color: var(--mc-chalk); font-weight: 500; }
+	.mc-cd-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+	.mc-cd-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-bottom: 24px; }
+	.mc-cd-head .mc-cd-title { grid-column: 2; text-align: center; }
+	.mc-cd-head .mc-cd-meta { justify-content: center; }
+	.mc-cd-head .mc-cd-actions { grid-column: 3; }
+	@@media (max-width: 1000px) {
+		.mc-cd-head { grid-template-columns: 1fr; }
+		.mc-cd-head .mc-cd-title, .mc-cd-head .mc-cd-actions { grid-column: 1; }
+		.mc-cd-head .mc-cd-actions { justify-content: center; }
+	}
 </style>
 
-<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-2 px-6">
+<div class="mc-page">
+	<nav class="mc-crumbs" aria-label="Breadcrumb">
+		<a href="/my-classes">My classes</a><span class="sep">/</span><span>@(_classRoom?.Name ?? "Class")</span>
+	</nav>
+	<div class="mc-cd-head">
+		<div class="mc-cd-title">
+			<h1 class="mc-title">@(_classRoom?.Name ?? "Class")</h1>
+			@if (_classRoom != null)
+			{
+				<div class="mc-cd-meta">
+					@if (IsTeacher)
+					{
+						<span>@(_studentCount is { } n ? $"{n} {(n == 1 ? "student" : "students")}" : "You teach this class")</span>
+					}
+					else
+					{
+						<span>Teacher <b>@ClassFeed.ShortWallet(_classRoom.TeacherWallet)</b></span>
+					}
+					@if (!string.IsNullOrEmpty(ClassFeed.Period(_classRoom)))
+					{
+						<span>@ClassFeed.Period(_classRoom)</span>
+					}
+				</div>
+			}
+		</div>
+		@if (_classRoom != null)
+		{
+			<div class="mc-cd-actions">
+				<button type="button" class="mc-chip" title="Copy the class code" @onclick="CopyCode">
+					Class code <b>@_classRoom.JoinCode</b><MudIcon Icon="@Icons.Material.Outlined.ContentCopy" />
+				</button>
+				@if (IsTeacher)
+				{
+					<MudButton Size="Size.Small" Variant="Variant.Outlined" Class="mc-danger-btn" OnClick="ConfirmDeleteClass">Delete class</MudButton>
+				}
+				else
+				{
+					<MudButton Size="Size.Small" Variant="Variant.Outlined" Class="mc-danger-btn" OnClick="ConfirmLeaveClass">Leave class</MudButton>
+				}
+			</div>
+		}
+	</div>
 
-    <!-- Top Header Bar: Codul clasei | Numele clasei | Sterge clasa -->
-    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="w-100 py-3 mb-2">
-        
-        <!-- Left: Back Arrow + Codul clasei -->
-        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            <MudText Style="font-size: 2.2rem; font-weight: 500; color: #ffffff; letter-spacing: 0.5px;">
-                @(_classRoom?.JoinCode ?? "Codul clasei")
-            </MudText>
-        </MudStack>
+	<div class="mc-tabs" role="tablist" aria-label="Class sections">
+		@foreach (var tab in VisibleTabs)
+		{
+			<button type="button" role="tab" aria-selected="@(tab == _activeTab ? "true" : "false")"
+			        class="@(tab == _activeTab ? "on" : null)" @onclick="() => SelectTab(tab)">@tab</button>
+		}
+	</div>
 
-        <!-- Center: Numele clasei -->
-        <MudText Align="Align.Center" Style="font-size: 2.2rem; font-weight: 500; color: #ffffff;">
-            @(_classRoom?.Name ?? "Numele clasei")
-        </MudText>
-
-        <!-- Right: Delete Class (Teacher) / Leave Class (Student) -->
-        @if (Session.Role == UserRole.Teacher)
-        {
-            <MudButton Variant="Variant.Filled"
-                       Style="background-color: #e53935; color: #ffffff; font-size: 1.8rem; font-weight: 500; text-transform: none; padding: 8px 36px; border-radius: 0px; line-height: 1.2;"
-                       OnClick="ConfirmDeleteClass">
-                Delete Class
-            </MudButton>
-        }
-        else
-        {
-            <MudButton Variant="Variant.Filled"
-                       Style="background-color: #e53935; color: #ffffff; font-size: 1.8rem; font-weight: 500; text-transform: none; padding: 8px 36px; border-radius: 0px; line-height: 1.2;"
-                       OnClick="ConfirmLeaveClass">
-                Leave Class
-            </MudButton>
-        }
-    </MudStack>
-
-    <!-- Tabs Navigation Bar -->
-    <MudTabs Elevation="0" 
-             Class="full-width-tabs"
-             ApplyEffectsToContainer="true" 
-             Color="Color.Transparent" 
-             SliderColor="Color.Secondary"
-             MinimumTabWidth="0px"
-             @bind-ActivePanelIndex="_activeTab">
-
-        <!-- TAB 1: RESOURCES -->
-        <MudTabPanel Text="RESOURCES">
-            <ClassResourcesTab ClassRoom="_classRoom" />
-        </MudTabPanel>
-
-        <!-- TAB 2: TEME -->
-        <MudTabPanel Text="ASSIGNMENTS" Icon="@Icons.Material.Filled.Assignment">
-            <ClassAssignmentsTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-        <!-- TAB 3: TESTE -->
-        <MudTabPanel Text="TESTS" Icon="@Icons.Material.Filled.HelpOutline">
-            <ClassTestsTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-        <!-- TAB 4: CATALOG -->
-        <MudTabPanel Text="GRADEBOOK" Icon="@Icons.Material.Filled.People">
-            <ClassGradebookTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-        <!-- TAB 5: STATISTICI -->
-        <MudTabPanel Text="STATISTICS" Icon="@Icons.Material.Filled.BarChart">
-            <ClassStatisticsTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-        <!-- TAB 6: MESAJE -->
-        <MudTabPanel Text="MESSAGES" Icon="@Icons.Material.Filled.Message">
-            <ClassMessagesTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-        <!-- TAB 7: POZE / MEDIA -->
-        <MudTabPanel Text="MEDIA" Icon="@Icons.Material.Filled.PhotoLibrary">
-            <ClassMediaTab ClassRoom="_classRoom" ClassId="@Id" />
-        </MudTabPanel>
-
-    </MudTabs>
-
-</MudContainer>
+	<div role="tabpanel" aria-label="@_activeTab">
+		@if (!_loaded)
+		{
+			<div class="mc-empty"><MudProgressCircular Color="Color.Primary" Indeterminate="true" /></div>
+		}
+		else switch (_activeTab)
+		{
+			case "Assignments":
+				<ClassAssignmentsTab ClassRoom="_classRoom" ClassId="@Id" SelectId="@Item" />
+				break;
+			case "Tests":
+				<ClassTestsTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+			case "Gradebook":
+				<ClassGradebookTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+			case "Statistics":
+				<ClassStatisticsTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+			case "Messages":
+				<ClassMessagesTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+			case "Media":
+				<ClassMediaTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+			default:
+				<ClassResourcesTab ClassRoom="_classRoom" ClassId="@Id" />
+				break;
+		}
+	</div>
+</div>
 
 @code {
-    private const int TestsTabIndex = 2;
+	private static readonly string[] AllTabs = { "Resources", "Assignments", "Tests", "Gradebook", "Statistics", "Messages", "Media" };
 
-    [Parameter]
-    public string Id { get; set; } = string.Empty;
+	[Parameter]
+	public string Id { get; set; } = string.Empty;
 
-    [SupplyParameterFromQuery(Name = "tab")]
-    public string? Tab { get; set; }
+	[SupplyParameterFromQuery(Name = "tab")]
+	public string? Tab { get; set; }
 
-    private ClassRoomDto? _classRoom;
-    private int _activeTab;
+	// A homework to open in the Assignments tab (from "Turn in" on My classes).
+	[SupplyParameterFromQuery(Name = "item")]
+	public Guid? Item { get; set; }
 
-    protected override async Task OnInitializedAsync()
-    {
-        if (string.Equals(Tab, "tests", StringComparison.OrdinalIgnoreCase))
-        {
-            _activeTab = TestsTabIndex;
-        }
+	private ClassRoomDto? _classRoom;
+	private string _activeTab = "Resources";
+	private bool _loaded;
+	private int? _studentCount;
 
-        if (!Session.IsConnected)
-        {
-            await Session.RestoreSessionAsync();
-        }
+	private bool IsTeacher => Session.Role == UserRole.Teacher;
 
-        if (Guid.TryParse(Id, out var classId))
-        {
-            try
-            {
-                _classRoom = await Api.GetClassRoomByIdAsync(classId);
-            }
-            catch { }
+	// Class statistics name the students at risk, so only the teacher sees that tab.
+	private IEnumerable<string> VisibleTabs => AllTabs.Where(t => t != "Statistics" || IsTeacher);
 
-            if (_classRoom == null && !string.IsNullOrWhiteSpace(Session.WalletAddress))
-            {
-                var classes = await Api.GetClassRoomsByTeacherAsync(Session.WalletAddress);
-                _classRoom = classes?.FirstOrDefault(c => c.Id == classId);
-            }
-        }
-    }
+	protected override async Task OnInitializedAsync()
+	{
+		if (!Session.IsConnected)
+		{
+			await Session.RestoreSessionAsync();
+		}
+
+		if (Guid.TryParse(Id, out var classId))
+		{
+			try
+			{
+				_classRoom = await Api.GetClassRoomByIdAsync(classId);
+			}
+			catch { }
+
+			if (_classRoom == null && !string.IsNullOrWhiteSpace(Session.WalletAddress))
+			{
+				var classes = await Api.GetClassRoomsByTeacherAsync(Session.WalletAddress);
+				_classRoom = classes?.FirstOrDefault(c => c.Id == classId);
+			}
+		}
+
+		_loaded = true;
+
+		if (IsTeacher && _classRoom != null)
+		{
+			var stats = await Api.GetClassStatisticsAsync(_classRoom.Id);
+			_studentCount = stats?.TotalEnrolledStudents;
+		}
+	}
+
+	// Runs on every visit, also when only ?tab= changes on the same class.
+	protected override void OnParametersSet()
+	{
+		var wanted = VisibleTabs.FirstOrDefault(t => string.Equals(t, Tab, StringComparison.OrdinalIgnoreCase));
+		_activeTab = wanted ?? "Resources";
+	}
+
+	private void SelectTab(string tab)
+	{
+		_activeTab = tab;
+		Nav.NavigateTo($"/class/{Id}?tab={tab.ToLowerInvariant()}", replace: true);
+	}
+
+	private async Task CopyCode()
+	{
+		if (_classRoom == null) return;
+		try
+		{
+			await JS.InvokeVoidAsync("navigator.clipboard.writeText", _classRoom.JoinCode);
+			Snackbar.Add($"Class code {_classRoom.JoinCode} copied.", Severity.Success);
+		}
+		catch
+		{
+			Snackbar.Add("The class code could not be copied.", Severity.Warning);
+		}
+	}
 
     private async Task ConfirmDeleteClass()
     {
         if (_classRoom == null) return;
 
         bool? result = await DialogService.ShowMessageBoxAsync(
-            "Confirmare Ștergere",
-            $"Ești sigur că vrei să ștergi clasa \"{_classRoom.Name}\"? Toate datele asociate vor fi pierdute.",
-            yesText: "Șterge definitiv",
-            cancelText: "Anulează");
+            "Delete class",
+            $"Delete {_classRoom.Name}? Its homework, tests, grades, messages and photos are deleted too. This cannot be undone.",
+            yesText: $"Delete {_classRoom.Name}",
+            cancelText: "Cancel");
 
         if (result == true)
         {
@@ -198,17 +204,17 @@
                 var success = await Api.DeleteClassRoomAsync(_classRoom.Id);
                 if (success)
                 {
-                    Snackbar.Add("Clasa a fost ștearsă cu succes.", Severity.Success);
+                    Snackbar.Add($"{_classRoom.Name} was deleted.", Severity.Success);
                     Nav.NavigateTo("/my-classes");
                 }
                 else
                 {
-                    Snackbar.Add("Nu s-a putut șterge clasa.", Severity.Error);
+                    Snackbar.Add("The class could not be deleted. Try again.", Severity.Error);
                 }
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Eroare la ștergerea clasei: {ex.Message}", Severity.Error);
+                Snackbar.Add($"The class could not be deleted: {ex.Message}", Severity.Error);
             }
         }
     }
@@ -218,9 +224,9 @@
         if (_classRoom == null) return;
 
         bool? confirmed = await DialogService.ShowMessageBoxAsync(
-            "Leave Class",
-            $"Are you sure you want to leave '{_classRoom.Name}'?",
-            yesText: "Leave",
+            "Leave class",
+            $"Leave {_classRoom.Name}? You can join again with the class code.",
+            yesText: $"Leave {_classRoom.Name}",
             cancelText: "Cancel");
 
         if (confirmed == true)

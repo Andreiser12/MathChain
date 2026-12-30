@@ -6,336 +6,157 @@
 @using MathChain.Domain.Enums
 
 <style>
-    .student-grade-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        min-height: 56px;
-    }
-
-    .student-header-row {
-        cursor: pointer;
-        padding: 14px 20px;
-    }
-
-    .student-title {
-        font-size: 1.35rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .btn-kick-student {
-        background-color: #e53935 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        min-width: 44px !important;
-        height: 40px !important;
-        padding: 4px 10px !important;
-    }
-
-    .btn-kick-student:hover {
-        background-color: #c62828 !important;
-    }
-
-    .grade-content-panel {
-        background-color: #005ea6 !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        padding: 20px 24px;
-    }
-
-    .grade-label {
-        font-size: 1.3rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .grade-entry-row {
-        font-size: 1.15rem !important;
-        color: rgba(255, 255, 255, 0.95) !important;
-    }
-
-    .final-grade-box {
-        background-color: #003766 !important;
-        border-radius: 0px !important;
-        width: 130px;
-        height: 80px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff !important;
-        font-size: 2.2rem !important;
-        font-weight: 600 !important;
-    }
-
-    .btn-final-grade {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        font-size: 1.15rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        border-radius: 0px !important;
-        width: 130px !important;
-        padding: 8px 16px !important;
-    }
-
-    .btn-final-grade:hover {
-        background-color: #d48b13 !important;
-    }
-
-    .btn-finalize-all {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        font-size: 1.15rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        border-radius: 0px !important;
-        padding: 8px 24px !important;
-    }
-
-    .btn-finalize-all:hover:not(:disabled) {
-        background-color: #d48b13 !important;
-    }
-
-    .btn-reopen {
-        background-color: transparent !important;
-        color: #ffffff !important;
-        border: 1px solid #ffffff !important;
-        border-radius: 0px !important;
-        text-transform: none !important;
-        font-size: 1.05rem !important;
-        padding: 6px 18px !important;
-    }
+	.mc-gb-final { display: flex; align-items: center; gap: 24px; padding: 22px 24px; margin-bottom: 20px; }
+	.mc-gb-final b { font: 500 3rem/1 var(--mc-serif); color: var(--mc-chalk); }
+	.mc-gb-final p { margin: 0; color: var(--mc-muted); }
+	.mc-gb-final h3 { font: 500 1.3rem/1.2 var(--mc-serif); margin: 0 0 4px; color: var(--mc-chalk); }
+	.mc-gb-score { font: 500 1.25rem/1 var(--mc-serif); color: var(--mc-chalk); white-space: nowrap; }
+	.mc-gb-score small { font: 400 0.78rem var(--mc-sans); color: var(--mc-faint); }
+	.mc-gb .num { text-align: right; }
+	.mc-gb .act { text-align: right; white-space: nowrap; width: 1%; }
+	.mc-gb tr.detail td { background: var(--mc-ink); color: var(--mc-muted); font-size: 0.85rem; }
+	.mc-gb-expand { background: none; border: 0; color: var(--mc-chalk); font: 600 0.92rem var(--mc-sans); cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 6px; }
+	.mc-gb-expand .mud-icon-root { font-size: 1.1rem; color: var(--mc-faint); }
+	.mc-gb .mud-button-root, .mc-gb-expand { white-space: nowrap; }
+	.mc-gb-foot { color: var(--mc-faint); font-size: 0.8rem; margin: 12px 4px 0; }
+	@@media (max-width: 700px) { .mc-gb .hide-sm { display: none; } }
 </style>
 
 @if (Session.Role == UserRole.Teacher)
 {
-    <!-- HEADER ACTIONS (Teacher only) -->
-    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="my-6">
-        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-            <MudText Style="font-size: 1.4rem; font-weight: 500; color: #ffffff;">
-                Enrolled Students: @_students.Count
-            </MudText>
+	<div class="mc-toolbar">
+		<p>
+			@_students.Count @(_students.Count == 1 ? "student" : "students"),
+			@(_isFinalized ? "grades finalized." : $"final grade set for {_students.Count(s => s.Dto.FinalGrade.HasValue)} of {_students.Count}.")
+		</p>
+		<div style="display:flex;gap:10px;flex-wrap:wrap">
+			@if (Features.Certificates)
+			{
+				<MudButton Variant="Variant.Outlined" Class="mc-chain-btn" StartIcon="@Icons.Material.Outlined.WorkspacePremium"
+				           Disabled="@(!CanIssueCertificates || _certificateActionRunning)" OnClick="ConfirmIssueCertificates">
+					@(_certificateActionRunning ? "Issuing..." : "Issue certificates")
+				</MudButton>
+			}
+			@if (!_isFinalized)
+			{
+				<MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!CanFinalizeGrades)" OnClick="ConfirmFinalizeGrades">Finalize grades</MudButton>
+			}
+			else
+			{
+				<MudButton Variant="Variant.Outlined" OnClick="ReopenGrades">Reopen grades</MudButton>
+			}
+		</div>
+	</div>
 
-            @if (_isFinalized)
-            {
-                <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Style="border-radius: 0px; font-weight: 500;">
-                    ✓ Grades Finalized
-                </MudChip>
-            }
-            else
-            {
-                <MudText Style="color: rgba(255, 255, 255, 0.7); font-size: 1.1rem;">
-                    (Final grades calculated: @_students.Count(s => s.Dto.FinalGrade.HasValue)/@_students.Count)
-                </MudText>
-            }
-        </MudStack>
-
-        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            @if (!_isFinalized)
-            {
-                <MudButton Variant="Variant.Filled"
-                           Class="btn-finalize-all"
-                           Disabled="@(!CanFinalizeGrades)"
-                           OnClick="ConfirmFinalizeGrades">
-                    Finalize Grades
-                </MudButton>
-            }
-            else
-            {
-                <MudButton Variant="Variant.Outlined"
-                           Class="btn-reopen"
-                           OnClick="ReopenGrades">
-                    Reopen for Retakes / Improvements
-                </MudButton>
-            }
-
-            @if (Features.Certificates)
-            {
-                <MudButton Variant="Variant.Filled"
-                           Color="Color.Success"
-                           Style="border-radius: 0px; text-transform: none; font-weight: 600;"
-                           StartIcon="@Icons.Material.Filled.WorkspacePremium"
-                           Disabled="@(!CanIssueCertificates || _certificateActionRunning)"
-                           OnClick="ConfirmIssueCertificates">
-                    @(_certificateActionRunning ? "Working..." : "Issue certificates")
-                </MudButton>
-            }
-        </MudStack>
-    </MudStack>
-
-    <!-- STUDENT LIST (Teacher only) -->
-    @if (!_students.Any())
-    {
-        <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;" Class="mt-4">
-            No students enrolled in this class yet.
-        </MudText>
-    }
-    else
-    {
-        <MudStack Spacing="3" Class="w-100">
-            @foreach (var student in _students)
-            {
-                <MudPaper Elevation="0" Square="true" Class="student-grade-card w-100">
-
-                    <div class="student-header-row d-flex align-center justify-space-between"
-                         @onclick="() => student.IsExpanded = !student.IsExpanded">
-
-                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                            <MudIcon Icon="@(student.IsExpanded ? Icons.Material.Filled.ArrowDownward : Icons.Material.Filled.ArrowForward)"
-                                     Style="color: #ffffff;" />
-
-                            <MudText Class="student-title">
-                                @student.Dto.StudentName
-                            </MudText>
-                        </MudStack>
-
-                        <div @onclick:stopPropagation="true" class="d-flex align-center">
-                            @if (Features.Certificates && ActiveCertificate(student) is { } certificate)
-                            {
-                                <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Icon="@Icons.Material.Filled.WorkspacePremium"
-                                         Style="border-radius: 0px; font-weight: 500;">
-                                    Certificate #@certificate.TokenId
-                                </MudChip>
-                                <MudIconButton Icon="@Icons.Material.Filled.Block"
-                                               Style="color: #ffffff;"
-                                               Size="Size.Medium"
-                                               title="Revoke certificate"
-                                               Disabled="_certificateActionRunning"
-                                               OnClick="() => ConfirmRevokeCertificate(student, certificate)" />
-                            }
-                            <MudIconButton Icon="@Icons.Material.Filled.PersonRemove"
-                                           Class="btn-kick-student"
-                                           Size="Size.Medium"
-                                           OnClick="() => ConfirmRemoveStudent(student)" />
-                        </div>
-                    </div>
-
-                    <MudCollapse Expanded="student.IsExpanded">
-                        <div class="grade-content-panel">
-                            <MudGrid Spacing="4" Justify="Justify.SpaceBetween" Class="align-center">
-
-                                <!-- Left: Grades list -->
-                                <MudItem xs="12" sm="8">
-                                    <MudText Class="grade-label mb-2">
-                                        Grades:
-                                    </MudText>
-
-                                    @if (!student.Dto.Grades.Any())
-                                    {
-                                        <MudText Style="color: rgba(255, 255, 255, 0.6); font-style: italic; font-size: 1.05rem;">
-                                            No grades recorded yet.
-                                        </MudText>
-                                    }
-                                    else
-                                    {
-                                        <MudStack Spacing="2" Class="mt-1">
-                                            @foreach (var g in student.Dto.Grades)
-                                            {
-                                                <MudText Class="grade-entry-row">
-                                                    @($"{g.GradedAt:dd.MM.yyyy}: {g.Score}")
-                                                </MudText>
-                                            }
-                                        </MudStack>
-                                    }
-                                </MudItem>
-
-                                <!-- Right: Final Grade Box -->
-                                <MudItem xs="12" sm="4" Class="d-flex flex-column align-end justify-center">
-                                    <MudStack Spacing="2" AlignItems="AlignItems.Center">
-                                        
-                                        <div class="final-grade-box">
-                                            @if (student.Dto.FinalGrade.HasValue)
-                                            {
-                                                <span>@student.Dto.FinalGrade.Value</span>
-                                            }
-                                        </div>
-
-                                        <MudButton Variant="Variant.Filled"
-                                                   Class="btn-final-grade"
-                                                   Disabled="_isFinalized"
-                                                   OnClick="() => CalculateFinalGrade(student)">
-                                            Final Grade
-                                        </MudButton>
-
-                                    </MudStack>
-                                </MudItem>
-
-                            </MudGrid>
-                        </div>
-                    </MudCollapse>
-                </MudPaper>
-            }
-        </MudStack>
-    }
+	@if (!_students.Any())
+	{
+		<div class="mc-panel mc-empty"><p class="mc-muted">No students yet. Share the class code so your students can join.</p></div>
+	}
+	else
+	{
+		<section class="mc-panel mc-tbl-wrap">
+			<table class="mc-tbl mc-gb" aria-label="Gradebook">
+				<thead>
+					<tr><th>Student</th><th class="num hide-sm">Grades</th><th class="num">Average</th><th class="num">Final grade</th>
+						@if (Features.Certificates) { <th class="hide-sm">Certificate</th> }
+						<th class="act" aria-label="Actions"></th></tr>
+				</thead>
+				<tbody>
+					@foreach (var student in _students)
+					{
+						var grades = student.Dto.Grades;
+						<tr>
+							<td>
+								<button type="button" class="mc-gb-expand" aria-expanded="@(student.IsExpanded ? "true" : "false")" @onclick="() => student.IsExpanded = !student.IsExpanded">
+									<MudIcon Icon="@(student.IsExpanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)" />@student.Dto.StudentName
+								</button>
+							</td>
+							<td class="num hide-sm mc-num">@grades.Count</td>
+							<td class="num mc-num">@(grades.Any() ? grades.Average(g => g.Score).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) : "–")</td>
+							<td class="num">
+								@if (student.Dto.FinalGrade.HasValue)
+								{
+									<span class="mc-gb-score mc-num">@student.Dto.FinalGrade.Value</span>
+								}
+								else if (!_isFinalized)
+								{
+									<MudButton Size="Size.Small" Variant="Variant.Outlined" Disabled="@(!grades.Any())" OnClick="() => CalculateFinalGrade(student)">Set from average</MudButton>
+								}
+							</td>
+							@if (Features.Certificates)
+							{
+								<td class="hide-sm">
+									@if (ActiveCertificate(student) is { } certificate)
+									{
+										<span class="mc-pill done">#@certificate.TokenId</span>
+										<MudIconButton Icon="@Icons.Material.Outlined.Block" Size="Size.Small" aria-label="@($"Revoke certificate #{certificate.TokenId}")"
+										               Disabled="_certificateActionRunning" OnClick="() => ConfirmRevokeCertificate(student, certificate)" />
+									}
+									else
+									{
+										<span class="mc-faint">None</span>
+									}
+								</td>
+							}
+							<td class="act">
+								@if (student.Dto.FinalGrade.HasValue && !_isFinalized)
+								{
+									<MudIconButton Icon="@Icons.Material.Outlined.Refresh" Size="Size.Small" aria-label="@($"Set the final grade of {student.Dto.StudentName} again from the average")" OnClick="() => CalculateFinalGrade(student)" />
+								}
+								<MudIconButton Icon="@Icons.Material.Outlined.PersonRemove" Size="Size.Small" aria-label="@($"Remove {student.Dto.StudentName} from the class")" OnClick="() => ConfirmRemoveStudent(student)" />
+							</td>
+						</tr>
+						@if (student.IsExpanded)
+						{
+							<tr class="detail">
+								<td colspan="@(Features.Certificates ? 6 : 5)">
+									@(grades.Any() ? string.Join(",   ", grades.OrderBy(g => g.GradedAt).Select(g => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{ClassFeed.Day(g.GradedAt)}: {g.Score:0.##}"))) : "No grades yet.")
+								</td>
+							</tr>
+						}
+					}
+				</tbody>
+			</table>
+		</section>
+		<p class="mc-gb-foot">The final grade is the rounded average of a student's grades. Certificates go to students with a final grade and cannot be edited afterwards, only revoked.</p>
+	}
 }
 else
 {
-    <!-- STUDENT PERSPECTIVE: MY GRADES -->
-    <div class="pt-6"></div>
-
-    @if (MyStudent == null)
-    {
-        <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;" Class="mt-4">
-            No grade records found for your account in this class yet.
-        </MudText>
-    }
-    else
-    {
-        <MudPaper Elevation="0" Square="true" Class="student-grade-card w-100">
-            <div class="grade-content-panel" style="border-top: none;">
-                <MudGrid Spacing="4" Justify="Justify.SpaceBetween" Class="align-center">
-
-                    <!-- Left: Grades list -->
-                    <MudItem xs="12" sm="8">
-                        <MudText Class="grade-label mb-3" Style="font-size: 1.4rem !important;">
-                            Grades:
-                        </MudText>
-
-                        @if (!MyStudent.Dto.Grades.Any())
-                        {
-                            <MudText Style="color: rgba(255, 255, 255, 0.6); font-style: italic; font-size: 1.1rem;">
-                                No grades recorded yet.
-                            </MudText>
-                        }
-                        else
-                        {
-                            <MudStack Spacing="2" Class="mt-2">
-                                @foreach (var g in MyStudent.Dto.Grades)
-                                {
-                                    <MudText Class="grade-entry-row">
-                                        @($"{g.GradedAt:dd.MM.yyyy}: {g.Score} / 100")
-                                    </MudText>
-                                }
-                            </MudStack>
-                        }
-                    </MudItem>
-
-                    <!-- Right: Final Grade Box -->
-                    <MudItem xs="12" sm="4" Class="d-flex flex-column align-end justify-center">
-                        <MudStack Spacing="2" AlignItems="AlignItems.Center">
-                            
-                            <div class="final-grade-box">
-                                @if (MyStudent.Dto.FinalGrade.HasValue)
-                                {
-                                    <span>@MyStudent.Dto.FinalGrade.Value</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size: 1.8rem; color: rgba(255,255,255,0.4);">-</span>
-                                }
-                            </div>
-
-                            <MudText Style="color: #ffffff; font-size: 1.15rem; font-weight: 500;">
-                                Final Grade
-                            </MudText>
-
-                        </MudStack>
-                    </MudItem>
-
-                </MudGrid>
-            </div>
-        </MudPaper>
-    }
+	@if (MyStudent == null)
+	{
+		<div class="mc-panel mc-empty"><p class="mc-muted">No grades yet. Grades for your homework and tests appear here.</p></div>
+	}
+	else
+	{
+		<section class="mc-panel mc-gb-final">
+			<b class="mc-num">@(MyStudent.Dto.FinalGrade?.ToString() ?? "–")</b>
+			<div>
+				<h3>Final grade</h3>
+				<p>@(MyStudent.Dto.FinalGrade.HasValue ? "Set by your teacher from the average of your grades." : "Your teacher sets it at the end of the class, from the average of your grades.")</p>
+			</div>
+		</section>
+		<section class="mc-panel">
+			<div class="mc-panel-h"><h3>Grades</h3><span>@MyStudent.Dto.Grades.Count</span></div>
+			@if (!MyStudent.Dto.Grades.Any())
+			{
+				<p class="mc-note" style="padding:4px 20px 18px">No grades yet.</p>
+			}
+			else
+			{
+				<div class="mc-list">
+					@foreach (var g in MyStudent.Dto.Grades.OrderByDescending(g => g.GradedAt))
+					{
+						<div class="mc-row">
+							<div class="mc-kind"><MudIcon Icon="@Icons.Material.Outlined.Grade" /></div>
+							<div class="grow"><div class="t">Graded @ClassFeed.Day(g.GradedAt)</div></div>
+							<div class="mc-gb-score mc-num">@g.Score.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) <small>/ 100</small></div>
+						</div>
+					}
+				</div>
+			}
+		</section>
+	}
 }
 
 @code {
@@ -390,7 +211,7 @@ else
         bool? confirmed = await DialogService.ShowMessageBoxAsync(
             "Issue certificates",
             $"Issue blockchain certificates for {eligible} student(s) with a final grade? A certificate cannot be edited afterwards, only revoked.",
-            yesText: "Issue",
+            yesText: "Issue certificates",
             cancelText: "Cancel");
 
         if (confirmed != true) return;
@@ -420,7 +241,7 @@ else
         bool? confirmed = await DialogService.ShowMessageBoxAsync(
             "Revoke certificate",
             $"Revoke certificate #{certificate.TokenId} of {student.Dto.StudentName}? It will be marked as revoked on the blockchain. You can issue a corrected one afterwards.",
-            yesText: "Revoke",
+            yesText: $"Revoke #{certificate.TokenId}",
             cancelText: "Cancel");
 
         if (confirmed != true) return;
@@ -450,8 +271,14 @@ else
 
     private bool CanFinalizeGrades => _students.Any() && _students.All(s => s.Dto.FinalGrade.HasValue);
 
+    private Guid? _loadedFor;
+
     protected override async Task OnParametersSetAsync()
     {
+        // Load once per class, not on every re-render of the class page.
+        var id = ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var parsed) ? parsed : (Guid?)null);
+        if (id == null || id == _loadedFor) return;
+        _loadedFor = id;
         await LoadGradebook();
     }
 
@@ -479,7 +306,7 @@ else
     {
         if (!student.Dto.Grades.Any())
         {
-            Snackbar.Add($"Cannot calculate final grade for {student.Dto.StudentName}: No grades recorded.", Severity.Warning);
+            Snackbar.Add($"{student.Dto.StudentName} has no grades yet, so there is no average to use.", Severity.Warning);
             return;
         }
 
@@ -492,12 +319,12 @@ else
         if (success)
         {
             student.Dto.FinalGrade = finalRounded;
-            Snackbar.Add($"Final grade {finalRounded} saved for {student.Dto.StudentName}!", Severity.Success);
+            Snackbar.Add($"Final grade {finalRounded} set for {student.Dto.StudentName}.", Severity.Success);
             StateHasChanged();
         }
         else
         {
-            Snackbar.Add("Failed to save final grade.", Severity.Error);
+            Snackbar.Add("The final grade could not be saved. Try again.", Severity.Error);
         }
     }
 
@@ -506,9 +333,9 @@ else
         if (ClassRoom == null) return;
 
         bool? confirmed = await DialogService.ShowMessageBoxAsync(
-            "Remove Student",
-            $"Are you sure you want to remove {student.Dto.StudentName} from this class?",
-            yesText: "Remove",
+            "Remove student",
+            $"Remove {student.Dto.StudentName} from the class? They can join again with the class code.",
+            yesText: $"Remove {student.Dto.StudentName}",
             cancelText: "Cancel");
 
         if (confirmed == true)
@@ -517,12 +344,12 @@ else
             if (success)
             {
                 _students.Remove(student);
-                Snackbar.Add($"{student.Dto.StudentName} has been removed from the class.", Severity.Info);
+                Snackbar.Add($"{student.Dto.StudentName} was removed from the class.", Severity.Info);
                 StateHasChanged();
             }
             else
             {
-                Snackbar.Add("Failed to remove student.", Severity.Error);
+                Snackbar.Add("The student could not be removed. Try again.", Severity.Error);
             }
         }
     }
@@ -530,15 +357,15 @@ else
     private async Task ConfirmFinalizeGrades()
     {
         bool? confirmed = await DialogService.ShowMessageBoxAsync(
-            "Finalize Grades",
-            "Are you sure you want to finalize all grades for this class? The gradebook will be locked.",
-            yesText: "Finalize",
+            "Finalize grades",
+            "Finalize the grades of this class? Final grades can no longer be changed until you reopen them.",
+            yesText: "Finalize grades",
             cancelText: "Cancel");
 
         if (confirmed == true)
         {
             _isFinalized = true;
-            Snackbar.Add("All grades have been successfully finalized!", Severity.Success);
+            Snackbar.Add("Grades finalized.", Severity.Success);
             StateHasChanged();
         }
     }
@@ -546,7 +373,7 @@ else
     private void ReopenGrades()
     {
         _isFinalized = false;
-        Snackbar.Add("Gradebook unlocked for retakes and improvements.", Severity.Info);
+        Snackbar.Add("Grades reopened. You can change final grades again.", Severity.Info);
         StateHasChanged();
     }
 }

@@ -2,137 +2,53 @@
 @inject AppSession Session
 @inject ISnackbar Snackbar
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 
-<style>
-    ::deep .mud-dialog {
-        background-color: #005ea6 !important;
-        border-radius: 0px !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
-        max-width: 500px !important;
-    }
-    /* Asigură fundal alb, margini drepte și text negru pentru input-uri și calendar */
-    .white-field {
-        background-color: #ffffff !important;
-        border-radius: 0px !important;
-    }
-    .white-field .mud-input {
-        background-color: #ffffff !important;
-        border-radius: 0px !important;
-    }
-    .white-field .mud-input-slot {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        padding: 10px 14px !important;
-        font-size: 1.1rem !important;
-    }
-    .white-field .mud-input-adornment {
-        background-color: #ffffff !important;
-        color: #005ea6 !important;
-        padding-right: 8px !important;
-    }
-    .white-field .mud-input-outlined-border {
-        border: none !important;
-    }
-    .mud-popover {
-        z-index: 9999 !important;
-        border-radius: 0px !important;
-    }
-    .mud-popover .mud-picker {
-        border-radius: 0px !important;
-    }
-</style>
-
-<MudDialog>
+<MudDialog Class="mc-dlg">
     <DialogContent>
-        <MudPaper Elevation="0" Square="true" Style="background-color: #005ea6; color: #ffffff;" Class="pa-6">
-            
-            @if (string.IsNullOrEmpty(_createdJoinCode))
-            {
-                <!-- Titlu -->
-                <MudText Typo="Typo.h5" Align="Align.Center" Style="font-weight: 500; color: #ffffff;" Class="mb-6">
-                    Create new class
-                </MudText>
-                <!-- Alertă pentru erori de validare -->
-                @if (!string.IsNullOrEmpty(_errorMessage))
-                {
-                    <MudAlert Severity="Severity.Warning" Dense="true" Square="true" Class="mb-4">
-                        @_errorMessage
-                    </MudAlert>
-                }
-                <MudStack Spacing="4">
-                    <!-- Rând Name -->
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                        <MudText Typo="Typo.h6" Style="width: 80px; color: #ffffff; font-weight: 400;">
-                            Name:
-                        </MudText>
-                        <MudTextField @bind-Value="_className"
-                                      Variant="Variant.Outlined"
-                                      Margin="Margin.Dense"
-                                      Class="white-field flex-grow-1"
-                                      Placeholder="Ex: Clasa a XII-a A" />
-                    </MudStack>
-                    <!-- Rând From (MudDatePicker cu format dd-mm-yyyy) -->
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                        <MudText Typo="Typo.h6" Style="width: 80px; color: #ffffff; font-weight: 400;">
-                            From:
-                        </MudText>
-                        <MudDatePicker @bind-Date="_fromDate"
-                                       DateFormat="dd-MM-yyyy"
-                                       Placeholder="dd-mm-yyyy"
-                                       Editable="true"
-                                       AutoClose="true"
-                                       Variant="Variant.Outlined"
-                                       Margin="Margin.Dense"
-                                       Class="white-field flex-grow-1" />
-                    </MudStack>
-                    <!-- Rând To (MudDatePicker cu format dd-mm-yyyy) -->
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                        <MudText Typo="Typo.h6" Style="width: 80px; color: #ffffff; font-weight: 400;">
-                            To:
-                        </MudText>
-                        <MudDatePicker @bind-Date="_toDate"
-                                       DateFormat="dd-MM-yyyy"
-                                       Placeholder="dd-mm-yyyy"
-                                       Editable="true"
-                                       AutoClose="true"
-                                       Variant="Variant.Outlined"
-                                       Margin="Margin.Dense"
-                                       Class="white-field flex-grow-1" />
-                    </MudStack>
-                    <!-- Buton Create -->
-                    <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4">
-                        <MudButton Variant="Variant.Filled"
-                                   Style="background-color: #f5a623; color: #ffffff; font-size: 1.25rem; font-weight: 500; text-transform: none; padding: 8px 36px; border-radius: 0px;"
-                                   OnClick="CreateClass">
-                            Create
-                        </MudButton>
-                    </MudStack>
-                </MudStack>
-            }
-            else
-            {
-                <!-- Ecran de confirmare cu Codul Clasei -->
-                <MudText Typo="Typo.h5" Align="Align.Center" Style="font-weight: 500; color: #ffffff;" Class="mb-3">
-                    Class created!
-                </MudText>
-                
-                <MudText Typo="Typo.body1" Align="Align.Center" Style="color: rgba(255,255,255,0.8);" Class="mb-3">
-                    Share this code with students:
-                </MudText>
-                <MudPaper Elevation="0" Square="true" Style="background-color: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.4);" Class="pa-4 my-4">
-                    <MudText Typo="Typo.h3" Align="Align.Center" Style="font-weight: 700; color: #ffffff; letter-spacing: 2px;">
-                        @_createdJoinCode
-                    </MudText>
-                </MudPaper>
-                <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4">
-                    <MudButton Variant="Variant.Filled"
-                               Style="background-color: #f5a623; color: #ffffff; font-size: 1.15rem; font-weight: 500; text-transform: none; padding: 8px 32px; border-radius: 0px;"
-                               OnClick="CloseWithResult">
-                        Done
-                    </MudButton>
-                </MudStack>
-            }
-        </MudPaper>
+        @if (string.IsNullOrEmpty(_createdJoinCode))
+        {
+            <h2>Create class</h2>
+            <p class="mc-dlg-sub">Students join with a code you get after you create it.</p>
+            <form @onsubmit="CreateClass" @onsubmit:preventDefault="true">
+                <div class="mc-f">
+                    <label class="mc-l" for="cc-name">Name</label>
+                    <input id="cc-name" class="mc-input" maxlength="100" @bind="_className" @bind:event="oninput" placeholder="For example, Calculus, grade 12" />
+                </div>
+                <div class="mc-two">
+                    <div class="mc-f">
+                        <label class="mc-l" for="cc-from">Starts</label>
+                        <input id="cc-from" class="mc-input" type="date" @bind="_fromDate" />
+                    </div>
+                    <div class="mc-f">
+                        <label class="mc-l" for="cc-to">Ends</label>
+                        <input id="cc-to" class="mc-input" type="date" @bind="_toDate" />
+                    </div>
+                </div>
+                <p class="mc-hint" style="margin-top:-6px">The dates set the weeks in Resources.</p>
+                <div class="mc-acts">
+                    @if (!string.IsNullOrEmpty(_errorMessage))
+                    {
+                        <div class="nt-error" role="alert">@_errorMessage</div>
+                    }
+                    <MudButton Variant="Variant.Text" OnClick="() => Dialog.Cancel()" Disabled="@_creating">Cancel</MudButton>
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Disabled="@_creating">@(_creating ? "Creating..." : "Create class")</MudButton>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div style="text-align:center">
+                <h2>@(_createdClassRoom?.Name ?? _className) is ready</h2>
+                <p class="mc-dlg-sub">Give this code to your students. They type it on their My classes page.</p>
+                <div class="mc-notebook cc-code" aria-label="@($"Class code {_createdJoinCode}")">@_createdJoinCode</div>
+            </div>
+            <div class="mc-acts" style="justify-content:center">
+                <MudButton Variant="Variant.Text" OnClick="CloseWithResult">Done</MudButton>
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.ContentCopy" OnClick="CopyCode">Copy code</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenClass">Open class</MudButton>
+            </div>
+        }
     </DialogContent>
 </MudDialog>
 
@@ -146,6 +62,7 @@
     private string _errorMessage = string.Empty;
 
     private string _createdJoinCode = string.Empty;
+    private bool _creating;
     private ClassRoomDto? _createdClassRoom;
 
     private async Task CreateClass()
@@ -155,25 +72,30 @@
         
         if(string.IsNullOrEmpty(_className))
         {
-            _errorMessage = "Please enter a class name.";
+            _errorMessage = "Enter a name for the class.";
             return;
         }
 
         if(_toDate==null || _fromDate==null)
         {
-            _errorMessage = "Please select both 'From' and 'To' dates.";
+            _errorMessage = "Choose when the class starts and ends.";
             return;
         }
 
         if(_toDate < _fromDate)
         {
-            _errorMessage = "The 'To' date cannot be earlier than the 'From' date.";
+            _errorMessage = "The end date is before the start date. Move one of them.";
             return;
         }
 
+        _creating = true;
         try
         {
-            _createdClassRoom = await Api.CreateClassRoomAsync(_className, Session.WalletAddress);
+            _createdClassRoom = await Api.CreateClassRoomAsync(_className.Trim(), Session.WalletAddress);
+            if (_createdClassRoom == null)
+            {
+                _errorMessage = "The class could not be created. Try again.";
+            }
             
             if (_createdClassRoom != null)
             {
@@ -194,7 +116,33 @@
         }
         catch(Exception ex)
         {
-            _errorMessage = $"An error occurred while creating the class: {ex.Message}";
+            _errorMessage = $"The class could not be created: {ex.Message}";
+        }
+        finally
+        {
+            _creating = false;
+        }
+    }
+
+    private async Task CopyCode()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _createdJoinCode);
+            Snackbar.Add($"Class code {_createdJoinCode} copied.", Severity.Success);
+        }
+        catch
+        {
+            Snackbar.Add("The code could not be copied. Select it and copy it by hand.", Severity.Warning);
+        }
+    }
+
+    private void OpenClass()
+    {
+        Dialog.Close(DialogResult.Ok(_createdClassRoom));
+        if (_createdClassRoom != null)
+        {
+            Nav.NavigateTo($"/class/{_createdClassRoom.Id}");
         }
     }
 

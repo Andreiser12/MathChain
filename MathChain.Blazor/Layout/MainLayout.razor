@@ -87,8 +87,14 @@
 		get
 		{
 			var path = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Trim('/');
-			var first = path.Split('/')[0];
-			return !OwnNavigation.Contains(first);
+			var parts = path.Split('/');
+			// The class page has breadcrumbs; the test pages under it still use Back.
+			if (parts.Length == 2 && parts[0].Equals("class", StringComparison.OrdinalIgnoreCase))
+			{
+				return false;
+			}
+
+			return !OwnNavigation.Contains(parts[0]);
 		}
 	}
 

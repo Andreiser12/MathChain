@@ -81,14 +81,14 @@
 	.mc-fp-paper {
 		--mc-stage-text: var(--mc-muted);
 		--mc-stage-rule: var(--mc-rule);
-	}
-
-	.mc-fp-stage.mc-fp-paper .mc-seg button.on {
-		background: var(--mc-surface-hover);
+		--mc-stage-btn: rgba(255, 255, 255, 0.06);
+		--mc-stage-hover: var(--mc-muted);
+		--mc-stage-on: var(--mc-surface-hover);
+		--mc-stage-on-text: var(--mc-chalk);
 	}
 
 	.mc-fp-stage .mc-seg {
-		background: rgba(255, 255, 255, 0.06);
+		background: var(--mc-stage-btn);
 		border-color: var(--mc-stage-rule);
 	}
 
@@ -97,8 +97,8 @@
 	}
 
 	.mc-fp-stage .mc-seg button.on {
-		background: #6A655F;
-		color: #fff;
+		background: var(--mc-stage-on);
+		color: var(--mc-stage-on-text);
 	}
 
 	.mc-fp-tools {
@@ -115,13 +115,13 @@
 		border-radius: 8px;
 		display: grid;
 		place-items: center;
-		background: rgba(255, 255, 255, 0.06);
+		background: var(--mc-stage-btn);
 		border: 1px solid var(--mc-stage-rule);
-		color: #E6E8EC;
+		color: var(--mc-stage-text);
 	}
 
 	.mc-fp-tool:hover {
-		border-color: #948E86;
+		border-color: var(--mc-stage-hover);
 	}
 
 	.mc-fp-tool.on {

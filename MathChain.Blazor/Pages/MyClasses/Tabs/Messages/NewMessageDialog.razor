@@ -1,79 +1,21 @@
 @inject ISnackbar Snackbar
 
-<style>
-    ::deep .mud-dialog {
-        background-color: #005ea6 !important;
-        border-radius: 0px !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
-        max-width: 620px !important;
-    }
-
-    .white-field .mud-input-slot {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        padding: 8px 12px !important;
-        font-size: 1.05rem !important;
-    }
-
-    .white-field .mud-input-outlined-border {
-        border: none !important;
-    }
-
-    .btn-send-msg {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 8px 36px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-send-msg:hover {
-        background-color: #d48b13 !important;
-    }
-</style>
-
-<MudDialog>
+<MudDialog Class="mc-dlg">
     <DialogContent>
-        <MudPaper Elevation="0" Square="true" Style="background-color: #005ea6; color: #ffffff;" Class="pa-6">
-            <MudStack Spacing="4">
-
-                <!-- Title Field -->
-                <div>
-                    <MudText Typo="Typo.h6" Style="color: white; font-weight: 400;" Class="mb-1">
-                        title:
-                    </MudText>
-                    <MudTextField @bind-Value="_title"
-                                  Variant="Variant.Outlined"
-                                  Margin="Margin.Dense"
-                                  Class="white-field"
-                                  Placeholder="Announcement title..." />
-                </div>
-
-                <!-- Message Field -->
-                <div>
-                    <MudText Typo="Typo.h6" Style="color: white; font-weight: 400;" Class="mb-1">
-                        message:
-                    </MudText>
-                    <MudTextField @bind-Value="_message"
-                                  Variant="Variant.Outlined"
-                                  Lines="5"
-                                  Class="white-field"
-                                  Placeholder="Write your announcement here..." />
-                </div>
-
-                <!-- Bottom Row: Send Button -->
-                <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Class="mt-2">
-                    <MudButton Variant="Variant.Filled"
-                               Class="btn-send-msg"
-                               OnClick="Submit">
-                        send
-                    </MudButton>
-                </MudStack>
-
-            </MudStack>
-        </MudPaper>
+        <h2>New announcement</h2>
+        <p class="mc-dlg-sub">Everyone in the class sees it and can reply.</p>
+        <div class="mc-f">
+            <label class="mc-l" for="mc-ann-title">Title</label>
+            <MudTextField @bind-Value="_title" Variant="Variant.Outlined" Margin="Margin.Dense" InputId="mc-ann-title" Immediate="true" />
+        </div>
+        <div class="mc-f">
+            <label class="mc-l" for="mc-ann-body">Message</label>
+            <MudTextField @bind-Value="_message" Variant="Variant.Outlined" Lines="6" InputId="mc-ann-body" Immediate="true" />
+        </div>
+        <div class="mc-acts">
+            <MudButton Variant="Variant.Text" OnClick="() => Dialog.Cancel()">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">Post announcement</MudButton>
+        </div>
     </DialogContent>
 </MudDialog>
 
@@ -94,13 +36,13 @@
     {
         if (string.IsNullOrWhiteSpace(_title))
         {
-            Snackbar.Add("Please enter a title for the announcement.", Severity.Warning);
+            Snackbar.Add("Add a title for the announcement.", Severity.Warning);
             return;
         }
 
         if (string.IsNullOrWhiteSpace(_message))
         {
-            Snackbar.Add("Please enter the message content.", Severity.Warning);
+            Snackbar.Add("Write the message before posting.", Severity.Warning);
             return;
         }
 

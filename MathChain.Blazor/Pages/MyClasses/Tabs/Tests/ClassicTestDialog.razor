@@ -1,141 +1,46 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 
-<TestDialogStyles />
-
-<style>
-    .classic-body {
-        padding: 48px 32px 24px 43px;
-    }
-
-    .classic-file-row {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-    }
-
-    .classic-choose {
-        flex-shrink: 0;
-        width: 305px;
-        height: 90px;
-        background-color: #ffbd59;
-        color: #ffffff;
-        border: none;
-        font: inherit;
-        font-size: clamp(1.6rem, 3vw, 3rem);
-        font-weight: 400;
-        cursor: pointer;
-    }
-
-    .classic-file-name {
-        font-size: 1.3rem;
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-    }
-
-    .classic-preview {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 271px;
-        margin-top: 72px;
-        overflow: hidden;
-    }
-
-    .classic-preview img {
-        display: block;
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-    }
-
-    .classic-preview iframe {
-        width: 100%;
-        height: 100%;
-        border: none;
-        background-color: #ffffff;
-    }
-
-    .classic-preview-name {
-        padding: 0 24px;
-        font-size: 1.4rem;
-        text-align: center;
-        overflow-wrap: anywhere;
-    }
-
-    .classic-actions {
-        margin-top: 39px;
-    }
-
-    @@media (max-width: 760px) {
-        .classic-body {
-            padding: 24px 20px 20px;
-        }
-
-        .classic-file-row {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-        }
-
-        .classic-choose {
-            width: 100%;
-            height: 64px;
-        }
-
-        .classic-preview {
-            margin-top: 24px;
-        }
-    }
-</style>
-
-<MudDialog Class="test-dialog" Gutters="false">
+<MudDialog Class="mc-dlg nt-dlg">
     <DialogContent>
-        <button type="button" class="test-dialog-back" aria-label="Back" @onclick="GoBack">
-            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" />
-        </button>
-        <div class="test-dialog-title">Classic</div>
-
-        <div class="classic-body">
-            <div class="classic-file-row">
-                <MudFileUpload T="IBrowserFile" FilesChanged="OnFileChosen" Accept="@AcceptedFiles">
-                    <SelectedTemplate></SelectedTemplate>
-                    <CustomContent>
-                        <button type="button" class="classic-choose" @onclick="context.OpenFilePickerAsync">Choose file</button>
-                    </CustomContent>
-                </MudFileUpload>
-
-                @if (State.HasFile)
+        <TestDialogHeader Title="New test, classic" Step="2" Subtitle="Upload the subject. Students download it and send back photos or scans of their work." />
+        <MudFileUpload T="IBrowserFile" FilesChanged="OnFileChosen" Accept="@AcceptedFiles">
+            <SelectedTemplate></SelectedTemplate>
+            <CustomContent>
+                @if (!State.HasFile)
                 {
-                    <div class="classic-file-name">@State.FileName (@FormatSize(State.Content!.LongLength))</div>
+                    <button type="button" class="mc-drop" style="padding:30px 22px" @onclick="context.OpenFilePickerAsync"><b>Choose the subject file</b>PDF, Word or an image, at most 10 MB</button>
+                }
+                else
+                {
+                    <div class="mc-fileitem">
+                        <span class="th"><MudIcon Icon="@Icons.Material.Outlined.Description" Size="Size.Small" /></span>
+                        <span class="g">@State.FileName<small>@FormatSize(State.Content!.LongLength)</small></span>
+                        <button type="button" class="mc-link" @onclick="context.OpenFilePickerAsync">Choose another</button>
+                    </div>
+                }
+            </CustomContent>
+        </MudFileUpload>
+        @if (State.HasFile && _previewUrl is not null)
+        {
+            <div class="nt-preview" aria-live="polite">
+                @if (State.ContentType == PdfContentType)
+                {
+                    <iframe src="@_previewUrl" title="@($"Preview of {State.FileName}")"></iframe>
+                }
+                else
+                {
+                    <img src="@_previewUrl" alt="@($"Preview of {State.FileName}")" />
                 }
             </div>
-
-            <div class="classic-preview test-dialog-panel" aria-live="polite">
-                @if (State.HasFile && _previewUrl is not null)
-                {
-                    if (State.ContentType == PdfContentType)
-                    {
-                        <iframe src="@_previewUrl" title="@($"Preview of {State.FileName}")"></iframe>
-                    }
-                    else
-                    {
-                        <img src="@_previewUrl" alt="@($"Preview of {State.FileName}")" />
-                    }
-                }
-                else if (State.HasFile)
-                {
-                    <div class="classic-preview-name">@State.FileName</div>
-                }
-            </div>
-
-            <div class="test-dialog-actions classic-actions">
-                @if (_error is not null)
-                {
-                    <div class="test-dialog-error" role="alert">@_error</div>
-                }
-                <button type="button" class="test-dialog-confirm" disabled="@(!State.HasFile)" @onclick="Confirm">Confirm</button>
-            </div>
+        }
+        <div class="mc-acts">
+            @if (_error is not null)
+            {
+                <div class="nt-error" role="alert">@_error</div>
+            }
+            <MudButton Variant="Variant.Outlined" OnClick="GoBack">Back</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!State.HasFile)" OnClick="Confirm">Continue</MudButton>
         </div>
     </DialogContent>
 </MudDialog>

@@ -6,560 +6,200 @@
 @inject ApiService ApiService
 
 <style>
-    .btn-add-hw {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 10px 24px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-add-hw:hover {
-        background-color: #004e8a !important;
-    }
-
-    .hw-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        min-height: 56px;
-    }
-
-    .hw-title-link {
-        font-size: 1.3rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-        cursor: pointer;
-    }
-
-    .hw-title-link:hover {
-        text-decoration: underline;
-    }
-
-    .hw-date-text {
-        font-size: 1.15rem !important;
-        color: rgba(255, 255, 255, 0.9) !important;
-    }
-
-    .btn-delete-hw {
-        color: #e53935 !important;
-    }
-
-    .back-btn {
-        color: #ffffff !important;
-        border-radius: 0px !important;
-    }
-
-    .hw-header-title {
-        font-size: 2.2rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .counter-badge {
-        font-size: 2.2rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .submission-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-    }
-
-    .border-ontime {
-        border: 2px solid #4caf50 !important;
-    }
-
-    .border-late {
-        border: 2px solid #ff9800 !important;
-    }
-
-    .student-header-row {
-        cursor: pointer;
-        padding: 12px 18px;
-    }
-
-    .student-name {
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .submitted-date {
-        font-size: 1.1rem !important;
-        color: rgba(255, 255, 255, 0.85) !important;
-    }
-
-    .submission-content-box {
-        background-color: #005ea6 !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        padding: 16px 24px;
-    }
-
-    .feedback-input .mud-input-slot {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        padding: 10px 14px !important;
-        font-size: 1.1rem !important;
-        border-radius: 0px !important;
-    }
-
-    .feedback-input .mud-input-outlined-border {
-        border: none !important;
-    }
-
-    .grade-input {
-        width: 75px !important;
-        display: inline-block;
-    }
-
-    .grade-input .mud-input-slot {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        padding: 6px 10px !important;
-        font-size: 1.1rem !important;
-        text-align: center !important;
-        font-weight: 600 !important;
-    }
-
-    .grade-input .mud-input-outlined-border {
-        border: none !important;
-    }
-
-    .btn-send-grade {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        font-size: 1.15rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 6px 32px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-submit-hw {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        font-size: 1.15rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 8px 32px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-submit-hw:hover {
-        background-color: #d48b13 !important;
-    }
-
-    .btn-choose-file {
-        background-color: #00447a !important;
-        color: #ffffff !important;
-        font-size: 1.05rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        border-radius: 0px !important;
-    }
+	.mc-hw-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+	.mc-hw-split.open { grid-template-columns: minmax(0, 1fr) minmax(360px, 480px); }
+	.mc-hw-detail { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+	.mc-hw-detail h3 { font: 500 1.5rem/1.2 var(--mc-serif); margin: 0; color: var(--mc-chalk); }
+	.mc-hw-sub { color: var(--mc-faint); font-size: 0.8rem; margin-top: 3px; }
+	.mc-hw-desc { color: var(--mc-muted); white-space: pre-wrap; margin: 0; }
+	.mc-kv { display: grid; grid-template-columns: 96px 1fr; row-gap: 8px; font-size: 0.88rem; margin: 0; }
+	.mc-kv dt { color: var(--mc-muted); }
+	.mc-kv dd { margin: 0; color: var(--mc-chalk); }
+	.mc-drop { border: 1px dashed var(--mc-rule); border-radius: var(--mc-r-md); padding: 18px; text-align: center; color: var(--mc-muted); font-size: 0.88rem; }
+	.mc-drop small { display: block; color: var(--mc-faint); margin-top: 4px; font-size: 0.78rem; }
+	.mc-hw-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+	.mc-hw-foot .mud-button-root { flex: none; white-space: nowrap; }
+	.mc-hw-feedback { background: var(--mc-surface-2); border-radius: var(--mc-r-md); padding: 14px 16px; }
+	.mc-hw-feedback b { font: 500 1.4rem/1 var(--mc-serif); color: var(--mc-chalk); }
+	.mc-hw-feedback p { color: var(--mc-muted); margin: 8px 0 0; white-space: pre-wrap; }
+	.mc-sub-card { border-top: 1px solid var(--mc-rule-soft); }
+	.mc-sub-card:first-child { border-top: 0; }
+	.mc-sub-body { padding: 4px 20px 18px 68px; display: flex; flex-direction: column; gap: 12px; }
+	.mc-grade-row { display: flex; align-items: center; gap: 10px; color: var(--mc-muted); font-size: 0.88rem; }
+	.mc-grade-row .mud-input-control { max-width: 100px; margin: 0; }
+	@@media (max-width: 1100px) { .mc-hw-split.open { grid-template-columns: 1fr; } }
 </style>
 
-@if (_selectedHomework == null)
+<div class="mc-toolbar">
+	<p>@(IsTeacher ? "Open a homework to see who turned it in and grade it." : "Open a homework to read it and turn in your work.")</p>
+	@if (IsTeacher)
+	{
+		<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenAddHomeworkDialog">Add homework</MudButton>
+	}
+</div>
+
+@if (!_homeworks.Any())
 {
-    @if (Session.Role == UserRole.Teacher)
-    {
-        <MudStack Row="true" Justify="Justify.FlexStart" Class="my-6">
-            <MudButton Variant="Variant.Filled"
-                       Class="btn-add-hw"
-                       OnClick="OpenAddHomeworkDialog">
-                + Add new homework
-            </MudButton>
-        </MudStack>
-    }
-    else
-    {
-        <div class="pt-6"></div>
-    }
-
-    @if (!_homeworks.Any())
-    {
-        <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;" Class="mt-4">
-            No homework assignments added for this class.
-        </MudText>
-    }
-    else
-    {
-        <MudStack Spacing="3" Class="w-100">
-            @foreach (var hw in _homeworks)
-            {
-                <MudPaper Elevation="0" Square="true" Class="hw-card px-5 py-3 w-100">
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                        
-                        <MudText Class="hw-title-link" @onclick="() => SelectHomework(hw)">
-                            @hw.Title
-                        </MudText>
-
-                        <div>
-                            @if (!string.IsNullOrEmpty(hw.IpfsHash))
-                            {
-                                <MudButton Variant="Variant.Filled"
-                                           StartIcon="@Icons.Material.Filled.Download"
-                                           Href="@ApiService.GetIpfsDownloadUrl(hw.IpfsHash, hw.FileName ?? "assignment.pdf")"
-                                           Style="background-color: #00447a; color: #ffffff; text-transform: none; border-radius: 0px;"
-                                           Size="Size.Small">
-                                    @(hw.FileName ?? "download pdf")
-                                </MudButton>
-                            }
-                            else
-                            {
-                                <MudText Style="color: rgba(255,255,255,0.4); font-size: 0.95rem;">
-                                    No file attached
-                                </MudText>
-                            }
-                        </div>
-
-                        <MudText Class="hw-date-text">
-                            @FormatHomeworkPeriod(hw)
-                        </MudText>
-
-                        @if (Session.Role == UserRole.Teacher)
-                        {
-                            <MudIconButton Icon="@Icons.Material.Filled.Delete"
-                                           Class="btn-delete-hw"
-                                           Size="Size.Medium"
-                                           OnClick="() => DeleteHomework(hw)" />
-                        }
-                    </MudStack>
-                </MudPaper>
-            }
-        </MudStack>
-    }
+	<div class="mc-panel mc-empty">
+		<p class="mc-muted">@(IsTeacher ? "No homework yet. Add the first one with a deadline and a worksheet." : "No homework yet. Homework from your teacher appears here.")</p>
+	</div>
 }
 else
 {
-    @if (Session.Role == UserRole.Teacher)
-    {
-        <!-- VEDERE 2: SUBMISSIUNI ELEVI (TEACHER) -->
-    <MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="w-100">
-        
-        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-6">
-            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                <MudIconButton Icon="@Icons.Material.Filled.ArrowBack"
-                               Class="back-btn"
-                               Size="Size.Large"
-                               OnClick="BackToHomeworkList" />
+	<div class="mc-hw-split @(_selectedHomework != null ? "open" : null)">
+		<section class="mc-panel">
+			<div class="mc-list">
+				@foreach (var hw in _homeworks.OrderByDescending(h => h.DueTime ?? h.StartTime))
+				{
+					<div class="mc-row clickable @(_selectedHomework?.Id == hw.Id ? "sel" : null)" @onclick="() => SelectHomework(hw)">
+						<div class="mc-kind"><MudIcon Icon="@Icons.Material.Outlined.Description" /></div>
+						<div class="grow"><div class="t">@hw.Title</div><div class="s">@FormatHomeworkPeriod(hw)</div></div>
+						@if (IsTeacher)
+						{
+							<span class="mc-pill quiet">@hw.SubmissionCount of @_totalEnrolledStudents turned in</span>
+							<span @onclick:stopPropagation="true"><MudIconButton Icon="@Icons.Material.Outlined.Delete" Color="Color.Error" Size="Size.Small" aria-label="@($"Delete {hw.Title}")"
+							               OnClick="() => DeleteHomework(hw)" /></span>
+						}
+						else
+						{
+							@HomeworkPill(hw, _mine.GetValueOrDefault(hw.Id))
+						}
+					</div>
+				}
+			</div>
+		</section>
 
-                <MudText Class="hw-header-title">
-                    @_selectedHomework.Title
-                </MudText>
-            </MudStack>
+		@if (_selectedHomework != null)
+		{
+			<section class="mc-panel mc-hw-detail">
+				<div>
+					<h3>@_selectedHomework.Title</h3>
+					<p class="mc-hw-sub">Homework, @(_selectedHomework.DueTime is { } due ? $"due {ClassFeed.When(ClassFeed.HomeworkUtc(due))}" : "no deadline")</p>
+				</div>
+				@if (!string.IsNullOrWhiteSpace(_selectedHomework.Description))
+				{
+					<p class="mc-hw-desc">@_selectedHomework.Description</p>
+				}
+				<dl class="mc-kv">
+					<dt>Worksheet</dt>
+					<dd>
+						@if (!string.IsNullOrEmpty(_selectedHomework.IpfsHash))
+						{
+							<a class="mc-file" href="@ApiService.GetIpfsDownloadUrl(_selectedHomework.IpfsHash, _selectedHomework.FileName ?? "assignment.pdf")"><MudIcon Icon="@Icons.Material.Filled.Download" />@(_selectedHomework.FileName ?? "Download")</a>
+						}
+						else
+						{
+							<span class="mc-faint">No file attached</span>
+						}
+					</dd>
+					@if (IsTeacher)
+					{
+						<dt>Turned in</dt><dd>@_submissions.Count of @_totalEnrolledStudents students</dd>
+					}
+					else
+					{
+						<dt>Status</dt><dd>@StatusText(_selectedHomework, _mySubmission)</dd>
+					}
+				</dl>
 
-            <MudText Class="counter-badge">
-                @($"{_submissions.Count}/{_totalEnrolledStudents}")
-            </MudText>
-        </MudStack>
-
-        @if (!_submissions.Any())
-        {
-            <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;">
-                No students have submitted this homework yet.
-            </MudText>
-        }
-        else
-        {
-            <MudStack Spacing="3" Class="w-100">
-                @foreach (var sub in _submissions)
-                {
-                    bool isLate = IsSubmissionLate(_selectedHomework, sub.Dto);
-
-                    <MudPaper Elevation="0" Square="true" Class="@($"submission-card {(isLate ? "border-late" : "border-ontime")}")">
-                        
-                        <div class="student-header-row d-flex align-center justify-space-between"
-                             @onclick="() => sub.IsExpanded = !sub.IsExpanded">
-                            
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                                <MudIcon Icon="@(sub.IsExpanded ? Icons.Material.Filled.ArrowDownward : Icons.Material.Filled.ArrowForward)"
-                                         Style="color: #ffffff;" />
-                                
-                                <MudText Class="student-name">
-                                    @sub.Dto.StudentName
-                                </MudText>
-                            </MudStack>
-
-                            <MudText Class="submitted-date">
-                                @($"submitted: {sub.Dto.SubmittedAt:dd.MM.yyyy HH:mm}")
-                            </MudText>
-                        </div>
-
-                        <MudCollapse Expanded="sub.IsExpanded">
-                            <MudStack Spacing="3" Class="submission-content-box">
-                                
-                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                                    <MudText Style="font-size: 1.2rem; color: #ffffff;">pdf</MudText>
-                                    @if (!string.IsNullOrEmpty(sub.Dto.IpfsHash))
-                                    {
-                                        <MudButton Variant="Variant.Filled"
-                                                   StartIcon="@Icons.Material.Filled.ArrowDownward"
-                                                   Href="@ApiService.GetIpfsDownloadUrl(sub.Dto.IpfsHash, sub.Dto.FileName ?? "student_submission.pdf")"
-                                                   Style="background-color: #003766; color: #ffffff; text-transform: none; border-radius: 0px;"
-                                                   Size="Size.Small">
-                                            download
-                                        </MudButton>
-                                    }
-                                    else
-                                    {
-                                        <MudText Style="color: rgba(255,255,255,0.5);">No file attached</MudText>
-                                    }
-                                </MudStack>
-
-                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                    <MudText Style="font-size: 1.2rem; color: #ffffff; font-weight: 500;">
-                                        grade:
-                                    </MudText>
-                                    <MudTextField @bind-Value="sub.GradeInput"
-                                                  Variant="Variant.Outlined"
-                                                  Margin="Margin.Dense"
-                                                  Class="grade-input" />
-                                    <MudText Style="font-size: 1.2rem; color: #ffffff;">/ 100</MudText>
-                                </MudStack>
-
-                                <div>
-                                    <MudText Style="font-size: 1.2rem; color: #ffffff; font-weight: 400;" Class="mb-1">
-                                        feedback:
-                                    </MudText>
-                                    <MudTextField @bind-Value="sub.FeedbackInput"
-                                                  Variant="Variant.Outlined"
-                                                  Lines="3"
-                                                  Class="feedback-input"
-                                                  Placeholder="Write feedback for student..." />
-                                </div>
-
-                                <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-1">
-                                    <MudButton Variant="Variant.Filled"
-                                               Class="btn-send-grade"
-                                               OnClick="() => SaveGrade(sub)">
-                                        send
-                                    </MudButton>
-                                </MudStack>
-
-                            </MudStack>
-                        </MudCollapse>
-                    </MudPaper>
-                }
-            </MudStack>
-        }
-    </MudPaper>
-    }
-    else
-    {
-        <!-- VEDERE 2: DETALII TEMĂ ȘI PREDARE (STUDENT) -->
-        <MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="w-100">
-            <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-6">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                    <MudIconButton Icon="@Icons.Material.Filled.ArrowBack"
-                                   Class="back-btn"
-                                   Size="Size.Large"
-                                   OnClick="BackToHomeworkList" />
-
-                    <MudText Class="hw-header-title">
-                        @_selectedHomework.Title
-                    </MudText>
-                </MudStack>
-
-                <div>
-                    @if (_mySubmission != null)
-                    {
-                        @if (_mySubmission.Score.HasValue)
-                        {
-                            <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Style="border-radius: 0px; font-size: 1.1rem; padding: 18px 16px;">
-                                Graded: @_mySubmission.Score.Value / 100
-                            </MudChip>
-                        }
-                        else if (IsSubmissionLate(_selectedHomework, _mySubmission))
-                        {
-                            <MudChip T="string" Color="Color.Warning" Variant="Variant.Filled" Style="border-radius: 0px; font-size: 1.1rem; padding: 18px 16px;">
-                                Turned In Late
-                            </MudChip>
-                        }
-                        else
-                        {
-                            <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Style="border-radius: 0px; font-size: 1.1rem; padding: 18px 16px;">
-                                Turned In
-                            </MudChip>
-                        }
-                    }
-                    else
-                    {
-                        <MudChip T="string" Color="Color.Default" Variant="Variant.Filled" Style="background-color: rgba(255,255,255,0.15); color: white; border-radius: 0px; font-size: 1.1rem; padding: 18px 16px;">
-                            Not Submitted
-                        </MudChip>
-                    }
-                </div>
-            </MudStack>
-
-            <!-- Homework Info Card -->
-            <MudPaper Elevation="0" Square="true" Class="submission-card pa-6 mb-6">
-                <MudStack Spacing="3">
-                    <MudText Style="font-size: 1.15rem; color: rgba(255,255,255,0.85);">
-                        Period: @FormatHomeworkPeriod(_selectedHomework)
-                    </MudText>
-
-                    @if (!string.IsNullOrWhiteSpace(_selectedHomework.Description))
-                    {
-                        <MudText Style="font-size: 1.2rem; color: #ffffff; white-space: pre-wrap;">
-                            @_selectedHomework.Description
-                        </MudText>
-                    }
-
-                    @if (!string.IsNullOrEmpty(_selectedHomework.IpfsHash))
-                    {
-                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3" Class="mt-2">
-                            <MudText Style="font-size: 1.15rem; color: #ffffff;">Assignment file:</MudText>
-                            <MudButton Variant="Variant.Filled"
-                                       StartIcon="@Icons.Material.Filled.Download"
-                                       Href="@ApiService.GetIpfsDownloadUrl(_selectedHomework.IpfsHash, _selectedHomework.FileName ?? "assignment.pdf")"
-                                       Style="background-color: #003766; color: #ffffff; text-transform: none; border-radius: 0px;"
-                                       Size="Size.Small">
-                                @(_selectedHomework.FileName ?? "Download assignment file")
-                            </MudButton>
-                        </MudStack>
-                    }
-                </MudStack>
-            </MudPaper>
-
-            <!-- Submission Area -->
-            @if (_mySubmission == null)
-            {
-                <MudPaper Elevation="0" Square="true" Class="submission-card pa-6">
-                    <MudText Style="font-size: 1.4rem; font-weight: 500; color: #ffffff;" Class="mb-4">
-                        Your Submission
-                    </MudText>
-
-                    <MudStack Spacing="4">
-                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                            <MudFileUpload T="IBrowserFile" FilesChanged="OnFileSelectedForSubmission">
-                                <CustomContent>
-                                    <MudButton Variant="Variant.Filled"
-                                               OnClick="context.OpenFilePickerAsync"
-                                               StartIcon="@Icons.Material.Filled.AttachFile"
-                                               Class="btn-choose-file">
-                                        Choose Solution File
-                                    </MudButton>
-                                </CustomContent>
-                            </MudFileUpload>
-
-                            @if (_submissionFile != null)
-                            {
-                                <MudChip T="string"
-                                         Color="Color.Info"
-                                         Variant="Variant.Filled"
-                                         OnClose="() => _submissionFile = null"
-                                         Style="border-radius: 0px; font-size: 1rem;">
-                                    @_submissionFile.Name (@($"{_submissionFile.Size / 1024} KB"))
-                                </MudChip>
-                            }
-                            else
-                            {
-                                <MudText Style="color: rgba(255,255,255,0.6); font-size: 1.05rem;">
-                                    No file selected yet (PDF, images, doc, etc.).
-                                </MudText>
-                            }
-                        </MudStack>
-
-                        <div>
-                            <MudText Style="font-size: 1.15rem; color: #ffffff;" Class="mb-1">
-                                Notes / Comments (optional):
-                            </MudText>
-                            <MudTextField @bind-Value="_submissionContent"
-                                          Variant="Variant.Outlined"
-                                          Lines="3"
-                                          Class="feedback-input"
-                                          Placeholder="Write any notes for your teacher..." />
-                        </div>
-
-                        <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-2">
-                            <MudButton Variant="Variant.Filled"
-                                       Class="btn-submit-hw"
-                                       Disabled="@(_isSubmitting || _submissionFile == null)"
-                                       OnClick="SubmitHomeworkAsync">
-                                @if (_isSubmitting)
-                                {
-                                    <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
-                                    <span>Submitting...</span>
-                                }
-                                else
-                                {
-                                    <span>Submit Homework</span>
-                                }
-                            </MudButton>
-                        </MudStack>
-                    </MudStack>
-                </MudPaper>
-            }
-            else
-            {
-                <MudPaper Elevation="0" Square="true" Class="submission-card pa-6">
-                    <MudText Style="font-size: 1.4rem; font-weight: 500; color: #ffffff;" Class="mb-4">
-                        Your Submission
-                    </MudText>
-
-                    <MudStack Spacing="3">
-                        <MudText Style="font-size: 1.1rem; color: rgba(255,255,255,0.85);">
-                            Submitted on: @_mySubmission.SubmittedAt.ToString("dd.MM.yyyy HH:mm")
-                        </MudText>
-
-                        @if (!string.IsNullOrEmpty(_mySubmission.IpfsHash))
-                        {
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                                <MudText Style="font-size: 1.15rem; color: #ffffff;">Your submitted file:</MudText>
-                                <MudButton Variant="Variant.Filled"
-                                           StartIcon="@Icons.Material.Filled.Download"
-                                           Href="@ApiService.GetIpfsDownloadUrl(_mySubmission.IpfsHash, _mySubmission.FileName ?? "solution.pdf")"
-                                           Style="background-color: #003766; color: #ffffff; text-transform: none; border-radius: 0px;"
-                                           Size="Size.Small">
-                                    @(_mySubmission.FileName ?? "Download solution file")
-                                </MudButton>
-                            </MudStack>
-                        }
-
-                        @if (!string.IsNullOrWhiteSpace(_mySubmission.Feedback) || _mySubmission.Score.HasValue)
-                        {
-                            <MudPaper Elevation="0" Square="true" Style="background-color: #00447a; border-left: 4px solid #f5a623;" Class="pa-4 mt-3">
-                                <MudStack Spacing="2">
-                                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                        <MudText Style="font-size: 1.25rem; font-weight: 600; color: #ffffff;">
-                                            Grade:
-                                        </MudText>
-                                        <MudText Style="font-size: 1.35rem; font-weight: bold; color: #f5a623;">
-                                            @(_mySubmission.Score.HasValue ? $"{_mySubmission.Score.Value} / 100" : "Pending")
-                                        </MudText>
-                                    </MudStack>
-
-                                    @if (!string.IsNullOrWhiteSpace(_mySubmission.Feedback))
-                                    {
-                                        <div>
-                                            <MudText Style="font-size: 1.1rem; font-weight: 500; color: rgba(255,255,255,0.9);">
-                                                Teacher Feedback:
-                                            </MudText>
-                                            <MudText Style="font-size: 1.15rem; color: #ffffff; white-space: pre-wrap;" Class="mt-1">
-                                                @_mySubmission.Feedback
-                                            </MudText>
-                                        </div>
-                                    }
-                                </MudStack>
-                            </MudPaper>
-                        }
-                        else
-                        {
-                            <MudText Style="color: rgba(255,255,255,0.6); font-style: italic; font-size: 1.05rem;" Class="mt-2">
-                                Awaiting teacher review and grading.
-                            </MudText>
-                        }
-                    </MudStack>
-                </MudPaper>
-            }
-        </MudPaper>
-    }
+				@if (IsTeacher)
+				{
+					@if (!_submissions.Any())
+					{
+						<p class="mc-note">No student has turned in this homework yet.</p>
+					}
+					else
+					{
+						<div class="mc-panel" style="background:var(--mc-ink)">
+							@foreach (var sub in _submissions)
+							{
+								bool isLate = IsSubmissionLate(_selectedHomework, sub.Dto);
+								<div class="mc-sub-card">
+									<div class="mc-row clickable" @onclick="() => sub.IsExpanded = !sub.IsExpanded">
+										<span class="mc-avatar-s">@Initials(sub.Dto.StudentName)</span>
+										<div class="grow"><div class="t">@sub.Dto.StudentName</div><div class="s">Turned in @ClassFeed.When(sub.Dto.SubmittedAt)</div></div>
+										@if (sub.Dto.Score.HasValue)
+										{
+											<span class="mc-pill done">@sub.Dto.Score.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) / 100</span>
+										}
+										else if (isLate)
+										{
+											<span class="mc-pill late">Late</span>
+										}
+										<MudIcon Icon="@(sub.IsExpanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)" Style="color:var(--mc-faint)" />
+									</div>
+									@if (sub.IsExpanded)
+									{
+										<div class="mc-sub-body">
+											@if (!string.IsNullOrEmpty(sub.Dto.IpfsHash))
+											{
+												<a class="mc-file" href="@ApiService.GetIpfsDownloadUrl(sub.Dto.IpfsHash, sub.Dto.FileName ?? "student_submission.pdf")"><MudIcon Icon="@Icons.Material.Filled.Download" />@(sub.Dto.FileName ?? "Download")</a>
+											}
+											<div class="mc-grade-row">Grade
+												<MudTextField @bind-Value="sub.GradeInput" Variant="Variant.Outlined" Margin="Margin.Dense" aria-label="Grade" /> of 100</div>
+											<MudTextField @bind-Value="sub.FeedbackInput" Variant="Variant.Outlined" Lines="3" Label="Feedback" Placeholder="What went well and what to fix" />
+											<div style="display:flex;justify-content:flex-end">
+												<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => SaveGrade(sub)">Save grade</MudButton>
+											</div>
+										</div>
+									}
+								</div>
+							}
+						</div>
+					}
+				}
+				else if (_mySubmission == null)
+				{
+					<MudFileUpload T="IBrowserFile" FilesChanged="OnFileSelectedForSubmission">
+						<CustomContent>
+							<div class="mc-drop" style="cursor:pointer" @onclick="context.OpenFilePickerAsync">
+								@if (_submissionFile != null)
+								{
+									<b style="color:var(--mc-chalk)">@_submissionFile.Name</b><small>@($"{_submissionFile.Size / 1024} KB"), click to choose another file</small>
+								}
+								else
+								{
+									<span><b style="color:var(--mc-chalk)">Choose your file</b></span><small>One file: PDF, image or document.</small>
+								}
+							</div>
+						</CustomContent>
+					</MudFileUpload>
+					<MudTextField @bind-Value="_submissionContent" Variant="Variant.Outlined" Lines="2" Label="Note for your teacher (optional)" />
+					<div class="mc-hw-foot">
+						<span class="mc-note">You can turn it in once. After the deadline it is marked late.</span>
+						<MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_isSubmitting || _submissionFile == null)" OnClick="SubmitHomeworkAsync">
+							@(_isSubmitting ? "Turning in..." : "Turn in")
+						</MudButton>
+					</div>
+				}
+				else
+				{
+					<dl class="mc-kv">
+						<dt>Turned in</dt><dd>@ClassFeed.When(_mySubmission.SubmittedAt)</dd>
+						@if (!string.IsNullOrEmpty(_mySubmission.IpfsHash))
+						{
+							<dt>Your file</dt>
+							<dd><a class="mc-file" href="@ApiService.GetIpfsDownloadUrl(_mySubmission.IpfsHash, _mySubmission.FileName ?? "solution.pdf")"><MudIcon Icon="@Icons.Material.Filled.Download" />@(_mySubmission.FileName ?? "Download")</a></dd>
+						}
+					</dl>
+					@if (_mySubmission.Score.HasValue || !string.IsNullOrWhiteSpace(_mySubmission.Feedback))
+					{
+						<div class="mc-hw-feedback">
+							<b class="mc-num">@(_mySubmission.Score.HasValue ? string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{_mySubmission.Score.Value:0.##}") : "–")</b> <span class="mc-faint">/ 100</span>
+							@if (!string.IsNullOrWhiteSpace(_mySubmission.Feedback))
+							{
+								<p>@_mySubmission.Feedback</p>
+							}
+						</div>
+					}
+					else
+					{
+						<p class="mc-note">Your teacher has not graded it yet.</p>
+					}
+				}
+			</section>
+		}
+	</div>
 }
 
 @code {
@@ -568,6 +208,16 @@ else
 
     [Parameter]
     public string? ClassId { get; set; }
+
+    // A homework to open first, from "Turn in" on My classes.
+    [Parameter]
+    public Guid? SelectId { get; set; }
+
+    private bool IsTeacher => Session.Role == UserRole.Teacher;
+
+    // The signed-in student's own submission per homework, for the status of each row.
+    private readonly Dictionary<Guid, SubmissionItemDto?> _mine = new();
+    private bool _selectedFromQuery;
 
     public class SubmissionUiItem
     {
@@ -587,8 +237,14 @@ else
     private string _submissionContent = string.Empty;
     private bool _isSubmitting = false;
 
+    private Guid? _loadedFor;
+
     protected override async Task OnParametersSetAsync()
     {
+        // Load once per class, not on every re-render of the class page.
+        var id = ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var parsed) ? parsed : (Guid?)null);
+        if (id == null || id == _loadedFor) return;
+        _loadedFor = id;
         await LoadHomeworks();
     }
 
@@ -604,8 +260,28 @@ else
 
         _homeworks = await ApiService.GetAssignmentAsync(targetId.Value);
 
-        var gradebook = await ApiService.GetGradebookAsync(targetId.Value);
-        _totalEnrolledStudents = gradebook.Count;
+        if (IsTeacher)
+        {
+            var gradebook = await ApiService.GetGradebookAsync(targetId.Value);
+            _totalEnrolledStudents = gradebook.Count;
+        }
+        else if (!string.IsNullOrWhiteSpace(Session.WalletAddress))
+        {
+            var mine = await Task.WhenAll(_homeworks.Where(h => h.SubmissionCount > 0).Select(async h =>
+                (h.Id, (await ApiService.GetAssignmentSubmissionsAsync(h.Id))
+                    .FirstOrDefault(s => s.StudentWallet.Equals(Session.WalletAddress, StringComparison.OrdinalIgnoreCase)))));
+            _mine.Clear();
+            foreach (var (id, sub) in mine)
+            {
+                _mine[id] = sub;
+            }
+        }
+
+        if (!_selectedFromQuery && SelectId is { } wanted && _homeworks.FirstOrDefault(h => h.Id == wanted) is { } hwToOpen)
+        {
+            _selectedFromQuery = true;
+            await SelectHomework(hwToOpen);
+        }
         StateHasChanged();
     }
 
@@ -623,7 +299,7 @@ else
 
         if (!string.IsNullOrWhiteSpace(Session.WalletAddress))
         {
-            _mySubmission = list.FirstOrDefault(s => s.StudentWallet.Equals(Session.WalletAddress, StringComparison.OrdinalIgnoreCase));
+            _mySubmission = _mine[hw.Id] = list.FirstOrDefault(s => s.StudentWallet.Equals(Session.WalletAddress, StringComparison.OrdinalIgnoreCase));
         }
         else
         {
@@ -657,11 +333,11 @@ else
 
         try
         {
-            Snackbar.Add("Uploading solution file to IPFS...", Severity.Info);
+            Snackbar.Add("Uploading your file...", Severity.Info);
             string? ipfsHash = await IpfsService.UploadFileToIpfsAsync(_submissionFile);
             if (string.IsNullOrEmpty(ipfsHash))
             {
-                Snackbar.Add("Failed to upload file to IPFS.", Severity.Error);
+                Snackbar.Add("The file could not be uploaded. Try again.", Severity.Error);
                 return;
             }
 
@@ -675,12 +351,12 @@ else
 
             if (success)
             {
-                Snackbar.Add("Homework submitted successfully!", Severity.Success);
+                Snackbar.Add("Homework turned in.", Severity.Success);
                 await SelectHomework(_selectedHomework);
             }
             else
             {
-                Snackbar.Add("Failed to record submission in database.", Severity.Error);
+                Snackbar.Add("The homework could not be turned in. Try again.", Severity.Error);
             }
         }
         catch (Exception ex)
@@ -696,18 +372,42 @@ else
 
     private string FormatHomeworkPeriod(AssignmentItemDto hw)
     {
-        string fromStr = hw.StartTime.ToString("dd.MM.yyyy HH:mm");
-        if (hw.DueTime.HasValue)
-        {
-            return $"{fromStr} - {hw.DueTime.Value:dd.MM.yyyy HH:mm}";
-        }
-        return $"{fromStr} - No deadline";
+        return hw.DueTime.HasValue
+            ? $"{ClassFeed.When(ClassFeed.HomeworkUtc(hw.StartTime))} to {ClassFeed.When(ClassFeed.HomeworkUtc(hw.DueTime.Value))}"
+            : $"From {ClassFeed.When(ClassFeed.HomeworkUtc(hw.StartTime))}, no deadline";
     }
+
+    private static string Initials(string name) =>
+        string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+
+    private string StatusText(AssignmentItemDto hw, SubmissionItemDto? sub) => sub switch
+    {
+        null when hw.DueTime is { } due && ClassFeed.HomeworkUtc(due) < DateTime.UtcNow => "Not turned in, the deadline has passed",
+        null => "Not turned in",
+        { Score: { } score } => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"Graded {score:0.##} of 100"),
+        _ when IsSubmissionLate(hw, sub) => "Turned in late, waiting for a grade",
+        _ => "Turned in, waiting for a grade"
+    };
+
+    private RenderFragment HomeworkPill(AssignmentItemDto hw, SubmissionItemDto? sub) => builder =>
+    {
+        var (cls, text) = sub switch
+        {
+            null when hw.DueTime is { } due && ClassFeed.HomeworkUtc(due) < DateTime.UtcNow => ("late", "Missing"),
+            null => ("due", "Not turned in"),
+            { Score: { } score } => ("done", string.Create(System.Globalization.CultureInfo.InvariantCulture, $"Graded {score:0.##} / 100")),
+            _ when IsSubmissionLate(hw, sub) => ("late", "Turned in late"),
+            _ => ("quiet", "Turned in")
+        };
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "class", $"mc-pill {cls}");
+        builder.AddContent(2, text);
+        builder.CloseElement();
+    };
 
     private bool IsSubmissionLate(AssignmentItemDto hw, SubmissionItemDto sub)
     {
-        if (!hw.DueTime.HasValue) return false;
-        return sub.SubmittedAt > hw.DueTime.Value;
+        return ClassFeed.TurnedInLate(hw, sub);
     }
 
     private async Task OpenAddHomeworkDialog()
@@ -736,7 +436,7 @@ else
             string? ipfsHash = null;
             if (dto.File != null)
             {
-                Snackbar.Add("Uploading assignment file to IPFS...", Severity.Info);
+                Snackbar.Add("Uploading the worksheet...", Severity.Info);
                 ipfsHash = await IpfsService.UploadFileToIpfsAsync(dto.File);
             }
 
@@ -752,12 +452,12 @@ else
 
             if (success)
             {
-                Snackbar.Add("Homework added successfully!", Severity.Success);
+                Snackbar.Add("Homework added.", Severity.Success);
                 await LoadHomeworks();
             }
             else
             {
-                Snackbar.Add("Failed to save homework to database.", Severity.Error);
+                Snackbar.Add("The homework could not be saved. Try again.", Severity.Error);
             }
         }
     }

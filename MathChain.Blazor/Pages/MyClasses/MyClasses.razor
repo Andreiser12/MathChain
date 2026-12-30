@@ -4,124 +4,361 @@
 @inject NavigationManager Nav
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<PageTitle>My classes</PageTitle>
 
 <style>
-    /* Square corners for this page only; the app sidebar keeps its own radii. */
-    .mud-main-content * {
-        border-radius: 0px !important;
-    }
-
-    .sharp-class-card {
-        cursor: pointer;
-        transition: background-color 0.15s ease-in-out;
-        user-select: none;
-    }
-
-    .sharp-class-card:hover {
-        background-color: #006ec4 !important;
-    }
+	.mc-cl-layout { display: grid; grid-template-columns: minmax(320px, 2fr) 3fr; gap: 20px; align-items: start; }
+	.mc-cl-cards { display: grid; gap: 20px; }
+	.mc-cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+	.mc-cl-card { overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: center; }
+	.mc-cl-card:hover { border-color: var(--mc-rule); }
+	.mc-cl-card:focus-visible { outline: 2px solid var(--mc-primary-text); outline-offset: 2px; }
+	.mc-cl-cover { height: 130px; border-bottom: 1px solid var(--mc-rule-soft); }
+	.mc-cl-body { padding: 16px 22px 22px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+	.mc-cl-body h2 { font: 500 1.6rem/1.2 var(--mc-serif); margin: 0 0 2px; color: var(--mc-chalk); }
+	.mc-cl-who { color: var(--mc-muted); font-size: 0.88rem; }
+	.mc-cl-who b { color: var(--mc-chalk); font-weight: 500; }
+	.mc-cl-stats { display: flex; gap: 32px; justify-content: center; margin-top: 12px; }
+	.mc-cl-stats b { display: block; font: 500 1.5rem/1.1 var(--mc-serif); color: var(--mc-chalk); }
+	.mc-cl-stats span { color: var(--mc-muted); font-size: 0.8rem; }
+	.mc-cl-next { margin-top: 14px; font-size: 0.85rem; color: var(--mc-muted); }
+	.mc-cl-next b { color: var(--mc-chalk); font-weight: 600; }
+	.mc-cl-feed { display: flex; flex-direction: column; gap: 20px; }
+	.mc-cl-grade { font: 500 1.4rem/1 var(--mc-serif); color: var(--mc-chalk); white-space: nowrap; }
+	.mc-cl-grade small { font: 400 0.8rem var(--mc-sans); color: var(--mc-faint); }
+	.mc-cl-empty { max-width: 560px; margin: 48px auto 0; text-align: center; padding: 36px 40px; }
+	.mc-cl-empty h2 { font: 500 1.75rem/1.2 var(--mc-serif); margin: 0; color: var(--mc-chalk); }
+	.mc-cl-empty p { color: var(--mc-muted); margin: 8px 0 0; }
+	.mc-cl-code { display: flex; gap: 10px; margin-top: 24px; text-align: left; align-items: flex-start; }
+	.mc-cl-code input { flex: 1; height: 44px; box-sizing: border-box; border: 1px solid var(--mc-rule); border-radius: var(--mc-r-sm); background: var(--mc-ink); color: var(--mc-chalk); padding: 0 14px; font: 500 1rem var(--mc-sans); letter-spacing: .2em; text-transform: uppercase; }
+	.mc-cl-code input:focus { outline: 2px solid var(--mc-primary-text); outline-offset: 0; border-color: transparent; }
+	.mc-cl-label { display: block; text-align: left; font-size: 0.85rem; font-weight: 600; margin: 24px 0 6px; color: var(--mc-chalk); }
+	.mc-cl-hint { text-align: left; color: var(--mc-faint); font-size: 0.8rem; margin-top: 6px; }
+	.mc-cl-hint.err { color: var(--mc-hard); }
+	.mc-cl-paper { height: 110px; border-radius: var(--mc-r-md); border: 1px solid var(--mc-rule-soft); display: grid; place-items: center; margin-bottom: 24px; font: 600 2rem/1 var(--mc-sans); letter-spacing: .3em; color: var(--mc-muted); }
+	@@media (max-width: 960px) { .mc-cl-layout { grid-template-columns: 1fr; } }
+	@@media (max-width: 560px) { .mc-cl-stats { gap: 20px; } .mc-row { flex-wrap: wrap; } }
 </style>
 
-<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-2 px-6">
-    
-    <!-- Topbar: Centered Title + Right Button using MudGrid -->
-    <MudGrid Class="align-center mb-10 w-100">
-        <MudItem xs="12" sm="3" Class="d-none d-sm-flex"></MudItem>
-        
-        <MudItem xs="12" sm="6">
-            <MudText Typo="Typo.h3" Align="Align.Center" Style="color: white; font-weight: 500;">
-                My classes
-            </MudText>
-        </MudItem>
+<div class="mc-page">
+	<div class="mc-head">
+		<div>
+			<h1 class="mc-title">My classes</h1>
+			<p class="mc-lede">
+				@(IsTeacher ? "Share the class code with your students. They join from their own My classes page."
+				            : "Homework, tests and grades from the classes your teachers added you to.")
+			</p>
+		</div>
+		@if (_classRooms is { Count: > 0 })
+		{
+			@if (IsTeacher)
+			{
+				<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog" id="create-class">Create class</MudButton>
+			}
+			else
+			{
+				<MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenJoinDialog" id="join-class">Join class</MudButton>
+			}
+		}
+	</div>
 
-        <MudItem xs="12" sm="3" Class="d-flex justify-sm-end justify-center">
-            @if (Session.Role == UserRole.Teacher)
-            {
-                <MudButton Variant="Variant.Filled"
-                           Style="background-color: #005ea6; color: #ffffff; font-size: 1.15rem; font-weight: 500; text-transform: none; padding: 10px 24px; border-radius: 0px;"
-                           OnClick="OpenCreateDialog">
-                    + Create new class
-                </MudButton>
-            }
-            else
-            {
-                <MudButton Variant="Variant.Filled"
-                           Style="background-color: #005ea6; color: #ffffff; font-size: 1.15rem; font-weight: 500; text-transform: none; padding: 10px 24px; border-radius: 0px;"
-                           OnClick="OpenJoinDialog">
-                    + Join class
-                </MudButton>
-            }
-        </MudItem>
-    </MudGrid>
+	@if (_classRooms == null)
+	{
+		<div class="mc-empty"><MudProgressCircular Color="Color.Primary" Indeterminate="true" /></div>
+	}
+	else if (_classRooms.Count == 0)
+	{
+		<section class="mc-panel mc-cl-empty" id="classes-empty">
+			@if (IsTeacher)
+			{
+				<div class="mc-cl-paper mc-notebook" aria-hidden="true"></div>
+				<h2>Create your first class</h2>
+				<p>You get a 6-character class code. Your students type it on their My classes page to join.</p>
+				<MudButton Class="mt-6" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">Create class</MudButton>
+			}
+			else
+			{
+				<div class="mc-cl-paper mc-notebook" aria-hidden="true">ABC123</div>
+				<h2>Join your first class</h2>
+				<p>Your teacher gives you a 6-character class code. Type it here and the class appears on this page.</p>
+				<label class="mc-cl-label" for="join-code">Class code</label>
+				<form class="mc-cl-code" @onsubmit="JoinInlineAsync" @onsubmit:preventDefault="true">
+					<input id="join-code" maxlength="6" autocomplete="off" @bind="_inlineCode" @bind:event="oninput" />
+					<MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Style="height:44px" Disabled="_joining">Join class</MudButton>
+				</form>
+				<p class="mc-cl-hint @(string.IsNullOrEmpty(_joinError) ? "" : "err")" role="status">
+					@(string.IsNullOrEmpty(_joinError) ? "Letters and digits, not case sensitive." : _joinError)
+				</p>
+			}
+		</section>
+	}
+	else if (IsTeacher)
+	{
+		<div class="mc-cl-grid" id="class-cards">
+			@foreach (var classRoom in _classRooms)
+			{
+				var stats = _stats.GetValueOrDefault(classRoom.Id);
+				<article class="mc-panel mc-cl-card" tabindex="0" @onclick="() => OpenClass(classRoom)" @onkeydown="e => OnCardKey(e, classRoom)">
+					<div class="mc-cl-cover mc-cover" style="background-color:@ClassCovers.Colour(classRoom.Id)"></div>
+					<div class="mc-cl-body">
+						<h2>@classRoom.Name</h2>
+						<p class="mc-cl-who">@ClassFeed.Period(classRoom)</p>
+						<button type="button" class="mc-chip" style="margin-top:8px" title="Copy the class code"
+						        @onclick="() => CopyCode(classRoom.JoinCode)" @onclick:stopPropagation="true" @onkeydown:stopPropagation="true">
+							Class code <b>@classRoom.JoinCode</b><MudIcon Icon="@Icons.Material.Outlined.ContentCopy" />
+						</button>
+						<div class="mc-cl-stats">
+							<div><b class="mc-num">@(stats?.TotalEnrolledStudents.ToString() ?? "–")</b><span>students</span></div>
+							<div><b class="mc-num">@(stats is { ClassAverage: > 0 } ? stats.ClassAverage.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "–")</b><span>class average</span></div>
+						</div>
+					</div>
+				</article>
+			}
+		</div>
+	}
+	else
+	{
+		<div class="mc-cl-layout">
+			<div class="mc-cl-cards" id="class-cards">
+				@foreach (var classRoom in _classRooms)
+				{
+					var work = _work.Where(w => w.ClassRoom.Id == classRoom.Id).ToList();
+					var next = work.Where(w => w.IsToDo && w.DueAt > DateTime.UtcNow).OrderBy(w => w.DueAt).FirstOrDefault();
+					var testsOpen = work.Count(w => w.Kind == ClassWorkKind.Test && w.TestStatus == StudentTestStatus.Open);
+					var homeworkDue = work.Count(w => w.Kind == ClassWorkKind.Homework && w.IsToDo && (w.DueAt == null || w.DueAt > DateTime.UtcNow));
+					<article class="mc-panel mc-cl-card" tabindex="0" @onclick="() => OpenClass(classRoom)" @onkeydown="e => OnCardKey(e, classRoom)">
+						<div class="mc-cl-cover mc-cover" style="background-color:@ClassCovers.Colour(classRoom.Id)"></div>
+						<div class="mc-cl-body">
+							<h2>@classRoom.Name</h2>
+							<p class="mc-cl-who">Teacher <b>@ClassFeed.ShortWallet(classRoom.TeacherWallet)</b></p>
+							@if (!string.IsNullOrEmpty(ClassFeed.Period(classRoom)))
+							{
+								<p class="mc-cl-who">@ClassFeed.Period(classRoom)</p>
+							}
+							@if (_workLoaded)
+							{
+								<div class="mc-cl-stats">
+									<div><b class="mc-num">@testsOpen</b><span>@(testsOpen == 1 ? "test open" : "tests open")</span></div>
+									<div><b class="mc-num">@homeworkDue</b><span>homework due</span></div>
+									<div><b class="mc-num">@work.Count(w => w.IsGraded)</b><span>graded</span></div>
+								</div>
+								@if (next != null)
+								{
+									<p class="mc-cl-next">Next: <b>@next.Title</b>, @(next.Kind == ClassWorkKind.Test ? "closes" : "due") @ClassFeed.When(next.DueAt!.Value)</p>
+								}
+							}
+							<span @onclick:stopPropagation="true" @onkeydown:stopPropagation="true"><MudButton Class="mt-4" Variant="Variant.Outlined" OnClick="() => OpenClass(classRoom)">Open class</MudButton></span>
+						</div>
+					</article>
+				}
+			</div>
 
-    @if (_classRooms == null)
-    {
-        <MudStack AlignItems="AlignItems.Center" Class="mt-12">
-            <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
-        </MudStack>
-    }
-    else if (!_classRooms.Any())
-    {
-        <MudStack AlignItems="AlignItems.Center" Class="mt-12">
-            <MudText Typo="Typo.h6" Style="color: rgba(255, 255, 255, 0.6);">
-                @(Session.Role == UserRole.Teacher 
-                    ? "You haven't created any classes yet." 
-                    : "You haven't joined any classes yet.")
-            </MudText>
-        </MudStack>
-    }
-    else
-    {
-        <MudGrid Spacing="6">
-            @foreach (var classRoom in _classRooms)
-            {
-                <MudItem xs="12" sm="6" md="4">
-                    <MudPaper Elevation="0" 
-                              Square="true" 
-                              Class="d-flex align-center justify-center pa-4 sharp-class-card" 
-                              Style="background-color: #005ea6; height: 190px; color: #ffffff; border-radius: 0px;"
-                              @onclick="() => OpenClass(classRoom)">
-                        <MudText Align="Align.Center" Style="font-size: 1.4rem; font-weight: 500; color: #ffffff;">
-                            @classRoom.Name
-                        </MudText>
-                    </MudPaper>
-                </MudItem>
-            }
-        </MudGrid>
-    }
-</MudContainer>
+			<div class="mc-cl-feed">
+				<section class="mc-panel" id="due-next">
+					<div class="mc-panel-h"><h3>Due next</h3><span>All classes</span></div>
+					@if (!_workLoaded)
+					{
+						<div class="mc-empty" style="padding:28px"><MudProgressCircular Size="Size.Small" Indeterminate="true" /></div>
+					}
+					else if (!DueNext.Any())
+					{
+						<p class="mc-note" style="padding:6px 20px 20px">Nothing to do right now. New tests and homework from your teachers appear here.</p>
+					}
+					else
+					{
+						<div class="mc-list">
+							@foreach (var item in DueNext)
+							{
+								<div class="mc-row">
+									<div class="mc-kind"><MudIcon Icon="@KindIcon(item)" /></div>
+									<div class="grow"><div class="t">@item.Title</div><div class="s">@item.Detail, @item.ClassRoom.Name</div></div>
+									@StatusPill(item)
+									@if (item.Kind == ClassWorkKind.Test && item.TestStatus == StudentTestStatus.Open)
+									{
+										<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" OnClick="() => OpenWork(item)">Take test</MudButton>
+									}
+									else if (item.Kind == ClassWorkKind.Test && item.TestStatus == StudentTestStatus.Overdue)
+									{
+										<MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="() => OpenWork(item)">Submit late</MudButton>
+									}
+									else if (item.Kind == ClassWorkKind.Homework)
+									{
+										<MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="() => OpenWork(item)">Turn in</MudButton>
+									}
+								</div>
+							}
+						</div>
+					}
+				</section>
 
-@code
-    {
-    private List<ClassRoomDto>? _classRooms;
+				@if (_workLoaded && RecentlyGraded.Any())
+				{
+					<section class="mc-panel" id="recently-graded">
+						<div class="mc-panel-h"><h3>Recently graded</h3><span>Grades from your teachers</span></div>
+						<div class="mc-list">
+							@foreach (var item in RecentlyGraded)
+							{
+								<div class="mc-row clickable" @onclick="() => OpenWork(item)">
+									<div class="mc-kind"><MudIcon Icon="@KindIcon(item)" /></div>
+									<div class="grow"><div class="t">@item.Title</div>
+										<div class="s">@item.Detail, @(item.Kind == ClassWorkKind.Homework ? "turned in" : "submitted") @ClassFeed.Day(item.SubmittedAt ?? DateTime.UtcNow)@(item.Late ? ", late" : "")</div></div>
+									<div class="mc-cl-grade mc-num">@item.Grade!.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) <small>/ 100</small></div>
+								</div>
+							}
+						</div>
+					</section>
+				}
+			</div>
+		</div>
+	}
+</div>
 
-    protected override async Task OnInitializedAsync()
-    {
-        if (!Session.IsConnected)
-        {
-            await Session.RestoreSessionAsync();
-        }
+@code {
+	private List<ClassRoomDto>? _classRooms;
+	private readonly Dictionary<Guid, ClassStatisticsDto?> _stats = new();
+	private List<ClassWorkItem> _work = new();
+	private bool _workLoaded;
+	private string _inlineCode = string.Empty;
+	private string _joinError = string.Empty;
+	private bool _joining;
 
-        if (!Session.IsConnected)
-        {
-            Nav.NavigateTo("/login");
-            return;
-        }
+	private bool IsTeacher => Session.Role == UserRole.Teacher;
 
-        await LoadClassRooms();
-    }
+	private IEnumerable<ClassWorkItem> DueNext => _work
+		.Where(w => w.IsToDo || w.IsUpcoming)
+		.OrderBy(w => w.IsUpcoming)
+		.ThenBy(w => w.DueAt ?? DateTime.MaxValue)
+		.Take(6);
 
-    private async Task LoadClassRooms()
-    {
-        if (Session.Role == UserRole.Teacher)
-        {
-            _classRooms = await Api.GetClassRoomsByTeacherAsync(Session.WalletAddress);
-        }
-        else
-        {
-            _classRooms = await Api.GetClassRoomsByStudentAsync(Session.WalletAddress);
-        }
-    }
+	private IEnumerable<ClassWorkItem> RecentlyGraded => _work
+		.Where(w => w.IsGraded)
+		.OrderByDescending(w => w.GradedAt ?? DateTime.MinValue)
+		.Take(4);
+
+	protected override async Task OnInitializedAsync()
+	{
+		if (!Session.IsConnected)
+		{
+			await Session.RestoreSessionAsync();
+		}
+
+		if (!Session.IsConnected)
+		{
+			Nav.NavigateTo("/login");
+			return;
+		}
+
+		await LoadClassRooms();
+	}
+
+	private async Task LoadClassRooms()
+	{
+		_classRooms = IsTeacher
+			? await Api.GetClassRoomsByTeacherAsync(Session.WalletAddress)
+			: await Api.GetClassRoomsByStudentAsync(Session.WalletAddress);
+		StateHasChanged();
+
+		if (IsTeacher)
+		{
+			var stats = await Task.WhenAll(_classRooms.Select(async c => (c.Id, await Api.GetClassStatisticsAsync(c.Id))));
+			foreach (var (id, s) in stats)
+			{
+				_stats[id] = s;
+			}
+		}
+		else
+		{
+			_workLoaded = false;
+			var lists = await Task.WhenAll(_classRooms.Select(c => ClassFeed.LoadAsync(Api, c, Session.WalletAddress)));
+			_work = lists.SelectMany(l => l).ToList();
+			_workLoaded = true;
+		}
+	}
+
+	private static string KindIcon(ClassWorkItem item) =>
+		item.Kind == ClassWorkKind.Test ? Icons.Material.Outlined.AssignmentTurnedIn : Icons.Material.Outlined.Description;
+
+	private static RenderFragment StatusPill(ClassWorkItem item) => builder =>
+	{
+		var (cls, text) = item switch
+		{
+			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.Open } => ("open", item.DueAt is { } d ? $"Open until {ClassFeed.When(d)}" : "Open"),
+			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.Overdue } => ("late", "Closed, not submitted"),
+			{ Kind: ClassWorkKind.Test, TestStatus: StudentTestStatus.NotOpen } => ("quiet", item.OpensAt is { } o ? $"Opens {ClassFeed.When(o)}" : "Not open yet"),
+			{ Kind: ClassWorkKind.Homework, DueAt: { } due } when due < DateTime.UtcNow => ("late", $"Was due {ClassFeed.When(due)}"),
+			{ Kind: ClassWorkKind.Homework, DueAt: { } due } => ("due", $"Due {ClassFeed.When(due)}"),
+			_ => ("due", "No deadline")
+		};
+		builder.OpenElement(0, "span");
+		builder.AddAttribute(1, "class", $"mc-pill {cls}");
+		builder.AddContent(2, text);
+		builder.CloseElement();
+	};
+
+	private void OpenWork(ClassWorkItem item)
+	{
+		if (item.Kind == ClassWorkKind.Test && item.TestStatus is StudentTestStatus.Open or StudentTestStatus.Overdue)
+		{
+			Nav.NavigateTo($"/class/{item.ClassRoom.Id}/tests/{item.Id}/take");
+			return;
+		}
+
+		var tab = item.Kind == ClassWorkKind.Test ? "tests" : "assignments";
+		var select = item.Kind == ClassWorkKind.Homework ? $"&item={item.Id}" : string.Empty;
+		Nav.NavigateTo($"/class/{item.ClassRoom.Id}?tab={tab}{select}");
+	}
+
+	private void OnCardKey(KeyboardEventArgs e, ClassRoomDto classRoom)
+	{
+		if (e.Key is "Enter" or " ")
+		{
+			OpenClass(classRoom);
+		}
+	}
+
+	private async Task CopyCode(string code)
+	{
+		try
+		{
+			await JS.InvokeVoidAsync("navigator.clipboard.writeText", code);
+			Snackbar.Add($"Class code {code} copied.", Severity.Success);
+		}
+		catch
+		{
+			Snackbar.Add("The class code could not be copied.", Severity.Warning);
+		}
+	}
+
+	private async Task JoinInlineAsync()
+	{
+		var code = _inlineCode.Trim().ToUpperInvariant();
+		if (code.Length == 0)
+		{
+			_joinError = "Type the class code from your teacher.";
+			return;
+		}
+
+		_joining = true;
+		_joinError = await JoinAsync(code) ?? string.Empty;
+		_joining = false;
+	}
+
+	// Joins the class and reloads the list. Returns an error message, or null when it worked.
+	private async Task<string?> JoinAsync(string code)
+	{
+		var joined = await Api.JoinClassRoomAsync(code, Session.WalletAddress);
+		if (joined == null)
+		{
+			return $"No class with the code {code} was found, or you already joined it. Check the code with your teacher.";
+		}
+
+		Snackbar.Add($"You joined {joined.Name}.", Severity.Success);
+		_inlineCode = string.Empty;
+		await LoadClassRooms();
+		return null;
+	}
 
     private async Task OpenCreateDialog()
     {
@@ -162,18 +399,10 @@
 
         if (result != null && !result.Canceled && result.Data is string code)
         {
-            try
+            var error = await JoinAsync(code);
+            if (error != null)
             {
-                var joinedClass = await Api.JoinClassRoomAsync(code, Session.WalletAddress);
-                if (joinedClass != null)
-                {
-                    Snackbar.Add($"Successfully joined '{joinedClass.Name}'!", Severity.Success);
-                    await LoadClassRooms();
-                }
-            }
-            catch (Exception ex)
-            {
-                Snackbar.Add($"Failed to join class: {ex.Message}", Severity.Error);
+                Snackbar.Add(error, Severity.Error);
             }
         }
     }

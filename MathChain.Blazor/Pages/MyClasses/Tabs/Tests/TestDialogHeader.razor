@@ -1,0 +1,33 @@
+@* Title and the Type / Questions / Details steps shared by the new test dialogs. *@
+<div class="nt-head">
+    <h2>@Title</h2>
+    <ol class="nt-steps" aria-label="Steps">
+        @for (var i = 0; i < Steps.Length; i++)
+        {
+            var n = i + 1;
+            if (i > 0)
+            {
+                <li class="sep" aria-hidden="true"></li>
+            }
+            <li class="@(n == Step ? "on" : n < Step ? "done" : null)" aria-current="@(n == Step ? "step" : null)"><i>@n</i>@Steps[i]</li>
+        }
+    </ol>
+</div>
+@if (!string.IsNullOrEmpty(Subtitle))
+{
+    <p class="mc-dlg-sub">@Subtitle</p>
+}
+
+@code {
+    private static readonly string[] Steps = { "Type", "Questions", "Details" };
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Subtitle { get; set; }
+
+    /// <summary>1 = Type, 2 = Questions, 3 = Details.</summary>
+    [Parameter]
+    public int Step { get; set; } = 1;
+}

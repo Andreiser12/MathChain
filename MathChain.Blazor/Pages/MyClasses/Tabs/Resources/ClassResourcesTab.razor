@@ -6,149 +6,91 @@
 @inject ApiService ApiService
 
 <style>
-    .btn-add-resource {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 10px 24px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-add-resource:hover {
-        background-color: #004e8a !important;
-    }
-
-    .week-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        border: 2px solid transparent !important;
-    }
-
-    .week-card-current {
-        border: 2px solid #4caf50 !important;
-    }
-
-    .week-header {
-        height: 54px;
-    }
-
-    .week-toggle-btn {
-        background-color: #00447a !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        width: 54px !important;
-        height: 54px !important;
-    }
-
-    .week-title {
-        font-size: 1.3rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .btn-delete-week,
-    .btn-delete-resource,
-    .btn-delete-material {
-        color: #e53935 !important;
-    }
-
-    .collapse-content {
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .resource-item-row,
-    .material-item-row {
-        padding-left: 54px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .resource-title,
-    .material-title {
-        font-size: 1.2rem !important;
-        color: #ffffff !important;
-    }
-
-    .empty-resources-text,
-    .empty-materials-text {
-        font-size: 1.05rem !important;
-        color: rgba(255, 255, 255, 0.6) !important;
-        padding-left: 54px;
-    }
+	.mc-res-weeks { display: flex; flex-direction: column; gap: 14px; }
+	.mc-res-weeks .mc-panel-h { padding: 12px 20px 4px; }
+	.mc-res-weeks .mc-row { padding: 12px 20px; }
+	.mc-res-date { color: var(--mc-faint); font-size: 0.8rem; width: 96px; text-align: right; flex: none; }
+	.mc-res-week.current { border-color: var(--mc-primary-text); }
+	.mc-res-weeks .mc-res-week.empty .mc-panel-h { padding: 12px 20px; }
+	.mc-res-week.empty h3 { color: var(--mc-muted); }
+	.mc-res-toggle { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: var(--mc-r-md); }
+	.mc-res-weeks .mc-res-toggle { padding: 12px 20px; }
+	.mc-res-toggle h3 { flex: 1; }
+	.mc-res-toggle:focus-visible { outline: 2px solid var(--mc-primary-text); outline-offset: -2px; }
+	.mc-res-toggle .chev { color: var(--mc-muted); transition: transform .15s ease; transform: rotate(-90deg); }
+	.mc-res-toggle .chev.open { transform: none; }
+	.mc-res-toggle:hover .chev { color: var(--mc-chalk); }
+	@@media (prefers-reduced-motion: reduce) { .mc-res-toggle .chev { transition: none; } }
+	@@media (max-width: 640px) { .mc-res-date { display: none; } }
 </style>
 
-<!-- + Add new resource (align left - only for Teacher) -->
-@if (Session.Role == UserRole.Teacher)
+<div class="mc-toolbar">
+	<p>Materials from your teacher, grouped by week.</p>
+	@if (Session.Role == UserRole.Teacher)
+	{
+		<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenAddMaterialDialog">Add resource</MudButton>
+	}
+</div>
+
+@if (!ShownWeeks.Any())
 {
-    <MudStack Row="true" Justify="Justify.FlexStart" Class="my-6">
-        <MudButton Variant="Variant.Filled"
-                   Class="btn-add-resource"
-                   OnClick="OpenAddMaterialDialog">
-            + Add new resource
-        </MudButton>
-    </MudStack>
+	<div class="mc-panel mc-empty">
+		<p class="mc-muted">@(Session.Role == UserRole.Teacher ? "No resources yet. Add the first one for any week of the class." : "No resources yet. Your teacher's materials appear here.")</p>
+	</div>
 }
 else
 {
-    <div class="pt-6"></div>
-}
-
-<!-- Săptămâni disponibile (generate dinamic de la StartDate până la EndDate) -->
-@foreach (var week in _weeks)
-{
-    <MudPaper Elevation="0" Square="true" Class="@($"week-card mb-5 w-100 {(week.IsCurrentWeek ? "week-card-current" : "")}")">
-        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="week-header pr-4">
-            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3" Class="h-100">
-                <MudIconButton Icon="@(week.IsOpen ? Icons.Material.Filled.ArrowDownward : Icons.Material.Filled.ArrowForward)"
-                               Class="week-toggle-btn"
-                               OnClick="() => week.IsOpen = !week.IsOpen" />
-                <MudText Class="week-title">
-                    Week @week.Number: @week.StartDate.ToString("dd.MM.yyyy") - @week.EndDate.ToString("dd.MM.yyyy")
-                </MudText>
-            </MudStack>
-
-        </MudStack>
-
-        <MudCollapse Expanded="week.IsOpen">
-            <MudStack Spacing="0" Class="collapse-content">
-                @if (week.Materials.Any())
-                {
-                    @foreach (var material in week.Materials)
-                    {
-                        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="material-item-row py-3 pr-4">
-                            <MudText Class="material-title">@material.FileName</MudText>
-                            
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                @if (!string.IsNullOrEmpty(material.IpfsHash))
-                                {
-                                    <MudIconButton Icon="@Icons.Material.Filled.Download"
-                                                   Href="@ApiService.GetIpfsDownloadUrl(material.IpfsHash, material.FileName)"
-                                                   Style="color: #ffffff;"
-                                                   Size="Size.Medium" />
-                                }
-
-                                @if (Session.Role == UserRole.Teacher)
-                                {
-                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" 
-                                                   Class="btn-delete-material" 
-                                                   Size="Size.Medium" 
-                                                   OnClick="async () => await DeleteMaterial(week, material)" />
-                                }
-                            </MudStack>
-                        </MudStack>
-                    }
-                }
-                else
-                {
-                    <MudText Class="empty-materials-text py-3">
-                        No resources uploaded for this week yet.
-                    </MudText>
-                }
-            </MudStack>
-        </MudCollapse>
-    </MudPaper>
+	<div class="mc-res-weeks">
+		@foreach (var week in ShownWeeks)
+		{
+			<section class="mc-panel mc-res-week @(week.IsCurrentWeek ? "current" : null) @(week.Materials.Any() ? null : "empty")">
+				@{ var range = $"{week.StartDate.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)} to {week.EndDate.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)}"; }
+				@if (week.Materials.Any())
+				{
+					<button type="button" class="mc-panel-h mc-res-toggle" aria-expanded="@(week.IsOpen ? "true" : "false")" @onclick="() => week.IsOpen = !week.IsOpen">
+						<MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="@(week.IsOpen ? "chev open" : "chev")" />
+						<h3>Week @week.Number@(week.IsCurrentWeek ? ", this week" : "")</h3>
+						<span>@range, @week.Materials.Count @(week.Materials.Count == 1 ? "resource" : "resources")</span>
+					</button>
+				}
+				else
+				{
+					<div class="mc-panel-h">
+						<h3>Week @week.Number@(week.IsCurrentWeek ? ", this week" : "")</h3>
+						<span>@range, no resources yet</span>
+					</div>
+				}
+				<div class="mc-list" hidden="@(!week.IsOpen)">
+					@foreach (var material in week.Materials)
+					{
+						<div class="mc-row">
+							<div class="mc-kind"><MudIcon Icon="@Icons.Material.Outlined.Description" /></div>
+							<div class="grow">
+								<div class="t">@(string.IsNullOrWhiteSpace(material.Title) ? material.FileName : material.Title)</div>
+								@if (!string.IsNullOrWhiteSpace(material.Description))
+								{
+									<div class="s">@material.Description</div>
+								}
+							</div>
+							@if (!string.IsNullOrEmpty(material.IpfsHash))
+							{
+								<a class="mc-file" href="@ApiService.GetIpfsDownloadUrl(material.IpfsHash, material.FileName)"><MudIcon Icon="@Icons.Material.Filled.Download" />@material.FileName</a>
+							}
+							@if (material.CreatedAt.HasValue)
+							{
+								<span class="mc-res-date">Added @material.CreatedAt.Value.ToLocalTime().ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)</span>
+							}
+							@if (Session.Role == UserRole.Teacher)
+							{
+								<MudIconButton Icon="@Icons.Material.Outlined.Delete" Color="Color.Error" Size="Size.Small" aria-label="@($"Delete {material.FileName}")"
+								               OnClick="async () => await DeleteMaterial(week, material)" />
+							}
+						</div>
+					}
+				</div>
+			</section>
+		}
+	</div>
 }
 
 @code {
@@ -175,7 +117,13 @@ else
         public string Title { get; set; } = string.Empty;
         public string FileName { get; set; } = string.Empty;
         public string IpfsHash { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public DateTime? CreatedAt { get; set; }
     }
+
+    // Weeks with materials, plus the current week, newest first. _weeks stays complete for the Add dialog.
+    private IEnumerable<WeekItem> ShownWeeks => _weeks
+        .OrderBy(w => w.Number);
 
     private List<WeekItem> _weeks = new();
     private Guid? _lastLoadedClassId;
@@ -266,7 +214,9 @@ else
                         Id = mat.Id,
                         Title = mat.Title,
                         FileName = mat.FileName,
-                        IpfsHash = mat.IpfsHash
+                        IpfsHash = mat.IpfsHash,
+                        Description = mat.Description,
+                        CreatedAt = mat.CreatedAt
                     });
                 }
             }
@@ -341,7 +291,9 @@ else
 
         var parameters = new DialogParameters<AddResourceDialog>
         {
-            { x => x.AvailableWeeks, _weeks.Select(w => w.Number).ToList() }
+            { x => x.AvailableWeeks, _weeks.Select(w => w.Number).ToList() },
+            { x => x.WeekRanges, _weeks.ToDictionary(w => w.Number, w => $"{w.StartDate.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)} to {w.EndDate.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)}") },
+            { x => x.DefaultWeek, _weeks.FirstOrDefault(w => w.IsCurrentWeek)?.Number }
         };
 
         var dialog = await DialogService.ShowAsync<AddResourceDialog>("", parameters, options);
@@ -353,17 +305,17 @@ else
             // Materialul este asociat direct săptămânii selectate din dropdown
             if (materialDto.File == null || !materialDto.WeekNumber.HasValue)
             {
-                Snackbar.Add("Incomplete material data,", Severity.Warning);
+                Snackbar.Add("Choose a file and a week for the resource.", Severity.Warning);
                 return;
             }
 
-            Snackbar.Add("The material is uploading!", Severity.Info);
+            Snackbar.Add("Uploading the resource...", Severity.Info);
 
             string? ipfsHash = await UploadMaterialFileAsync(materialDto.File);
 
             if (string.IsNullOrEmpty(ipfsHash))
             {
-                Snackbar.Add("Failed to upload material.", Severity.Error);
+                Snackbar.Add("The file could not be uploaded. Try again.", Severity.Error);
                 return;
             }
 
@@ -391,11 +343,13 @@ else
                     Id = savedDb?.Id ?? Guid.NewGuid(),
                     Title = materialDto.Title,
                     FileName = materialDto.FileName,
-                    IpfsHash = ipfsHash
+                    IpfsHash = ipfsHash,
+                    Description = materialDto.Description ?? string.Empty,
+                    CreatedAt = DateTime.UtcNow
                 });
 
                 targetWeek.IsOpen = true;
-                Snackbar.Add($"Material added successfully in week {targetWeek.Number}.", Severity.Success);
+                Snackbar.Add($"Resource added to week {targetWeek.Number}.", Severity.Success);
                 StateHasChanged();
             }
         }

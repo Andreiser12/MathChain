@@ -50,8 +50,8 @@ namespace MathChain.Application.UnitTests
             Enroll("0xc");
             var homework1 = AddAssignment(new DateTime(2026, 1, 10, 12, 0, 0));
             var homework2 = AddAssignment(new DateTime(2026, 1, 20, 12, 0, 0));
-            Submit(homework1, "0xa", new DateTime(2026, 1, 9), 9.5);
-            Submit(homework1, "0xb", new DateTime(2026, 1, 10, 18, 0, 0), 4);
+            Submit(homework1, "0xa", new DateTime(2026, 1, 9), 95);
+            Submit(homework1, "0xb", new DateTime(2026, 1, 10, 18, 0, 0), 40);
 
             var stats = await _context.GetClassStatisticsAsync(_classRoomId);
 
@@ -61,8 +61,42 @@ namespace MathChain.Application.UnitTests
             Assert.Equal(1, stats.SubmissionsLate);
             Assert.Equal(4, stats.SubmissionsMissing);
             Assert.Equal(33.3, stats.SubmissionRate);
-            Assert.Equal(6.75, stats.ClassAverage);
-            Assert.Equal(9.5, stats.HighestGrade);
+            Assert.Equal(67.5, stats.ClassAverage);
+            Assert.Equal(95, stats.HighestGrade);
+        }
+
+        [Fact]
+        public async Task GetClassStatisticsAsync_ShouldGroupGradesIntoRangesOutOf100_WhenGradesCoverEveryRange()
+        {
+            Enroll("0xa");
+            var homework = AddAssignment(null);
+            foreach (var score in new[] { 100, 90, 89.5, 80, 75, 65, 50, 49.9, 0 })
+            {
+                Submit(homework, "0xa", new DateTime(2026, 1, 9), score);
+            }
+
+            var stats = await _context.GetClassStatisticsAsync(_classRoomId);
+
+            Assert.Equal(new[] { "90 - 100", "80 - 89", "70 - 79", "60 - 69", "50 - 59", "0 - 49" }, stats.GradeDistributionLabels);
+            Assert.Equal(new[] { 2, 2, 1, 1, 1, 2 }, stats.GradeDistributionCounts);
+        }
+
+        [Fact]
+        public async Task GetClassStatisticsAsync_ShouldListTopAndAtRiskStudentsOnThe100Scale_WhenAveragesDiffer()
+        {
+            Enroll("0xtop");
+            Enroll("0xlow");
+            Enroll("0xmid");
+            var homework = AddAssignment(null);
+            Submit(homework, "0xtop", new DateTime(2026, 1, 9), 92);
+            Submit(homework, "0xlow", new DateTime(2026, 1, 9), 45);
+            Submit(homework, "0xmid", new DateTime(2026, 1, 9), 70);
+
+            var stats = await _context.GetClassStatisticsAsync(_classRoomId);
+
+            Assert.Equal("0xtop", Assert.Single(stats.TopPerformers).StudentWallet);
+            Assert.Equal("0xlow", Assert.Single(stats.AtRiskStudents).StudentWallet);
+            Assert.Equal(1, stats.StudentsAtRiskCount);
         }
 
         [Fact]

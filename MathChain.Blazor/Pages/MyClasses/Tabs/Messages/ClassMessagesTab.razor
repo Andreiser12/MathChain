@@ -4,252 +4,91 @@
 @inject AppSession Session
 
 <style>
-    .btn-add-msg {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 10px 24px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-add-msg:hover {
-        background-color: #004e8a !important;
-    }
-
-    .msg-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        min-height: 56px;
-    }
-
-    .msg-header-row {
-        cursor: pointer;
-        padding: 14px 20px;
-    }
-
-    .msg-title-text {
-        font-size: 1.35rem !important;
-        font-weight: 500 !important;
-        color: #ffffff !important;
-    }
-
-    .msg-date-text {
-        font-size: 1.15rem !important;
-        color: rgba(255, 255, 255, 0.9) !important;
-    }
-
-    .btn-delete-msg {
-        background-color: #e53935 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        min-width: 44px !important;
-        height: 40px !important;
-        padding: 4px 10px !important;
-    }
-
-    .btn-delete-msg:hover {
-        background-color: #c62828 !important;
-    }
-
-    .msg-content-panel {
-        background-color: #005ea6 !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        padding: 20px 24px;
-    }
-
-    .msg-body-text {
-        font-size: 1.2rem !important;
-        color: #ffffff !important;
-        line-height: 1.6;
-        white-space: pre-wrap;
-    }
-
-    /* Comments Section */
-    .comments-section {
-        margin-top: 24px;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        padding-top: 16px;
-    }
-
-    .comment-item {
-        background-color: rgba(0, 45, 80, 0.45);
-        border-left: 3px solid #f5a623;
-        padding: 10px 14px;
-        margin-bottom: 8px;
-    }
-
-    .comment-author {
-        font-weight: 600;
-        color: #ffffff;
-        font-size: 1.05rem;
-    }
-
-    .comment-date {
-        font-size: 0.9rem;
-        color: rgba(255, 255, 255, 0.7);
-        margin-left: 8px;
-    }
-
-    .comment-text {
-        color: rgba(255, 255, 255, 0.95);
-        font-size: 1.05rem;
-        margin-top: 4px;
-    }
-
-    .comment-input .mud-input-slot {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        padding: 8px 12px !important;
-        font-size: 1.05rem !important;
-        border-radius: 0px !important;
-    }
-
-    .comment-input .mud-input-outlined-border {
-        border: none !important;
-    }
-
-    .btn-add-comment {
-        background-color: #f5a623 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        text-transform: none !important;
-        font-size: 1.05rem !important;
-        font-weight: 500 !important;
-        height: 40px !important;
-        padding: 0 20px !important;
-    }
-
-    .btn-add-comment:hover {
-        background-color: #d48b13 !important;
-    }
+	.mc-feed { display: flex; flex-direction: column; gap: 16px; }
+	.mc-post { padding: 20px 24px; }
+	.mc-post-h { display: flex; align-items: center; gap: 12px; }
+	.mc-post-h .who { flex: 1; min-width: 0; display: block; }
+	.mc-post-toggle { all: unset; box-sizing: border-box; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; border-radius: var(--mc-r-sm); }
+	.mc-post-toggle:focus-visible { outline: 2px solid var(--mc-primary-text); outline-offset: 4px; }
+	.mc-post-toggle .chev { color: var(--mc-muted); transition: transform .15s ease; transform: rotate(-90deg); flex: none; }
+	.mc-post-toggle .chev.open { transform: none; }
+	.mc-post-toggle:hover .chev { color: var(--mc-chalk); }
+	.mc-post-title { cursor: pointer; }
+	.mc-post h3.mc-post-title { margin-bottom: 0; }
+	.mc-post-title + .mc-post-body { margin-top: 6px; }
+	@@media (prefers-reduced-motion: reduce) { .mc-post-toggle .chev { transition: none; } }
+	.mc-post-h .who b { color: var(--mc-chalk); font-weight: 600; }
+	.mc-post-h .who span { display: block; color: var(--mc-faint); font-size: 0.8rem; }
+	.mc-post h3 { font: 500 1.35rem/1.25 var(--mc-serif); margin: 14px 0 6px; color: var(--mc-chalk); }
+	.mc-post-body { color: var(--mc-muted); white-space: pre-wrap; margin: 0; line-height: 1.6; }
+	.mc-comments { margin-top: 16px; border-top: 1px solid var(--mc-rule-soft); padding-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+	.mc-comment { display: flex; gap: 10px; }
+	.mc-comment .c { flex: 1; min-width: 0; font-size: 0.9rem; }
+	.mc-comment .c b { color: var(--mc-chalk); font-weight: 600; margin-right: 8px; }
+	.mc-comment .c time { color: var(--mc-faint); font-size: 0.78rem; }
+	.mc-comment .c p { margin: 2px 0 0; color: var(--mc-muted); white-space: pre-wrap; }
+	.mc-reply { display: flex; gap: 10px; align-items: center; }
+	.mc-reply .mud-input-control { margin: 0; }
+	.mc-more { background: none; border: 0; padding: 0; color: var(--mc-primary-text); font: 500 0.85rem var(--mc-sans); cursor: pointer; text-align: left; }
 </style>
 
-<!-- ACTION BAR (Only Teacher can post announcements) -->
-@if (Session.Role == UserRole.Teacher)
-{
-    <MudStack Row="true" Justify="Justify.FlexStart" Class="my-6">
-        <MudButton Variant="Variant.Filled"
-                   Class="btn-add-msg"
-                   OnClick="OpenNewMessageDialog">
-            + new message
-        </MudButton>
-    </MudStack>
-}
-else
-{
-    <div class="pt-6"></div>
-}
+<div class="mc-toolbar">
+	<p>@(Session.Role == UserRole.Teacher ? "Announcements to the whole class. Students can reply under each one." : "Announcements from your teacher. Reply under any of them.")</p>
+	@if (Session.Role == UserRole.Teacher)
+	{
+		<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenNewMessageDialog">New announcement</MudButton>
+	}
+</div>
 
-<!-- MESSAGES LIST -->
 @if (!_messages.Any())
 {
-    <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;" Class="mt-4">
-        No announcements posted for this class yet.
-    </MudText>
+	<div class="mc-panel mc-empty"><p class="mc-muted">@(Session.Role == UserRole.Teacher ? "No announcements yet. Post the first one for your class." : "No announcements yet. Messages from your teacher appear here.")</p></div>
 }
 else
 {
-    <MudStack Spacing="3" Class="w-100">
-        @foreach (var msg in _messages)
-        {
-            <MudPaper Elevation="0" Square="true" Class="msg-card w-100">
-
-                <!-- Header Row: [ > / v ] Title - Author | Date | [ Trash Button ] -->
-                <div class="msg-header-row d-flex align-center justify-space-between"
-                     @onclick="() => msg.IsExpanded = !msg.IsExpanded">
-
-                    <!-- Stânga: Săgeată + Titlu + Autor -->
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                        <MudIcon Icon="@(msg.IsExpanded ? Icons.Material.Filled.ArrowDownward : Icons.Material.Filled.ArrowForward)"
-                                 Style="color: #ffffff;" />
-
-                        <MudText Class="msg-title-text">
-                            @(msg.IsExpanded ? $"{msg.Title} - {msg.AuthorName}" : msg.Title)
-                        </MudText>
-                    </MudStack>
-
-                    <!-- Dreapta: Dată trimitere + Buton Ștergere -->
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                        <MudText Class="msg-date-text">
-                            @($"Sent: {msg.CreatedAt:dd.MM.yyyy HH:mm}")
-                        </MudText>
-
-                        @if (Session.Role == UserRole.Teacher)
-                        {
-                            <div @onclick:stopPropagation="true">
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete"
-                                               Class="btn-delete-msg"
-                                               Size="Size.Medium"
-                                               OnClick="() => ConfirmDeleteMessage(msg)" />
-                            </div>
-                        }
-                    </MudStack>
-                </div>
-
-                <!-- Zona expandată (Canva Img 4 + Comentarii) -->
-                <MudCollapse Expanded="msg.IsExpanded">
-                    <div class="msg-content-panel">
-
-                        <!-- Conținutul mesajului -->
-                        <MudText Class="msg-body-text">
-                            @msg.Content
-                        </MudText>
-
-                        <!-- Secțiunea de comentarii -->
-                        <div class="comments-section">
-                            <MudText Style="font-size: 1.15rem; font-weight: 500; color: #ffffff;" Class="mb-3">
-                                Comments (@msg.Comments.Count)
-                            </MudText>
-
-                            @if (msg.Comments.Any())
-                            {
-                                <MudStack Spacing="2" Class="mb-4">
-                                    @foreach (var comment in msg.Comments)
-                                    {
-                                        <div class="comment-item">
-                                            <div class="d-flex align-center">
-                                                <span class="comment-author">@comment.AuthorName</span>
-                                                <span class="comment-date">@comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
-                                            </div>
-                                            <div class="comment-text">
-                                                @comment.Content
-                                            </div>
-                                        </div>
-                                    }
-                                </MudStack>
-                            }
-                            else
-                            {
-                                <MudText Style="color: rgba(255,255,255,0.6); font-style: italic; font-size: 1rem;" Class="mb-3">
-                                    No comments yet. Be the first to comment.
-                                </MudText>
-                            }
-
-                            <!-- Adăugare comentariu nou -->
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                <MudTextField @bind-Value="msg.NewCommentText"
-                                              Variant="Variant.Outlined"
-                                              Margin="Margin.Dense"
-                                              Class="comment-input flex-grow-1"
-                                              Placeholder="Write a comment..." />
-
-                                <MudButton Variant="Variant.Filled"
-                                           Class="btn-add-comment"
-                                           OnClick="() => AddComment(msg)">
-                                    Comment
-                                </MudButton>
-                            </MudStack>
-                        </div>
-
-                    </div>
-                </MudCollapse>
-
-            </MudPaper>
-        }
-    </MudStack>
+	<div class="mc-feed">
+		@foreach (var msg in _messages.OrderByDescending(m => m.CreatedAt))
+		{
+			var shown = msg.IsExpanded ? msg.Comments : msg.Comments.TakeLast(2).ToList();
+			<article class="mc-panel mc-post">
+				@{ var open = _openIds.Contains(msg.Id); }
+				<div class="mc-post-h">
+					<button type="button" class="mc-post-toggle" aria-expanded="@(open ? "true" : "false")" @onclick="() => Toggle(msg.Id)">
+						<MudIcon Icon="@Icons.Material.Filled.ExpandMore" Class="@(open ? "chev open" : "chev")" />
+						<span class="mc-avatar-s">@Initials(msg.AuthorName)</span>
+						<span class="who"><b>@msg.AuthorName</b><span>@ClassFeed.When(msg.CreatedAt)@(msg.Comments.Count > 0 ? $", {msg.Comments.Count} {(msg.Comments.Count == 1 ? "reply" : "replies")}" : "")</span></span>
+					</button>
+					@if (Session.Role == UserRole.Teacher)
+					{
+						<MudIconButton Icon="@Icons.Material.Outlined.Delete" Color="Color.Error" Size="Size.Small" aria-label="@($"Delete {msg.Title}")" OnClick="() => ConfirmDeleteMessage(msg)" />
+					}
+				</div>
+				<h3 class="mc-post-title" @onclick="() => Toggle(msg.Id)">@msg.Title</h3>
+				@if (open)
+				{
+				<p class="mc-post-body">@msg.Content</p>
+				<div class="mc-comments">
+					@if (msg.Comments.Count > shown.Count)
+					{
+						<button type="button" class="mc-more" @onclick="() => msg.IsExpanded = true">Show all @msg.Comments.Count replies</button>
+					}
+					@foreach (var comment in shown)
+					{
+						<div class="mc-comment">
+							<span class="mc-avatar-s">@Initials(comment.AuthorName)</span>
+							<div class="c"><b>@comment.AuthorName</b><time>@ClassFeed.When(comment.CreatedAt)</time><p>@comment.Content</p></div>
+						</div>
+					}
+					<form class="mc-reply" @onsubmit="() => AddComment(msg)" @onsubmit:preventDefault="true">
+						<MudTextField @bind-Value="msg.NewCommentText" Variant="Variant.Outlined" Margin="Margin.Dense" Class="flex-grow-1"
+						              Placeholder="Write a reply" aria-label="@($"Reply to {msg.Title}")" Immediate="true" />
+						<MudButton ButtonType="ButtonType.Submit" Variant="Variant.Outlined" Disabled="@string.IsNullOrWhiteSpace(msg.NewCommentText)">Reply</MudButton>
+					</form>
+				</div>
+				}
+			</article>
+		}
+	</div>
 }
 
 @code {
@@ -284,9 +123,25 @@ else
     }
 
     private List<MessageUiItem> _messages = new();
+    private readonly HashSet<Guid> _openIds = new();
+    private bool _openInitialized;
+
+    private void Toggle(Guid id)
+    {
+        if (!_openIds.Remove(id)) _openIds.Add(id);
+    }
+
+    private static string Initials(string name) =>
+        string.Concat((name ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0]))) is { Length: > 0 } i ? i : "?";
+
+    private Guid? _loadedFor;
 
     protected override async Task OnParametersSetAsync()
     {
+        // Load once per class, not on every re-render of the class page.
+        var id = ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var parsed) ? parsed : (Guid?)null);
+        if (id == null || id == _loadedFor) return;
+        _loadedFor = id;
         await LoadMessages();
     }
 
@@ -301,6 +156,7 @@ else
         if (!targetId.HasValue) return;
 
         var list = await ApiService.GetClassMessagesAsync(targetId.Value);
+        var knownIds = _messages.Select(m => m.Id).ToHashSet();
         _messages = list.Select(m => new MessageUiItem
         {
             Id = m.Id,
@@ -321,6 +177,18 @@ else
                 CreatedAt = c.CreatedAt
             }).ToList()
         }).ToList();
+
+        // The newest announcement starts open; one you just posted opens too.
+        if (!_openInitialized)
+        {
+            _openInitialized = true;
+            var newest = _messages.OrderByDescending(m => m.CreatedAt).FirstOrDefault();
+            if (newest != null) _openIds.Add(newest.Id);
+        }
+        else
+        {
+            foreach (var m in _messages.Where(m => !knownIds.Contains(m.Id))) _openIds.Add(m.Id);
+        }
         StateHasChanged();
     }
 
@@ -349,12 +217,12 @@ else
             bool success = await ApiService.CreateClassMessageAsync(targetId.Value, dto.Title, dto.Message, author);
             if (success)
             {
-                Snackbar.Add("Announcement posted successfully!", Severity.Success);
+                Snackbar.Add("Announcement posted.", Severity.Success);
                 await LoadMessages();
             }
             else
             {
-                Snackbar.Add("Failed to post announcement.", Severity.Error);
+                Snackbar.Add("The announcement could not be posted. Try again.", Severity.Error);
             }
         }
     }
@@ -377,7 +245,7 @@ else
             }
             else
             {
-                Snackbar.Add("Failed to delete announcement.", Severity.Error);
+                Snackbar.Add("The announcement could not be deleted. Try again.", Severity.Error);
             }
         }
     }
@@ -386,7 +254,7 @@ else
     {
         if (string.IsNullOrWhiteSpace(msg.NewCommentText))
         {
-            Snackbar.Add("Please enter a comment.", Severity.Warning);
+            Snackbar.Add("Write a reply first.", Severity.Warning);
             return;
         }
         string author = Session.WalletAddress ?? "User";
@@ -403,12 +271,12 @@ else
                 CreatedAt = DateTime.UtcNow
             });
             msg.NewCommentText = string.Empty;
-            Snackbar.Add("Comment added!", Severity.Success);
+            Snackbar.Add("Reply posted.", Severity.Success);
             StateHasChanged();
         }
         else
         {
-            Snackbar.Add("Failed to add comment.", Severity.Error);
+            Snackbar.Add("The reply could not be posted. Try again.", Severity.Error);
         }
     }
 }

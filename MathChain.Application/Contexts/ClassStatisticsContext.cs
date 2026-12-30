@@ -6,6 +6,10 @@ namespace MathChain.Application.Contexts
     public class ClassStatisticsContext : IClassStatisticsContext
     {
         private const int MaxListedStudents = 5;
+        // Grades are out of 100 (AssignmentContext rejects anything outside 0 to 100).
+        private const double TopAverage = 90;
+        private const double AtRiskAverage = 50;
+        private const int AtRiskMissing = 2;
         private const int MaxWeeks = 6;
 
         private readonly IClassRoomGateway _classRoomGateway;
@@ -75,24 +79,25 @@ namespace MathChain.Application.Contexts
                     Math.Round(((double)(onTimeSubmissions + lateSubmissions) / expectedTotalSubmissions) * 100, 1);
             }
 
+            // Grades are out of 100. The lowest range also holds a 0, which grading allows.
             stats.GradeDistributionLabels = new List<string>
             {
-                "9.00 - 10.00",
-                "8.00 - 8.99",
-                "7.00 - 7.99",
-                "6.00 - 6.99",
-                "5.00 - 5.99",
-                "1.00 - 4.99"
+                "90 - 100",
+                "80 - 89",
+                "70 - 79",
+                "60 - 69",
+                "50 - 59",
+                "0 - 49"
             };
 
             stats.GradeDistributionCounts = new List<int>
             {
-                grades.Count(g => g.Score >= 9),
-                grades.Count(g => g.Score >= 8 && g.Score < 9),
-                grades.Count(g => g.Score >= 7 && g.Score < 8),
-                grades.Count(g => g.Score >= 6 && g.Score < 7),
-                grades.Count(g => g.Score >= 5 && g.Score < 6),
-                grades.Count(g => g.Score >= 1 && g.Score < 5)
+                grades.Count(g => g.Score >= 90),
+                grades.Count(g => g.Score >= 80 && g.Score < 90),
+                grades.Count(g => g.Score >= 70 && g.Score < 80),
+                grades.Count(g => g.Score >= 60 && g.Score < 70),
+                grades.Count(g => g.Score >= 50 && g.Score < 60),
+                grades.Count(g => g.Score < 50)
             };
 
             var studentSummaries = new List<StudentPerformanceSummaryDto>();
@@ -120,13 +125,13 @@ namespace MathChain.Application.Contexts
             }
 
             stats.TopPerformers = studentSummaries
-                .Where(s => s.AverageGrade >= 9.0)
+                .Where(s => s.AverageGrade >= TopAverage)
                 .OrderByDescending(s => s.AverageGrade)
                 .Take(MaxListedStudents)
                 .ToList();
 
             stats.AtRiskStudents = studentSummaries
-                .Where(s => (s.AverageGrade > 0 && s.AverageGrade < 5.0) || s.MissingAssignmentsCount >= 2)
+                .Where(s => (s.AverageGrade > 0 && s.AverageGrade < AtRiskAverage) || s.MissingAssignmentsCount >= AtRiskMissing)
                 .OrderByDescending(s => s.MissingAssignmentsCount)
                 .ThenBy(s => s.AverageGrade)
                 .Take(MaxListedStudents)

@@ -5,179 +5,51 @@
 @inject AppSession Session
 
 <style>
-    .btn-upload-media {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        font-size: 1.25rem !important;
-        font-weight: 500 !important;
-        text-transform: none !important;
-        padding: 10px 24px !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-upload-media:hover {
-        background-color: #004e8a !important;
-    }
-
-    .media-card {
-        background-color: #005ea6 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .media-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4) !important;
-    }
-
-    .media-thumb-wrapper {
-        position: relative;
-        width: 100%;
-        height: 190px;
-        background-color: #0b0b14;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-
-    .media-thumb-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.25s ease;
-    }
-
-    .media-thumb-wrapper:hover .media-thumb-img {
-        transform: scale(1.05);
-    }
-
-    .media-overlay-zoom {
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        opacity: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.2s ease;
-    }
-
-    .media-thumb-wrapper:hover .media-overlay-zoom {
-        opacity: 1;
-    }
-
-    .media-card-footer {
-        background-color: #005ea6;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .media-filename {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-weight: 500;
-        color: #ffffff !important;
-    }
-
-    .media-meta {
-        color: rgba(255, 255, 255, 0.75) !important;
-        font-size: 0.8rem;
-    }
-
-    .btn-delete-media {
-        background-color: #e53935 !important;
-        color: #ffffff !important;
-        border-radius: 0px !important;
-    }
-
-    .btn-delete-media:hover {
-        background-color: #c62828 !important;
-    }
+	.mc-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+	.mc-photo { overflow: hidden; display: flex; flex-direction: column; }
+	.mc-photo-img { aspect-ratio: 4 / 3; background: var(--mc-ink); border: 0; padding: 0; cursor: zoom-in; display: block; width: 100%; }
+	.mc-photo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.mc-photo-img:focus-visible { outline: 2px solid var(--mc-primary-text); outline-offset: -2px; }
+	.mc-photo-f { display: flex; align-items: center; gap: 6px; padding: 10px 8px 10px 14px; }
+	.mc-photo-f .t { flex: 1; min-width: 0; }
+	.mc-photo-f .n { color: var(--mc-chalk); font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.mc-photo-f .m { color: var(--mc-faint); font-size: 0.76rem; }
 </style>
 
-<MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="pa-6">
-    
-    <!-- Top Row: + upload Button -->
-    <MudStack Row="true" Justify="Justify.FlexStart" Class="my-4">
-        <MudButton Variant="Variant.Filled"
-                   Class="btn-upload-media"
-                   OnClick="OpenUploadDialog">
-            + upload
-        </MudButton>
-    </MudStack>
+<div class="mc-toolbar">
+	<p>Photos from the class: board notes, worksheets, events. Anyone in the class can add one.</p>
+	<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenUploadDialog">Add photo</MudButton>
+</div>
 
-    <!-- Content Area: Loading / Empty / Photo Gallery Grid -->
-    @if (_isLoading)
-    {
-        <MudStack AlignItems="AlignItems.Center" Class="py-12">
-            <MudProgressCircular Indeterminate="true" Color="Color.Primary" Size="Size.Large" />
-            <MudText Style="color: rgba(255, 255, 255, 0.7);" Class="mt-3">
-                Loading photos...
-            </MudText>
-        </MudStack>
-    }
-    else if (_mediaList == null || !_mediaList.Any())
-    {
-        <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.15rem;" Class="py-6">
-            No photos uploaded yet for this class.
-        </MudText>
-    }
-    else
-    {
-        <MudGrid Spacing="3" Class="mt-2">
-            @foreach (var item in _mediaList)
-            {
-                <MudItem xs="12" sm="6" md="4" lg="3">
-                    <MudPaper Elevation="2" Square="true" Class="media-card">
-                        
-                        <!-- Thumbnail area (Clickable for zoom lightbox) -->
-                        <div class="media-thumb-wrapper" @onclick="() => OpenPreview(item)">
-                            <img src="@ApiService.GetIpfsDownloadUrl(item.IpfsHash, item.FileName)"
-                                 alt="@item.FileName"
-                                 class="media-thumb-img"
-                                 loading="lazy" />
-                            <div class="media-overlay-zoom">
-                                <MudIcon Icon="@Icons.Material.Filled.ZoomIn" Style="font-size: 2.5rem; color: #ffffff;" />
-                            </div>
-                        </div>
-
-                        <!-- Card Footer: Name, Date & Actions (Download, Delete) -->
-                        <div class="media-card-footer d-flex align-center justify-space-between px-3 py-2">
-                            <div style="overflow: hidden; max-width: 65%;">
-                                <MudText Typo="Typo.body2" Class="media-filename" title="@item.FileName">
-                                    @item.FileName
-                                </MudText>
-                                <MudText Typo="Typo.caption" Class="media-meta">
-                                    @item.CreatedAt.ToString("dd.MM.yyyy") • @FormatWallet(item.UploaderWallet)
-                                </MudText>
-                            </div>
-                            <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center">
-                                <MudIconButton Icon="@Icons.Material.Filled.Download"
-                                               Href="@ApiService.GetIpfsDownloadUrl(item.IpfsHash, item.FileName)"
-                                               Target="_blank"
-                                               Size="Size.Small"
-                                               Style="color: #ffffff;"
-                                               title="Download photo" />
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete"
-                                               OnClick="() => ConfirmDelete(item)"
-                                               Size="Size.Small"
-                                               Class="btn-delete-media"
-                                               title="Delete photo" />
-                            </MudStack>
-                        </div>
-
-                    </MudPaper>
-                </MudItem>
-            }
-        </MudGrid>
-    }
-
-</MudPaper>
+@if (_isLoading && !_mediaList.Any())
+{
+	<div class="mc-empty"><MudProgressCircular Indeterminate="true" Color="Color.Primary" /></div>
+}
+else if (_mediaList == null || !_mediaList.Any())
+{
+	<div class="mc-panel mc-empty"><p class="mc-muted">No photos yet. Add a photo of the board or of your notes for the class.</p></div>
+}
+else
+{
+	<div class="mc-media">
+		@foreach (var item in _mediaList.OrderByDescending(m => m.CreatedAt))
+		{
+			<figure class="mc-panel mc-photo" style="margin:0">
+				<button type="button" class="mc-photo-img" aria-label="@($"Open {item.FileName}")" @onclick="() => OpenPreview(item)">
+					<img src="@ApiService.GetIpfsDownloadUrl(item.IpfsHash, item.FileName)" alt="@item.FileName" loading="lazy" />
+				</button>
+				<figcaption class="mc-photo-f">
+					<div class="t">
+						<div class="n" title="@item.FileName">@item.FileName</div>
+						<div class="m">@FormatWallet(item.UploaderWallet), @ClassFeed.Day(item.CreatedAt)</div>
+					</div>
+					<MudIconButton Icon="@Icons.Material.Outlined.Download" Href="@ApiService.GetIpfsDownloadUrl(item.IpfsHash, item.FileName)" Target="_blank" Size="Size.Small" aria-label="@($"Download {item.FileName}")" />
+					<MudIconButton Icon="@Icons.Material.Outlined.Delete" Color="Color.Error" OnClick="() => ConfirmDelete(item)" Size="Size.Small" aria-label="@($"Delete {item.FileName}")" />
+				</figcaption>
+			</figure>
+		}
+	</div>
+}
 
 @code {
     [Parameter]
@@ -189,8 +61,14 @@
     private List<ClassMediaDto> _mediaList = new();
     private bool _isLoading = false;
 
+    private Guid? _loadedFor;
+
     protected override async Task OnParametersSetAsync()
     {
+        // Load once per class, not on every re-render of the class page.
+        var id = ClassRoom?.Id ?? (Guid.TryParse(ClassId, out var parsed) ? parsed : (Guid?)null);
+        if (id == null || id == _loadedFor) return;
+        _loadedFor = id;
         await LoadMedia();
     }
 
@@ -204,7 +82,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading photos: {ex.Message}", Severity.Error);
+            Snackbar.Add($"The photos could not be loaded: {ex.Message}", Severity.Error);
         }
         finally
         {
@@ -230,12 +108,12 @@
 
         if (result != null && !result.Canceled && result.Data is UploadMediaDialog.UploadMediaResult uploadData)
         {
-            Snackbar.Add("Uploading photo to IPFS...", Severity.Info);
+            Snackbar.Add("Uploading the photo...", Severity.Info);
             string? ipfsHash = await IpfsService.UploadFileToIpfsAsync(uploadData.File);
 
             if (string.IsNullOrEmpty(ipfsHash))
             {
-                Snackbar.Add("Failed to upload photo to IPFS.", Severity.Error);
+                Snackbar.Add("The photo could not be uploaded. Try again.", Severity.Error);
                 return;
             }
 
@@ -244,12 +122,12 @@
 
             if (success)
             {
-                Snackbar.Add("Photo uploaded to gallery!", Severity.Success);
+                Snackbar.Add("Photo added.", Severity.Success);
                 await LoadMedia();
             }
             else
             {
-                Snackbar.Add("Failed to save photo in gallery.", Severity.Error);
+                Snackbar.Add("The photo could not be saved. Try again.", Severity.Error);
             }
         }
     }
@@ -292,7 +170,7 @@
             }
             else
             {
-                Snackbar.Add("Failed to delete photo.", Severity.Error);
+                Snackbar.Add("The photo could not be deleted. Try again.", Severity.Error);
             }
         }
     }

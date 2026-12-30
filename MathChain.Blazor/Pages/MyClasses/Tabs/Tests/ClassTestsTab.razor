@@ -7,297 +7,103 @@
 @inject ISnackbar Snackbar
 
 <style>
-    .tests-table {
-        margin: 10px 16px 24px 16px;
-        color: #ffffff;
-    }
-
-    .tests-head,
-    .tests-row {
-        display: grid;
-        grid-template-columns: 25% 17% 30.5% 19.2% 8.3%;
-        align-items: center;
-        text-align: center;
-    }
-
-    .tests-head {
-        padding: 0 0 12px;
-        font-size: clamp(1.2rem, 2.4vw, 2.35rem);
-        line-height: 1.2;
-    }
-
-    .tests-row {
-        min-height: 64px;
-        margin-bottom: 12px;
-        background-color: #01579b;
-        font-size: clamp(1rem, 1.6vw, 1.45rem);
-    }
-
-    .tests-row.openable {
-        cursor: pointer;
-    }
-
-    .tests-row.openable:hover {
-        background-color: #0a63ab;
-    }
-
-    .tests-open {
-        padding: 8px;
-        background: none;
-        border: none;
-        color: inherit;
-        font: inherit;
-        overflow-wrap: anywhere;
-        cursor: pointer;
-    }
-
-    .tests-title {
-        padding: 8px;
-        overflow-wrap: anywhere;
-    }
-
-    .tests-when {
-        white-space: pre;
-    }
-
-    .tests-type {
-        white-space: nowrap;
-    }
-
-    .tests-delete-cell {
-        justify-self: center;
-    }
-
-    .tests-delete {
-        display: inline-flex;
-        padding: 6px;
-        background: none;
-        border: none;
-        cursor: pointer;
-    }
-
-    .tests-delete .mud-icon-root {
-        display: block;
-        width: 36px;
-        height: 36px;
-        color: #e53935;
-    }
-
-    .tests-delete:hover .mud-icon-root {
-        color: #ff5a52;
-    }
-
-    .tests-open:focus-visible,
-    .tests-delete:focus-visible {
-        outline: 2px solid rgba(255, 255, 255, 0.85);
-        outline-offset: 2px;
-    }
-
-    .tests-table.student .tests-head,
-    .tests-table.student .tests-row {
-        grid-template-columns: 25% 16% 21% 21% 17%;
-    }
-
-    .tests-status {
-        white-space: nowrap;
-    }
-
-    .tests-status.muted {
-        color: rgba(255, 255, 255, 0.6);
-    }
-
-    .tests-status.late {
-        color: #ff8a80;
-    }
-
-    .tests-status.grade {
-        color: #f5a623;
-    }
-
-    .tests-start {
-        padding: 6px 22px;
-        background-color: #f5a623;
-        border: none;
-        color: #002b4f;
-        font: inherit;
-        cursor: pointer;
-    }
-
-    .tests-start.late {
-        background-color: #e53935;
-        color: #ffffff;
-    }
-
-    .tests-start:hover {
-        filter: brightness(1.08);
-    }
-
-    .tests-start:focus-visible {
-        outline: 2px solid rgba(255, 255, 255, 0.85);
-        outline-offset: 2px;
-    }
-
-    .tests-error {
-        margin: 12px 16px;
-        color: #ffd54f;
-    }
-
-    @@media (max-width: 900px) {
-        .tests-head {
-            display: none;
-        }
-
-        .tests-row {
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 4px 12px;
-            padding: 10px 12px;
-            text-align: left;
-        }
-
-        .tests-row > :not(.tests-delete-cell) {
-            grid-column: 1;
-        }
-
-        .tests-delete-cell {
-            grid-column: 2;
-            grid-row: 1 / span 4;
-        }
-
-        .tests-cell::before {
-            content: attr(data-label) ": ";
-            opacity: 0.7;
-        }
-
-        .tests-open,
-        .tests-title {
-            justify-self: start;
-            padding: 0 0 4px;
-            text-align: left;
-        }
-
-        .tests-table.student .tests-row {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .tests-status-cell {
-            justify-self: start;
-            margin-top: 4px;
-        }
-    }
+	.mc-tests td.act { width: 150px; text-align: right; }
+	.mc-tests tr.openable { cursor: pointer; }
+	.mc-tests tr.openable:hover td { background: rgba(255,255,255,.02); }
+	.mc-tests .title { font-weight: 600; }
+	@@media (max-width: 760px) { .mc-tests .when { display: none; } }
 </style>
 
-<MudPaper Elevation="0" Square="true" Style="background-color: transparent;" Class="pa-8">
-    <MudText Style="color: rgba(255, 255, 255, 0.6); font-size: 1.1rem;">
-        Secțiunea Teste.
-    </MudText>
-</MudPaper>
-
-@if (IsTeacher)
-{
-    <MudButton Variant="Variant.Filled"
-               Class="mt-5 ml-2 mb-3"
-               Style="background-color: #01579b; color: #ffffff; font-size: 1.45rem; font-weight: 400; text-transform: none; padding: 8px 10px; border-radius: 0px; line-height: 1.5;"
-               OnClick="OpenNewTestDialog">
-        + New Test
-    </MudButton>
-}
+<div class="mc-toolbar">
+	<p>@(IsTeacher ? "Open a test to see the submissions and grade them." : "A test opens and closes at set times. After it closes you can still submit, marked late.")</p>
+	@if (IsTeacher)
+	{
+		<MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenNewTestDialog">New test</MudButton>
+	}
+</div>
 
 @if (_error is not null)
 {
-    <div class="tests-error" role="alert">@_error</div>
+	<div class="mc-panel mc-empty" role="alert"><p class="mc-muted">@_error</p></div>
 }
-
-@if (IsStudent && _myTests.Count > 0)
+else if (IsStudent ? _myTests.Count == 0 : _tests.Count == 0)
 {
-    <div class="tests-table student" role="table" aria-label="Tests">
-        <div class="tests-head" role="row">
-            <span role="columnheader">Title</span>
-            <span role="columnheader">Type</span>
-            <span role="columnheader">Opens at</span>
-            <span role="columnheader">Closes at</span>
-            <span role="columnheader">Status</span>
-        </div>
-
-        @foreach (var test in _myTests)
-        {
-            <div class="tests-row openable" role="row" @onclick="() => OpenTest(test)">
-                <span role="cell">
-                    <button type="button" class="tests-open" aria-label="@($"Open the test {test.Title}")"
-                            @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">@test.Title</button>
-                </span>
-                <span class="tests-cell tests-type" role="cell" data-label="Type">@TypeLabel(test.Type)</span>
-                <span class="tests-cell tests-when" role="cell" data-label="Opens at">@FormatWhen(test.OpensAt)</span>
-                <span class="tests-cell tests-when" role="cell" data-label="Closes at">@FormatWhen(test.ClosesAt)</span>
-                <span class="tests-status-cell" role="cell">
-                    @switch (test.Status)
-                    {
-                        case StudentTestStatus.Open:
-                            <button type="button" class="tests-start" aria-label="@($"Start the test {test.Title}")"
-                                    @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">Start</button>
-                            break;
-                        case StudentTestStatus.Overdue:
-                            <button type="button" class="tests-start late" aria-label="@($"Submit the test {test.Title} late")"
-                                    @onclick="() => OpenTest(test)" @onclick:stopPropagation="true">Submit late</button>
-                            break;
-                        case StudentTestStatus.Graded:
-                            <span class="tests-status grade">@test.Grade/100</span>
-                            break;
-                        case StudentTestStatus.Submitted:
-                            <span class="tests-status @(test.IsLate ? "late" : "muted")">@(test.IsLate ? "Submitted late" : "Submitted")</span>
-                            break;
-                        default:
-                            <span class="tests-status muted">Not open yet</span>
-                            break;
-                    }
-                </span>
-            </div>
-        }
-    </div>
+	<div class="mc-panel mc-empty"><p class="mc-muted">@(IsTeacher ? "No tests yet. Create one: multiple choice, answer only or classic." : "No tests yet. Tests from your teacher appear here.")</p></div>
 }
-else if (!IsStudent && _tests.Count > 0)
+else if (IsStudent)
 {
-    <div class="tests-table" role="table" aria-label="Tests">
-        <div class="tests-head" role="row">
-            <span role="columnheader">Title</span>
-            <span role="columnheader">Type</span>
-            <span role="columnheader">Opens at</span>
-            <span role="columnheader">Closes at</span>
-            <span role="columnheader"><span class="test-dialog-sr-only">Delete</span></span>
-        </div>
-
-        @foreach (var test in _tests)
-        {
-            <div class="tests-row @(IsTeacher ? "openable" : null)" role="row" @onclick="() => OpenSubmissions(test)">
-                @if (IsTeacher)
-                {
-                    <span role="cell">
-                        <button type="button" class="tests-open" aria-label="@($"Open the submissions of {test.Title}")"
-                                @onclick="() => OpenSubmissions(test)" @onclick:stopPropagation="true">@test.Title</button>
-                    </span>
-                }
-                else
-                {
-                    <span class="tests-title" role="cell">@test.Title</span>
-                }
-                <span class="tests-cell tests-type" role="cell" data-label="Type">@TypeLabel(test.Type)</span>
-                <span class="tests-cell tests-when" role="cell" data-label="Opens at">@FormatWhen(test.OpensAt)</span>
-                <span class="tests-cell tests-when" role="cell" data-label="Closes at">@FormatWhen(test.ClosesAt)</span>
-                @if (IsTeacher)
-                {
-                    <span role="cell" class="tests-delete-cell">
-                        <button type="button" class="tests-delete" aria-label="@($"Delete the test {test.Title}")" title="Delete test"
-                                @onclick="() => DeleteTest(test)" @onclick:stopPropagation="true">
-                            <MudIcon Icon="@Icons.Material.Filled.Delete" aria-hidden="true" />
-                        </button>
-                    </span>
-                }
-                else
-                {
-                    <span role="cell"></span>
-                }
-            </div>
-        }
-    </div>
+	<section class="mc-panel mc-tbl-wrap">
+		<table class="mc-tbl mc-tests" aria-label="Tests">
+			<thead><tr><th>Test</th><th class="when">Opens</th><th class="when">Closes</th><th>Status</th><th><span class="test-dialog-sr-only">Action</span></th></tr></thead>
+			<tbody>
+				@foreach (var test in _myTests.OrderBy(t => t.Status is StudentTestStatus.Open ? 0 : t.Status is StudentTestStatus.Overdue ? 1 : t.Status is StudentTestStatus.NotOpen ? 2 : 3).ThenByDescending(t => t.ClosesAt))
+				{
+					<tr>
+						<td><div class="title">@test.Title</div><div class="s">@TypeLabel(test.Type)</div></td>
+						<td class="when mc-num">@FormatWhen(test.OpensAt)</td>
+						<td class="when mc-num">@FormatWhen(test.ClosesAt)</td>
+						<td>
+							@switch (test.Status)
+							{
+								case StudentTestStatus.Open:
+									<span class="mc-pill open">Open, @TimeLeft(test.ClosesAt)</span>
+									break;
+								case StudentTestStatus.Overdue:
+									<span class="mc-pill late">Closed, not submitted</span>
+									break;
+								case StudentTestStatus.Graded:
+									<span class="mc-pill done">Graded @test.Grade / 100</span>
+									break;
+								case StudentTestStatus.Submitted:
+									<span class="mc-pill quiet">@(test.IsLate ? "Submitted late, waiting for a grade" : "Submitted, waiting for a grade")</span>
+									break;
+								default:
+									<span class="mc-pill quiet">Opens @FormatWhen(test.OpensAt)</span>
+									break;
+							}
+						</td>
+						<td class="act">
+							@if (test.Status == StudentTestStatus.Open)
+							{
+								<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" OnClick="() => OpenTest(test)" aria-label="@($"Take the test {test.Title}")">Take test</MudButton>
+							}
+							else if (test.Status == StudentTestStatus.Overdue)
+							{
+								<MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="() => OpenTest(test)" aria-label="@($"Submit the test {test.Title} late")">Submit late</MudButton>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</section>
+}
+else
+{
+	<section class="mc-panel mc-tbl-wrap">
+		<table class="mc-tbl mc-tests" aria-label="Tests">
+			<thead><tr><th>Test</th><th class="when">Opens</th><th class="when">Closes</th><th>Submitted</th><th><span class="test-dialog-sr-only">Delete</span></th></tr></thead>
+			<tbody>
+				@foreach (var test in _tests.OrderByDescending(t => t.OpensAt))
+				{
+					<tr class="@(IsTeacher ? "openable" : null)" @onclick="() => OpenSubmissions(test)">
+						<td><div class="title">@test.Title</div><div class="s">@TypeLabel(test.Type)</div></td>
+						<td class="when mc-num">@FormatWhen(test.OpensAt)</td>
+						<td class="when mc-num">@FormatWhen(test.ClosesAt)</td>
+						<td><span class="mc-pill quiet">@test.SubmissionCount of @test.StudentCount</span></td>
+						<td class="act">
+							@if (IsTeacher)
+							{
+								<span @onclick:stopPropagation="true">
+									<MudIconButton Icon="@Icons.Material.Outlined.Delete" Color="Color.Error" Size="Size.Small" aria-label="@($"Delete the test {test.Title}")" OnClick="() => DeleteTest(test)" />
+								</span>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</section>
 }
 
 <TestDialogStyles />
@@ -329,7 +135,15 @@ else if (!IsStudent && _tests.Count > 0)
 
     private static string FormatWhen(DateTime value)
     {
-        return value.ToLocalTime().ToString("HH:mm   dd.MM.yyyy", CultureInfo.InvariantCulture);
+        return value.ToLocalTime().ToString("MMM d, HH:mm", CultureInfo.InvariantCulture);
+    }
+
+    private static string TimeLeft(DateTime closesAt)
+    {
+        var left = ClassFeed.ServerUtc(closesAt) - DateTime.UtcNow;
+        if (left.TotalDays >= 2) return $"{(int)left.TotalDays} days left";
+        if (left.TotalHours >= 2) return $"{(int)left.TotalHours} hours left";
+        return left.TotalMinutes > 0 ? "closes soon" : "closing";
     }
 
     public static string TypeLabel(TestType type)

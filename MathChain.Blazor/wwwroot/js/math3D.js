@@ -14,6 +14,10 @@
     // Full Blender strength for emission, so the integral sign, "e" and infinity turn light and bright the way
     // Filmic shows them; capped only so nothing clips to plain white.
     const EMISSIVE_CAP = 1.6;
+    // The green of the trigonometric functions (material "green", metallic) looks dark on the light-blue stage.
+    // A faint green self-light brightens it without changing its hue. Raise the intensity for a lighter green.
+    const TRIG_GREEN = 0x2BFF3A;
+    const TRIG_GREEN_INTENSITY = 0.35;
 
     // Like Blender's view transform on these colours: only very bright colours (the emissive integral sign,
     // "e", infinity) move toward white, as Filmic does, so the cyan reads light; everything else keeps its hue
@@ -67,6 +71,11 @@
                 const def = defs.find(d => d.name === mat.name);
                 const ext = def && def.extensions && def.extensions.KHR_materials_emissive_strength;
                 if (ext) mat.emissiveIntensity = Math.min(ext.emissiveStrength / 3, EMISSIVE_CAP);
+
+                if (/^green/i.test(mat.name || "") && mat.emissive) {
+                    mat.emissive.setHex(TRIG_GREEN);
+                    mat.emissiveIntensity = TRIG_GREEN_INTENSITY;
+                }
 
                 // The integral sign is a glowing glass in Blender (transmission 1, IOR 9, white sheen). Against the
                 // dark .blend world it reads as bright blue; on the light stage three.js draws the glass almost
